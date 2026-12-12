@@ -258,5 +258,525 @@
   ],
   "answer": 3,
   "explanation_ja": "shuttle service を修飾して「頻繁に運行する」の frequent。"
+ },
+ {
+  "id": "p021",
+  "genre": "品詞",
+  "sentence": "The company's ------- growth has surprised many analysts.",
+  "choices": [
+   "rapid",
+   "rapidly",
+   "rapidness",
+   "rapids"
+  ],
+  "answer": 0,
+  "explanation_ja": "名詞 growth を修飾するのは形容詞 rapid。"
+ },
+ {
+  "id": "p022",
+  "genre": "品詞",
+  "sentence": "Please read the instructions ------- before using the machine.",
+  "choices": [
+   "care",
+   "careful",
+   "carefully",
+   "carefulness"
+  ],
+  "answer": 2,
+  "explanation_ja": "動詞 read を修飾するので副詞 carefully。"
+ },
+ {
+  "id": "p023",
+  "genre": "品詞",
+  "sentence": "The ------- of the new software will take about two weeks.",
+  "choices": [
+   "install",
+   "installed",
+   "installs",
+   "installation"
+  ],
+  "answer": 3,
+  "explanation_ja": "冠詞 The の後で of が続くので名詞 installation。"
+ },
+ {
+  "id": "p024",
+  "genre": "品詞",
+  "sentence": "Mr. Davis is ------- for managing the entire sales team.",
+  "choices": [
+   "responsibly",
+   "responsibility",
+   "respond",
+   "responsible"
+  ],
+  "answer": 3,
+  "explanation_ja": "be動詞の補語になる形容詞 responsible。be responsible for ~「〜に責任がある」。"
+ },
+ {
+  "id": "p025",
+  "genre": "品詞",
+  "sentence": "The hotel staff were extremely ------- to our requests.",
+  "choices": [
+   "respond",
+   "responsively",
+   "response",
+   "responsive"
+  ],
+  "answer": 3,
+  "explanation_ja": "extremely の後、be動詞の補語になる形容詞 responsive。responsive to ~「〜に敏感に対応する」。"
+ },
+ {
+  "id": "p026",
+  "genre": "動詞の形",
+  "sentence": "The new employees are expected ------- the orientation on Monday.",
+  "choices": [
+   "to attend",
+   "attend",
+   "attending",
+   "attended"
+  ],
+  "answer": 0,
+  "explanation_ja": "be expected to ~「〜することが期待されている」。"
+ },
+ {
+  "id": "p027",
+  "genre": "動詞の形",
+  "sentence": "By the time we arrived, the movie ------- already.",
+  "choices": [
+   "started",
+   "had started",
+   "has started",
+   "was starting"
+  ],
+  "answer": 1,
+  "explanation_ja": "We arrived という過去の時点より前に始まっていたので過去完了 had started。"
+ },
+ {
+  "id": "p028",
+  "genre": "動詞の形",
+  "sentence": "If the weather ------- bad tomorrow, the picnic will be canceled.",
+  "choices": [
+   "will be",
+   "would be",
+   "was being",
+   "is"
+  ],
+  "answer": 3,
+  "explanation_ja": "時・条件を表す副詞節では、未来のことも現在形で表す。"
+ },
+ {
+  "id": "p029",
+  "genre": "動詞の形",
+  "sentence": "The report ------- by the committee last week.",
+  "choices": [
+   "was reviewed",
+   "reviewed",
+   "has reviewed",
+   "reviewing"
+  ],
+  "answer": 0,
+  "explanation_ja": "report は「検討される」側なので受動態。last week があるので過去形。"
+ },
+ {
+  "id": "p030",
+  "genre": "動詞の形",
+  "sentence": "We look forward to ------- you at the conference.",
+  "choices": [
+   "seeing",
+   "see",
+   "seen",
+   "be seeing"
+  ],
+  "answer": 0,
+  "explanation_ja": "look forward to の to は前置詞なので、後ろは動名詞 seeing。"
+ },
+ {
+  "id": "p031",
+  "genre": "動詞の形",
+  "sentence": "Ms. Kim ------- the department since 2018.",
+  "choices": [
+   "leads",
+   "led",
+   "has led",
+   "is leading"
+  ],
+  "answer": 2,
+  "explanation_ja": "since 2018 は「〜以来ずっと」なので現在完了 has led。"
+ },
+ {
+  "id": "p032",
+  "genre": "前置詞",
+  "sentence": "The seminar is scheduled ------- June 15.",
+  "choices": [
+   "on",
+   "in",
+   "at",
+   "for"
+  ],
+  "answer": 0,
+  "explanation_ja": "特定の日付の前には on。in は月・年、at は時刻に使う。"
+ },
+ {
+  "id": "p033",
+  "genre": "前置詞",
+  "sentence": "She has worked at the bank ------- ten years.",
+  "choices": [
+   "since",
+   "for",
+   "during",
+   "while"
+  ],
+  "answer": 1,
+  "explanation_ja": "「10年間」と期間の長さを表すので for。since は起点、during は特定の期間の名詞を伴う。"
+ },
+ {
+  "id": "p034",
+  "genre": "前置詞",
+  "sentence": "Please keep the receipt ------- case you need to return the item.",
+  "choices": [
+   "on",
+   "at",
+   "by",
+   "in"
+  ],
+  "answer": 3,
+  "explanation_ja": "in case ~「〜の場合に備えて」。"
+ },
+ {
+  "id": "p035",
+  "genre": "前置詞",
+  "sentence": "The new branch is located ------- the post office and the library.",
+  "choices": [
+   "among",
+   "through",
+   "between",
+   "across"
+  ],
+  "answer": 2,
+  "explanation_ja": "2つのものの間は between。among は3つ以上。"
+ },
+ {
+  "id": "p036",
+  "genre": "前置詞",
+  "sentence": "Sales have increased ------- 15 percent compared to last year.",
+  "choices": [
+   "at",
+   "on",
+   "with",
+   "by"
+  ],
+  "answer": 3,
+  "explanation_ja": "増減の差・幅を表す by。increased by 15 percent「15%増えた」。"
+ },
+ {
+  "id": "p037",
+  "genre": "接続詞",
+  "sentence": "------- the printer is broken, we will have to use the one downstairs.",
+  "choices": [
+   "Unless",
+   "Whether",
+   "Although",
+   "Since"
+  ],
+  "answer": 3,
+  "explanation_ja": "「〜なので」と理由を表す接続詞 Since。Unless は「〜しない限り」、Although は逆接。"
+ },
+ {
+  "id": "p038",
+  "genre": "接続詞",
+  "sentence": "Please call me ------- you arrive at the airport.",
+  "choices": [
+   "as well as",
+   "as soon as",
+   "so that",
+   "even if"
+  ],
+  "answer": 1,
+  "explanation_ja": "as soon as ~「〜したらすぐに」。as well as は「〜に加えて」。"
+ },
+ {
+  "id": "p039",
+  "genre": "接続詞",
+  "sentence": "We will not begin the presentation ------- all the guests have arrived.",
+  "choices": [
+   "during",
+   "until",
+   "by",
+   "while"
+  ],
+  "answer": 1,
+  "explanation_ja": "not ~ until ...「…するまで〜しない」。during・by は前置詞。"
+ },
+ {
+  "id": "p040",
+  "genre": "接続詞",
+  "sentence": "------- Mr. Brown nor Ms. Green could attend the meeting.",
+  "choices": [
+   "Both",
+   "Either",
+   "Not",
+   "Neither"
+  ],
+  "answer": 3,
+  "explanation_ja": "後ろに nor があるので Neither ~ nor ...「〜も…も〜ない」。"
+ },
+ {
+  "id": "p041",
+  "genre": "接続詞",
+  "sentence": "The project was completed on time, ------- the team faced many difficulties.",
+  "choices": [
+   "because",
+   "unless",
+   "so",
+   "although"
+  ],
+  "answer": 3,
+  "explanation_ja": "「困難があったが期限内に終わった」と逆接になる although。"
+ },
+ {
+  "id": "p042",
+  "genre": "代名詞",
+  "sentence": "Ms. Lopez asked ------- assistant to prepare the slides.",
+  "choices": [
+   "she",
+   "hers",
+   "her",
+   "herself"
+  ],
+  "answer": 2,
+  "explanation_ja": "名詞 assistant の前に置くので所有格 her。"
+ },
+ {
+  "id": "p043",
+  "genre": "代名詞",
+  "sentence": "I couldn't find my umbrella, so Tom lent me ------- .",
+  "choices": [
+   "his",
+   "he",
+   "him",
+   "himself"
+  ],
+  "answer": 0,
+  "explanation_ja": "「トムの傘」を表す所有代名詞 his（= his umbrella）。"
+ },
+ {
+  "id": "p044",
+  "genre": "代名詞",
+  "sentence": "Employees should keep ------- personal belongings in the lockers.",
+  "choices": [
+   "them",
+   "their",
+   "they",
+   "theirs"
+  ],
+  "answer": 1,
+  "explanation_ja": "名詞 belongings の前に置くので所有格 their。"
+ },
+ {
+  "id": "p045",
+  "genre": "代名詞",
+  "sentence": "The manager introduced ------- to the new clients.",
+  "choices": [
+   "he",
+   "him",
+   "himself",
+   "his"
+  ],
+  "answer": 2,
+  "explanation_ja": "主語と目的語が同じ人（部長自身）なので再帰代名詞 himself。"
+ },
+ {
+  "id": "p046",
+  "genre": "代名詞",
+  "sentence": "Please take ------- seat you like.",
+  "choices": [
+   "every",
+   "each",
+   "all",
+   "any"
+  ],
+  "answer": 3,
+  "explanation_ja": "「どの席でも」の意味になる any。every・each は単数名詞につくが、この意味にならない。"
+ },
+ {
+  "id": "p047",
+  "genre": "関係詞",
+  "sentence": "The conference, ------- was held in Boston, attracted over 1,000 visitors.",
+  "choices": [
+   "which",
+   "that",
+   "what",
+   "who"
+  ],
+  "answer": 0,
+  "explanation_ja": "カンマの後ろ（非制限用法）では that は使えない。先行詞が物なので which。"
+ },
+ {
+  "id": "p048",
+  "genre": "関係詞",
+  "sentence": "Mr. Tanaka, ------- office is on the fifth floor, will lead the meeting.",
+  "choices": [
+   "whose",
+   "who",
+   "whom",
+   "which"
+  ],
+  "answer": 0,
+  "explanation_ja": "後ろに名詞 office が続き「彼のオフィス」の意味なので所有格 whose。"
+ },
+ {
+  "id": "p049",
+  "genre": "関係詞",
+  "sentence": "The company ------- products are sold worldwide is based in Osaka.",
+  "choices": [
+   "which",
+   "who",
+   "whose",
+   "whom"
+  ],
+  "answer": 2,
+  "explanation_ja": "「その会社の製品」と所有を表すので whose。"
+ },
+ {
+  "id": "p050",
+  "genre": "関係詞",
+  "sentence": "This is the restaurant ------- we had dinner last week.",
+  "choices": [
+   "which",
+   "who",
+   "what",
+   "where"
+  ],
+  "answer": 3,
+  "explanation_ja": "先行詞 restaurant は場所で、後ろが完全な文なので関係副詞 where。"
+ },
+ {
+  "id": "p051",
+  "genre": "関係詞",
+  "sentence": "We need someone ------- can speak both English and Chinese.",
+  "choices": [
+   "whom",
+   "who",
+   "whose",
+   "what"
+  ],
+  "answer": 1,
+  "explanation_ja": "先行詞は人で、関係詞節の主語になるので主格 who。"
+ },
+ {
+  "id": "p052",
+  "genre": "関係詞",
+  "sentence": "The employee to ------- I spoke yesterday works in accounting.",
+  "choices": [
+   "who",
+   "which",
+   "whom",
+   "whose"
+  ],
+  "answer": 2,
+  "explanation_ja": "前置詞 to の後ろに置く人の関係詞は目的格 whom。"
+ },
+ {
+  "id": "p053",
+  "genre": "語彙",
+  "sentence": "The company will ------- a new CEO next month.",
+  "choices": [
+   "approach",
+   "apply",
+   "apologize",
+   "appoint"
+  ],
+  "answer": 3,
+  "explanation_ja": "「(役職に)任命する」の appoint。appoint a new CEO。"
+ },
+ {
+  "id": "p054",
+  "genre": "語彙",
+  "sentence": "The ------- for the position include a bachelor's degree.",
+  "choices": [
+   "requirements",
+   "requests",
+   "rewards",
+   "remarks"
+  ],
+  "answer": 0,
+  "explanation_ja": "職の「必要条件」は requirements。"
+ },
+ {
+  "id": "p055",
+  "genre": "語彙",
+  "sentence": "Due to the heavy snow, all flights have been -------.",
+  "choices": [
+   "delivered",
+   "deleted",
+   "delayed",
+   "decided"
+  ],
+  "answer": 2,
+  "explanation_ja": "大雪のため「遅れた」の delayed。"
+ },
+ {
+  "id": "p056",
+  "genre": "語彙",
+  "sentence": "Please ------- the attached form and return it by Friday.",
+  "choices": [
+   "complete",
+   "compete",
+   "compare",
+   "compose"
+  ],
+  "answer": 0,
+  "explanation_ja": "書式に「記入する」は complete。compete は競う、compare は比べる。"
+ },
+ {
+  "id": "p057",
+  "genre": "語彙",
+  "sentence": "The factory produces ------- 500 units a day.",
+  "choices": [
+   "approximately",
+   "apparently",
+   "previously",
+   "eagerly"
+  ],
+  "answer": 0,
+  "explanation_ja": "数字の前で「約」を表す approximately。"
+ },
+ {
+  "id": "p058",
+  "genre": "語彙",
+  "sentence": "We are pleased to ------- that the project has been approved.",
+  "choices": [
+   "pronounce",
+   "announce",
+   "denounce",
+   "renounce"
+  ],
+  "answer": 1,
+  "explanation_ja": "「発表する」の announce。that 節を伴う。"
+ },
+ {
+  "id": "p059",
+  "genre": "語彙",
+  "sentence": "Sales ------- sharply in the third quarter due to the new campaign.",
+  "choices": [
+   "rose",
+   "raised",
+   "arose",
+   "rouse"
+  ],
+  "answer": 0,
+  "explanation_ja": "自動詞「上がった」の rose。raised は他動詞で目的語が必要。"
+ },
+ {
+  "id": "p060",
+  "genre": "語彙",
+  "sentence": "Passengers are ------- to arrive at the airport two hours before departure.",
+  "choices": [
+   "advertised",
+   "advanced",
+   "adverted",
+   "advised"
+  ],
+  "answer": 3,
+  "explanation_ja": "be advised to ~「〜するよう勧められている」。"
  }
 ]
