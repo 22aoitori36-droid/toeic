@@ -287,5 +287,295 @@
   "readChoices": false,
   "answer": 2,
   "explanation_ja": "Could you prepare the documents by Thursday?(木曜までに書類を準備してもらえますか)と依頼している。"
+ },
+ {
+  "id": "l021",
+  "type": "response",
+  "script": "What time does the store open on Sundays?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "At ten o'clock.",
+   "It's a large store.",
+   "Yes, I'm going on Sunday."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "What time(何時)への応答なので時刻を答える。"
+ },
+ {
+  "id": "l022",
+  "type": "response",
+  "script": "Who should I send the invoice to?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "It was sent yesterday.",
+   "Please send it to Mr. Hall in accounting.",
+   "I paid in cash."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "Who(誰)に送るかを尋ねているので、人を答えている応答が正解。"
+ },
+ {
+  "id": "l023",
+  "type": "response",
+  "script": "Are you taking the train or driving to the conference?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "I'm driving, since it's close.",
+   "Yes, it was a good conference.",
+   "At the next station."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "A or B の選択疑問文なので、どちらかを選んで答える。Yes/No では答えない。"
+ },
+ {
+  "id": "l024",
+  "type": "response",
+  "script": "How much does this jacket cost?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "It's forty dollars.",
+   "About three weeks ago.",
+   "It's made of leather."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "How much(いくら)への応答なので金額を答える。"
+ },
+ {
+  "id": "l025",
+  "type": "response",
+  "script": "Could you tell me where the nearest bank is?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Yes, I have an account.",
+   "There's one across the street.",
+   "Around noon."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "where(どこ)を尋ねているので場所を答える。間接疑問文でも、尋ねている内容は場所。"
+ },
+ {
+  "id": "l026",
+  "type": "response",
+  "script": "Why is the elevator out of service?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Yes, it's very tall.",
+   "Because it's being repaired.",
+   "Sometime next week, probably."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "Why(なぜ)には Because ~ で理由を答える。"
+ },
+ {
+  "id": "l027",
+  "type": "response",
+  "script": "Shall I open the window?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Yes, it's a bit warm in here.",
+   "The windows are new.",
+   "No, I didn't see him."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "Shall I ~?(〜しましょうか)という申し出に、Yes と理由で応じている。"
+ },
+ {
+  "id": "l028",
+  "type": "response",
+  "script": "When is the quarterly report due?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "In the top drawer.",
+   "Mr. Chen wrote it.",
+   "By the end of this week."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "When(いつ)への応答なので期限を答える。"
+ },
+ {
+  "id": "l029",
+  "type": "response",
+  "script": "Isn't the new manager from the Seattle office?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "It's a nice office.",
+   "No, I went by bus.",
+   "Yes, she transferred last month."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "否定疑問文への応答。「そうです、先月異動してきました」と肯定して補足している。"
+ },
+ {
+  "id": "l030",
+  "type": "response",
+  "script": "Would you mind turning down the music?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "I really like jazz.",
+   "It's on the radio.",
+   "Sorry, I'll lower it right away."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "Would you mind ~ing?(〜してもらえませんか)は依頼。謝って応じている応答が自然。"
+ },
+ {
+  "id": "l031",
+  "type": "talk",
+  "script": "Good afternoon, passengers. This is your captain speaking. We are currently flying at an altitude of thirty thousand feet. Because of strong winds, we expect to arrive in Chicago fifteen minutes early.",
+  "question": "What does the captain say about the arrival?",
+  "choices": [
+   "It will be earlier than planned.",
+   "It will be delayed by fifteen minutes.",
+   "The flight will land in another city.",
+   "It has been canceled."
+  ],
+  "readChoices": false,
+  "answer": 0,
+  "explanation_ja": "fifteen minutes early(15分早く)到着する見込みと述べている。"
+ },
+ {
+  "id": "l032",
+  "type": "talk",
+  "script": "Hello. This is Linda from Bright Office Supplies. Your order of printer ink and copy paper is ready. You can pick it up at our store anytime before six p.m., or we can deliver it tomorrow for a small fee.",
+  "question": "What option does the speaker mention?",
+  "choices": [
+   "Getting a discount",
+   "Having the order delivered",
+   "Returning damaged items",
+   "Ordering by phone"
+  ],
+  "readChoices": false,
+  "answer": 1,
+  "explanation_ja": "or we can deliver it tomorrow for a small fee(少額の料金で明日配達できる)と選択肢を示している。"
+ },
+ {
+  "id": "l033",
+  "type": "talk",
+  "script": "Attention, all staff. The air conditioning system will be repaired this Saturday, so the building will be closed to employees. Please take any important documents home on Friday, and remember to turn off your computers before you leave.",
+  "question": "What are employees asked to do on Friday?",
+  "choices": [
+   "Take important documents home",
+   "Come to work on Saturday",
+   "Repair their computers",
+   "Contact the maintenance company"
+  ],
+  "readChoices": false,
+  "answer": 0,
+  "explanation_ja": "Please take any important documents home on Friday(金曜日に重要な書類を持ち帰る)と頼んでいる。"
+ },
+ {
+  "id": "l034",
+  "type": "talk",
+  "script": "Welcome to the monthly sales meeting. First, I'd like to congratulate the Osaka team for exceeding their target by twenty percent. Next, Ms. Sato will present the plan for the spring campaign.",
+  "question": "Who will speak next?",
+  "choices": [
+   "Ms. Sato",
+   "The Osaka team leader",
+   "The speaker",
+   "A new employee"
+  ],
+  "readChoices": false,
+  "answer": 0,
+  "explanation_ja": "Next, Ms. Sato will present ~(次に佐藤さんが発表する)と述べている。"
+ },
+ {
+  "id": "l035",
+  "type": "talk",
+  "script": "Hi, this is Kevin at the front desk. A package arrived for you this morning, but it was too large to bring up to your office. Could you come down and pick it up before the end of the day?",
+  "question": "Why does the speaker call?",
+  "choices": [
+   "To ask for a delivery address",
+   "To report a broken item",
+   "To invite the listener to a meeting",
+   "To tell the listener a package has arrived"
+  ],
+  "readChoices": false,
+  "answer": 3,
+  "explanation_ja": "A package arrived for you(荷物が届いた)と知らせ、取りに来るよう頼んでいる。"
+ },
+ {
+  "id": "l036",
+  "type": "talk",
+  "script": "Thank you for visiting the City Library. From next Monday, we will extend our weekday opening hours until nine p.m. so that more people can use our study rooms after work.",
+  "question": "What change is being announced?",
+  "choices": [
+   "A new study room",
+   "A membership fee",
+   "A temporary closure",
+   "Longer opening hours"
+  ],
+  "readChoices": false,
+  "answer": 3,
+  "explanation_ja": "extend our weekday opening hours(平日の開館時間を延長する)と告げている。"
+ },
+ {
+  "id": "l037",
+  "type": "talk",
+  "script": "Good morning. This is a reminder that the deadline for submitting travel expense reports is this Friday. Reports that arrive late will be processed in the following month. If you have questions, please contact Mr. Wong in the accounting department.",
+  "question": "What will happen to late reports?",
+  "choices": [
+   "They will be rejected.",
+   "They will be returned to the sender.",
+   "They will be paid immediately.",
+   "They will be processed next month."
+  ],
+  "readChoices": false,
+  "answer": 3,
+  "explanation_ja": "processed in the following month(翌月に処理される)と述べている。"
+ },
+ {
+  "id": "l038",
+  "type": "talk",
+  "script": "Welcome to Green Valley Hotel. Breakfast is served from six thirty to ten a.m. in the restaurant on the first floor. Guests staying on the executive floor can also have breakfast in their rooms at no extra charge.",
+  "question": "Who can have breakfast in their rooms for free?",
+  "choices": [
+   "All hotel guests",
+   "Guests who arrive early",
+   "Guests on the executive floor",
+   "Members of the restaurant"
+  ],
+  "readChoices": false,
+  "answer": 2,
+  "explanation_ja": "executive floor に泊まる客は追加料金なしで部屋で朝食をとれる、と述べている。"
+ },
+ {
+  "id": "l039",
+  "type": "talk",
+  "script": "I'm calling about the job opening you posted on your Web site. I have five years of experience in graphic design, and I would like to know whether the position is still available. You can reach me at any time on my mobile phone.",
+  "question": "What is the speaker interested in?",
+  "choices": [
+   "A product discount",
+   "A hotel reservation",
+   "A job opening",
+   "A training course"
+  ],
+  "readChoices": false,
+  "answer": 2,
+  "explanation_ja": "the job opening you posted(掲載された求人)について電話している。"
+ },
+ {
+  "id": "l040",
+  "type": "talk",
+  "script": "Ladies and gentlemen, thank you for coming to tonight's concert. Please make sure your mobile phones are turned off. Recording of any kind is not permitted. The performance will begin in five minutes.",
+  "question": "What are the listeners told not to do?",
+  "choices": [
+   "Take their seats",
+   "Talk to the staff",
+   "Buy tickets at the door",
+   "Record the performance"
+  ],
+  "readChoices": false,
+  "answer": 3,
+  "explanation_ja": "Recording of any kind is not permitted(いかなる録音・録画も禁止)と述べている。"
  }
 ]
