@@ -1,0 +1,262 @@
+[
+ {
+  "id": "p001",
+  "genre": "品詞",
+  "sentence": "The new policy will be ------- implemented next month.",
+  "choices": [
+   "gradual",
+   "gradually",
+   "graduate",
+   "gradualness"
+  ],
+  "answer": 1,
+  "explanation_ja": "be動詞と過去分詞 implemented の間で動詞を修飾するので副詞 gradually。"
+ },
+ {
+  "id": "p002",
+  "genre": "前置詞",
+  "sentence": "All employees must submit their reports ------- Friday.",
+  "choices": [
+   "by",
+   "during",
+   "since",
+   "among"
+  ],
+  "answer": 0,
+  "explanation_ja": "「金曜日までに(期限)」は by。during は期間、since は起点、among は3者以上の間。"
+ },
+ {
+  "id": "p003",
+  "genre": "接続詞",
+  "sentence": "------- the flight was delayed, we arrived at the hotel late.",
+  "choices": [
+   "Because",
+   "Despite",
+   "However",
+   "Unless"
+  ],
+  "answer": 0,
+  "explanation_ja": "後ろが主語+動詞の節なので接続詞。意味が通るのは「〜なので」の Because。Despite は前置詞、However は副詞。"
+ },
+ {
+  "id": "p004",
+  "genre": "動詞の形",
+  "sentence": "Ms. Tanaka asked the staff ------- the documents before noon.",
+  "choices": [
+   "send",
+   "to send",
+   "sending",
+   "sent"
+  ],
+  "answer": 1,
+  "explanation_ja": "ask + 人 + to不定詞「人に〜するよう頼む」。"
+ },
+ {
+  "id": "p005",
+  "genre": "語彙",
+  "sentence": "The company plans to ------- its product line next spring.",
+  "choices": [
+   "expand",
+   "examine",
+   "expire",
+   "express"
+  ],
+  "answer": 0,
+  "explanation_ja": "product line(製品ラインナップ)を目的語にとるのは「拡大する」の expand。"
+ },
+ {
+  "id": "p006",
+  "genre": "代名詞",
+  "sentence": "Mr. Lee reviewed the proposal ------- before sending it to the client.",
+  "choices": [
+   "he",
+   "him",
+   "his",
+   "himself"
+  ],
+  "answer": 3,
+  "explanation_ja": "主語と目的語が同じ人物の強調・再帰用法で himself。「自分自身で」の意味。"
+ },
+ {
+  "id": "p007",
+  "genre": "品詞",
+  "sentence": "Ms. Park is a ------- employee who always finishes her work on time.",
+  "choices": [
+   "rely",
+   "reliable",
+   "reliably",
+   "reliability"
+  ],
+  "answer": 1,
+  "explanation_ja": "名詞 employee を修飾するのは形容詞 reliable。"
+ },
+ {
+  "id": "p008",
+  "genre": "品詞",
+  "sentence": "The manager spoke ------- about the new sales strategy.",
+  "choices": [
+   "enthusiasm",
+   "enthusiastic",
+   "enthusiastically",
+   "enthusiast"
+  ],
+  "answer": 2,
+  "explanation_ja": "動詞 spoke を修飾するので副詞 enthusiastically。"
+ },
+ {
+  "id": "p009",
+  "genre": "動詞の形",
+  "sentence": "The contract must ------- before the end of this month.",
+  "choices": [
+   "sign",
+   "be signed",
+   "signing",
+   "have signed"
+  ],
+  "answer": 1,
+  "explanation_ja": "主語 contract は「署名される」側なので受動態。助動詞 must の後は be + 過去分詞。"
+ },
+ {
+  "id": "p010",
+  "genre": "動詞の形",
+  "sentence": "We are considering ------- a second branch in Nagoya.",
+  "choices": [
+   "open",
+   "to open",
+   "opening",
+   "opened"
+  ],
+  "answer": 2,
+  "explanation_ja": "consider は動名詞を目的語にとる動詞。considering opening「開設することを検討している」。"
+ },
+ {
+  "id": "p011",
+  "genre": "前置詞",
+  "sentence": "The staff meeting will take place ------- 9:00 a.m. tomorrow.",
+  "choices": [
+   "in",
+   "at",
+   "on",
+   "during"
+  ],
+  "answer": 1,
+  "explanation_ja": "時刻の前には at。on は曜日・日付、in は月・年・午前午後などに使う。"
+ },
+ {
+  "id": "p012",
+  "genre": "前置詞",
+  "sentence": "Customers can return items ------- thirty days of purchase.",
+  "choices": [
+   "among",
+   "within",
+   "toward",
+   "beside"
+  ],
+  "answer": 1,
+  "explanation_ja": "「購入から30日以内に」は within。"
+ },
+ {
+  "id": "p013",
+  "genre": "接続詞",
+  "sentence": "------- you have any questions, please contact the help desk.",
+  "choices": [
+   "Although",
+   "During",
+   "If",
+   "Whether"
+  ],
+  "answer": 2,
+  "explanation_ja": "「もし質問があれば」の条件を表す If。Although は逆接、During は前置詞。"
+ },
+ {
+  "id": "p014",
+  "genre": "接続詞",
+  "sentence": "Mr. Sato will lead the project ------- Ms. Ito is on leave.",
+  "choices": [
+   "despite",
+   "during",
+   "while",
+   "either"
+  ],
+  "answer": 2,
+  "explanation_ja": "後ろが主語+動詞の節で「〜の間」を表す接続詞 while。during と despite は前置詞。"
+ },
+ {
+  "id": "p015",
+  "genre": "代名詞",
+  "sentence": "Please let ------- know if you cannot attend the workshop.",
+  "choices": [
+   "I",
+   "my",
+   "me",
+   "mine"
+  ],
+  "answer": 2,
+  "explanation_ja": "let の目的語になるので目的格 me。"
+ },
+ {
+  "id": "p016",
+  "genre": "代名詞",
+  "sentence": "Our prices are lower than ------- of our competitors.",
+  "choices": [
+   "that",
+   "those",
+   "them",
+   "these"
+  ],
+  "answer": 1,
+  "explanation_ja": "比較の対象は複数の prices なので、「〜のそれら」を表す those。単数なら that。"
+ },
+ {
+  "id": "p017",
+  "genre": "関係詞",
+  "sentence": "The woman ------- is standing near the door is our new manager.",
+  "choices": [
+   "whom",
+   "who",
+   "which",
+   "whose"
+  ],
+  "answer": 1,
+  "explanation_ja": "先行詞は人 The woman で、関係詞節の主語になるので主格の who。"
+ },
+ {
+  "id": "p018",
+  "genre": "関係詞",
+  "sentence": "The report ------- you sent yesterday contained several errors.",
+  "choices": [
+   "who",
+   "what",
+   "which",
+   "whose"
+  ],
+  "answer": 2,
+  "explanation_ja": "先行詞は物 The report で、sent の目的語になるので which。人には who を使う。what は先行詞をとらない。"
+ },
+ {
+  "id": "p019",
+  "genre": "語彙",
+  "sentence": "Employees are ------- to wear their ID badges at all times.",
+  "choices": [
+   "relied",
+   "reserved",
+   "required",
+   "remained"
+  ],
+  "answer": 2,
+  "explanation_ja": "be required to ~「〜することが求められている」。"
+ },
+ {
+  "id": "p020",
+  "genre": "語彙",
+  "sentence": "The hotel offers a ------- shuttle service between the airport and the city center.",
+  "choices": [
+   "previous",
+   "absent",
+   "eager",
+   "frequent"
+  ],
+  "answer": 3,
+  "explanation_ja": "shuttle service を修飾して「頻繁に運行する」の frequent。"
+ }
+]

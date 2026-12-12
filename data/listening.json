@@ -1,0 +1,291 @@
+[
+ {
+  "id": "l001",
+  "type": "response",
+  "script": "When does the next train to Boston leave?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "At three fifteen.",
+   "It's on platform two.",
+   "Yes, I left it there."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "When(いつ)への応答なので、時刻を答える A が正解。B は場所、C は質問と無関係。"
+ },
+ {
+  "id": "l002",
+  "type": "response",
+  "script": "Could you send me the updated schedule?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Sure, I'll email it this afternoon.",
+   "No, the train was late.",
+   "It's a long schedule."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "Could you ~?(〜してくれますか)は依頼。快諾して実行時期を伝える A が自然。"
+ },
+ {
+  "id": "l003",
+  "type": "response",
+  "script": "Why was the meeting canceled?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "In the conference room.",
+   "Because the manager is out of town.",
+   "Around ten o'clock."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "Why(なぜ)には Because ~ で理由を答える。A は場所、C は時刻の答え。"
+ },
+ {
+  "id": "l004",
+  "type": "response",
+  "script": "Who is in charge of the new project?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Next Monday.",
+   "Yes, it's very large.",
+   "Ms. Garcia from the sales team."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "Who(誰)への応答なので人名を答える C が正解。"
+ },
+ {
+  "id": "l005",
+  "type": "talk",
+  "script": "Attention, shoppers. Our store will be closing in fifteen minutes. Please bring your items to the cashier now. Thank you for shopping with us today.",
+  "question": "What is the announcement mainly about?",
+  "choices": [
+   "A sale on shoes",
+   "The store closing soon",
+   "A lost child",
+   "New store hours"
+  ],
+  "readChoices": false,
+  "answer": 1,
+  "explanation_ja": "closing in fifteen minutes(あと15分で閉店)と告げ、レジへ来るよう促している。"
+ },
+ {
+  "id": "l006",
+  "type": "talk",
+  "script": "Hi, Kenji. This is Emily from the marketing department. I'm calling about tomorrow's presentation. The projector in Room B is broken, so I've moved the meeting to Room D. Please let the others know.",
+  "question": "Why is the speaker calling?",
+  "choices": [
+   "To cancel a presentation",
+   "To ask for a new projector",
+   "To announce a change of room",
+   "To invite Kenji to lunch"
+  ],
+  "readChoices": false,
+  "answer": 2,
+  "explanation_ja": "プロジェクターの故障で会議を Room B から Room D に移したと伝えている。会議室の変更の連絡。"
+ },
+ {
+  "id": "l007",
+  "type": "talk",
+  "script": "Welcome aboard flight 218 to Seattle. We expect a smooth flight today, and we will be landing at about four p.m. Please keep your seat belts fastened while the sign is on.",
+  "question": "What does the speaker ask the listeners to do?",
+  "choices": [
+   "Turn off their phones",
+   "Keep their seat belts fastened",
+   "Move to another seat",
+   "Prepare their tickets"
+  ],
+  "readChoices": false,
+  "answer": 1,
+  "explanation_ja": "最後の文で keep your seat belts fastened(シートベルトを締めたままに)と依頼している。"
+ },
+ {
+  "id": "l008",
+  "type": "response",
+  "script": "Where can I find the printer paper?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Yes, I printed it yesterday.",
+   "On the shelf next to the copier.",
+   "At two o'clock."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "Where(どこ)への応答なので場所を答える B。"
+ },
+ {
+  "id": "l009",
+  "type": "response",
+  "script": "How long will the repair take?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "It's on the second floor.",
+   "Because it was broken.",
+   "About two hours."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "How long(どのくらいの時間)には所要時間で答える C。"
+ },
+ {
+  "id": "l010",
+  "type": "response",
+  "script": "Would you like some coffee?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "No, thank you. I've just had some.",
+   "It's a good coffee shop.",
+   "At the front desk."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "Would you like ~?(〜はいかがですか)への丁寧な断りの A が自然。"
+ },
+ {
+  "id": "l011",
+  "type": "response",
+  "script": "Haven't you finished the budget report yet?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Two copies, please.",
+   "No, I'll have it done by noon.",
+   "Yes, the budget is large."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "「まだ終わっていないの?」に、未了を認めて完了予定を伝える B。"
+ },
+ {
+  "id": "l012",
+  "type": "response",
+  "script": "Do you know when the new employee starts?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "She's a graphic designer.",
+   "Next Monday, I think.",
+   "In the personnel office."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "when(いつ)を尋ねているので、時期を答える B。"
+ },
+ {
+  "id": "l013",
+  "type": "response",
+  "script": "Which room is the training session in?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Two hours long.",
+   "Yes, I'll be there.",
+   "Room 305, on the third floor."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "Which room(どの部屋)に部屋番号で答える C。"
+ },
+ {
+  "id": "l014",
+  "type": "response",
+  "script": "Why don't we order lunch for the team?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Because I was busy.",
+   "The team meeting is at noon.",
+   "That's a great idea."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "Why don't we ~?は理由ではなく「〜しませんか」という提案。賛成する C が正解。"
+ },
+ {
+  "id": "l015",
+  "type": "talk",
+  "script": "Good morning, everyone. Before we begin today's meeting, I'd like to remind you that the new expense report forms are now available online. Please stop using the paper forms by the end of this week.",
+  "question": "What are the listeners asked to do?",
+  "choices": [
+   "Use an online form",
+   "Attend a training session",
+   "Submit paper reports",
+   "Visit the accounting office"
+  ],
+  "readChoices": false,
+  "answer": 0,
+  "explanation_ja": "紙の書式の使用をやめ、オンラインの新書式を使うよう求めている。"
+ },
+ {
+  "id": "l016",
+  "type": "talk",
+  "script": "Thank you for calling Greenfield Dental Clinic. Our office is closed today for a staff training day. We will reopen tomorrow at nine a.m. If this is an emergency, please call the number listed on our Web site.",
+  "question": "Why is the office closed today?",
+  "choices": [
+   "A holiday",
+   "A staff training day",
+   "Renovation work",
+   "A power outage"
+  ],
+  "readChoices": false,
+  "answer": 1,
+  "explanation_ja": "closed today for a staff training day(職員研修日のため休診)と述べている。"
+ },
+ {
+  "id": "l017",
+  "type": "talk",
+  "script": "Hello, this is Tom from Sunrise Catering. I'm calling to confirm your order for Friday's reception. You asked for fifty sandwiches and twenty salads. Please call me back by Wednesday if you need to change anything.",
+  "question": "What does the speaker ask the listener to do if there is a change?",
+  "choices": [
+   "Pay in advance",
+   "Send an e-mail",
+   "Visit the restaurant",
+   "Call back by Wednesday"
+  ],
+  "readChoices": false,
+  "answer": 3,
+  "explanation_ja": "最後の文で、変更があれば水曜日までに折り返し電話するよう依頼している。"
+ },
+ {
+  "id": "l018",
+  "type": "talk",
+  "script": "Attention, passengers on the 10:30 train to Kyoto. Due to a signal problem, this train will depart from platform four instead of platform two. We apologize for the inconvenience.",
+  "question": "What has changed?",
+  "choices": [
+   "The departure time",
+   "The destination",
+   "The departure platform",
+   "The ticket price"
+  ],
+  "readChoices": false,
+  "answer": 2,
+  "explanation_ja": "platform four instead of platform two(2番線ではなく4番線から発車)。変わったのは発車ホーム。"
+ },
+ {
+  "id": "l019",
+  "type": "talk",
+  "script": "Welcome to the Harbor Museum. Guided tours begin every hour on the hour from the main entrance. Photography is permitted, but please do not use flash in the exhibition halls. The gift shop is open until five o'clock.",
+  "question": "What are visitors told about photography?",
+  "choices": [
+   "It is not allowed.",
+   "Flash cannot be used.",
+   "A fee is required.",
+   "It is allowed only in the gift shop."
+  ],
+  "readChoices": false,
+  "answer": 1,
+  "explanation_ja": "Photography is permitted, but please do not use flash(撮影可、ただしフラッシュは不可)。"
+ },
+ {
+  "id": "l020",
+  "type": "talk",
+  "script": "Hi, Maria. It's David. I just got out of the client meeting, and it went very well. They agreed to sign the contract next week. Could you prepare the documents by Thursday? I'll be back in the office tomorrow morning.",
+  "question": "What does the speaker ask Maria to do?",
+  "choices": [
+   "Reschedule a meeting",
+   "Call the client",
+   "Prepare documents",
+   "Book a flight"
+  ],
+  "readChoices": false,
+  "answer": 2,
+  "explanation_ja": "Could you prepare the documents by Thursday?(木曜までに書類を準備してもらえますか)と依頼している。"
+ }
+]

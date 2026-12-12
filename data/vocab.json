@@ -1,0 +1,222 @@
+[
+ {
+  "id": "v001",
+  "word": "postpone",
+  "pos": "動",
+  "meaning": "延期する",
+  "example": "The meeting was postponed until Friday.",
+  "example_ja": "会議は金曜日まで延期された。",
+  "tags": [
+   "ビジネス"
+  ]
+ },
+ {
+  "id": "v002",
+  "word": "reimburse",
+  "pos": "動",
+  "meaning": "(費用を)払い戻す",
+  "example": "The company will reimburse you for travel expenses.",
+  "example_ja": "会社が出張費を払い戻します。",
+  "tags": [
+   "経理"
+  ]
+ },
+ {
+  "id": "v003",
+  "word": "itinerary",
+  "pos": "名",
+  "meaning": "旅程、旅行日程",
+  "example": "Please check the itinerary before you leave.",
+  "example_ja": "出発前に旅程をご確認ください。",
+  "tags": [
+   "出張"
+  ]
+ },
+ {
+  "id": "v004",
+  "word": "mandatory",
+  "pos": "形",
+  "meaning": "義務的な、必須の",
+  "example": "Attendance at the training session is mandatory.",
+  "example_ja": "研修への出席は必須です。",
+  "tags": [
+   "人事"
+  ]
+ },
+ {
+  "id": "v005",
+  "word": "supplier",
+  "pos": "名",
+  "meaning": "供給業者、仕入れ先",
+  "example": "We are looking for a new supplier of office furniture.",
+  "example_ja": "私たちは事務用家具の新しい供給業者を探している。",
+  "tags": [
+   "購買"
+  ]
+ },
+ {
+  "id": "v006",
+  "word": "agenda",
+  "pos": "名",
+  "meaning": "議題",
+  "example": "Let's review the agenda before the meeting starts.",
+  "example_ja": "会議が始まる前に議題を確認しましょう。",
+  "tags": [
+   "会議"
+  ]
+ },
+ {
+  "id": "v007",
+  "word": "deadline",
+  "pos": "名",
+  "meaning": "締め切り",
+  "example": "The deadline for applications is next Wednesday.",
+  "example_ja": "応募の締め切りは来週水曜日です。",
+  "tags": [
+   "人事"
+  ]
+ },
+ {
+  "id": "v008",
+  "word": "invoice",
+  "pos": "名",
+  "meaning": "請求書",
+  "example": "Please send the invoice to the accounting department.",
+  "example_ja": "請求書は経理部に送ってください。",
+  "tags": [
+   "経理"
+  ]
+ },
+ {
+  "id": "v009",
+  "word": "reserve",
+  "pos": "動",
+  "meaning": "予約する",
+  "example": "I'd like to reserve a table for four at seven o'clock.",
+  "example_ja": "7時に4名のテーブルを予約したいのですが。",
+  "tags": [
+   "旅行"
+  ]
+ },
+ {
+  "id": "v010",
+  "word": "candidate",
+  "pos": "名",
+  "meaning": "候補者",
+  "example": "The company interviewed five candidates for the position.",
+  "example_ja": "会社はその職に5人の候補者を面接した。",
+  "tags": [
+   "人事"
+  ]
+ },
+ {
+  "id": "v011",
+  "word": "quarterly",
+  "pos": "形",
+  "meaning": "四半期の",
+  "example": "The quarterly sales report will be released on Monday.",
+  "example_ja": "四半期の売上報告書は月曜日に公開される。",
+  "tags": [
+   "経理"
+  ]
+ },
+ {
+  "id": "v012",
+  "word": "renovation",
+  "pos": "名",
+  "meaning": "改装",
+  "example": "The lobby is closed for renovation until March.",
+  "example_ja": "ロビーは3月まで改装のため閉鎖されている。",
+  "tags": [
+   "施設"
+  ]
+ },
+ {
+  "id": "v013",
+  "word": "inventory",
+  "pos": "名",
+  "meaning": "在庫",
+  "example": "We need to check the inventory before placing a new order.",
+  "example_ja": "新たに発注する前に在庫を確認する必要がある。",
+  "tags": [
+   "購買"
+  ]
+ },
+ {
+  "id": "v014",
+  "word": "reliable",
+  "pos": "形",
+  "meaning": "信頼できる",
+  "example": "She is a reliable colleague who always meets deadlines.",
+  "example_ja": "彼女は常に締め切りを守る信頼できる同僚だ。",
+  "tags": [
+   "人事"
+  ]
+ },
+ {
+  "id": "v015",
+  "word": "submit",
+  "pos": "動",
+  "meaning": "提出する",
+  "example": "Applicants must submit a résumé and a cover letter.",
+  "example_ja": "応募者は履歴書と添え状を提出しなければならない。",
+  "tags": [
+   "人事"
+  ]
+ },
+ {
+  "id": "v016",
+  "word": "colleague",
+  "pos": "名",
+  "meaning": "同僚",
+  "example": "I'll ask a colleague to cover for me while I'm away.",
+  "example_ja": "不在の間、同僚に代わってもらうよう頼みます。",
+  "tags": [
+   "人事"
+  ]
+ },
+ {
+  "id": "v017",
+  "word": "launch",
+  "pos": "動",
+  "meaning": "発売する",
+  "example": "The firm will launch its new smartphone in June.",
+  "example_ja": "その会社は6月に新しいスマートフォンを発売する。",
+  "tags": [
+   "マーケティング"
+  ]
+ },
+ {
+  "id": "v018",
+  "word": "complimentary",
+  "pos": "形",
+  "meaning": "無料の",
+  "example": "Complimentary coffee is available in the lobby.",
+  "example_ja": "ロビーでは無料のコーヒーをご利用いただけます。",
+  "tags": [
+   "旅行"
+  ]
+ },
+ {
+  "id": "v019",
+  "word": "relocate",
+  "pos": "動",
+  "meaning": "移転する",
+  "example": "Our head office will relocate to Osaka next year.",
+  "example_ja": "本社は来年大阪に移転する。",
+  "tags": [
+   "施設"
+  ]
+ },
+ {
+  "id": "v020",
+  "word": "warranty",
+  "pos": "名",
+  "meaning": "保証(書)",
+  "example": "The printer comes with a two-year warranty.",
+  "example_ja": "そのプリンターには2年間の保証が付いている。",
+  "tags": [
+   "購買"
+  ]
+ }
+]

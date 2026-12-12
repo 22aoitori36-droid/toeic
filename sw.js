@@ -1,0 +1,42 @@
+// アプリ本体(js/css/html)を変更して公開したら、VERSION を上げること。
+// data/*.json だけ変えた場合は上げなくてよい（開くたびに裏で更新される）。
+const VERSION = 'v1';
+const SHELL = `toeic-shell-${VERSION}`;
+const DATA = 'toeic-data';
+const FILES = [
+  './', 'index.html', 'manifest.webmanifest',
+  'css/style.css',
+  'js/app.js', 'js/storage.js', 'js/speech.js', 'js/srs.js', 'js/quiz.js',
+  'js/vocab.js', 'js/part5.js', 'js/listening.js', 'js/stats.js',
+  'data/vocab.json', 'data/part5.json', 'data/listening.json',
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
+];
+
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k.startsWith('toeic-shell-') && k !== SHELL).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+
+  if (new URL(req.url).pathname.includes('/data/')) {
+    // データ: 保存済みを即表示しつつ、裏で最新版を取得（stale-while-revalidate）
+    e.respondWith(caches.open(DATA).then(async cache => {
+      const hit = await cache.match(req);
+      const fresh = fetch(req).then(res => { if (res.ok) cache.put(req, res.clone()); return res; }).catch(() => null);
+      return hit || (await fresh) || new Response('[]', { headers: { 'Content-Type': 'application/json' } });
+    }));
+    return;
+  }
+  // 本体: 保存済み優先
+  e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req)));
+});
