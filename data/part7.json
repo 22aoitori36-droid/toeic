@@ -2128,5 +2128,965 @@
     "explanation_ja": "返信メールで3階の部屋とある。他は返信メールに記載がある。"
    }
   ]
+ },
+ {
+  "id": "s741",
+  "format": "single",
+  "passages": [
+   {
+    "docType": "メール",
+    "title": "学会の参加登録変更の確認",
+    "text": "From: Dana Whitfield <registration@pacificlogisticsforum.example>\nTo: Kenji Aoyama <k.aoyama@tornwell.example>\nSubject: Your registration change for the Pacific Logistics Forum\nDate: August 14\n\nDear Mr. Aoyama,\n\nThank you for your message of August 12. We have updated your registration for the Pacific Logistics Forum, which will be held at the Harborview Convention Center from October 6 to 8. As you requested, your pass has been changed from the three-day package to the two-day package, which covers October 7 and 8. Because the two-day package costs $120 less, that amount will be returned to your original credit card within ten business days.\n\nPlease note the following. Your name badge will show your new pass type, and you can collect it at the Registration Desk in Hall A starting at 8:00 a.m. on October 7. The Welcome Reception on October 6 is not included in the two-day package, but you may add a ticket for $35 at any time before September 20. The Supply Chain Analytics workshop you selected remains reserved for you on October 8.\n\nIf you need further changes, please log in to your account before September 20. After that date, changes can be made only on-site, and refunds will not be available.\n\nSincerely,\nDana Whitfield\nRegistration Office, Pacific Logistics Forum"
+   }
+  ],
+  "questions": [
+   {
+    "question": "Why did Ms. Whitfield write to Mr. Aoyama?",
+    "choices": [
+     "To ask him to select a workshop",
+     "To announce a new conference venue",
+     "To confirm a change to his registration",
+     "To explain how to request a refund"
+    ],
+    "answer": 2,
+    "explanation_ja": "冒頭で「登録を更新した」「3日間パスから2日間パスに変更した」と述べており、登録変更の確認が目的。ワークショップは既に選択済みで、会場変更や返金手続きの説明が主眼ではない。"
+   },
+   {
+    "question": "What is NOT mentioned as something Mr. Aoyama can do?",
+    "choices": [
+     "Make more changes online before September 20",
+     "Pick up his badge at Hall A",
+     "Add a ticket for the Welcome Reception",
+     "Switch to a different workshop on October 8"
+    ],
+    "answer": 3,
+    "explanation_ja": "バッジ受け取り(Hall A)、歓迎レセプション券の追加($35、9/20まで)、9/20までのオンライン変更は本文にある。別のワークショップへの変更は書かれていない(既存の予約が維持されるとあるのみ)。"
+   },
+   {
+    "question": "How will Mr. Aoyama receive his $120 refund?",
+    "choices": [
+     "By a check sent to his office",
+     "Through a bank transfer",
+     "On his original credit card",
+     "As credit toward next year's forum"
+    ],
+    "answer": 2,
+    "explanation_ja": "第1段落最後に「$120 will be returned to your original credit card within ten business days」とある。"
+   }
+  ]
+ },
+ {
+  "id": "s742",
+  "format": "single",
+  "passages": [
+   {
+    "docType": "記事",
+    "title": "地元夫妻が美術館に200万ドルを寄付",
+    "text": "Local Couple Gives $2 Million to Hartley Art Museum\n\nHARTLEY (May 3) — The Hartley Art Museum announced yesterday that it has received a gift of $2 million from retired shipbuilders Walter and Lena Prosser. It is the largest single donation in the museum's 60-year history.\n\nMuseum director Alma Reyes said the funds will be divided into two parts. Three-quarters will go toward restoring the east wing, which has been closed since a roof leak damaged its galleries two winters ago. The rest will create a fund that offers free admission to school groups from the county's public schools. \"Many of our students have never visited a museum,\" Ms. Reyes said. \"This gift ensures that cost will never be the reason.\"\n\nMr. Prosser said the couple began visiting the museum in 1978, when their first date was a Sunday exhibit of regional landscapes. \"We wanted to give back to the place that gave us so many good memories,\" he said.\n\nConstruction is expected to begin in September and last about eight months. During that time, the other galleries will stay open Tuesday through Sunday, and a temporary display of local photographs will be shown in the lobby. The museum also plans a public celebration on the first Saturday after the east wing reopens."
+   }
+  ],
+  "questions": [
+   {
+    "question": "What is the article mainly about?",
+    "choices": [
+     "A school program for young artists",
+     "A large gift to a local museum",
+     "A retired couple's shipbuilding career",
+     "The opening of a new art gallery"
+    ],
+    "answer": 1,
+    "explanation_ja": "第1段落で、美術館が200万ドルの寄付を受けたと報じており、記事全体はその寄付の使途などを伝えている。"
+   },
+   {
+    "question": "How much of the gift will be used for free admission for school groups?",
+    "choices": [
+     "$1,500,000",
+     "$500,000",
+     "$2,000,000",
+     "$250,000"
+    ],
+    "answer": 1,
+    "explanation_ja": "4分の3が東棟の修復に使われ、残りが無料入場基金になる。$2,000,000 × (1 − 3/4) = $500,000。"
+   },
+   {
+    "question": "The word \"temporary\" in paragraph 4 is closest in meaning to",
+    "choices": [
+     "official",
+     "unusual",
+     "valuable",
+     "short-term"
+    ],
+    "answer": 3,
+    "explanation_ja": "temporary は「一時的な」で、工事期間中だけロビーで行う展示を指すため short-term が最も近い。"
+   }
+  ]
+ },
+ {
+  "id": "s743",
+  "format": "single",
+  "passages": [
+   {
+    "docType": "お知らせ",
+    "title": "社員食堂の営業時間とメニュー変更",
+    "text": "NOTICE: Changes to the Building C Employee Cafeteria\nFrom: Facilities Department\n\nBeginning Monday, March 2, the Building C cafeteria will change its hours and menu. The cafeteria is currently open from 7:30 a.m. to 2:30 p.m. without a break. Under the new schedule, breakfast will be served from 7:00 a.m. to 9:30 a.m., and lunch will be served from 11:30 a.m. to 2:00 p.m. The cafeteria will be closed between meals so that staff can prepare for lunch.\n\nThe lunch menu will include a daily soup, a salad bar, and at least one vegetarian main dish every day. Fish will be served each Friday. The coffee station in the lobby will remain open all day.\n\nPlease also note that the cafeteria will no longer accept cash. Employees may pay with their company ID badge, which is linked to a payroll deduction account, or with a credit or debit card.\n\nThese changes follow a survey of 400 employees. Most respondents said they eat lunch before 1:30 p.m. and would like to have breakfast earlier. We hope the new schedule will better meet your needs. If you have questions, please call the Facilities Department at extension 214."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Why was the notice written?",
+    "choices": [
+     "To announce new hours and payment rules",
+     "To request ideas for a lunch menu",
+     "To invite staff to a cafeteria opening",
+     "To report the results of a survey"
+    ],
+    "answer": 0,
+    "explanation_ja": "3月2日からの営業時間・メニュー変更と現金不可の支払い方法を知らせるお知らせ。調査結果は変更の理由として触れられるだけ。"
+   },
+   {
+    "question": "What time will lunch service end on weekdays?",
+    "choices": [
+     "1:30 p.m.",
+     "2:30 p.m.",
+     "2:00 p.m.",
+     "9:30 a.m."
+    ],
+    "answer": 2,
+    "explanation_ja": "新しい時間割では昼食は11:30 a.m.から2:00 p.m.まで。2:30は現行の閉店時間、9:30は朝食終了、1:30は調査の回答。"
+   },
+   {
+    "question": "What is suggested about employees who usually pay with cash?",
+    "choices": [
+     "They will need to use a badge or card",
+     "They will have to bring lunch from home",
+     "They will receive a discount on soup",
+     "They will be able to use the lobby only"
+    ],
+    "answer": 0,
+    "explanation_ja": "今後は現金不可で、ID バッジまたはクレジット/デビットカードで支払うとあるので、現金払いの人は方法を変える必要がある。"
+   }
+  ]
+ },
+ {
+  "id": "s744",
+  "format": "single",
+  "passages": [
+   {
+    "docType": "広告",
+    "title": "中古車販売店の春のセール",
+    "text": "Ridgeway Motors Spring Used Car Event\nApril 10 to 19 at 450 Mill Road, next to Eastgate Mall\n\nLooking for a reliable car at a fair price? Every vehicle on our lot has passed a 120-point inspection and comes with a 12-month warranty. Buy during the event and enjoy your first year of oil changes at no charge.\n\nFeatured vehicles:\n- 2021 Halden Compact: $14,900\n- 2019 Pilot Pickup: $18,200\n- 2020 Corvane SUV: $21,500\n\nFinancing is available at rates as low as 3.9% for qualified buyers. We also offer free trade-in appraisals, so bring your current car and its title. Customers who show this advertisement will receive $200 off any vehicle priced above $15,000.\n\nTest drives are available Monday through Saturday from 9:00 a.m. to 7:00 p.m. On Sundays, test drives are by appointment only. Call 555-0142 to reserve a time."
+   }
+  ],
+  "questions": [
+   {
+    "question": "What is the purpose of the advertisement?",
+    "choices": [
+     "To explain a new loan policy",
+     "To promote a sale of used vehicles",
+     "To announce the opening of a mall",
+     "To recruit sales staff for a dealership"
+    ],
+    "answer": 1,
+    "explanation_ja": "見出しと本文から、中古車販売イベントの宣伝であるとわかる。融資は特典の1つにすぎない。"
+   },
+   {
+    "question": "What is NOT mentioned as part of the event?",
+    "choices": [
+     "A discount for showing the ad",
+     "Free delivery to customers' homes",
+     "Free appraisals of trade-in cars",
+     "Low-rate financing for some buyers"
+    ],
+    "answer": 1,
+    "explanation_ja": "無料の下取り査定、低金利ローン、広告提示で$200引きは本文にある。自宅への無料配送は書かれていない。"
+   },
+   {
+    "question": "How much would a customer pay for the Corvane SUV with the advertisement?",
+    "choices": [
+     "$21,500",
+     "$21,000",
+     "$18,000",
+     "$21,300"
+    ],
+    "answer": 3,
+    "explanation_ja": "SUVは$21,500で$15,000超なので割引対象。$21,500 − $200 = $21,300。"
+   },
+   {
+    "question": "The word \"qualified\" in the third paragraph is closest in meaning to",
+    "choices": [
+     "experienced",
+     "skilled",
+     "eligible",
+     "trained"
+    ],
+    "answer": 2,
+    "explanation_ja": "qualified buyers は融資の条件を満たす購入者のことで、eligible(資格のある)が最も近い。他は技能・経験を表す語で文脈に合わない。"
+   }
+  ]
+ },
+ {
+  "id": "s745",
+  "format": "single",
+  "passages": [
+   {
+    "docType": "チャット",
+    "title": "顧客訪問の段取り",
+    "text": "Nora Bell (9:02 a.m.): Morning, Sam. I'm planning our visit to Calloway Dental next Thursday. Are you free that day?\nSam Ortiz (9:04 a.m.): Yes, I'm free all day. What's the plan?\nNora Bell (9:05 a.m.): The meeting with Dr. Chung is at 2:00 p.m. I'd like to arrive early to set up the demo of our scheduling software.\nSam Ortiz (9:07 a.m.): Makes sense. Do they have a projector?\nNora Bell (9:09 a.m.): Their office manager says there's a large screen, but we need to bring our own cable adapter.\nSam Ortiz (9:10 a.m.): I have one in my bag. Should I drive? It's about 90 minutes from our office.\nNora Bell (9:12 a.m.): Let's take the 11:30 train instead. Parking downtown is difficult, and the station is a five-minute walk from the clinic.\nSam Ortiz (9:13 a.m.): Works for me. I'll print the proposal. How many copies?\nNora Bell (9:15 a.m.): Four. Dr. Chung is bringing two colleagues.\nSam Ortiz (9:16 a.m.): Got it. Should I book a lunch place near the station?\nNora Bell (9:17 a.m.): Don't worry about it. We'll grab sandwiches on the train.\nSam Ortiz (9:18 a.m.): Perfect. I'll meet you at the ticket gate at 11:15."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Why does Ms. Bell contact Mr. Ortiz?",
+    "choices": [
+     "To request a new cable adapter",
+     "To ask for a ride to the station",
+     "To plan a visit to a client",
+     "To reschedule a software demo"
+    ],
+    "answer": 2,
+    "explanation_ja": "冒頭でCalloway Dentalへの訪問を計画していると述べ、その段取り(日程・移動・資料)を相談している。"
+   },
+   {
+    "question": "Where will Mr. Ortiz meet Ms. Bell on Thursday?",
+    "choices": [
+     "At Calloway Dental",
+     "At the office parking lot",
+     "At the ticket gate",
+     "At a restaurant near the station"
+    ],
+    "answer": 2,
+    "explanation_ja": "最後の発言で Sam が「I'll meet you at the ticket gate at 11:15」と言っている。"
+   },
+   {
+    "question": "At 9:17 a.m., what does Ms. Bell most likely mean when she writes, \"Don't worry about it\"?",
+    "choices": [
+     "Mr. Ortiz does not need to reserve a lunch place",
+     "Mr. Ortiz should not print the proposal",
+     "The client will provide lunch for them",
+     "The train will not be crowded at noon"
+    ],
+    "answer": 0,
+    "explanation_ja": "昼食の店を予約しようかという問いに対し、電車でサンドイッチを買うので、予約は不要だという意味で答えている。"
+   },
+   {
+    "question": "What will Mr. Ortiz most likely bring to Calloway Dental?",
+    "choices": [
+     "Sandwiches for Dr. Chung's team",
+     "A projector and a large screen",
+     "An adapter and printed proposals",
+     "A parking permit for downtown"
+    ],
+    "answer": 2,
+    "explanation_ja": "Sam は「I have one in my bag」でアダプターを持っていると言い、提案書を印刷すると言っている。プロジェクターではなく先方の大型スクリーンを使う。"
+   }
+  ]
+ },
+ {
+  "id": "s746",
+  "format": "single",
+  "passages": [
+   {
+    "docType": "請求書・フォーム",
+    "title": "出張経費精算書",
+    "text": "EXPENSE REPORT\nEmployee: Maria Santos      Department: Sales      Report No.: ER-3058\nPurpose of trip: Client meeting in Denver      Travel dates: May 6-8      Submitted: May 12\n\nDate | Item | Amount | Receipt\nMay 6 | Round-trip airfare | $342.00 | Attached\nMay 6 | Taxi to airport | $38.00 | None\nMay 7 | Hotel, 2 nights at $129.00 | $258.00 | Attached\nMay 7 | Client dinner, 4 people | $164.50 | Attached\nMay 8 | Airport parking | $24.00 | Attached\n\nTotal claimed: $826.50\n\nReimbursement notes (Finance use only):\n- Receipts are required for any expense of $50.00 or more.\n- Client meals are reimbursed up to $40.00 per person.\n- Amounts above a limit will be deducted from the total.\n- Payment will be made by direct deposit within seven days after the manager signs this report.\n\nManager signature: ____________________"
+   }
+  ],
+  "questions": [
+   {
+    "question": "What is the purpose of this form?",
+    "choices": [
+     "To order tickets for a client meeting",
+     "To request repayment for business travel costs",
+     "To approve a new Finance policy",
+     "To report a change in travel dates"
+    ],
+    "answer": 1,
+    "explanation_ja": "Expense Report で、出張の費用(航空券・ホテル等)の払い戻しを求める書類。"
+   },
+   {
+    "question": "How much will Ms. Santos most likely be reimbursed?",
+    "choices": [
+     "$786.50",
+     "$802.50",
+     "$826.50",
+     "$822.00"
+    ],
+    "answer": 3,
+    "explanation_ja": "接待ディナーの上限は1人$40×4人=$160。$164.50との差$4.50が控除される。$826.50 − $4.50 = $822.00。"
+   },
+   {
+    "question": "What is suggested about the taxi fare?",
+    "choices": [
+     "A receipt was not required for it",
+     "It exceeded the company limit",
+     "It was paid by the client",
+     "It will not be reimbursed"
+    ],
+    "answer": 0,
+    "explanation_ja": "領収書が必要なのは$50.00以上の費用。タクシー代は$38.00で領収書なしだが、ルール上必要ない。"
+   },
+   {
+    "question": "What must happen before Ms. Santos is paid?",
+    "choices": [
+     "She must attach a taxi receipt",
+     "She must submit the report in person",
+     "The client must confirm the meeting",
+     "Her manager must sign the report"
+    ],
+    "answer": 3,
+    "explanation_ja": "支払いは manager signs this report の後7日以内に直接預金で行われるとある。"
+   }
+  ]
+ },
+ {
+  "id": "s747",
+  "format": "single",
+  "passages": [
+   {
+    "docType": "求人広告",
+    "title": "倉庫主任の募集",
+    "text": "Now Hiring: Warehouse Supervisor\nHalvorsen Distribution, Tillbrook\n\nHalvorsen Distribution, a regional supplier of building materials, is seeking a Warehouse Supervisor for its Tillbrook facility. The successful candidate will lead a team of twelve staff on the day shift (6:00 a.m. to 2:30 p.m.), oversee incoming and outgoing shipments, and keep accurate inventory records.\n\nRequirements:\n- At least three years of warehouse experience, including one year in a leadership role\n- Familiarity with inventory software\n- Forklift certification, or willingness to obtain it within 60 days of hire\n\nBenefits include health coverage from the first day, 15 paid vacation days, and a yearly boot allowance of $120. Employees who stay for two years are also eligible for tuition support.\n\nTo apply, submit a resume and a short cover letter through the careers page at www.halvorsendist.example by March 28. Applications sent by email will not be accepted. Interviews will be held during the week of April 6."
+   }
+  ],
+  "questions": [
+   {
+    "question": "What is the purpose of the advertisement?",
+    "choices": [
+     "To promote a building materials sale",
+     "To explain a change in shipping procedures",
+     "To announce the opening of a new warehouse",
+     "To find someone to manage a team of warehouse workers"
+    ],
+    "answer": 3,
+    "explanation_ja": "冒頭と第1段落で、Tillbrookの施設の倉庫主任(12名のチームを率いる)を募集している。"
+   },
+   {
+    "question": "What is NOT listed as a requirement for the position?",
+    "choices": [
+     "Some experience supervising staff",
+     "Familiarity with inventory software",
+     "A college degree in logistics",
+     "Forklift certification or a plan to get it"
+    ],
+    "answer": 2,
+    "explanation_ja": "Requirementsに学位は無い。リーダー経験1年、在庫ソフトの知識、フォークリフト資格(60日以内の取得可)はすべて記載されている。"
+   },
+   {
+    "question": "How should applicants submit their materials?",
+    "choices": [
+     "By sending an email to the hiring manager",
+     "By mailing a printed copy by March 28",
+     "By visiting the Tillbrook facility in person",
+     "Through the company's careers web page"
+    ],
+    "answer": 3,
+    "explanation_ja": "最終段落に through the careers page とあり、Applications sent by email will not be accepted とあるのでメールは不可。"
+   }
+  ]
+ },
+ {
+  "id": "s748",
+  "format": "single",
+  "passages": [
+   {
+    "docType": "手紙",
+    "title": "保証期間延長プランのご案内",
+    "text": "Dear Mr. Alvarado,\n\nThank you for purchasing a Verlo X200 dishwasher from Kestrel Appliance Center on February 12. Your manufacturer's warranty covers parts and labor for one year and will end on February 12 of next year. We are writing to tell you about our Extended Care Plan, which keeps your dishwasher protected well beyond that date.\n\nExtended Care offers two options. The Three-Year Plan costs $139, and the Five-Year Plan costs $219. Both cover all repairs, including labor, and include one free maintenance visit each year. If a repair would cost more than the product is worth, we will replace the unit at no charge.\n\nCustomers may enroll at the lowest price until January 31. After that date, each plan will cost $30 more. To enroll, call 555-0148 or return the enclosed form in the postage-paid envelope. You do not need to bring your dishwasher in for an inspection.\n\nBecause most major repairs happen after the first year of use, we encourage you to decide soon. Please contact us with any questions.\n\nSincerely,\nDenise Whitaker\nCustomer Care Manager, Kestrel Appliance Center"
+   }
+  ],
+  "questions": [
+   {
+    "question": "What is the purpose of the letter?",
+    "choices": [
+     "To announce a recall of a dishwasher model",
+     "To confirm the delivery of an appliance",
+     "To encourage a customer to buy extra coverage",
+     "To request payment for an earlier repair"
+    ],
+    "answer": 2,
+    "explanation_ja": "第1段落で保証が来年切れると述べ、Extended Care Planを案内している。"
+   },
+   {
+    "question": "How much would the Five-Year Plan cost if Mr. Alvarado enrolled on February 5 of next year?",
+    "choices": [
+     "$249",
+     "$169",
+     "$279",
+     "$219"
+    ],
+    "answer": 0,
+    "explanation_ja": "1月31日を過ぎると各プランは$30高くなる。$219 + $30 = $249。"
+   },
+   {
+    "question": "What is indicated about the Extended Care Plan?",
+    "choices": [
+     "Customers must sign up in person at the store.",
+     "Customers can join without having the product inspected.",
+     "It includes a free replacement every year.",
+     "It pays for parts but not for labor."
+    ],
+    "answer": 1,
+    "explanation_ja": "第3段落末に You do not need to bring your dishwasher in for an inspection とある。登録は電話か同封の用紙で可能、修理は労務費込み。"
+   }
+  ]
+ },
+ {
+  "id": "s749",
+  "format": "single",
+  "passages": [
+   {
+    "docType": "記事",
+    "title": "新ターミナルCが6月に開業",
+    "text": "REDMERE (May 14) -- Redmere Regional Airport will open its new Terminal C on June 2, airport officials announced on Tuesday. The $85 million building, which took three years to construct, is expected to ease crowding that has troubled the airport's older terminals for several years.\n\nTerminal C will house 12 gates, a food hall with eight restaurants, and a quiet room for passengers traveling with young children. Automated check-in kiosks will be placed near the entrance, and a covered walkway will link the new building to the long-term parking garage.\n\n\"Our goal was to make the journey simpler from the moment travelers arrive,\" said airport director Lena Fischer. \"Most people told us that long security lines were their biggest complaint, so we doubled the number of screening lanes.\"\n\nOnly two airlines, Skyward Air and Norland Jet, will operate from Terminal C at first. Others will move over gradually by the end of next year. During the first month, free shuttle buses will run every ten minutes between Terminal C and the older terminals, so passengers who go to the wrong building can still catch their flights.\n\nMs. Fischer added that a rail connection to downtown, now being planned, could be ready within five years."
+   }
+  ],
+  "questions": [
+   {
+    "question": "What is the article mainly about?",
+    "choices": [
+     "The opening of a terminal meant to reduce crowding",
+     "A rise in ticket prices at the airport",
+     "A merger between two regional airlines",
+     "The sale of the airport to a private company"
+    ],
+    "answer": 0,
+    "explanation_ja": "第1段落: 新ターミナルCの開業で混雑緩和が期待される、という内容。"
+   },
+   {
+    "question": "According to Ms. Fischer, what did travelers complain about most?",
+    "choices": [
+     "The cost of food in the terminal",
+     "Confusing signs near the gates",
+     "A shortage of parking spaces",
+     "Long lines at security"
+    ],
+    "answer": 3,
+    "explanation_ja": "第3段落で long security lines were their biggest complaint と述べている。"
+   },
+   {
+    "question": "The word \"house\" in paragraph 2 is closest in meaning to",
+    "choices": [
+     "own",
+     "hide",
+     "contain",
+     "protect"
+    ],
+    "answer": 2,
+    "explanation_ja": "Terminal C will house 12 gates は「12のゲートを備える」の意味で contain が近い。"
+   }
+  ]
+ },
+ {
+  "id": "s750",
+  "format": "single",
+  "passages": [
+   {
+    "docType": "案内",
+    "title": "コミュニティセンターのプール利用案内",
+    "text": "Eastfield Community Center: Pool Guide\n\nWelcome to the Eastfield Community Center pool! Please read the following information before your first visit.\n\nHours: Monday to Friday, 6:00 a.m. to 9:00 p.m.; Saturday and Sunday, 8:00 a.m. to 5:00 p.m. Only lap swimming is offered from 6:00 to 8:00 a.m. on weekdays. Family swim takes place on Saturdays from 1:00 to 4:00 p.m.\n\nFees: Residents of Eastfield pay $5 per visit or $40 for a ten-visit card. Non-residents pay $8 per visit. Children under five swim free with a paying adult. A photo ID or a utility bill is required to receive the resident rate.\n\nRules: All swimmers must shower before entering the pool. Swim caps are required in lap lanes. Food and glass containers are not allowed on the pool deck, but plastic water bottles are welcome. Children under 10 must be accompanied by an adult.\n\nLockers: Lockers are free, but you must bring your own padlock. Items left overnight will be removed.\n\nLessons: Registration for spring swimming lessons opens April 1 at the front desk or online. Classes fill quickly, so early sign-up is advised."
+   }
+  ],
+  "questions": [
+   {
+    "question": "What is NOT required of pool users?",
+    "choices": [
+     "Bringing a lock to use a locker",
+     "Showering before getting in the water",
+     "Presenting a doctor's note before entering",
+     "Wearing a cap when using a lap lane"
+    ],
+    "answer": 2,
+    "explanation_ja": "Rulesにシャワー、遊泳帽(レーン)、Lockersに南京錠持参とある。診断書の提示は記載がない。"
+   },
+   {
+    "question": "A non-resident adult brings his four-year-old child to swim on a Saturday. How much will they pay in total?",
+    "choices": [
+     "$5",
+     "$16",
+     "$13",
+     "$8"
+    ],
+    "answer": 3,
+    "explanation_ja": "非居住者は1回$8、5歳未満の子どもは大人と一緒なら無料。合計$8。"
+   },
+   {
+    "question": "When is the pool open only for lap swimming?",
+    "choices": [
+     "Saturdays from 1:00 to 4:00 p.m.",
+     "Weekdays from 6:00 to 8:00 a.m.",
+     "Weekdays from 8:00 to 9:00 p.m.",
+     "Sundays from 8:00 a.m. to 5:00 p.m."
+    ],
+    "answer": 1,
+    "explanation_ja": "Hoursに Only lap swimming is offered from 6:00 to 8:00 a.m. on weekdays とある。"
+   },
+   {
+    "question": "What is suggested about the spring swimming lessons?",
+    "choices": [
+     "They are included in the price of a ten-visit card.",
+     "They are available only to Eastfield residents.",
+     "They are held only on weekends.",
+     "Spaces may run out soon after registration opens."
+    ],
+    "answer": 3,
+    "explanation_ja": "Classes fill quickly, so early sign-up is advised から、定員が早く埋まる可能性が示唆される。"
+   }
+  ]
+ },
+ {
+  "id": "s751",
+  "format": "single",
+  "passages": [
+   {
+    "docType": "レビュー",
+    "title": "タスク管理ソフトのレビュー",
+    "text": "★★★★☆ A Solid Planner with One Annoying Flaw\nReviewed by Naomi Castellan, operations manager, October 9\n\nMy eight-person team switched to TaskBridge Planner in July after our spreadsheet-based system became impossible to manage. Setup was quick. We imported our old projects in under an hour, and the free video lessons covered everything I needed to know.\n\nWhat I like most is the calendar view, which shows every deadline on a single screen and sends reminders automatically. Colleagues who work remotely say the mobile app works nearly as well as the desktop version.\n\nThe main problem is reporting. Exporting a progress report takes several steps, and the charts cannot be customized. I contacted the support team about this, and they replied within two hours, which impressed me, but they said a new reporting tool is not planned until next spring.\n\nPricing is $12 per user each month when billed monthly. Choosing annual billing lowers that to $10. We pay annually, and I think the price is fair for what we get.\n\nI would recommend TaskBridge to small teams that want an easy way to track deadlines. Teams that need detailed reports may want to look elsewhere."
+   }
+  ],
+  "questions": [
+   {
+    "question": "What is the reviewer's main complaint about the software?",
+    "choices": [
+     "Its mobile app lacks important functions",
+     "Its reporting features are hard to use and limited",
+     "Its support team is slow to answer questions",
+     "Its setup process takes too much time"
+    ],
+    "answer": 1,
+    "explanation_ja": "第3段落 The main problem is reporting。サポートは2時間以内に返信、設定は1時間以内で、他の選択肢は本文と矛盾する。"
+   },
+   {
+    "question": "How much does Ms. Castellan's team pay for the software in one year?",
+    "choices": [
+     "$480",
+     "$960",
+     "$120",
+     "$1,152"
+    ],
+    "answer": 1,
+    "explanation_ja": "年払いでは1人月$10。8人 × $10 × 12か月 = $960。"
+   },
+   {
+    "question": "What is indicated about TaskBridge Planner?",
+    "choices": [
+     "It is intended for large companies.",
+     "It is cheaper when billed month by month.",
+     "It can be used only on desktop computers.",
+     "Its reporting tool will not be improved right away."
+    ],
+    "answer": 3,
+    "explanation_ja": "サポートの回答で、新しいレポート機能は来春まで予定されていない。小規模チーム向けと推薦している。"
+   },
+   {
+    "question": "Why did the reviewer's team switch to the software?",
+    "choices": [
+     "Their team had grown beyond fifty people.",
+     "Their previous software cost too much.",
+     "A major client asked them to change.",
+     "Their old spreadsheet system was too hard to manage."
+    ],
+    "answer": 3,
+    "explanation_ja": "第1段落: spreadsheet-based system became impossible to manage。"
+   }
+  ]
+ },
+ {
+  "id": "s752",
+  "format": "single",
+  "passages": [
+   {
+    "docType": "メール",
+    "title": "供給契約の更新について",
+    "text": "From: Marta Lindgren <m.lindgren@oakhurstpackaging.example>\nTo: Paul Weston <p.weston@tarrantcafes.example>\nDate: November 20\nSubject: Renewal of supply agreement\n\nDear Mr. Weston,\n\nOur current supply agreement for paper cups and food containers will expire on December 31. We would like to continue working with Tarrant Cafes, and I am pleased to enclose a renewal proposal for the coming two years.\n\nThe proposal keeps your current prices for cups, but prices for containers will rise by 4 percent because of higher material costs. In return, we have shortened standard delivery from five business days to three, and orders over $2,000 will ship free of charge. We have also added a new line of recyclable lids at no extra cost during the first six months.\n\nIf you agree, please sign the enclosed form and return it by December 6. If we do not receive it by then, we may not be able to guarantee the present prices beyond December 31.\n\nI would be glad to discuss any part of the proposal by phone. I am available on weekday mornings, and Wednesday, November 26 would be particularly convenient, as I will be visiting your region.\n\nSincerely,\nMarta Lindgren\nAccount Manager, Oakhurst Packaging"
+   }
+  ],
+  "questions": [
+   {
+    "question": "Why did Ms. Lindgren write the email?",
+    "choices": [
+     "To propose continuing a business arrangement",
+     "To complain about a late payment",
+     "To announce the closing of a factory",
+     "To ask for a larger order of lids"
+    ],
+    "answer": 0,
+    "explanation_ja": "第1段落: 契約が12月31日に切れるため更新提案を同封している。"
+   },
+   {
+    "question": "What is stated about the proposed prices?",
+    "choices": [
+     "Cup prices will rise by 4 percent.",
+     "Lid prices will rise after six months.",
+     "Cup prices will stay the same.",
+     "All prices will fall by 4 percent."
+    ],
+    "answer": 2,
+    "explanation_ja": "第2段落: keeps your current prices for cups。値上げは容器のみ。"
+   },
+   {
+    "question": "The word \"guarantee\" in paragraph 3 is closest in meaning to",
+    "choices": [
+     "promise",
+     "request",
+     "estimate",
+     "reduce"
+    ],
+    "answer": 0,
+    "explanation_ja": "guarantee the present prices は「現行価格を約束する」の意味で promise が近い。"
+   },
+   {
+    "question": "Why would November 26 be convenient for Ms. Lindgren?",
+    "choices": [
+     "She will be traveling to Mr. Weston's area.",
+     "It is the deadline for the signed form.",
+     "She will be free from afternoon meetings.",
+     "It is the day the current agreement ends."
+    ],
+    "answer": 0,
+    "explanation_ja": "最終段落: as I will be visiting your region。"
+   }
+  ]
+ },
+ {
+  "id": "s753",
+  "format": "double",
+  "passages": [
+   {
+    "docType": "広告",
+    "title": "オークライン家具 周年セール",
+    "text": "Oakline Furniture Anniversary Sale\nNovember 8–17\n\nSave on our best-selling pieces for a limited time:\n- All sofas: 25% off\n- Dining tables: 15% off\n- Bookshelves: 10% off\nOutdoor furniture is not included in the sale.\n\nDelivery is free on orders over $500 within 15 miles of our store. For addresses farther away, a flat delivery fee of $45 applies. Our team can also assemble your furniture for $30 per item.\n\nVisit us at 220 Mill Street or order online at oaklinefurniture.example."
+   },
+   {
+    "docType": "メール",
+    "title": "セールについての問い合わせ",
+    "text": "From: Carla Reyes <c.reyes@mailbox.example>\nTo: sales@oaklinefurniture.example\nDate: November 10\nSubject: Questions about your sale\n\nDear Oakline team,\n\nI would like to order a dining table (regular price $800) and a bookshelf (regular price $200) before the sale ends. I live in Dunwood, about 28 miles from your store. I assume delivery will be free because my order is over $500. I would also like the bookshelf assembled. Could you confirm the total cost and whether the sale prices apply to an online order?\n\nThank you,\nCarla Reyes"
+   }
+  ],
+  "questions": [
+   {
+    "question": "Why did Ms. Reyes write to Oakline Furniture?",
+    "choices": [
+     "To request a refund for a table",
+     "To apply for a sales position",
+     "To ask about the total cost of an order",
+     "To complain about a late delivery"
+    ],
+    "answer": 2,
+    "explanation_ja": "メールで、テーブルと本棚の注文について総額を確認したいと述べている（Could you confirm the total cost）。"
+   },
+   {
+    "question": "According to the advertisement, which of the following is NOT discounted in the sale?",
+    "choices": [
+     "Sofas",
+     "Dining tables",
+     "Outdoor furniture",
+     "Bookshelves"
+    ],
+    "answer": 2,
+    "explanation_ja": "広告に Outdoor furniture is not included in the sale とある。ソファ・ダイニングテーブル・本棚は割引対象として挙げられている。"
+   },
+   {
+    "question": "Why is Ms. Reyes's assumption about delivery incorrect?",
+    "choices": [
+     "Delivery is not offered for bookshelves.",
+     "Her order is smaller than the $500 minimum.",
+     "The free delivery offer ended on November 8.",
+     "Her address is outside the free-delivery distance."
+    ],
+    "answer": 3,
+    "explanation_ja": "広告：送料無料は店から15マイル以内で500ドル超の注文。メール：Reyesさんの住所は約28マイル離れている。よって条件を満たさず、送料45ドルがかかる。注文額は860ドルで500ドルを超えている。"
+   },
+   {
+    "question": "How much will Ms. Reyes pay in total if she orders both items with delivery and assembly of the bookshelf?",
+    "choices": [
+     "$890",
+     "$935",
+     "$905",
+     "$860"
+    ],
+    "answer": 1,
+    "explanation_ja": "テーブル $800×0.85=$680、本棚 $200×0.90=$180、小計 $860。28マイルで送料 $45、組み立て $30（本棚1点）。860+45+30=$935。"
+   }
+  ]
+ },
+ {
+  "id": "s754",
+  "format": "double",
+  "passages": [
+   {
+    "docType": "お知らせ",
+    "title": "消防設備点検のお知らせ",
+    "text": "NOTICE TO TENANTS – Fire Alarm and Sprinkler Inspection\nHarmon Plaza, 14 Quay Street\n\nBrightfield Safety Services will inspect the fire alarm and sprinkler systems in all suites next week.\n\n- Wednesday, December 3, 9:00 a.m.–1:00 p.m.: floors 1 through 5\n- Thursday, December 4, 9:00 a.m.–1:00 p.m.: floors 6 through 10\n\nInspectors will enter every suite. Alarms will sound briefly in each area, and tenants are asked to keep the space around ceiling sprinkler heads clear. If no one will be in your suite during your inspection time, please leave a key with the building office by Friday, November 28.\n\nQuestions? Contact Lena Ortiz, Facilities Manager, at 555-0142."
+   },
+   {
+    "docType": "メール",
+    "title": "704号室の点検について",
+    "text": "From: Kofi Mensah <k.mensah@linguabridge.example>\nTo: facilities@harmonplaza.example\nDate: November 24\nSubject: Suite 704 inspection\n\nDear Ms. Ortiz,\n\nI run a small translation firm in Suite 704. I will be traveling on business from December 2 to December 5, and no one else will be in my office during that time. Is it possible to leave a key with your office for the inspection?\n\nBest regards,\nKofi Mensah"
+   }
+  ],
+  "questions": [
+   {
+    "question": "What is the main purpose of the notice?",
+    "choices": [
+     "To announce an inspection of safety systems",
+     "To ask tenants to move their vehicles",
+     "To explain new visitor parking rules",
+     "To warn of a planned power outage"
+    ],
+    "answer": 0,
+    "explanation_ja": "お知らせの冒頭で、全室の火災報知器とスプリンクラーの点検を行うと告知している。"
+   },
+   {
+    "question": "Which of the following is NOT mentioned in the notice?",
+    "choices": [
+     "Water to the building will be shut off all morning.",
+     "Space around sprinkler heads should be kept clear.",
+     "Inspectors will go into every suite.",
+     "Alarms will sound briefly during the inspection."
+    ],
+    "answer": 0,
+    "explanation_ja": "断水についての記載はない。他の3つは Alarms will sound briefly / Inspectors will enter every suite / keep the space around ceiling sprinkler heads clear として書かれている。"
+   },
+   {
+    "question": "On what day will the inspectors visit Mr. Mensah's suite?",
+    "choices": [
+     "Friday, December 5",
+     "Thursday, December 4",
+     "Tuesday, December 2",
+     "Wednesday, December 3"
+    ],
+    "answer": 1,
+    "explanation_ja": "メールでMensahさんは704号室（7階）と述べている。お知らせでは6〜10階の点検は12月4日（木）。"
+   },
+   {
+    "question": "What should Mr. Mensah do by November 28?",
+    "choices": [
+     "Ask Brightfield to reschedule the visit",
+     "Call Ms. Ortiz to cancel the inspection",
+     "Leave a key with the building office",
+     "Send his travel plans to the inspectors"
+    ],
+    "answer": 2,
+    "explanation_ja": "メール：12月2〜5日は出張で不在。お知らせ：不在の場合は11月28日までに建物の事務所に鍵を預ける。したがって鍵を預けるのが正解。"
+   }
+  ]
+ },
+ {
+  "id": "s755",
+  "format": "double",
+  "passages": [
+   {
+    "docType": "求人広告",
+    "title": "温室アシスタントマネージャー募集",
+    "text": "Now Hiring: Assistant Greenhouse Manager\nFernhill Garden Center, Alder Valley\n\nFernhill Garden Center is looking for an organized, energetic person to help run our greenhouse.\n\nDuties: watering and caring for plants, tracking inventory, and delivering large orders in our company van.\nRequirements: two years of plant-care experience and a valid driver's license.\nSchedule: Tuesday through Saturday, 7:00 a.m.–3:30 p.m.\nPay: $19–$22 per hour, depending on experience. Health benefits begin after 90 days.\nStart date: February 2\n\nTo apply, send a résumé and two references to hiring@fernhillgarden.example by January 15."
+   },
+   {
+    "docType": "メール",
+    "title": "応募メール",
+    "text": "From: Nora Quinn <n.quinn@mailbox.example>\nTo: hiring@fernhillgarden.example\nDate: January 12\nSubject: Assistant Greenhouse Manager position\n\nDear Hiring Team,\n\nI am applying for the assistant greenhouse manager job. I have worked at a plant nursery for three years, and my résumé and two references are attached. I do not have my driver's license yet, but my road test is on January 20. I teach a gardening class on Saturdays, but I am free on all other days. Because of the notice period at my current job, I could begin on February 9.\n\nSincerely,\nNora Quinn"
+   }
+  ],
+  "questions": [
+   {
+    "question": "Which of the following is NOT mentioned as a duty of the job?",
+    "choices": [
+     "Delivering large orders",
+     "Tracking inventory",
+     "Caring for plants",
+     "Designing garden layouts for customers"
+    ],
+    "answer": 3,
+    "explanation_ja": "広告の Duties は、植物の世話、在庫管理、大口注文の配達。庭のデザインは書かれていない。"
+   },
+   {
+    "question": "Why is Ms. Quinn unavailable on Saturdays?",
+    "choices": [
+     "She teaches a gardening class.",
+     "She volunteers at a garden center.",
+     "She is preparing for a road test.",
+     "She works at a plant nursery."
+    ],
+    "answer": 0,
+    "explanation_ja": "メールに I teach a gardening class on Saturdays とある。"
+   },
+   {
+    "question": "Which requirement in the advertisement has Ms. Quinn not yet met?",
+    "choices": [
+     "Holding a valid driver's license",
+     "Providing two references",
+     "Having two years of plant-care experience",
+     "Applying by the deadline"
+    ],
+    "answer": 0,
+    "explanation_ja": "広告の要件は2年の経験と有効な運転免許。メールでは経験3年、免許はまだ未取得（路上試験は1月20日）。経験・推薦者2名は満たし、1月12日の応募は締切1月15日前。"
+   },
+   {
+    "question": "How many days after the planned start date could Ms. Quinn begin work?",
+    "choices": [
+     "Seven days",
+     "Three days",
+     "Ten days",
+     "Fourteen days"
+    ],
+    "answer": 0,
+    "explanation_ja": "広告の開始日は2月2日、メールでは2月9日から勤務可能。9−2=7日遅れ。"
+   }
+  ]
+ },
+ {
+  "id": "s756",
+  "format": "triple",
+  "passages": [
+   {
+    "docType": "請求書・フォーム",
+    "title": "ケータリング請求書",
+    "text": "GREENLEAF CATERING – INVOICE #3308\nDate: October 16\nBilled to: Hartwell Legal Group\nEvent: Staff lunch, October 14 (headcount booked: 40)\n\nBuffet lunch, 40 guests x $18 ........ $720\nBeverage station, 40 guests x $3 ........ $120\nService staff, 2 x $60 ........ $120\nDelivery fee ........ $50\n\nTotal: $1,010\nDeposit received: $200\nBalance due: $810\n\nHeadcount changes are accepted until noon on October 11. Payment is due by October 30."
+   },
+   {
+    "docType": "メール",
+    "title": "請求内容への苦情",
+    "text": "From: Alicia Brandt <a.brandt@hartwelllegal.example>\nTo: billing@greenleafcatering.example\nDate: October 18\nSubject: Invoice #3308\n\nDear Greenleaf Catering,\n\nI believe our invoice is wrong. On October 9, I wrote to your office to reduce our headcount from 40 to 35, and only 35 people ate. In addition, only one staff member worked at our event, yet we were charged for two. Please send a corrected invoice.\n\nSincerely,\nAlicia Brandt"
+   },
+   {
+    "docType": "メール",
+    "title": "業者からの返信",
+    "text": "From: Martin Vance <m.vance@greenleafcatering.example>\nTo: Alicia Brandt\nDate: October 19\nSubject: Re: Invoice #3308\n\nDear Ms. Brandt,\n\nI apologize for the error. Your October 9 message arrived before our October 11 deadline, but it was never entered in our system. We have corrected the headcount to 35 and the staff charge to one person. The delivery fee stays the same. A new invoice is attached, and the payment due date remains October 30.\n\nSincerely,\nMartin Vance"
+   }
+  ],
+  "questions": [
+   {
+    "question": "Why did Ms. Brandt write the e-mail?",
+    "choices": [
+     "To cancel an upcoming event",
+     "To dispute charges on an invoice",
+     "To book a lunch for 35 guests",
+     "To ask for a deposit refund"
+    ],
+    "answer": 1,
+    "explanation_ja": "メールで invoice is wrong と述べ、人数とスタッフ数の誤りを指摘して訂正請求書を求めている。"
+   },
+   {
+    "question": "Which of the following is NOT listed on the invoice?",
+    "choices": [
+     "Service staff",
+     "A delivery fee",
+     "A gratuity for the staff",
+     "A beverage station"
+    ],
+    "answer": 2,
+    "explanation_ja": "請求書にはビュッフェ、飲料、スタッフ、配送料、預かり金が載っているが、チップ（gratuity）はない。"
+   },
+   {
+    "question": "By how much did the original invoice overcharge for the beverage station?",
+    "choices": [
+     "$60",
+     "$5",
+     "$30",
+     "$15"
+    ],
+    "answer": 3,
+    "explanation_ja": "請求書は40人×$3=$120。Brandtさんのメールでは実際は35人で、35×$3=$105。差額は120−105=$15。"
+   },
+   {
+    "question": "What is the corrected balance due after the deposit?",
+    "choices": [
+     "$810",
+     "$645",
+     "$705",
+     "$750"
+    ],
+    "answer": 1,
+    "explanation_ja": "返信で人数は35人、スタッフは1人、配送料は変更なし。ビュッフェ 35×18=630、飲料 35×3=105、スタッフ 1×60=60、配送料 50。合計 845。預かり金200を引いて 845−200=$645。"
+   },
+   {
+    "question": "Why was the headcount change not reflected on the original invoice?",
+    "choices": [
+     "The message was not entered in the system.",
+     "It was sent to the wrong e-mail address.",
+     "It arrived after the October 11 deadline.",
+     "The caterer had already ordered the food."
+    ],
+    "answer": 0,
+    "explanation_ja": "返信に、10月9日のメッセージは期限（10月11日）前に届いたが、システムに入力されなかった（never entered in our system）とある。"
+   }
+  ]
+ },
+ {
+  "id": "s757",
+  "format": "triple",
+  "passages": [
+   {
+    "docType": "スケジュール表",
+    "title": "フォーラムのプログラム",
+    "text": "Harborview Logistics Forum – Program\n\nThursday, May 14\n8:30 a.m. – Registration (Main Lobby)\n9:30 a.m. – Keynote: The Future of Rail Freight (Hall A)\n11:00 a.m. – Workshops (Rooms 2 and 3)\n12:30 p.m. – Lunch (Atrium)\n2:00 p.m. – Panel: Port Automation (Hall A)\n4:00 p.m. – Networking reception (Terrace)\n\nFriday, May 15\n9:00 a.m. – Workshop: Warehouse Safety (Room 2)\n11:00 a.m. – Closing address (Hall A)\n12:00 p.m. – Boxed lunch pickup (Main Lobby)\n1:00 p.m. – Forum ends"
+   },
+   {
+    "docType": "メール",
+    "title": "参加登録の確認",
+    "text": "From: Harborview Forum Office <registration@harborviewforum.example>\nTo: Dana Whitlock\nDate: May 1\nSubject: Your registration is confirmed\n\nDear Ms. Whitlock,\n\nThank you for registering for the Harborview Logistics Forum. Your Full Pass ($240) includes lunch on both days. Your meals are set to our standard chicken option. To change a meal, send a message to the events desk by May 8. Changes requested after that date cost $10 each. Please bring this e-mail to the registration desk on Thursday.\n\nBest regards,\nHarborview Forum Office"
+   },
+   {
+    "docType": "チャット",
+    "title": "食事の変更依頼",
+    "text": "Dana Whitlock (May 11, 9:15 a.m.): Hello, events desk. I am a vegetarian, and I forgot to change my meals earlier. Could you switch my Friday lunch to a vegetarian option? Thursday's lunch is fine, since I can eat the side dishes. I will be at the forum for both days, and I plan to attend the Warehouse Safety workshop on Friday morning before picking up my lunch. Please let me know if you need any other details from me. Thank you."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Why did Ms. Whitlock send her message?",
+    "choices": [
+     "To ask about the Thursday reception",
+     "To request a different meal for one day",
+     "To cancel her registration for Friday",
+     "To upgrade to a Full Pass"
+    ],
+    "answer": 1,
+    "explanation_ja": "チャットで、金曜の昼食をベジタリアン用に変更してほしいと依頼している。"
+   },
+   {
+    "question": "Which of the following is NOT scheduled for Thursday?",
+    "choices": [
+     "A closing address",
+     "A networking reception",
+     "A panel discussion",
+     "A keynote speech"
+    ],
+    "answer": 0,
+    "explanation_ja": "クロージングアドレスは金曜11:00。基調講演、パネル、懇親会は木曜に予定されている。"
+   },
+   {
+    "question": "What is included in the Full Pass?",
+    "choices": [
+     "A hotel room for two nights",
+     "Parking at the venue",
+     "Dinner on Thursday",
+     "Lunch on both days"
+    ],
+    "answer": 3,
+    "explanation_ja": "登録確認メールに Your Full Pass ($240) includes lunch on both days とある。"
+   },
+   {
+    "question": "How much will Ms. Whitlock probably have to pay for her request?",
+    "choices": [
+     "$20",
+     "$10",
+     "$0",
+     "$240"
+    ],
+    "answer": 1,
+    "explanation_ja": "確認メール：変更は5月8日まで無料、以降は1件$10。チャットは5月11日で期限後。変更は金曜の1件なので$10。"
+   },
+   {
+    "question": "Where can Ms. Whitlock pick up the meal she wants to change?",
+    "choices": [
+     "On the Terrace",
+     "In the Main Lobby",
+     "In Hall A",
+     "In the Atrium"
+    ],
+    "answer": 1,
+    "explanation_ja": "チャットで変更したいのは金曜の昼食。スケジュール表では金曜12:00のBoxed lunch pickupはMain Lobby（アトリウムは木曜の昼食会場）。"
+   }
+  ]
  }
 ]

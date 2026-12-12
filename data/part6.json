@@ -1535,5 +1535,1118 @@
     "explanation_ja": "案内は未来の運行についてで、主語 A shuttle bus に続く述語として will run。"
    }
   ]
+ },
+ {
+  "id": "s630",
+  "docType": "メール",
+  "title": "ワークショップ申込みの確認",
+  "passage": "To: Hannah Cole\nFrom: Registration Office, Lakeshore Learning Center\nSubject: Your workshop registration\n\nDear Ms. Cole,\n\nThank you for registering for the 'Writing Clear Business Reports' workshop on March 14. This message [1] that your payment of $85 has been received. The session will begin at 9:30 a.m. in Room 204. [2] Participants will receive a printed workbook at the door, but you may wish to bring a laptop for the group exercises. If you are unable to attend, please let us know by March 7 [3] we can offer your seat to someone on the waiting list. Refunds are [4] only for cancellations made before that date.\n\nSincerely,\nLakeshore Learning Center",
+  "translation_ja": "宛先: ハンナ・コール\n差出人: レイクショア学習センター 受付事務局\n件名: ワークショップのお申込みについて\n\nコール様\n\n3月14日開催のワークショップ「分かりやすいビジネス報告書の書き方」にお申込みいただきありがとうございます。このメッセージは、お支払い額85ドルを受領したことをお知らせするものです。セッションは午前9時30分に204号室で始まります。受付を済ませるため、少なくとも15分前にお越しください。参加者には入口で印刷済みのワークブックをお渡ししますが、グループ演習用にノートパソコンをお持ちいただくとよいでしょう。ご出席できない場合は、キャンセル待ちの方にお席をご案内できるよう、3月7日までにご連絡ください。返金は、その日より前のキャンセルに限り可能です。\n\n敬具\nレイクショア学習センター",
+  "questions": [
+   {
+    "kind": "語彙",
+    "choices": [
+     "requests",
+     "questions",
+     "delays",
+     "confirms"
+    ],
+    "answer": 3,
+    "explanation_ja": "支払いを受領したと知らせるメッセージなので「確認する」の confirms が正解。delays(遅らせる)、requests(要請する)、questions(疑問視する)は that 以下の内容と合わない。"
+   },
+   {
+    "kind": "文挿入",
+    "choices": [
+     "Parking was free for all attendees at the last event.",
+     "Last year's workshop on this topic ended at noon.",
+     "Please arrive at least fifteen minutes early to complete check-in.",
+     "Your refund has already been sent to your bank account."
+    ],
+    "answer": 2,
+    "explanation_ja": "開始時刻の説明の後に、来場時の注意として「15分前に到着して受付を」と続けるのが自然。次の文の at the door(入口で)とも場面がつながる。他の文は過去の話や返金済みなど、この確認メールの流れに合わない。"
+   },
+   {
+    "kind": "文法",
+    "choices": [
+     "even though",
+     "in case",
+     "so that",
+     "as if"
+    ],
+    "answer": 2,
+    "explanation_ja": "「席を待機者に案内できるように」という目的を表す so that が正解。even though(〜だけれども)、as if(まるで〜のように)、in case(〜の場合に備えて)では意味が通らない。"
+   },
+   {
+    "kind": "語彙",
+    "choices": [
+     "expected",
+     "available",
+     "required",
+     "eligible"
+    ],
+    "answer": 1,
+    "explanation_ja": "「返金は〜のキャンセルに限り利用可能」の意味で available が正解。eligible は人が資格を持つ場合に使い、返金自体の主語にはならない。required、expected も意味が合わない。"
+   }
+  ]
+ },
+ {
+  "id": "s631",
+  "docType": "お知らせ",
+  "title": "事務所のリサイクル活動",
+  "passage": "NOTICE: New Recycling Program\nHarlow Street Office\n\n[1] As part of this change, we are introducing separate bins for paper, plastic, and glass on every floor. Each bin is clearly [2] with a color and a picture of the items it accepts. Employees [3] have been using the old single bin should read the labels carefully, since mixed items will not be collected. Our goal is to [4] the amount of trash sent to landfills by half within one year. Bins will be emptied every evening by the cleaning staff. Questions may be sent to Ms. Dale in Facilities.",
+  "translation_ja": "お知らせ: 新しいリサイクル活動\nハーロー通り事務所\n\n6月2日の月曜日から、当事務所は再資源化できる物の扱い方を変更します。この変更の一環として、各階に紙、プラスチック、ガラス用の分別ごみ箱を導入します。それぞれのごみ箱には、色と、受け入れる物の絵ではっきりとラベルが付けられています。これまで古い単一のごみ箱を使ってきた社員は、混ざった物は回収されないため、ラベルをよく読んでください。私たちの目標は、1年以内に埋め立て地へ送るごみの量を半分に減らすことです。ごみ箱は毎晩、清掃スタッフが空にします。ご質問は施設管理部のデール氏までお寄せください。",
+  "questions": [
+   {
+    "kind": "文挿入",
+    "choices": [
+     "Our building manager has announced that the elevators will be repaired soon.",
+     "The cafeteria on the first floor will stay open until six o'clock this week.",
+     "Thank you for attending yesterday's safety training session in the lobby.",
+     "Starting Monday, June 2, the office will change how it handles recyclable materials."
+    ],
+    "answer": 3,
+    "explanation_ja": "直後の As part of this change(この変更の一環として)が指す「変更」を述べた文が必要。事務所のごみの扱い方が変わるという正解だけが、この this change に当たる。他の文は食堂、エレベーター、研修の話で、続く文とつながらない。"
+   },
+   {
+    "kind": "語彙",
+    "choices": [
+     "measured",
+     "located",
+     "scheduled",
+     "labeled"
+    ],
+    "answer": 3,
+    "explanation_ja": "色と絵で「ラベルが付けられている」の意味になる labeled が正解。後ろの with a color and a picture(色と絵で)と結びつくのは label だけ。"
+   },
+   {
+    "kind": "文法",
+    "choices": [
+     "who",
+     "which",
+     "whose",
+     "whom"
+    ],
+    "answer": 0,
+    "explanation_ja": "先行詞 Employees(人)で、後ろの動詞 have been using の主語になるので、主格の関係代名詞 who が正解。which は人に使わず、whose は後ろに名詞が必要、whom は目的格。"
+   },
+   {
+    "kind": "語彙",
+    "choices": [
+     "record",
+     "raise",
+     "reduce",
+     "report"
+    ],
+    "answer": 2,
+    "explanation_ja": "リサイクル活動の目標として、埋め立てごみの量を半分に「減らす」ので reduce が正解。raise(増やす)は目標として不自然。record、report は by half と結びつかない。"
+   }
+  ]
+ },
+ {
+  "id": "s632",
+  "docType": "記事",
+  "title": "地元のパン店が隣の店舗へ拡大",
+  "passage": "Millbrook Bakery Takes Over the Shop Next Door\n\nMillbrook Bakery, a family-run business on Calder Street for 18 years, has [1] its space this month by taking over the empty store next door. Owner Paula Engel said the extra room will become a small seating area, [2] customers can enjoy coffee and fresh pastries. The expansion also allows the bakery to hire four new employees, who will work [3] the early morning shift. [4] 'We started with two ovens in 2007, and now we have six,' Ms. Engel said. 'None of this would have been possible without our loyal customers.' The enlarged shop will reopen on Saturday, September 20.",
+  "translation_ja": "ミルブルック・ベーカリー、隣の店舗を引き継ぐ\n\nカルダー通りで18年間営業している家族経営のミルブルック・ベーカリーは、今月、隣の空き店舗を引き継いで店の広さを2倍にした。オーナーのポーラ・エンゲルさんは、増えたスペースは小さな飲食スペースになり、お客がコーヒーや焼きたてのペストリーを楽しめるようになると話した。この拡大により、パン店は新たに4人の従業員を雇うことができ、彼らは早朝シフトに入る予定だ。エンゲルさんは、事業がここまで成長したことを誇りに思っていると語った。「2007年にはオーブン2台で始めましたが、今は6台あります」とエンゲルさん。「これはどれも、常連のお客様なしには実現しませんでした」。広くなった店舗は9月20日土曜日に再オープンする。",
+  "questions": [
+   {
+    "kind": "語彙",
+    "choices": [
+     "reduced",
+     "lost",
+     "doubled",
+     "sold"
+    ],
+    "answer": 2,
+    "explanation_ja": "空き店舗を引き継いで広さを「2倍にした」ので doubled が正解。lost、reduced、sold は taking over(引き継ぐ)による結果として成り立たない。"
+   },
+   {
+    "kind": "文法",
+    "choices": [
+     "what",
+     "where",
+     "whose",
+     "which"
+    ],
+    "answer": 1,
+    "explanation_ja": "a small seating area を先行詞とし、その場所で客がコーヒーを楽しめるという内容なので関係副詞 where が正解。which だと後ろが目的語の欠けた文でなければならず、what、whose も不適。"
+   },
+   {
+    "kind": "文法",
+    "choices": [
+     "during",
+     "although",
+     "while",
+     "until"
+    ],
+    "answer": 0,
+    "explanation_ja": "後ろが名詞句 the early morning shift なので前置詞が必要。「早朝シフトの間」を表す during が正解。while と although は接続詞で、節が続く。until は意味が合わない。"
+   },
+   {
+    "kind": "文挿入",
+    "choices": [
+     "Ms. Engel will teach a baking class on Saturday morning.",
+     "Ms. Engel says she is proud of how far the business has come.",
+     "Several shops on the street have closed over the past year.",
+     "Bread prices will rise slightly after the shop reopens."
+    ],
+    "answer": 1,
+    "explanation_ja": "直後の引用「2007年はオーブン2台、今は6台」は、事業の成長を誇る発言として自然につながる。他の文は料理教室、値上げ、閉店の話で、引用の内容と結びつかない。"
+   }
+  ]
+ },
+ {
+  "id": "s633",
+  "docType": "社内文書",
+  "title": "在宅勤務の新ルール",
+  "passage": "MEMO\nTo: All Employees\nFrom: Greg Alvarez, Human Resources\nDate: November 3\nSubject: Updated Remote Work Policy\n\nEffective January 5, employees may work from home up to two days per week. Requests must be [1] by a supervisor at least one week in advance. [2] Those who are approved must be available by phone or e-mail during regular business hours. Company laptops [3] for work purposes only, and files must not be saved on personal devices. [4] you have any questions about the new policy, please contact the HR office.",
+  "translation_ja": "社内連絡\n宛先: 全社員\n差出人: グレッグ・アルバレス、人事部\n日付: 11月3日\n件名: 在宅勤務方針の改定\n\n1月5日から、社員は週に最大2日まで在宅勤務ができます。申請は、少なくとも1週間前までに上司の承認を受けなければなりません。すべての職種が在宅勤務に向いているわけではないため、承認は職務内容によって決まります。承認された人は、通常の勤務時間中、電話またはメールで連絡が取れる状態でなければなりません。会社のノートパソコンは業務目的のみに使用し、ファイルを私物の端末に保存してはいけません。新しい方針について質問がある場合は、人事部にご連絡ください。",
+  "questions": [
+   {
+    "kind": "語彙",
+    "choices": [
+     "approved",
+     "emptied",
+     "admired",
+     "reserved"
+    ],
+    "answer": 0,
+    "explanation_ja": "在宅勤務の申請は上司に「承認される」必要があるので approved が正解。次の文の Those who are approved ともつながる。"
+   },
+   {
+    "kind": "文挿入",
+    "choices": [
+     "Not every position is suitable for remote work, so approval depends on job duties.",
+     "All employees must return their old keys to the front desk.",
+     "Our new branch on Fifth Avenue has a large meeting room.",
+     "The office will be closed on January 5 for a thorough cleaning."
+    ],
+    "answer": 0,
+    "explanation_ja": "直後の Those who are approved(承認された人)は、承認の可否を述べた文を受ける表現。「承認は職務内容による」という正解が自然につながる。他の文は在宅勤務の承認と無関係。"
+   },
+   {
+    "kind": "文法",
+    "choices": [
+     "should use",
+     "should used",
+     "should be using",
+     "should be used"
+    ],
+    "answer": 3,
+    "explanation_ja": "主語 Company laptops は「使われる」側なので受動態 should be used が正解。should use は能動態で主語が合わず、should used は形が誤り、should be using も主語と合わない。"
+   },
+   {
+    "kind": "文法",
+    "choices": [
+     "If",
+     "Unless",
+     "Although",
+     "Whether"
+    ],
+    "answer": 0,
+    "explanation_ja": "「質問がある場合は連絡を」という条件なので If が正解。Unless は否定の条件、Although は逆接、Whether は後ろに or not などの対比が必要で、意味が合わない。"
+   }
+  ]
+ },
+ {
+  "id": "s634",
+  "docType": "広告",
+  "title": "コワーキングスペースの会員募集",
+  "passage": "Find Your Focus at Harbor Desk Cowork\n\nWorking from home is not for everyone. Harbor Desk offers bright, quiet workspaces in downtown Eastport, with desks available by the day, week, or month. Every member [1] free high-speed Internet, unlimited coffee, and access to four meeting rooms. Our friendly staff are on site from 8 a.m. to 8 p.m. to help with anything you need. Our rates are [2] than those of most private offices, starting at just $12 a day. [3] To claim this offer, sign up on our Web site before the end of May, because spaces are [4].",
+  "translation_ja": "ハーバー・デスク・コワークで集中できる場所を見つけましょう\n\n在宅勤務はすべての人に向いているわけではありません。ハーバー・デスクは、イーストポート中心部に、明るく静かな作業スペースを用意しており、1日、1週間、1か月単位で席をご利用いただけます。会員の皆様全員が、無料の高速インターネット、飲み放題のコーヒー、4つの会議室の利用権をお受け取りいただけます。親切なスタッフが午前8時から午後8時まで常駐し、何でもお手伝いします。料金はほとんどの個室オフィスより安く、1日わずか12ドルからです。期間限定で、新規会員は3日間無料でスペースをお試しいただけます。この特典をご利用になるには、席に限りがありますので、5月末までに当社のウェブサイトでお申込みください。",
+  "questions": [
+   {
+    "kind": "文法",
+    "choices": [
+     "receive",
+     "receives",
+     "to receive",
+     "receiving"
+    ],
+    "answer": 1,
+    "explanation_ja": "主語 Every member は三人称単数なので、現在形の receives が正解。receive は主語と一致せず、receiving と to receive は文の述語動詞にならない。"
+   },
+   {
+    "kind": "語彙",
+    "choices": [
+     "lower",
+     "newer",
+     "higher",
+     "later"
+    ],
+    "answer": 0,
+    "explanation_ja": "後ろの starting at just $12 a day(1日わずか12ドルから)から、料金が他のオフィスより「安い」と分かるので lower が正解。higher は逆の意味で、later と newer は料金の比較に使えない。"
+   },
+   {
+    "kind": "文挿入",
+    "choices": [
+     "Our meeting rooms can be booked by the hour or for a full day.",
+     "Our building is located two blocks from the central train station.",
+     "For a limited time, new members can try the space free for three days.",
+     "Many of our members work in design, finance, and software."
+    ],
+    "answer": 2,
+    "explanation_ja": "直後の To claim this offer(この特典を受けるには)が指す「特典」が前の文で述べられている必要がある。無料お試しの案内である正解だけがこれに当たる。他の文は特典に触れていない。"
+   },
+   {
+    "kind": "語彙",
+    "choices": [
+     "endless",
+     "informal",
+     "familiar",
+     "limited"
+    ],
+    "answer": 3,
+    "explanation_ja": "5月末までに申し込むよう促す理由として「席に限りがある」の limited が正解。endless(限りない)は申込みを急ぐ理由にならず、familiar、informal も文脈に合わない。"
+   }
+  ]
+ },
+ {
+  "id": "s635",
+  "docType": "手紙",
+  "title": "推薦状の依頼",
+  "passage": "Dear Professor Ellison,\n\nI hope you are well. I am writing to ask whether you would be willing to write a letter of recommendation for my application to the Master of Public Policy program at Westbrook University. I took your course on urban economics two years ago, and your feedback on my final paper [1] me to pursue graduate study. The application deadline is December 15, [2] I would be grateful if you could send the letter by December 1. I have attached my résumé and a [3] of my personal statement so that you can see what I plan to emphasize. [4] I understand that this is a busy time of year, and I will respect your decision if you are unable to do so.\n\nSincerely,\nDaniel Mori",
+  "translation_ja": "エリソン教授\n\nお元気でいらっしゃいますか。ウェストブルック大学の公共政策修士課程への出願にあたり、推薦状を書いていただけないかお願いしたく、ご連絡いたしました。2年前に先生の都市経済学の授業を履修し、最終レポートへの先生のご指導が、私が大学院進学を目指すきっかけとなりました。出願締切は12月15日ですので、12月1日までに推薦状をお送りいただけますと幸いです。履歴書と、何を強調するつもりかをご覧いただけるよう、志望理由書の草稿を添付しました。私の出願を支援していただけるかどうか、お知らせください。今は一年で忙しい時期だと承知しており、もしそれが難しい場合も、先生のご判断を尊重いたします。\n\n敬具\nダニエル・モリ",
+  "questions": [
+   {
+    "kind": "語彙",
+    "choices": [
+     "required",
+     "encouraged",
+     "warned",
+     "prevented"
+    ],
+    "answer": 1,
+    "explanation_ja": "先生の指導が大学院進学を目指す気持ちを後押ししたという感謝の文脈なので encouraged が正解。required、prevented、warned は pursue graduate study につながらない。"
+   },
+   {
+    "kind": "文法",
+    "choices": [
+     "although",
+     "but",
+     "so",
+     "because"
+    ],
+    "answer": 2,
+    "explanation_ja": "前の文(締切が12月15日)が理由、後ろ(12月1日までに送ってほしい)が結果の関係なので結果を表す so が正解。but、although は逆接、because は因果が逆になる。"
+   },
+   {
+    "kind": "語彙",
+    "choices": [
+     "invoice",
+     "draft",
+     "receipt",
+     "ticket"
+    ],
+    "answer": 1,
+    "explanation_ja": "何を強調するつもりかを見てもらうために添付するのは、志望理由書の「草稿」draft。receipt、ticket、invoice は personal statement と結びつかない。"
+   },
+   {
+    "kind": "文挿入",
+    "choices": [
+     "Please let me know whether you are able to support my application.",
+     "Your course was one of the most popular on campus that year.",
+     "The program starts in September and lasts for two years.",
+     "I have already received an offer from another university."
+    ],
+    "answer": 0,
+    "explanation_ja": "直後の if you are unable to do so の do so は「出願を支援すること」を指すので、それを尋ねる正解が必要。他の文は do so が指す動作を含まず、前後とつながらない。"
+   }
+  ]
+ },
+ {
+  "id": "s636",
+  "docType": "レビュー",
+  "title": "ノートパソコンの購入者レビュー",
+  "passage": "Review: Zephyr 14 Laptop (4 stars)\n\n[1] That is why I bought the Zephyr 14 three weeks ago, and so far I am very satisfied. The screen is bright and sharp, and the keyboard is comfortable [2] long periods of typing. Battery life is also impressive: I usually get about ten hours of use before I need to plug it in. The only [3] is the fan, which becomes noisy when I run several programs at once. [4] the noise, I would still recommend this laptop to anyone who needs a lightweight machine for travel and office work.",
+  "translation_ja": "レビュー: Zephyr 14 ノートパソコン(星4つ)\n\n私は仕事でよく出張するので、軽くて信頼できるノートパソコンが必要でした。そのため3週間前に Zephyr 14 を購入し、今のところとても満足しています。画面は明るく鮮明で、キーボードは長時間の入力でも快適です。バッテリーの持ちも印象的で、充電が必要になるまでたいてい約10時間使えます。唯一の欠点は、複数のプログラムを同時に動かすと音が大きくなるファンです。それでも、この騒音にもかかわらず、旅行や事務作業用に軽いパソコンを必要とする人には、このノートパソコンをお勧めします。",
+  "questions": [
+   {
+    "kind": "文挿入",
+    "choices": [
+     "Many people ask me which brand of laptop I prefer to use.",
+     "I spent most of last summer working part-time at a bookstore.",
+     "My old computer was a gift from my sister many years ago.",
+     "I travel often for work, so I needed a laptop that is light and reliable."
+    ],
+    "answer": 3,
+    "explanation_ja": "直後の That is why(そういうわけで)は、購入の理由を述べた文を受ける。出張が多く軽くて信頼できるパソコンが必要という正解が理由になる。他の文は購入理由として結びつかない。"
+   },
+   {
+    "kind": "文法",
+    "choices": [
+     "for",
+     "at",
+     "of",
+     "by"
+    ],
+    "answer": 0,
+    "explanation_ja": "形容詞 comfortable の後ろで「〜に対して快適」を表すには for を使う。at、of、by は comfortable と結びつかない。"
+   },
+   {
+    "kind": "語彙",
+    "choices": [
+     "drawback",
+     "advantage",
+     "discount",
+     "warranty"
+    ],
+    "answer": 0,
+    "explanation_ja": "直後の「ファンは負荷時にうるさくなる」から、唯一の「欠点」を述べているので drawback が正解。advantage(利点)、discount、warranty は文脈に合わない。"
+   },
+   {
+    "kind": "文法",
+    "choices": [
+     "Due to",
+     "Because of",
+     "Despite",
+     "Thanks to"
+    ],
+    "answer": 2,
+    "explanation_ja": "騒音という欠点があるにもかかわらず勧める、という譲歩なので Despite が正解。Because of、Due to、Thanks to は理由を表し、still recommend との関係が合わない。"
+   }
+  ]
+ },
+ {
+  "id": "s637",
+  "docType": "メール",
+  "title": "3月分請求書の誤りへのお詫び",
+  "passage": "To: Ms. Helen Cho\nFrom: Raj Patel, Customer Accounts\nSubject: Correction to your March invoice\n\nDear Ms. Cho,\n\nI am writing to apologize for an error on your March invoice. You were charged [1] two office cleaning visits, but our crew came only once that month. [2] I have already corrected the invoice and attached the new version to this message. The difference of $85 will be [3] from your April bill. In addition, we will add one free visit to your service plan. Please contact me [4] if you have any questions, and thank you for your patience.\n\nSincerely,\nRaj Patel",
+  "translation_ja": "宛先：ヘレン・チョウ様\n差出人：ラジ・パテル（顧客経理）\n件名：3月分請求書の訂正\n\nチョウ様\n\n3月分の請求書に誤りがございましたことをお詫び申し上げます。お客様にはオフィス清掃2回分が請求されておりましたが、その月に弊社の作業員が伺ったのは1回のみでした。この誤りは、1回の訪問がシステム上で二重に入力されたために起きました。請求書はすでに訂正し、新しいものをこのメッセージに添付しております。差額の85ドルは4月分のご請求から差し引かれます。さらに、お客様のサービスプランに無料の訪問を1回追加いたします。ご不明な点がございましたら直接私までご連絡ください。ご理解に感謝申し上げます。\n\n敬具\nラジ・パテル",
+  "questions": [
+   {
+    "kind": "文法",
+    "choices": [
+     "on",
+     "to",
+     "in",
+     "for"
+    ],
+    "answer": 3,
+    "explanation_ja": "「〜の分を請求される」は be charged for ~。charge A for B で「B の代金をAに請求する」を表すので前置詞は for。"
+   },
+   {
+    "kind": "文挿入",
+    "choices": [
+     "Several customers have asked us to clean on weekends as well.",
+     "Our office will be closed on Monday because of the national holiday.",
+     "The mistake happened because one visit was entered twice in our system.",
+     "We hope to add a second cleaning crew to the downtown area soon."
+    ],
+    "answer": 2,
+    "explanation_ja": "直前で請求と実際の訪問回数のずれを述べ、直後で「請求書を訂正した」と続くので、誤りの原因を説明する文が自然。他は誤りの話と無関係。"
+   },
+   {
+    "kind": "語彙",
+    "choices": [
+     "noticed",
+     "added",
+     "borrowed",
+     "deducted"
+    ],
+    "answer": 3,
+    "explanation_ja": "請求の誤りの差額 $85 は4月分から差し引かれる。deduct A from B で「BからAを差し引く」。added では誤請求がさらに増えてしまう。"
+   },
+   {
+    "kind": "文法",
+    "choices": [
+     "directing",
+     "direction",
+     "directly",
+     "directed"
+    ],
+    "answer": 2,
+    "explanation_ja": "contact me の後で動詞を修飾するので副詞 directly（直接）が入る。"
+   }
+  ]
+ },
+ {
+  "id": "s638",
+  "docType": "お知らせ",
+  "title": "エルム通りの水道一時停止",
+  "passage": "NOTICE TO RESIDENTS\nRiverside Water Department\nTemporary Water Shutoff on Elm Street\n\nCrews will replace an old water main under Elm Street on Wednesday, June 18. As a result, water service to homes between Fifth and Ninth Avenues will be [1] from 9 a.m. to 3 p.m. We recommend that residents [2] several containers with drinking water the night before. Once the work is [3], water may look cloudy for a short time. [4] Please run the cold tap for a few minutes until it becomes clear. We apologize for the inconvenience and thank you for your understanding.",
+  "translation_ja": "住民の皆様へのお知らせ\nリバーサイド水道局\nエルム通りでの一時断水\n\n6月18日（水）に、作業員がエルム通り地下の古い水道本管を交換します。そのため、5番街から9番街の間の家庭への給水は午前9時から午後3時まで停止されます。前夜のうちに、飲料水をいくつかの容器に入れておくことをお勧めします。工事が完了すると、水がしばらく濁って見えることがあります。これは無害で、修理中に管へ入った空気が原因です。水が透明になるまで、冷水の蛇口を数分間流してください。ご不便をおかけしますことをお詫びし、ご理解に感謝いたします。",
+  "questions": [
+   {
+    "kind": "語彙",
+    "choices": [
+     "expanded",
+     "reserved",
+     "suspended",
+     "measured"
+    ],
+    "answer": 2,
+    "explanation_ja": "管の交換工事のため、給水は「停止される」。suspend は「一時停止する」。他は文脈に合わない。"
+   },
+   {
+    "kind": "文法",
+    "choices": [
+     "fills",
+     "fill",
+     "filling",
+     "filled"
+    ],
+    "answer": 1,
+    "explanation_ja": "recommend that + 主語 + 動詞の原形（仮定法現在）の形。residents は複数なので原形 fill。"
+   },
+   {
+    "kind": "語彙",
+    "choices": [
+     "covered",
+     "collected",
+     "compared",
+     "completed"
+    ],
+    "answer": 3,
+    "explanation_ja": "「工事が完了したら」の意味。Once the work is completed で自然。"
+   },
+   {
+    "kind": "文挿入",
+    "choices": [
+     "Water bills will be mailed to all residents on Elm Street next week.",
+     "This is harmless, and it is caused by air that enters the pipes during repairs.",
+     "Crews will begin the next phase of the project on Fifth Avenue in July.",
+     "Residents should call the office to schedule a pipe inspection at home."
+    ],
+    "answer": 1,
+    "explanation_ja": "直前の「水が濁って見える」を This で受けて原因を説明し、直後の「蛇口を流して澄むまで待つ」という指示へつながる。他は濁りの話と結びつかない。"
+   }
+  ]
+ },
+ {
+  "id": "s639",
+  "docType": "記事",
+  "title": "シェア自転車が100万回利用を達成",
+  "passage": "Kestrel Bike Share Reaches One Million Rides\n\nKestrel's bike-share program has reached a major milestone. [1] The system began with 200 bicycles at 20 stations and now has 600 bicycles at 55 stations. Most riders take short trips, [2] is why the first thirty minutes cost only one dollar. Officials say the city plans to [3] the network to the eastern neighborhoods by next spring. They add that the expansion will [4] the city to hire about ten more mechanics.",
+  "translation_ja": "ケストレル市のシェア自転車、100万回利用を達成\n\nケストレル市のシェア自転車事業が大きな節目に達した。先週金曜日、通勤客が、サービス開始から2年で通算100万回目の利用をした。システムは20か所のステーションに自転車200台で始まり、現在は55か所に600台がある。利用者の多くは短い移動で使っており、そのため最初の30分は1ドルだけである。市は来春までに、ネットワークを東部地区へ広げる計画だと当局者は述べている。さらに、この拡張には市が約10人の整備士を追加で雇う必要があるという。",
+  "questions": [
+   {
+    "kind": "文挿入",
+    "choices": [
+     "Last Friday, a commuter took the one-millionth ride since the service opened two years ago.",
+     "Many residents have asked the city to build more parking garages downtown.",
+     "The city's bus fares will rise by ten percent when the new year begins.",
+     "Cycling clubs in the region hold several long-distance races every autumn."
+    ],
+    "answer": 0,
+    "explanation_ja": "直前の a major milestone（大きな節目）の具体的内容を述べる文が必要。続く The system began with... とも時系列がつながる。"
+   },
+   {
+    "kind": "文法",
+    "choices": [
+     "which",
+     "what",
+     "that",
+     "it"
+    ],
+    "answer": 0,
+    "explanation_ja": "前の節全体を受けて「それが〜の理由だ」とつなぐ非制限用法の関係代名詞 which。カンマの後の that は使えず、what や it では節がつながらない。"
+   },
+   {
+    "kind": "語彙",
+    "choices": [
+     "borrow",
+     "rent",
+     "copy",
+     "extend"
+    ],
+    "answer": 3,
+    "explanation_ja": "ネットワークを東部地区まで「延ばす」。extend A to B。他の動詞は意味が合わない。"
+   },
+   {
+    "kind": "語彙",
+    "choices": [
+     "require",
+     "avoid",
+     "prevent",
+     "contain"
+    ],
+    "answer": 0,
+    "explanation_ja": "require A to do で「Aに〜することを必要とする」。拡張のために整備士を雇う必要が生じるという流れ。"
+   }
+  ]
+ },
+ {
+  "id": "s640",
+  "docType": "社内文書",
+  "title": "出張費精算フォームの変更",
+  "passage": "MEMO\nTo: All Employees\nFrom: Carla Mendes, Finance Department\nDate: February 3\nSubject: Revised Travel Expense Form\n\nStarting March 1, employees must use the new Travel Expense Form [1] the old paper version. The new form is shorter and can be completed online in about five minutes. Please [2] a photo of each receipt to the form before submitting it. [3] Forms received after the deadline will be processed in the following month. Managers will be [4] for approving each request within three business days. A guide is available on the intranet.",
+  "translation_ja": "社内連絡\n宛先：全従業員\n差出人：カーラ・メンデス（経理部）\n日付：2月3日\n件名：出張費精算フォームの改訂\n\n3月1日から、従業員は従来の紙の書式の代わりに新しい出張費精算フォームを使用しなければなりません。新しいフォームは短く、オンラインで約5分で記入できます。提出前に、各領収書の写真をフォームに添付してください。すべての経費は出張日から14日以内に提出する必要があります。期限後に受け取ったフォームは翌月に処理されます。管理職は、各申請を3営業日以内に承認する責任を負います。イントラネットにガイドがあります。",
+  "questions": [
+   {
+    "kind": "文法",
+    "choices": [
+     "because of",
+     "in case of",
+     "instead of",
+     "in front of"
+    ],
+    "answer": 2,
+    "explanation_ja": "新しいフォームを「古い紙の書式の代わりに」使うので instead of。"
+   },
+   {
+    "kind": "語彙",
+    "choices": [
+     "apply",
+     "adopt",
+     "adjust",
+     "attach"
+    ],
+    "answer": 3,
+    "explanation_ja": "領収書の写真をフォームに「添付する」。attach A to B。"
+   },
+   {
+    "kind": "文挿入",
+    "choices": [
+     "Employees who travel often can ask for a corporate credit card.",
+     "The finance office is located on the third floor of the main building.",
+     "The company will hold its annual summer picnic at the lake in June.",
+     "All expenses must be submitted within 14 days of the date of travel."
+    ],
+    "answer": 3,
+    "explanation_ja": "直後の the deadline（その期限）の指す内容が前に必要。提出期限を述べる文だけが自然につながる。"
+   },
+   {
+    "kind": "語彙",
+    "choices": [
+     "sensible",
+     "valuable",
+     "possible",
+     "responsible"
+    ],
+    "answer": 3,
+    "explanation_ja": "be responsible for ~ing で「〜する責任がある」。管理職が承認を担当するという意味。"
+   }
+  ]
+ },
+ {
+  "id": "s641",
+  "docType": "広告",
+  "title": "食材宅配サービスGreenCrate",
+  "passage": "Tired of crowded supermarkets? Let GreenCrate bring the market to your door! Every week, we deliver a box of seasonal vegetables, fruit, and eggs from farms within 50 kilometers of your home. Each box is [1] by hand on the morning of delivery. [2] Our drivers come between 6 p.m. and 9 p.m., so you do not need to be home. Simply leave a cooler by your front door. You can [3] or cancel your plan at any time, with no extra fee. New customers will receive a free jar of local honey [4] they order before the end of the month.",
+  "translation_ja": "混雑したスーパーにうんざりしていませんか。GreenCrateが市場をご自宅の玄関までお届けします。毎週、ご自宅から50キロ圏内の農場の旬の野菜、果物、卵を詰めた箱をお届けします。各箱は配達当日の朝に手作業で詰められます。また、倉庫からお宅の玄関先まで、すべての箱を冷やしたままにしています。配達員は午後6時から9時の間に伺いますので、ご在宅の必要はありません。玄関前にクーラーボックスを置いておくだけです。プランは追加料金なしでいつでも一時停止やキャンセルができます。月末までにご注文いただいた新規のお客様には、地元産ハチミツを1瓶プレゼントします。",
+  "questions": [
+   {
+    "kind": "語彙",
+    "choices": [
+     "repaired",
+     "packed",
+     "painted",
+     "planted"
+    ],
+    "answer": 1,
+    "explanation_ja": "箱は朝に手作業で「詰められる」。pack は「箱に詰める」。"
+   },
+   {
+    "kind": "文挿入",
+    "choices": [
+     "We also keep every box cold from our warehouse to your doorstep.",
+     "A cooking class for beginners will be held at the community center.",
+     "Some of the fruit we offer in winter is grown in local greenhouses.",
+     "Our head office moved to a larger building in the city center last year."
+    ],
+    "answer": 0,
+    "explanation_ja": "直後の「在宅不要」「クーラーを玄関に置く」は、箱を冷たく保つ話とつながる。他は配達方法と無関係。"
+   },
+   {
+    "kind": "文法",
+    "choices": [
+     "pausing",
+     "pause",
+     "paused",
+     "pauses"
+    ],
+    "answer": 1,
+    "explanation_ja": "You can の後で cancel と等位接続されるので動詞の原形 pause。"
+   },
+   {
+    "kind": "文法",
+    "choices": [
+     "whether",
+     "if",
+     "unless",
+     "although"
+    ],
+    "answer": 1,
+    "explanation_ja": "「月末までに注文すれば、ハチミツがもらえる」という条件なので if。unless や although は意味が合わない。"
+   }
+  ]
+ },
+ {
+  "id": "s642",
+  "docType": "案内",
+  "title": "地域菜園のボランティアの皆様へ",
+  "passage": "Welcome, Volunteers!\n\nThank you for joining the Hillcrest Community Garden. Our work sessions take place every Saturday from 9 a.m. to noon, and no experience is [1]. Please wear sturdy shoes and bring a water bottle. Gloves and tools are stored in the blue shed near the gate, and you may [2] them during your shift. Anything you borrow should be [3] to the shed before you leave. [4] Vegetables grown in our beds are given to the local food pantry, so each hour you spend here helps a neighbor. To sign up for a session, please speak with the coordinator, Ms. Alvarez.",
+  "translation_ja": "ボランティアの皆様、ようこそ。\n\nヒルクレスト地域菜園にご参加いただきありがとうございます。作業は毎週土曜日の午前9時から正午までで、経験は必要ありません。丈夫な靴を履き、水筒をお持ちください。手袋と道具は門の近くの青い物置にあり、作業中はそれらをお使いいただけます。借りたものは、お帰りの前に物置へ返却してください。作業は大変なこともありますが、やりがいもあります。私たちの畑で育った野菜は地元のフードパントリーに寄付されるので、ここで過ごす1時間ごとに近所の人の助けになります。作業への参加登録は、コーディネーターのアルバレスさんにお声がけください。",
+  "questions": [
+   {
+    "kind": "語彙",
+    "choices": [
+     "suitable",
+     "popular",
+     "anxious",
+     "necessary"
+    ],
+    "answer": 3,
+    "explanation_ja": "「経験は必要ない」no experience is necessary。他は文脈に合わない。"
+   },
+   {
+    "kind": "語彙",
+    "choices": [
+     "reverse",
+     "repeat",
+     "refuse",
+     "use"
+    ],
+    "answer": 3,
+    "explanation_ja": "物置にある手袋や道具を作業中に「使ってよい」。"
+   },
+   {
+    "kind": "文法",
+    "choices": [
+     "return",
+     "returned",
+     "returns",
+     "returning"
+    ],
+    "answer": 1,
+    "explanation_ja": "Anything you borrow は返される側なので受動態 be + 過去分詞 returned。"
+   },
+   {
+    "kind": "文挿入",
+    "choices": [
+     "Parking permits for the nearby lot can be bought at city hall.",
+     "The next committee meeting will be held on the second Tuesday of May.",
+     "We know the work can be tiring, but it is also rewarding.",
+     "The shed will be repainted by a professional crew in October."
+    ],
+    "answer": 2,
+    "explanation_ja": "直後の「野菜が寄付され、1時間ごとに近所の人の助けになる」は「やりがい」の具体例として自然につながる。"
+   }
+  ]
+ },
+ {
+  "id": "s643",
+  "docType": "手紙",
+  "title": "ジムの月会費改定のお知らせ",
+  "passage": "Dear Members,\n\n[1] Beginning April 1, the standard rate will rise from $38 to $42. This adjustment is [2] to cover higher utility costs and the replacement of our older treadmills. Members who have belonged to Northgate Fitness for more than three years will [3] their current rate until the end of the year. If you wish to change your plan before the new fee [4] effect, please speak with a staff member at the front desk by March 20. We value your loyalty and look forward to seeing you at the club.\n\nSincerely,\nDana Whitfield, General Manager",
+  "translation_ja": "会員の皆様へ\n\n誠に残念ですが、月会費を値上げせざるを得なくなりました。4月1日から、標準料金は38ドルから42ドルに上がります。この改定は、光熱費の上昇と古いランニングマシンの入れ替えにかかる費用をまかなうためのものです。ノースゲート・フィットネスに3年以上ご入会の会員様は、年末まで現在の料金が据え置かれます。新料金が適用される前にプランを変更したい場合は、3月20日までにフロントのスタッフにお申し付けください。皆様のご愛顧に感謝し、クラブでお会いできるのを楽しみにしております。\n\n敬具\nダナ・ホイットフィールド（総支配人）",
+  "questions": [
+   {
+    "kind": "文挿入",
+    "choices": [
+     "Our staff would like to remind members to wipe down the equipment after use.",
+     "We are pleased to announce that a new yoga studio will open this spring.",
+     "Thank you for attending the open house held at our new branch last month.",
+     "We are sorry to tell you that our monthly membership fee has to go up."
+    ],
+    "answer": 3,
+    "explanation_ja": "直後の the standard rate（標準料金）は前文の membership fee を受けている。料金の値上げを予告する文だけが自然につながる。"
+   },
+   {
+    "kind": "語彙",
+    "choices": [
+     "interested",
+     "intended",
+     "willing",
+     "pleased"
+    ],
+    "answer": 1,
+    "explanation_ja": "改定は費用をまかなうことを「意図している」。be intended to ~ で「〜するためのものである」。"
+   },
+   {
+    "kind": "文法",
+    "choices": [
+     "keeps",
+     "keep",
+     "keeping",
+     "kept"
+    ],
+    "answer": 1,
+    "explanation_ja": "助動詞 will の後なので動詞の原形 keep。「現在の料金を維持する」。"
+   },
+   {
+    "kind": "語彙",
+    "choices": [
+     "makes",
+     "brings",
+     "takes",
+     "gives"
+    ],
+    "answer": 2,
+    "explanation_ja": "take effect で「効力を生じる、適用される」。"
+   }
+  ]
+ },
+ {
+  "id": "s644",
+  "docType": "メール",
+  "title": "退職記念パーティーへの招待",
+  "passage": "To: All Staff\nFrom: Helen Marsh, Office Manager\nSubject: Retirement Party for Walter Greene\n\nDear colleagues,\n\nAfter 32 years with Calloway Printing, Walter Greene will [1] at the end of this month. To celebrate his career, we are holding a party in the third-floor lounge on Friday, May 30, at 5:30 p.m. [2] Light refreshments will be served, and Walter's family will also join us. If you would like to [3] to the group gift, please give your contribution to Mr. Chen in Accounting [4] May 23. We hope to see everyone there.",
+  "translation_ja": "宛先：全社員\n差出人：ヘレン・マーシュ（オフィスマネージャー）\n件名：ウォルター・グリーンの退職記念パーティー\n\n同僚の皆さん\n\nキャロウェイ印刷で32年間勤めたウォルター・グリーンが、今月末に退職します。彼の功績を祝うため、5月30日金曜日の午後5時30分から、3階のラウンジでパーティーを開きます。これはサプライズですので、本人にはパーティーのことを話さないでください。軽食をご用意し、ウォルターのご家族も参加されます。グループでの贈り物に協力したい方は、5月23日までに経理部のチェンさんに寄付金をお渡しください。皆さんのご参加をお待ちしています。",
+  "questions": [
+   {
+    "kind": "文法",
+    "choices": [
+     "retire",
+     "retiring",
+     "retired",
+     "retirement"
+    ],
+    "answer": 0,
+    "explanation_ja": "助動詞 will の後ろには動詞の原形が入ります。retire（退職する）が正解です。retired は過去形・過去分詞、retiring は -ing 形、retirement は名詞のため入りません。"
+   },
+   {
+    "kind": "文挿入",
+    "choices": [
+     "It will be a surprise, so please do not mention the party to him.",
+     "The lounge was repainted and refurnished by a local firm last spring.",
+     "Our new office manager will start work on the first Monday of June.",
+     "He will begin working for a competitor in the city next month."
+    ],
+    "answer": 0,
+    "explanation_ja": "直前の文でパーティーの日時・場所が述べられているので、It = the party で受け、サプライズなので本人に話さないよう頼む文が自然につながります。他の文は直前の内容や次の文とのつながりがありません。"
+   },
+   {
+    "kind": "語彙",
+    "choices": [
+     "contribute",
+     "refer",
+     "belong",
+     "apply"
+    ],
+    "answer": 0,
+    "explanation_ja": "contribute to ~ で「~に貢献する・寄付する」。直後の「寄付金を渡してください」とも合います。belong to は『~に所属する』、apply to は『~に当てはまる』、refer to は『~に言及する』で、gift とは意味が合いません。"
+   },
+   {
+    "kind": "文法",
+    "choices": [
+     "since",
+     "by",
+     "among",
+     "during"
+    ],
+    "answer": 1,
+    "explanation_ja": "期限を表す前置詞 by（~までに）が正解です。since は過去の起点、during は期間の中、among は『~の間で』を表すため、日付の前では不適切です。"
+   }
+  ]
+ },
+ {
+  "id": "s645",
+  "docType": "お知らせ",
+  "title": "株主総会のお知らせ",
+  "passage": "NOTICE OF ANNUAL SHAREHOLDERS' MEETING\nNorwood Energy Corporation\n\nThe annual shareholders' meeting will be [1] on Thursday, June 12, at 10:00 a.m. in the Grand Ballroom of the Lakeshore Convention Center. Shareholders will vote on the board of directors and hear a report on last year's [2] results. Those who cannot attend in person may vote online or by mail [3] they submit their ballots by June 9. Each shareholder must bring photo identification to the meeting. [4] Questions about the meeting may be directed to the Investor Relations office.",
+  "translation_ja": "年次株主総会のお知らせ\nノーウッド・エナジー株式会社\n\n年次株主総会は、6月12日木曜日の午前10時から、レイクショア・コンベンションセンターのグランドボールルームで開催されます。株主の皆様には、取締役会の選任について議決していただき、昨年の財務成績に関する報告をお聞きいただきます。直接ご出席できない方は、6月9日までに投票用紙を提出していただければ、オンラインまたは郵送で議決権を行使できます。各株主様は、総会に写真付きの身分証明書をご持参ください。それがない場合は、会場にご入場いただけません。総会に関するご質問は、IR部門までお寄せください。",
+  "questions": [
+   {
+    "kind": "文法",
+    "choices": [
+     "holds",
+     "held",
+     "holding",
+     "hold"
+    ],
+    "answer": 1,
+    "explanation_ja": "会議は『開催される』ので受動態 will be held（be + 過去分詞）が正解です。"
+   },
+   {
+    "kind": "語彙",
+    "choices": [
+     "financial",
+     "medical",
+     "historical",
+     "literary"
+    ],
+    "answer": 0,
+    "explanation_ja": "株主総会で報告される『成績（results）』は financial results（財務成績）です。他の語は株主総会の報告内容として不自然です。"
+   },
+   {
+    "kind": "文法",
+    "choices": [
+     "unless",
+     "although",
+     "as long as",
+     "whereas"
+    ],
+    "answer": 2,
+    "explanation_ja": "『6月9日までに提出する限り、オンラインか郵送で投票できる』という条件を表す as long as が正解です。unless は『~しない限り』で意味が逆になり、although と whereas は条件を表しません。"
+   },
+   {
+    "kind": "文挿入",
+    "choices": [
+     "The company's shares rose slightly during the spring months.",
+     "Without it, you will not be allowed to enter the hall.",
+     "The convention center has a parking garage on Lake Street.",
+     "Last year's meeting was held at the company headquarters."
+    ],
+    "answer": 1,
+    "explanation_ja": "直前の文の photo identification を it で受け、持参しないと入場できないと述べる文が論理的につながります。他の文は身分証明書の話とは無関係です。"
+   }
+  ]
+ },
+ {
+  "id": "s646",
+  "docType": "記事",
+  "title": "美術館が改装を終え再開へ",
+  "passage": "Westbrook Art Museum to Reopen After Major Renovation\n\nWESTBROOK — [1] The museum, which first opened in 1958, closed in January so that workers could replace its aging roof and install a new climate-control system. The project, which cost $14 million, also added a glass entrance hall and expanded the gift shop. Director Maria Santos said the changes will protect the collection for future generations. \"Many of our paintings are extremely [2],\" she said, \"and they need stable temperatures.\" The museum will officially [3] on Saturday, September 6, with free admission all weekend. Visitors will see several works that have been hidden [4] storage for more than twenty years.",
+  "translation_ja": "ウェストブルック美術館、大規模改装を終え再開へ\n\nウェストブルック発 — ウェストブルック美術館は、8か月に及ぶ大規模な改装工事を終え、来月再開します。1958年に開館したこの美術館は、老朽化した屋根の交換と新しい空調設備の設置のため、1月に閉館していました。1,400万ドルを投じた今回の事業では、ガラス張りのエントランスホールも新設し、ギフトショップも拡張しました。館長のマリア・サントスは、今回の変更が将来の世代のために所蔵品を守ると述べました。「所蔵する絵画の多くは非常にもろく、安定した温度が必要なのです」と彼女は語りました。美術館は9月6日土曜日に正式に再開し、週末は入場無料です。来館者は、20年以上収蔵庫に眠っていた作品をいくつか目にすることができます。",
+  "questions": [
+   {
+    "kind": "文挿入",
+    "choices": [
+     "Local residents are invited to vote on the name of the new riverside park next week.",
+     "Ticket prices at most theaters in the region have risen sharply over the past year.",
+     "The Westbrook Art Museum will reopen next month after eight months of major renovation work.",
+     "Several artists have complained about the rising cost of studio rentals in the downtown area."
+    ],
+    "answer": 2,
+    "explanation_ja": "次の文が The museum, which first opened in 1958... で始まるため、直前でこの美術館が話題に出ている必要があります。また見出し・後続の閉館時期（1月）・再開日（9月6日）とも整合します。"
+   },
+   {
+    "kind": "語彙",
+    "choices": [
+     "fragile",
+     "cheerful",
+     "familiar",
+     "spacious"
+    ],
+    "answer": 0,
+    "explanation_ja": "安定した温度が必要な絵画なので、fragile（壊れやすい・傷みやすい）が文脈に合います。"
+   },
+   {
+    "kind": "語彙",
+    "choices": [
+     "retreat",
+     "resign",
+     "relocate",
+     "reopen"
+    ],
+    "answer": 3,
+    "explanation_ja": "改装後に『再開する』ので reopen が正解です。relocate は移転する、resign は辞任する、retreat は後退するで、意味が合いません。"
+   },
+   {
+    "kind": "文法",
+    "choices": [
+     "on",
+     "at",
+     "for",
+     "in"
+    ],
+    "answer": 3,
+    "explanation_ja": "『収蔵庫に保管されて』は in storage という決まった言い方です。"
+   }
+  ]
+ },
+ {
+  "id": "s647",
+  "docType": "社内文書",
+  "title": "新入社員の紹介",
+  "passage": "MEMO\nTo: All Staff\nFrom: Lena Fischer, Human Resources\nDate: March 3\nSubject: Welcome to Our New Team Members\n\nThree new employees will join our company this week, and I would like to [1] them to everyone. Daniel Ortiz joins the Accounting team after six years at a regional bank. Priya Nair, our new graphic designer, [2] a degree in visual communication and has worked on many award-winning campaigns. [3] Finally, Tom Becker will work in the Customer Support department, where he will be [4] for answering questions from clients by phone and e-mail. Please stop by their desks and say hello.",
+  "translation_ja": "社内連絡\n宛先：全社員\n差出人：レナ・フィッシャー（人事部）\n日付：3月3日\n件名：新しいチームメンバーを歓迎します\n\n今週、3名の新入社員が入社します。皆さんに紹介したいと思います。ダニエル・オルティスは、地方銀行で6年間勤めた後、経理チームに加わります。新しいグラフィックデザイナーのプリヤ・ネアは、ビジュアルコミュニケーションの学位を持ち、数々の受賞歴のあるキャンペーンに携わってきました。彼女の最初の仕事は、当社のウェブサイトのリニューアルになります。最後に、トム・ベッカーはカスタマーサポート部で働き、電話やメールでのお客様からの問い合わせ対応を担当します。ぜひ彼らの席に立ち寄って、声をかけてあげてください。",
+  "questions": [
+   {
+    "kind": "語彙",
+    "choices": [
+     "dismiss",
+     "remove",
+     "promote",
+     "introduce"
+    ],
+    "answer": 3,
+    "explanation_ja": "introduce A to B で『AをBに紹介する』。新入社員を皆に紹介するという文脈に合います。"
+   },
+   {
+    "kind": "文法",
+    "choices": [
+     "hold",
+     "to hold",
+     "holds",
+     "holding"
+    ],
+    "answer": 2,
+    "explanation_ja": "主語は Priya Nair（三人称単数）で、述語動詞が必要なので現在形 holds が正解です。hold は主語と一致せず、holding・to hold は述語動詞になれません。"
+   },
+   {
+    "kind": "文挿入",
+    "choices": [
+     "Her first project will be the redesign of our company's website.",
+     "The company's website was last updated by an outside firm in 2019.",
+     "Next week, a training session on the new software will be held in Room 4.",
+     "His first assignment will be a review of last year's budget."
+    ],
+    "answer": 0,
+    "explanation_ja": "直前の文は Priya（女性のグラフィックデザイナー）の紹介なので、Her で受けて彼女の仕事内容を述べる文が自然です。His は Daniel を指してしまい、他の文はつながりません。"
+   },
+   {
+    "kind": "語彙",
+    "choices": [
+     "famous",
+     "responsible",
+     "sorry",
+     "grateful"
+    ],
+    "answer": 1,
+    "explanation_ja": "be responsible for ~ing で『~を担当する』。問い合わせ対応の担当を述べる文脈に合います。"
+   }
+  ]
+ },
+ {
+  "id": "s648",
+  "docType": "広告",
+  "title": "引っ越し業者の広告",
+  "passage": "Moving Soon? Let Swift Haven Movers Make It Easy!\n\nMoving to a new home or office can be stressful, but it does not have to be. At Swift Haven Movers, our trained crews [1] every item with care, from fragile glassware to heavy pianos. [2] That is why we offer a free, no-obligation estimate before every job. We also provide packing boxes at no extra cost, [3] you can start preparing early. In addition, all of our moves are fully insured, so you can relax knowing that your belongings are [4]. Call 555-0142 today to schedule your estimate.",
+  "translation_ja": "もうすぐ引っ越しですか？スウィフト・ヘイブン引っ越しセンターにお任せください！\n\n新しい家やオフィスへの引っ越しは大変なものですが、そうである必要はありません。スウィフト・ヘイブン引っ越しセンターでは、訓練を受けたスタッフが、壊れやすいガラス製品から重いピアノまで、あらゆる品物を丁寧に扱います。二つとして同じ引っ越しはなく、お客様ごとに必要なことが異なることを私たちは知っています。そのため、すべての作業の前に無料でお見積りをいたします。梱包用の箱も追加料金なしでご提供しますので、早めに準備を始められます。さらに、すべての引っ越しに十分な保険がかかっているので、大切な荷物が守られていることを知って安心していただけます。今すぐ555-0142までお電話いただき、お見積りをご予約ください。",
+  "questions": [
+   {
+    "kind": "文法",
+    "choices": [
+     "handle",
+     "handled",
+     "handles",
+     "handling"
+    ],
+    "answer": 0,
+    "explanation_ja": "主語 our trained crews は複数形で、現在の習慣を述べるので原形（現在形）の handle が正解です。"
+   },
+   {
+    "kind": "文挿入",
+    "choices": [
+     "Our trucks are cleaned and carefully inspected every morning before they leave the main depot.",
+     "We know that no two moves are the same, and every customer has different needs.",
+     "Most of our customers choose to move during the warm summer months, when the weather is dry.",
+     "Our company was founded in 1998 by two brothers who grew up in the small town of Riverton."
+    ],
+    "answer": 1,
+    "explanation_ja": "次の文の That is why（そういうわけで）は、直前に『理由』が必要です。『引っ越しは一件ごとに違う』という理由があって、無料見積りを行うという流れが成立します。"
+   },
+   {
+    "kind": "文法",
+    "choices": [
+     "as if",
+     "in case of",
+     "so that",
+     "even if"
+    ],
+    "answer": 2,
+    "explanation_ja": "『早めに準備を始められるように』という目的を表す so that が正解です。even if は譲歩、as if は『まるで~のように』、in case of は後ろに名詞が必要で、文が続く形に合いません。"
+   },
+   {
+    "kind": "語彙",
+    "choices": [
+     "polished",
+     "rented",
+     "borrowed",
+     "protected"
+    ],
+    "answer": 3,
+    "explanation_ja": "保険がかかっているので荷物が『守られている』と安心できる、という流れ。protected が正解です。"
+   }
+  ]
+ },
+ {
+  "id": "s649",
+  "docType": "案内",
+  "title": "植物園の来園者向け案内",
+  "passage": "Welcome to Evergreen Botanical Garden\nVisitor Information\n\nThe garden is open daily from 9 a.m. to 5 p.m. Admission is $12 for adults, and children under six are admitted free of [1]. Free maps are available at the main gate. Guided tours of the Rose Garden [2] from the main gate every hour from 10 a.m. to 3 p.m. [3] Please stay on the marked paths and do not pick any flowers. Picnics are allowed only in the Meadow Area, and food is not [4] inside the greenhouses.",
+  "translation_ja": "エバーグリーン植物園へようこそ\n来園者のご案内\n\n園は毎日午前9時から午後5時まで開園しています。入園料は大人12ドルで、6歳未満のお子様は無料です。無料の園内マップは正門でお配りしています。ローズガーデンのガイドツアーは、午前10時から午後3時まで、毎時正門から出発します。ガイドは、ツアー中に来園者の皆様にいくつかの簡単なルールを守っていただくようお願いしています。決められた通路から外れず、花を摘まないでください。ピクニックはメドウエリアでのみ可能で、温室内での飲食は認められていません。",
+  "questions": [
+   {
+    "kind": "文法",
+    "choices": [
+     "charging",
+     "charged",
+     "charges",
+     "charge"
+    ],
+    "answer": 3,
+    "explanation_ja": "free of charge（無料で）という決まった表現です。of の後ろには名詞 charge が入ります。"
+   },
+   {
+    "kind": "文法",
+    "choices": [
+     "departs",
+     "departing",
+     "depart",
+     "departed"
+    ],
+    "answer": 2,
+    "explanation_ja": "主語は複数形の Guided tours で、現在の定期的な予定を述べているので原形（現在形）の depart が正解です。"
+   },
+   {
+    "kind": "文挿入",
+    "choices": [
+     "Groups of ten or more should reserve a guided tour at least a week ahead of time.",
+     "Our guides ask that visitors follow a few simple rules during the tour.",
+     "The tours last about forty minutes and are currently offered in English and Spanish only.",
+     "The Rose Garden is at its very best in late May and during the first weeks of June."
+    ],
+    "answer": 1,
+    "explanation_ja": "直前がガイドツアーの話、直後が『通路から外れず花を摘まないで』という具体的なルールなので、ツアー中のルールがあると予告する文が両方につながります。"
+   },
+   {
+    "kind": "語彙",
+    "choices": [
+     "repaired",
+     "permitted",
+     "decorated",
+     "discovered"
+    ],
+    "answer": 1,
+    "explanation_ja": "温室内での飲食は『許可されていない』ので、not permitted が正解です。"
+   }
+  ]
+ },
+ {
+  "id": "s650",
+  "docType": "レビュー",
+  "title": "オンライン講座のレビュー",
+  "passage": "Review: Introduction to Data Analysis ★★★★☆\n\nI took this eight-week online course last winter while working full time, and I am glad I did. The lessons are short, so it was easy to [1] them into my busy schedule. The instructor explains difficult ideas [2] and uses real examples from retail and healthcare. The weekly quizzes helped me check my progress, although some questions were [3] confusing. My only complaint is that the discussion forum was rarely active. [4] Overall, I would recommend this course to anyone who is new to the subject.",
+  "translation_ja": "レビュー：データ分析入門 ★★★★☆\n\n私は昨年の冬、フルタイムで働きながらこの8週間のオンライン講座を受講しましたが、受講してよかったと思っています。レッスンは短いので、忙しい予定にも簡単に組み込めました。講師は難しい考えを分かりやすく説明し、小売業や医療の実例も使います。毎週の小テストは進み具合の確認に役立ちましたが、いくつかの問題は少し分かりにくいものでした。唯一の不満は、ディスカッションフォーラムがほとんど活発でなかったことです。そこに投稿した質問は、何日も返事がないことがよくありました。全体として、この分野が初めての人には誰にでもこの講座をおすすめします。",
+  "questions": [
+   {
+    "kind": "語彙",
+    "choices": [
+     "fit",
+     "wear",
+     "cost",
+     "hold"
+    ],
+    "answer": 0,
+    "explanation_ja": "fit A into B で『AをBに収める・組み込む』。短いレッスンを忙しい予定に組み込めたという意味になります。"
+   },
+   {
+    "kind": "文法",
+    "choices": [
+     "clear",
+     "clearness",
+     "clearly",
+     "clearer"
+    ],
+    "answer": 2,
+    "explanation_ja": "動詞 explains を修飾するのは副詞なので clearly が正解です。"
+   },
+   {
+    "kind": "語彙",
+    "choices": [
+     "nearly",
+     "barely",
+     "slightly",
+     "hardly"
+    ],
+    "answer": 2,
+    "explanation_ja": "although（~だけれども）で小テストの良い点に対する小さな不満を述べる文脈なので、『少し分かりにくい』の slightly が適切です。hardly と barely は『ほとんど~ない』で不満にならず、nearly は意味が合いません。"
+   },
+   {
+    "kind": "文挿入",
+    "choices": [
+     "Many of the videos include subtitles in several different languages for learners abroad.",
+     "The course certificate can be downloaded from the student page after the final quiz.",
+     "Questions I posted there often went unanswered for several days.",
+     "The final project was graded within one week of its submission by a teaching assistant."
+    ],
+    "answer": 2,
+    "explanation_ja": "直前で『フォーラムがほとんど活発でない』と述べているので、there = フォーラムで、質問に何日も返事がなかったという具体例が自然につながります。"
+   }
+  ]
  }
 ]

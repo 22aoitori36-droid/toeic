@@ -5686,5 +5686,4035 @@
     "explanation_ja": "ウェブサイトでも予約管理と搭乗手続きができ、その方が早いと述べている。"
    }
   ]
+ },
+ {
+  "id": "c341",
+  "part": 3,
+  "topic": "職場",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gender": "female"
+   },
+   {
+    "name": "Man",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Hi Kevin, do you have a minute? I was hoping you could take my Saturday shift at the front desk."
+   },
+   {
+    "s": 1,
+    "text": "Saturday? I'm already working Sunday, so that would be six days in a row."
+   },
+   {
+    "s": 0,
+    "text": "I know, and I'm sorry. My cousin is getting married in Portland, and the ceremony is Saturday morning."
+   },
+   {
+    "s": 1,
+    "text": "Congratulations to her. I could do it if you cover my Tuesday evening shift in return."
+   },
+   {
+    "s": 0,
+    "text": "That works for me. I don't have any plans on Tuesday."
+   },
+   {
+    "s": 1,
+    "text": "Great. Just make sure Mr. Alvarez approves the change, since he makes the schedule."
+   },
+   {
+    "s": 0,
+    "text": "Good point. I'll send him a message right now."
+   },
+   {
+    "s": 1,
+    "text": "Thanks. I'll update my calendar once he confirms."
+   }
+  ],
+  "translation_ja": "女性：こんにちは、ケビン、少しいい？土曜日のフロントデスクのシフトを代わってもらえないかと思って。／男性：土曜？もう日曜に入っているから、6日連続になるな。／女性：わかってる、ごめんなさい。いとこがポートランドで結婚式を挙げて、式が土曜の午前なの。／男性：おめでとうって伝えて。お返しに僕の火曜夜のシフトに入ってくれるならいいよ。／女性：それで大丈夫。火曜は予定がないから。／男性：よかった。ただ、シフトを作っているアルバレスさんに変更を承認してもらってね。／女性：そうね。今すぐメッセージを送るわ。／男性：ありがとう。承認されたらカレンダーを更新するよ。",
+  "questions": [
+   {
+    "question": "Why does the woman need a day off?",
+    "choices": [
+     "She is taking a certification exam.",
+     "She has a family event to attend.",
+     "She has a doctor's appointment.",
+     "She must work at another branch."
+    ],
+    "answer": 1,
+    "explanation_ja": "女性は「いとこがポートランドで結婚式を挙げる」と述べているので、家族の行事に出るためである。"
+   },
+   {
+    "question": "What does the man mean when he says, \"that would be six days in a row\"?",
+    "choices": [
+     "He thinks the schedule contains an error.",
+     "He wants to change his Sunday shift.",
+     "He will be away next week.",
+     "He is concerned about working too much."
+    ],
+    "answer": 3,
+    "explanation_ja": "土曜を引き受けると日曜と合わせて6日連続勤務になるという発言で、働きすぎへの懸念を示している。"
+   },
+   {
+    "question": "What will the woman probably do next?",
+    "choices": [
+     "Check the Tuesday timetable",
+     "Print the schedule",
+     "Call her cousin",
+     "Contact Mr. Alvarez"
+    ],
+    "answer": 3,
+    "explanation_ja": "男性にアルバレスさんの承認が必要と言われ、女性は「今すぐ彼にメッセージを送る」と答えている。"
+   }
+  ]
+ },
+ {
+  "id": "c342",
+  "part": 3,
+  "topic": "会議・イベント",
+  "speakers": [
+   {
+    "name": "Woman 1",
+    "gender": "female"
+   },
+   {
+    "name": "Woman 2",
+    "gender": "female"
+   },
+   {
+    "name": "Man",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Hannah, the clients from Osaka are visiting next Wednesday. Could you reserve Conference Room A for the morning?"
+   },
+   {
+    "s": 1,
+    "text": "I just checked the system, and Room A is taken until noon. Room B is free all day, though."
+   },
+   {
+    "s": 0,
+    "text": "Room B might be too small for eight people. Gordon, how many seats does it have?"
+   },
+   {
+    "s": 2,
+    "text": "Only six. But Room A holds twelve, and I think the sales team's booking there could be moved."
+   },
+   {
+    "s": 1,
+    "text": "Would you mind talking to them? I'd rather not cancel someone else's reservation."
+   },
+   {
+    "s": 2,
+    "text": "Sure. It's just their weekly update, so they can probably use the lounge instead."
+   },
+   {
+    "s": 0,
+    "text": "That would be wonderful. In the meantime, Hannah, please put a tentative hold on Room A for nine o'clock."
+   },
+   {
+    "s": 1,
+    "text": "Will do. Should I also order coffee and sandwiches?"
+   },
+   {
+    "s": 0,
+    "text": "Yes, for eight people, please."
+   }
+  ],
+  "translation_ja": "女性1：ハンナ、大阪のお客様が来週水曜に来社するの。午前中に会議室Aを予約してもらえる？／女性2：今システムを見たら、会議室Aは正午まで埋まっています。会議室Bは終日空いていますが。／女性1：Bは8人には狭いかも。ゴードン、何席ある？／男性：6席だけです。でもAは12席で、そこの営業チームの予約は動かせると思います。／女性2：彼らに話してもらえますか？他の人の予約を取り消すのは避けたいので。／男性：いいですよ。週次の報告だけなので、ラウンジを使えるはずです。／女性1：助かるわ。その間、ハンナ、会議室Aを9時で仮押さえしておいて。／女性2：わかりました。コーヒーとサンドイッチも注文しましょうか？／女性1：ええ、8人分お願い。",
+  "questions": [
+   {
+    "question": "What are the speakers mainly discussing?",
+    "choices": [
+     "Rescheduling a weekly update",
+     "Repairing meeting room equipment",
+     "Ordering lunch for a client",
+     "Reserving a room for visitors"
+    ],
+    "answer": 3,
+    "explanation_ja": "大阪の顧客の来訪に備えて会議室を予約する話をしている。"
+   },
+   {
+    "question": "Why does the first woman doubt that Room B will work?",
+    "choices": [
+     "It is already booked all day.",
+     "It is on a different floor.",
+     "It does not seat enough people.",
+     "It has no projector."
+    ],
+    "answer": 2,
+    "explanation_ja": "会議室Bは8人には狭いかもと述べ、男性が「6席だけ」と答えている。"
+   },
+   {
+    "question": "What does the man offer to do?",
+    "choices": [
+     "Set up the lounge",
+     "Speak to the sales team",
+     "Order refreshments",
+     "Contact the clients"
+    ],
+    "answer": 1,
+    "explanation_ja": "男性は営業チームの予約を動かすよう「彼らに話す」ことを引き受けている（Sure）。"
+   }
+  ]
+ },
+ {
+  "id": "c343",
+  "part": 3,
+  "topic": "店",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gender": "female"
+   },
+   {
+    "name": "Man",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Hi, I bought this stand mixer here on Monday, but the bowl wobbles and the motor makes a grinding noise."
+   },
+   {
+    "s": 1,
+    "text": "I'm sorry about that. Do you have your receipt with you?"
+   },
+   {
+    "s": 0,
+    "text": "Yes, here it is. I'd like a refund, but I'd consider a replacement if you have the same model."
+   },
+   {
+    "s": 1,
+    "text": "Let me check the stockroom. It looks like we sold the last one yesterday. A new shipment is due on Friday."
+   },
+   {
+    "s": 0,
+    "text": "I can't wait that long. I'm baking for a friend's party this weekend."
+   },
+   {
+    "s": 1,
+    "text": "Then I'd suggest the refund. It will go back to your credit card within five business days."
+   },
+   {
+    "s": 0,
+    "text": "That's fine. Do you carry a similar mixer from another brand?"
+   },
+   {
+    "s": 1,
+    "text": "Yes, the Delmar model is in aisle six. Would you like me to show you?"
+   },
+   {
+    "s": 0,
+    "text": "Please. I'd like to compare it with mine."
+   }
+  ],
+  "translation_ja": "女性：こんにちは、月曜にこのスタンドミキサーをここで買ったのですが、ボウルがぐらついて、モーターからゴリゴリという音がします。／男性：申し訳ありません。レシートはお持ちですか？／女性：はい、これです。返金をお願いしたいのですが、同じ機種があれば交換でも構いません。／男性：在庫を確認します。昨日最後の1台が売れたようです。新しい入荷は金曜の予定です。／女性：そんなに待てません。今週末、友人のパーティー用にお菓子を焼くので。／男性：それでしたら返金をおすすめします。5営業日以内にクレジットカードへ戻ります。／女性：わかりました。他のブランドで似たミキサーはありますか？／男性：はい、デルマーの機種が6番通路にあります。ご案内しましょうか？／女性：お願いします。自分のものと比べたいので。",
+  "questions": [
+   {
+    "question": "What problem does the woman report?",
+    "choices": [
+     "A part was missing from the box.",
+     "The appliance is not working properly.",
+     "She was charged twice for it.",
+     "The wrong model was delivered."
+    ],
+    "answer": 1,
+    "explanation_ja": "ボウルがぐらつき、モーターから異音がするので、製品の不具合を訴えている。"
+   },
+   {
+    "question": "Why does the woman choose a refund?",
+    "choices": [
+     "The same model costs more now.",
+     "A replacement will not arrive in time.",
+     "The store refuses to exchange it.",
+     "She has lost the warranty card."
+    ],
+    "answer": 1,
+    "explanation_ja": "同じ機種は売り切れで金曜入荷だが、週末のパーティーに間に合わないので待てないと言っている。"
+   },
+   {
+    "question": "What will the man probably do next?",
+    "choices": [
+     "Call the manager for approval",
+     "Print a warranty form",
+     "Order a replacement for Friday",
+     "Take the woman to aisle six"
+    ],
+    "answer": 3,
+    "explanation_ja": "男性が「6番通路にあります。ご案内しましょうか」と申し出て、女性が「お願いします」と答えている。"
+   }
+  ]
+ },
+ {
+  "id": "c344",
+  "part": 3,
+  "topic": "職場",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gender": "female"
+   },
+   {
+    "name": "Man 1",
+    "gender": "male"
+   },
+   {
+    "name": "Man 2",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Let's decide on the team lunch for Friday. Does either of you have a restaurant in mind?"
+   },
+   {
+    "s": 1,
+    "text": "I'd suggest Casa Verde. They have a private room that seats fifteen."
+   },
+   {
+    "s": 2,
+    "text": "I like their food, but it's a twenty-minute walk. With a one-hour break, that's tight."
+   },
+   {
+    "s": 0,
+    "text": "Good point. What about the Italian place across from our building?"
+   },
+   {
+    "s": 1,
+    "text": "Luigi's? I heard it's closed for renovation until next month."
+   },
+   {
+    "s": 2,
+    "text": "Then why don't we order catering and eat in the cafeteria? We could pick the menu today."
+   },
+   {
+    "s": 0,
+    "text": "That's not as special, but it saves time. How much would it cost per person?"
+   },
+   {
+    "s": 2,
+    "text": "About twelve dollars. I can get a quote from Sunrise Kitchen."
+   },
+   {
+    "s": 0,
+    "text": "Please do. I'll tell the team to expect an email with menu choices."
+   }
+  ],
+  "translation_ja": "女性：金曜のチームランチを決めましょう。2人とも、思い当たるお店はある？／男性1：カサ・ベルデはどうでしょう。15人入れる個室があります。／男性2：料理は好きですが、歩いて20分かかります。休憩が1時間だと厳しいですね。／女性：そうね。うちのビルの向かいのイタリアンは？／男性1：ルイジですか？来月まで改装で休業と聞きました。／男性2：それなら、ケータリングを頼んでカフェテリアで食べませんか。メニューは今日選べます。／女性：特別感は薄いけれど、時間は節約できるわね。1人いくらくらい？／男性2：12ドルほどです。サンライズ・キッチンに見積もりを取れます。／女性：お願い。メニューの選択肢を載せたメールがチームに届くと伝えておくわ。",
+  "questions": [
+   {
+    "question": "What are the speakers discussing?",
+    "choices": [
+     "How to shorten a lunch break",
+     "When to hold a staff meeting",
+     "How to arrange a team lunch",
+     "Which restaurant to recommend to a client"
+    ],
+    "answer": 2,
+    "explanation_ja": "金曜のチームランチをどうするかを話し合っている。"
+   },
+   {
+    "question": "Why does the second man object to Casa Verde?",
+    "choices": [
+     "It is too far to walk to.",
+     "It cannot seat enough people.",
+     "It is closed on Fridays.",
+     "It is too expensive."
+    ],
+    "answer": 0,
+    "explanation_ja": "第2の男性は「歩いて20分かかり、休憩1時間では厳しい」と述べている。"
+   },
+   {
+    "question": "What will the second man probably do next?",
+    "choices": [
+     "Send menu choices to the team",
+     "Ask for a larger cafeteria room",
+     "Request a price estimate from a caterer",
+     "Reserve a table at Luigi's"
+    ],
+    "answer": 2,
+    "explanation_ja": "第2の男性は「サンライズ・キッチンに見積もりを取れます」と言い、女性が「お願い」と答えている。メールを送るのは女性。"
+   }
+  ]
+ },
+ {
+  "id": "c345",
+  "part": 3,
+  "topic": "電話",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gender": "female"
+   },
+   {
+    "name": "Man",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Thank you for calling Swift Parcel. How can I help you?"
+   },
+   {
+    "s": 1,
+    "text": "Hi, I'm checking on a package that was supposed to arrive Monday. The tracking number is nine two eight four."
+   },
+   {
+    "s": 0,
+    "text": "One moment. It's still at our distribution center in Tulsa. A snowstorm delayed the trucks."
+   },
+   {
+    "s": 1,
+    "text": "That's a problem. It contains samples for a presentation on Thursday."
+   },
+   {
+    "s": 0,
+    "text": "I understand. I can upgrade it to express delivery at no charge, which would get it to you by Wednesday noon."
+   },
+   {
+    "s": 1,
+    "text": "Wednesday noon cuts it close, but I'll take it."
+   },
+   {
+    "s": 0,
+    "text": "I'll also text you as soon as it leaves the center."
+   },
+   {
+    "s": 1,
+    "text": "Thanks. Could you have the driver call me before arriving?"
+   },
+   {
+    "s": 0,
+    "text": "Certainly. I'll add that note to your order."
+   }
+  ],
+  "translation_ja": "女性：スウィフト・パーセルにお電話ありがとうございます。ご用件をどうぞ。／男性：もしもし、月曜に届くはずだった荷物について確認したいのです。追跡番号は9284です。／女性：少々お待ちください。まだタルサの配送センターにあります。吹雪でトラックが遅れました。／男性：困ったな。木曜のプレゼン用のサンプルが入っているんです。／女性：承知しました。無料で速達に変更でき、水曜の正午までにお届けできます。／男性：水曜の正午はぎりぎりですが、それでお願いします。／女性：センターを出たらすぐにテキストメッセージもお送りします。／男性：ありがとう。到着前にドライバーから電話してもらえますか？／女性：かしこまりました。その旨を注文に追記しておきます。",
+  "questions": [
+   {
+    "question": "Why is the man calling?",
+    "choices": [
+     "To report a damaged item",
+     "To ask about a late package",
+     "To cancel an order",
+     "To change a delivery address"
+    ],
+    "answer": 1,
+    "explanation_ja": "月曜に届くはずの荷物について確認している。"
+   },
+   {
+    "question": "What does the man mean when he says, \"Wednesday noon cuts it close\"?",
+    "choices": [
+     "He expects the item to be damaged.",
+     "He wants a different address used.",
+     "He has little time to spare.",
+     "He thinks the fee is unreasonable."
+    ],
+    "answer": 2,
+    "explanation_ja": "プレゼンが木曜で、水曜正午の到着では余裕がほとんどないという意味。"
+   },
+   {
+    "question": "What does the woman agree to do?",
+    "choices": [
+     "Ask the driver to phone the man",
+     "Refund the shipping charge",
+     "Send a replacement package",
+     "Change the delivery address"
+    ],
+    "answer": 0,
+    "explanation_ja": "ドライバーに電話させてほしいという依頼に対し、女性は「その旨を注文に追記する」と答えている。"
+   }
+  ]
+ },
+ {
+  "id": "c346",
+  "part": 3,
+  "topic": "レストラン・ホテル",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gender": "female"
+   },
+   {
+    "name": "Man",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Front desk, this is Rita. How may I help you?"
+   },
+   {
+    "s": 1,
+    "text": "Hi, I'm in room 508. Checkout is at eleven, but my flight doesn't leave until eight tonight. Is a late checkout possible?"
+   },
+   {
+    "s": 0,
+    "text": "Let me look. We can extend until one for free, or until five for a fee of forty dollars."
+   },
+   {
+    "s": 1,
+    "text": "One o'clock wouldn't be enough. I have a conference call at three, and I need a quiet place for it."
+   },
+   {
+    "s": 0,
+    "text": "Then five would be better. Or you could use our business lounge on the second floor. It's free for guests all day."
+   },
+   {
+    "s": 1,
+    "text": "Oh, I didn't know about that. I'll take the one o'clock extension and use the lounge."
+   },
+   {
+    "s": 0,
+    "text": "Sounds good. I'll note it on your account. Would you like us to store your luggage afterward?"
+   },
+   {
+    "s": 1,
+    "text": "Yes, please. I'll pick it up around six."
+   }
+  ],
+  "translation_ja": "女性：フロントのリタです。どのようなご用件でしょうか。／男性：もしもし、508号室です。チェックアウトは11時ですが、今夜8時まで飛行機が出ません。遅いチェックアウトは可能ですか？／女性：確認します。1時までは無料で、5時までは40ドルで延長できます。／男性：1時では足りません。3時に電話会議があり、静かな場所が必要なんです。／女性：それでしたら5時のほうがよいですね。あるいは2階のビジネスラウンジをご利用いただけます。宿泊客は一日中無料です。／男性：それは知りませんでした。1時までの延長にして、ラウンジを使います。／女性：承知しました。口座に記載しておきます。その後、お荷物をお預かりしましょうか？／男性：はい、お願いします。6時ごろ取りに来ます。",
+  "questions": [
+   {
+    "question": "Why is the man calling?",
+    "choices": [
+     "To book another night",
+     "To ask for a later checkout",
+     "To change his flight",
+     "To complain about his room"
+    ],
+    "answer": 1,
+    "explanation_ja": "フライトが夜なので遅いチェックアウトができるか尋ねている。"
+   },
+   {
+    "question": "What does the woman say about the business lounge?",
+    "choices": [
+     "It requires a reservation.",
+     "It costs forty dollars.",
+     "Guests can use it for free.",
+     "It closes at noon."
+    ],
+    "answer": 2,
+    "explanation_ja": "ラウンジは「宿泊客は一日中無料」と述べている。40ドルは5時までの延長料金。"
+   },
+   {
+    "question": "What does the man agree to?",
+    "choices": [
+     "Paying a forty-dollar fee",
+     "Leaving his bags at the desk",
+     "Moving to a quieter room",
+     "Taking an earlier flight"
+    ],
+    "answer": 1,
+    "explanation_ja": "荷物を預かろうかという申し出に「はい、お願いします」と答えている。"
+   }
+  ]
+ },
+ {
+  "id": "c347",
+  "part": 3,
+  "topic": "職場",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gender": "female"
+   },
+   {
+    "name": "Man 1",
+    "gender": "male"
+   },
+   {
+    "name": "Man 2",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Our design software license expires at the end of the month. Raj, have you contacted the vendor?"
+   },
+   {
+    "s": 1,
+    "text": "Yes, they sent a renewal quote this morning. It's eleven thousand dollars for twenty-five users."
+   },
+   {
+    "s": 0,
+    "text": "That's two thousand more than last year. Why the increase?"
+   },
+   {
+    "s": 1,
+    "text": "They added a cloud storage feature, and it can't be removed from the package."
+   },
+   {
+    "s": 2,
+    "text": "We only have twenty designers right now. Can we drop to twenty seats?"
+   },
+   {
+    "s": 1,
+    "text": "I think so, but the vendor wants an answer by Friday."
+   },
+   {
+    "s": 0,
+    "text": "Then please ask for a revised quote for twenty seats. If it's under nine thousand, I'll approve it."
+   },
+   {
+    "s": 2,
+    "text": "And I'll ask the finance team whether it fits this quarter's budget."
+   },
+   {
+    "s": 1,
+    "text": "I'll email the vendor today."
+   }
+  ],
+  "translation_ja": "女性：デザインソフトのライセンスが月末で切れます。ラジュ、ベンダーには連絡した？／男性1：はい、今朝更新の見積もりが届きました。25ユーザーで1万1000ドルです。／女性：去年より2000ドル高いわね。なぜ値上がりしたの？／男性1：クラウドストレージ機能が追加され、パッケージから外せないそうです。／男性2：今のデザイナーは20人だけです。20席に減らせませんか？／男性1：できると思いますが、ベンダーは金曜までの回答を求めています。／女性：では20席で見積もりを出し直してもらって。9000ドル未満なら承認するわ。／男性2：僕は、今四半期の予算に収まるか経理に確認します。／男性1：今日中にベンダーにメールします。",
+  "questions": [
+   {
+    "question": "What are the speakers mainly discussing?",
+    "choices": [
+     "Choosing a new vendor",
+     "Hiring more designers",
+     "Training staff on new software",
+     "Renewing a software license"
+    ],
+    "answer": 3,
+    "explanation_ja": "デザインソフトのライセンス更新の見積もりと条件について話している。"
+   },
+   {
+    "question": "What does the second man suggest?",
+    "choices": [
+     "Reducing the number of seats",
+     "Removing the cloud storage feature",
+     "Switching to a different vendor",
+     "Delaying renewal until next month"
+    ],
+    "answer": 0,
+    "explanation_ja": "第2の男性は「20席に減らせませんか」と提案している。クラウド機能は外せないと説明済み。"
+   },
+   {
+    "question": "What will the second man probably do next?",
+    "choices": [
+     "Check the budget with the finance team",
+     "Email the vendor for a new quote",
+     "Hire more designers",
+     "Approve the revised price"
+    ],
+    "answer": 0,
+    "explanation_ja": "第2の男性は「経理に予算に収まるか確認する」と述べている。ベンダーにメールするのは第1の男性。"
+   }
+  ]
+ },
+ {
+  "id": "c348",
+  "part": 3,
+  "topic": "会議・イベント",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gender": "female"
+   },
+   {
+    "name": "Man",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 1,
+    "text": "Excuse me, I'm trying to find Hall C. The keynote on renewable energy starts in ten minutes."
+   },
+   {
+    "s": 0,
+    "text": "You're in the main lobby. Hall C is in the east wing, but the corridor on this floor is closed for setup."
+   },
+   {
+    "s": 1,
+    "text": "Oh no. Is there another way?"
+   },
+   {
+    "s": 0,
+    "text": "Take the escalator up to the second floor and cross the glass bridge. Hall C is right at the end."
+   },
+   {
+    "s": 1,
+    "text": "Got it. I haven't picked up my badge yet, though. Will they let me in without it?"
+   },
+   {
+    "s": 0,
+    "text": "No, they check badges at the door. The registration desk is just behind you, next to the coffee stand."
+   },
+   {
+    "s": 1,
+    "text": "Perfect, I'll get it first. Do you think I'll still make it?"
+   },
+   {
+    "s": 0,
+    "text": "It's a short walk, so you should have time. Seats fill quickly, though."
+   }
+  ],
+  "translation_ja": "男性：すみません、Cホールを探しています。再生可能エネルギーの基調講演が10分後に始まるんです。／女性：今はメインロビーにいらっしゃいます。Cホールは東棟ですが、このフロアの廊下は設営のため閉鎖中です。／男性：まいったな。他に行き方はありますか？／女性：エスカレーターで2階に上がり、ガラスの橋を渡ってください。Cホールは突き当たりです。／男性：わかりました。ただ、まだバッジを受け取っていないんです。なしでも入れますか？／女性：いいえ、入口でバッジを確認します。受付はすぐ後ろ、コーヒースタンドの隣です。／男性：よかった、先に受け取ります。それでも間に合うでしょうか？／女性：歩く距離は短いので、時間はあるはずです。ただ、席はすぐ埋まります。",
+  "questions": [
+   {
+    "question": "What does the man need help with?",
+    "choices": [
+     "Locating a coffee stand",
+     "Replacing a lost badge",
+     "Finding a hall",
+     "Registering for a talk"
+    ],
+    "answer": 2,
+    "explanation_ja": "男性は冒頭で「Cホールを探している」と述べている。"
+   },
+   {
+    "question": "Why can't the man use the corridor on this floor?",
+    "choices": [
+     "It is being cleaned.",
+     "It leads to another wing.",
+     "It is too crowded.",
+     "It is closed for setup."
+    ],
+    "answer": 3,
+    "explanation_ja": "女性が「このフロアの廊下は設営のため閉鎖中」と説明している。"
+   },
+   {
+    "question": "What will the man do next?",
+    "choices": [
+     "Take a seat in Hall C",
+     "Pick up his badge",
+     "Buy a cup of coffee",
+     "Ask for a printed program"
+    ],
+    "answer": 1,
+    "explanation_ja": "バッジが必要と言われ、男性は「先に受け取ります」と答えている。"
+   }
+  ]
+ },
+ {
+  "id": "c349",
+  "part": 3,
+  "topic": "電話",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gender": "female"
+   },
+   {
+    "name": "Man",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Maple Dental Clinic, this is Susan."
+   },
+   {
+    "s": 1,
+    "text": "Hello, this is Peter Dawson. I have a cleaning appointment tomorrow at ten, but I need to reschedule."
+   },
+   {
+    "s": 0,
+    "text": "Let me pull up your file. Is something wrong?"
+   },
+   {
+    "s": 1,
+    "text": "My manager just set up a client meeting for the same time."
+   },
+   {
+    "s": 0,
+    "text": "I see. We have an opening Thursday at four or next Monday at nine thirty."
+   },
+   {
+    "s": 1,
+    "text": "Monday is out of the question, since I'll be at a trade show all week. Thursday it is."
+   },
+   {
+    "s": 0,
+    "text": "Great. Please arrive ten minutes early to update your insurance form."
+   },
+   {
+    "s": 1,
+    "text": "Will do. Do I need to bring anything?"
+   },
+   {
+    "s": 0,
+    "text": "Just your new insurance card. We'll send a reminder text tonight."
+   }
+  ],
+  "translation_ja": "女性：メープル歯科クリニック、スーザンです。／男性：もしもし、ピーター・ドーソンです。明日10時にクリーニングの予約がありますが、変更したいのです。／女性：カルテを確認します。何かございましたか？／男性：上司が同じ時間にクライアントとの会議を入れてしまって。／女性：なるほど。木曜の4時か、来週月曜の9時半に空きがあります。／男性：月曜は無理です。一週間ずっと展示会に出るので。木曜でお願いします。／女性：承知しました。保険書類の更新のため、10分早くお越しください。／男性：わかりました。何か持参するものはありますか？／女性：新しい保険証だけで結構です。今夜、確認のテキストメッセージをお送りします。",
+  "questions": [
+   {
+    "question": "Why is the man calling?",
+    "choices": [
+     "To change an appointment time",
+     "To update his insurance plan",
+     "To ask about treatment costs",
+     "To cancel his dental care"
+    ],
+    "answer": 0,
+    "explanation_ja": "明日の予約を変更したいと冒頭で述べている。"
+   },
+   {
+    "question": "What does the man mean when he says, \"Monday is out of the question\"?",
+    "choices": [
+     "He would like a longer visit.",
+     "He wants an earlier time.",
+     "He is not sure about the cost.",
+     "He is unavailable that day."
+    ],
+    "answer": 3,
+    "explanation_ja": "月曜は展示会で一週間不在なので、その日は選べないという意味。"
+   },
+   {
+    "question": "What should the man bring on Thursday?",
+    "choices": [
+     "A referral from his doctor",
+     "His new insurance card",
+     "A signed payment form",
+     "A list of his medications"
+    ],
+    "answer": 1,
+    "explanation_ja": "女性が「新しい保険証だけで結構」と述べている。"
+   }
+  ]
+ },
+ {
+  "id": "c350",
+  "part": 3,
+  "topic": "施設・設備",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gender": "female"
+   },
+   {
+    "name": "Man",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Ken, the printer on the second floor jammed again, and I can't clear it."
+   },
+   {
+    "s": 1,
+    "text": "Did you open the rear panel? Paper often gets stuck behind it."
+   },
+   {
+    "s": 0,
+    "text": "I did, and I pulled out a crumpled sheet. Now it says the black toner is almost empty."
+   },
+   {
+    "s": 1,
+    "text": "Then let's order a new cartridge. Do we have the supplier's catalog?"
+   },
+   {
+    "s": 0,
+    "text": "Yes, but the model we use costs fifty-two dollars, and the high-capacity one costs seventy-four."
+   },
+   {
+    "s": 1,
+    "text": "Get the high-capacity one. It lasts almost twice as long, so we'll save money."
+   },
+   {
+    "s": 0,
+    "text": "Okay. I'll place the order this afternoon so it arrives by Friday."
+   },
+   {
+    "s": 1,
+    "text": "Good. In the meantime, please post a note asking staff to use the first-floor printer."
+   }
+  ],
+  "translation_ja": "女性：ケン、2階のプリンターがまた紙詰まりを起こしていて、私では取り除けないの。／男性：背面のパネルは開けた？紙はよくその裏に引っかかるんだ。／女性：開けて、くしゃくしゃの紙を引き抜いたわ。今度は黒のトナーがほぼ空だって表示されているの。／男性：じゃあ新しいカートリッジを注文しよう。仕入れ先のカタログはある？／女性：ええ、でも今使っている型は52ドルで、大容量タイプは74ドルよ。／男性：大容量のにして。ほぼ2倍もつから、結局安上がりだよ。／女性：わかった。金曜までに届くように、今日の午後に注文するわ。／男性：いいね。それまでの間、スタッフに1階のプリンターを使うよう知らせる貼り紙を出してくれる？",
+  "questions": [
+   {
+    "question": "What are the speakers mainly discussing?",
+    "choices": [
+     "A new office cleaning schedule",
+     "A plan to replace the printer",
+     "A delay in a paper delivery",
+     "A printer problem and a supply order"
+    ],
+    "answer": 3,
+    "explanation_ja": "紙詰まりとトナー（カートリッジ）の注文について話している。"
+   },
+   {
+    "question": "Which cartridge will the woman order?",
+    "choices": [
+     "The seventy-four-dollar model",
+     "A color toner set",
+     "A refurbished cartridge",
+     "The fifty-two-dollar model"
+    ],
+    "answer": 0,
+    "explanation_ja": "男性が 'Get the high-capacity one.' と言い、大容量は74ドル。52ドルは現行の型。"
+   },
+   {
+    "question": "What does the man ask the woman to do?",
+    "choices": [
+     "Check the catalog again",
+     "Move the printer downstairs",
+     "Post a note about another printer",
+     "Call a repair technician"
+    ],
+    "answer": 2,
+    "explanation_ja": "最後に 'please post a note asking staff to use the first-floor printer' と頼んでいる。カタログは既に確認済み。"
+   }
+  ]
+ },
+ {
+  "id": "c351",
+  "part": 3,
+  "topic": "採用・人事",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gender": "female"
+   },
+   {
+    "name": "Man",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 1,
+    "text": "Thanks for meeting with me, Ms. Reyes. I'm halfway through my internship, and I'm not sure which department to apply to."
+   },
+   {
+    "s": 0,
+    "text": "Happy to help. Which teams have you worked with so far?"
+   },
+   {
+    "s": 1,
+    "text": "Marketing for six weeks, and now logistics. I enjoy both, but I'm more nervous in logistics."
+   },
+   {
+    "s": 0,
+    "text": "Nervous how? Is the work too hard?"
+   },
+   {
+    "s": 1,
+    "text": "It's not that. I just feel I'm learning more slowly there than the full-time staff."
+   },
+   {
+    "s": 0,
+    "text": "You've only been there two weeks. Nobody expects you to keep up yet."
+   },
+   {
+    "s": 1,
+    "text": "That's true. Should I talk to the logistics manager before deciding?"
+   },
+   {
+    "s": 0,
+    "text": "Definitely. Ask what skills new hires need, then compare that with your interests."
+   }
+  ],
+  "translation_ja": "男性：お会いいただきありがとうございます、レイエスさん。インターンの半分が過ぎましたが、どの部署に応募すべきか決められずにいます。／女性：喜んでお手伝いするわ。これまでどのチームで働いたの？／男性：マーケティングで6週間、今は物流です。どちらも楽しいのですが、物流のほうが緊張します。／女性：どんなふうに？仕事が難しすぎるの？／男性：そうではなく、正社員の方々より覚えるのが遅いと感じるんです。／女性：まだそこに来て2週間でしょう。まだ誰もついていくことは期待していないわ。／男性：確かにそうですね。決める前に物流の部長に話してみるべきでしょうか。／女性：ぜひそうして。新入社員にどんな技能が必要か聞いて、それを自分の関心と比べてみて。",
+  "questions": [
+   {
+    "question": "Why is the man talking to the woman?",
+    "choices": [
+     "He wants advice about choosing a department.",
+     "He wants to extend his internship.",
+     "He wants to report a scheduling problem.",
+     "He wants feedback on a marketing plan."
+    ],
+    "answer": 0,
+    "explanation_ja": "冒頭で、どの部署に応募すべきか決められないと述べている。"
+   },
+   {
+    "question": "What does the woman mean when she says, \"Nobody expects you to keep up yet\"?",
+    "choices": [
+     "He needs to learn much more quickly.",
+     "The manager has not seen his work.",
+     "He should not worry about his pace.",
+     "The staff are too busy to train him."
+    ],
+    "answer": 2,
+    "explanation_ja": "物流に来てまだ2週間なので、周りに追いつけなくて当然、気にしなくてよいという意味。"
+   },
+   {
+    "question": "What does the woman recommend the man do?",
+    "choices": [
+     "Ask for a longer internship",
+     "Apply to several departments",
+     "Switch back to marketing",
+     "Speak with the logistics manager"
+    ],
+    "answer": 3,
+    "explanation_ja": "最後の発言で 'Ask what skills new hires need' と、物流の部長に話すよう勧めている。"
+   }
+  ]
+ },
+ {
+  "id": "c352",
+  "part": 3,
+  "topic": "職場",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gender": "female"
+   },
+   {
+    "name": "Man 1",
+    "gender": "male"
+   },
+   {
+    "name": "Man 2",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Thanks for joining, both of you. I'd like to go over the draft budget for next year before it goes to Ms. Park."
+   },
+   {
+    "s": 1,
+    "text": "I read it last night. Travel is up twenty percent, and I don't see why."
+   },
+   {
+    "s": 0,
+    "text": "That's because we're sending two more people to the Osaka trade show."
+   },
+   {
+    "s": 2,
+    "text": "Actually, the show organizers cancelled the Osaka event. It's moving online."
+   },
+   {
+    "s": 1,
+    "text": "Then we can remove most of that travel cost. We'd only need the registration fee."
+   },
+   {
+    "s": 0,
+    "text": "I didn't know that. Greg, could you send me the notice so I can update the numbers?"
+   },
+   {
+    "s": 2,
+    "text": "Sure. I'll forward the email as soon as this meeting ends."
+   },
+   {
+    "s": 1,
+    "text": "Also, the software line seems low. Our license fees go up in March."
+   },
+   {
+    "s": 0,
+    "text": "Good catch. I'll check the new prices and revise that section tomorrow morning."
+   }
+  ],
+  "translation_ja": "女性：お二人とも来てくれてありがとう。パクさんに提出する前に、来年度の予算案の草稿を見直したいの。／男性1：昨夜読んだよ。出張費が20％増えているけど、理由がわからない。／女性：大阪の展示会に、さらに2人派遣するからよ。／男性2：実は、主催者が大阪のイベントを中止したんだ。オンライン開催になる。／男性1：それなら出張費の大半は削れるね。必要なのは登録料だけだ。／女性：知らなかったわ。グレッグ、数字を更新できるように、その通知を送ってくれる？／男性2：もちろん。この会議が終わったらすぐメールを転送するよ。／男性1：それと、ソフトウェアの項目が低すぎるようだ。ライセンス料が3月に上がるから。／女性：いい指摘ね。新しい価格を確認して、明日の朝その部分を修正するわ。",
+  "questions": [
+   {
+    "question": "What are the speakers reviewing?",
+    "choices": [
+     "A list of software licenses",
+     "A schedule for a trade show",
+     "A draft of next year's budget",
+     "A report on travel expenses"
+    ],
+    "answer": 2,
+    "explanation_ja": "冒頭で 'go over the draft budget for next year' と言っている。"
+   },
+   {
+    "question": "Why will travel costs probably be lower?",
+    "choices": [
+     "An event has been moved to another city.",
+     "Registration fees have been waived.",
+     "An event has been moved online.",
+     "Two employees will not attend."
+    ],
+    "answer": 2,
+    "explanation_ja": "男性2が、大阪のイベントがオンラインになると述べている。"
+   },
+   {
+    "question": "What will Greg do after the meeting?",
+    "choices": [
+     "Contact Ms. Park",
+     "Forward an email to the woman",
+     "Revise the software section",
+     "Check the license prices"
+    ],
+    "answer": 1,
+    "explanation_ja": "Greg（男性2）は 'I'll forward the email as soon as this meeting ends.' と言っている。ソフトの修正は女性が行う。"
+   }
+  ]
+ },
+ {
+  "id": "c353",
+  "part": 3,
+  "topic": "レストラン・ホテル",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gender": "female"
+   },
+   {
+    "name": "Man",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 1,
+    "text": "Thank you for calling Harvest Table. How may I help you?"
+   },
+   {
+    "s": 0,
+    "text": "Hi, I'd like to book seating for twelve people on Thursday at seven. It's a farewell dinner for a coworker."
+   },
+   {
+    "s": 1,
+    "text": "Let me check. Our main room is full at that hour, but we have a private room that seats fourteen."
+   },
+   {
+    "s": 0,
+    "text": "That sounds nice. Is there an extra charge?"
+   },
+   {
+    "s": 1,
+    "text": "There's a room fee of fifty dollars, but we don't have a minimum order."
+   },
+   {
+    "s": 0,
+    "text": "That's fine. Also, one guest is allergic to shellfish. Can the kitchen prepare for that?"
+   },
+   {
+    "s": 1,
+    "text": "Absolutely. If you send us the full menu choices two days before, the chef will plan around it."
+   },
+   {
+    "s": 0,
+    "text": "Great. I'll email you the choices on Tuesday. The reservation is under Carter."
+   }
+  ],
+  "translation_ja": "男性：お電話ありがとうございます、ハーベスト・テーブルです。ご用件をどうぞ。／女性：木曜の7時に12名分の席を予約したいんです。同僚の送別会なんです。／男性：確認いたします。その時間は本館のお部屋は満席ですが、14名様までの個室がございます。／女性：いいですね。追加料金はありますか。／男性：室料が50ドルかかりますが、最低注文額はございません。／女性：構いません。それと、お客様のひとりが貝類アレルギーなんです。厨房で対応してもらえますか。／男性：もちろんです。2日前までに全員のメニューのご希望をお送りいただければ、シェフがそれに合わせて計画します。／女性：よかった。火曜日にメールで選択肢をお送りします。予約はカーターの名前でお願いします。",
+  "questions": [
+   {
+    "question": "Why is the woman calling?",
+    "choices": [
+     "To reserve space for a group dinner",
+     "To complain about a room fee",
+     "To cancel a reservation for Thursday",
+     "To ask about a catering service"
+    ],
+    "answer": 0,
+    "explanation_ja": "木曜の12名分の席を予約したいと言っている。"
+   },
+   {
+    "question": "What does the man say about the private room?",
+    "choices": [
+     "It is being renovated.",
+     "It requires a minimum order.",
+     "It seats only ten guests.",
+     "It costs an additional fee."
+    ],
+    "answer": 3,
+    "explanation_ja": "'There's a room fee of fifty dollars, but we don't have a minimum order.' より。"
+   },
+   {
+    "question": "What will the woman do on Tuesday?",
+    "choices": [
+     "Call to confirm the number of guests",
+     "Email some menu choices",
+     "Visit the restaurant",
+     "Pay a deposit"
+    ],
+    "answer": 1,
+    "explanation_ja": "最後に 'I'll email you the choices on Tuesday.' と述べている。"
+   }
+  ]
+ },
+ {
+  "id": "c354",
+  "part": 3,
+  "topic": "出張・旅行",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gender": "female"
+   },
+   {
+    "name": "Man",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Good morning. I'm on the ten-fifteen flight to Seattle, but I'd like to move to an earlier one if possible."
+   },
+   {
+    "s": 1,
+    "text": "Let me look. There's an eight-forty departure with seats available. May I see your passport?"
+   },
+   {
+    "s": 0,
+    "text": "Here you are. I also have a window seat now, and I'd like an aisle seat instead."
+   },
+   {
+    "s": 1,
+    "text": "The earlier flight has only middle seats left, I'm afraid. There's one aisle seat in row twenty-two on your original flight."
+   },
+   {
+    "s": 0,
+    "text": "Hmm. I have a meeting at noon in Seattle, so arriving early matters more."
+   },
+   {
+    "s": 1,
+    "text": "Understood. A change fee of thirty dollars applies, though."
+   },
+   {
+    "s": 0,
+    "text": "That's all right. I'll take the middle seat on the eight-forty."
+   },
+   {
+    "s": 1,
+    "text": "Done. Boarding starts at eight-ten at Gate 14."
+   }
+  ],
+  "translation_ja": "女性：おはようございます。10時15分発シアトル行きに乗る予定ですが、可能なら早い便に変更したいのです。／男性：確認します。8時40分発に空席があります。パスポートを拝見できますか。／女性：どうぞ。今は窓側の席ですが、通路側に変えたいんです。／男性：あいにく早い便は中央の席しか残っていません。元の便なら22列に通路側が1席あります。／女性：うーん。シアトルで正午に会議があるので、早く着くほうが大事です。／男性：承知しました。ただ、変更手数料が30ドルかかります。／女性：大丈夫です。8時40分発の中央の席にします。／男性：完了しました。搭乗は8時10分、14番ゲートで始まります。",
+  "questions": [
+   {
+    "question": "What does the woman want to do?",
+    "choices": [
+     "Upgrade to a larger seat",
+     "Cancel her trip to Seattle",
+     "Change to an earlier flight",
+     "Check in her luggage"
+    ],
+    "answer": 2,
+    "explanation_ja": "冒頭で 'I'd like to move to an earlier one' と言っている。"
+   },
+   {
+    "question": "What does the woman mean when she says, \"arriving early matters more\"?",
+    "choices": [
+     "She will accept a less desirable seat.",
+     "She is afraid of missing her gate.",
+     "She will stay on her original flight.",
+     "She wants a refund on her ticket."
+    ],
+    "answer": 0,
+    "explanation_ja": "通路席より早い到着を優先し、中央席でも早い便を選ぶという意味。"
+   },
+   {
+    "question": "What does the man say about the change?",
+    "choices": [
+     "It is free for window seats.",
+     "A fee will be charged.",
+     "It needs a manager's approval.",
+     "It can only be made online."
+    ],
+    "answer": 1,
+    "explanation_ja": "'A change fee of thirty dollars applies' と言っている。"
+   }
+  ]
+ },
+ {
+  "id": "c355",
+  "part": 3,
+  "topic": "修理・トラブル",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gender": "female"
+   },
+   {
+    "name": "Man",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Hello, Mr. Dunn? This is Alicia in unit 4B. Water is dripping from the ceiling in my bathroom."
+   },
+   {
+    "s": 1,
+    "text": "Oh no. Is it coming from the pipe above the sink?"
+   },
+   {
+    "s": 0,
+    "text": "No, from the ceiling near the shower. It started yesterday evening, and the stain is getting bigger."
+   },
+   {
+    "s": 1,
+    "text": "That might be a leak from the apartment upstairs. Have you spoken to the tenant in 5B?"
+   },
+   {
+    "s": 0,
+    "text": "I knocked this morning, but nobody answered."
+   },
+   {
+    "s": 1,
+    "text": "I have a spare key. I'll go up and turn off their water, then call a plumber."
+   },
+   {
+    "s": 0,
+    "text": "Thank you. Should I do anything in the meantime?"
+   },
+   {
+    "s": 1,
+    "text": "Put a bucket under the drip and move your towels away. I'll be there in twenty minutes."
+   }
+  ],
+  "translation_ja": "女性：もしもし、ダンさんですか。4Bのアリシアです。浴室の天井から水が滴っています。／男性：それは大変だ。洗面台の上の配管からですか。／女性：いいえ、シャワー近くの天井からです。昨夜から始まって、しみが広がっています。／男性：上の階からの水漏れかもしれません。5Bの借主さんとは話しましたか。／女性：今朝ノックしましたが、誰も出ませんでした。／男性：合鍵があります。上に行ってそちらの水道を止め、それから配管工を呼びます。／女性：ありがとうございます。その間、私は何かすべきですか。／男性：滴の下にバケツを置いて、タオルを離しておいてください。20分で行きます。",
+  "questions": [
+   {
+    "question": "What problem does the woman report?",
+    "choices": [
+     "Her sink is clogged.",
+     "Her shower has no hot water.",
+     "Her water bill is too high.",
+     "Water is leaking from her ceiling."
+    ],
+    "answer": 3,
+    "explanation_ja": "浴室の天井から水が滴っていると言っている。"
+   },
+   {
+    "question": "What did the woman do this morning?",
+    "choices": [
+     "Knocked on a neighbor's door",
+     "Turned off the water",
+     "Sent an email to the landlord",
+     "Called a plumber"
+    ],
+    "answer": 0,
+    "explanation_ja": "'I knocked this morning, but nobody answered.' より。"
+   },
+   {
+    "question": "What will the man do next?",
+    "choices": [
+     "Go to the apartment upstairs",
+     "Buy a replacement pipe",
+     "Phone the tenant in 5B",
+     "Wait in the woman's bathroom"
+    ],
+    "answer": 0,
+    "explanation_ja": "合鍵で上の階に行き、水を止めると言っている。"
+   }
+  ]
+ },
+ {
+  "id": "c356",
+  "part": 3,
+  "topic": "会議・イベント",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gender": "female"
+   },
+   {
+    "name": "Man 1",
+    "gender": "male"
+   },
+   {
+    "name": "Man 2",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "The client presentation is on Wednesday, and I've finished the first twelve slides. How is the sales section going, Paul?"
+   },
+   {
+    "s": 1,
+    "text": "I'm almost done, but the charts look cluttered. I think we should cut the regional breakdown."
+   },
+   {
+    "s": 2,
+    "text": "I disagree. The client specifically asked about the western region, so we need that data."
+   },
+   {
+    "s": 1,
+    "text": "Fair point. Then I'll keep that one and remove the other three regions."
+   },
+   {
+    "s": 0,
+    "text": "That works. Raj, can you rehearse with us tomorrow? You're the one presenting the pricing."
+   },
+   {
+    "s": 2,
+    "text": "I can after two o'clock. I have a call with a supplier before that."
+   },
+   {
+    "s": 0,
+    "text": "Then let's meet at two thirty in the small conference room."
+   },
+   {
+    "s": 1,
+    "text": "I'll bring the laptop and a projector cable, just in case."
+   }
+  ],
+  "translation_ja": "女性：お客様向けのプレゼンは水曜日で、最初の12枚は仕上げたわ。営業の部分はどう、ポール？／男性1：ほぼ終わったけど、グラフがごちゃごちゃしている。地域別の内訳は削るべきだと思う。／男性2：反対だな。お客様が特に西部地域について尋ねてきたから、そのデータは必要だ。／男性1：もっともだね。じゃあそれは残して、ほかの3地域を削るよ。／女性：それでいいわ。ラージ、明日一緒にリハーサルできる？価格の説明はあなたでしょう。／男性2：2時以降なら大丈夫。それより前は仕入れ先との電話があるんだ。／女性：じゃあ2時30分に小会議室で集まりましょう。／男性1：念のため、ノートパソコンとプロジェクターのケーブルを持っていくよ。",
+  "questions": [
+   {
+    "question": "What are the speakers preparing for?",
+    "choices": [
+     "A budget meeting",
+     "A job interview",
+     "A product launch",
+     "A presentation for a client"
+    ],
+    "answer": 3,
+    "explanation_ja": "冒頭で 'The client presentation is on Wednesday' と言っている。"
+   },
+   {
+    "question": "Why does the second man want to keep the regional data?",
+    "choices": [
+     "It shows the strongest sales growth.",
+     "A client asked about the western region.",
+     "It makes the charts shorter.",
+     "His manager requested it."
+    ],
+    "answer": 1,
+    "explanation_ja": "Raj（男性2）は 'The client specifically asked about the western region' と述べている。"
+   },
+   {
+    "question": "What will the speakers do tomorrow?",
+    "choices": [
+     "Rehearse the presentation",
+     "Visit the client's office",
+     "Send the slides to the client",
+     "Interview a new supplier"
+    ],
+    "answer": 0,
+    "explanation_ja": "明日2時30分にリハーサルをすることになっている。"
+   }
+  ]
+ },
+ {
+  "id": "c357",
+  "part": 3,
+  "topic": "配送・注文",
+  "speakers": [
+   {
+    "name": "Man 1",
+    "gender": "male"
+   },
+   {
+    "name": "Woman",
+    "gender": "female"
+   },
+   {
+    "name": "Man 2",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Good morning. I'm here with the desks for the fourth floor. Where would you like them?"
+   },
+   {
+    "s": 1,
+    "text": "Oh, we weren't expecting you until Thursday. Dave, did you know about this?"
+   },
+   {
+    "s": 2,
+    "text": "Yes, the store called yesterday and moved the delivery up. I forgot to tell you."
+   },
+   {
+    "s": 1,
+    "text": "That's fine, but the elevator is being serviced until noon."
+   },
+   {
+    "s": 0,
+    "text": "Then I can unload the boxes in the lobby and carry them up after noon. There are twelve desks and twelve cabinets."
+   },
+   {
+    "s": 1,
+    "text": "Please do that. Dave, can you clear space in the storage room for the empty boxes?"
+   },
+   {
+    "s": 2,
+    "text": "Sure. Do you need us to assemble anything?"
+   },
+   {
+    "s": 0,
+    "text": "Our assembly service is extra, but I can book it for tomorrow if you'd like."
+   },
+   {
+    "s": 1,
+    "text": "Yes, please. Just send the quote to my email."
+   }
+  ],
+  "translation_ja": "男性1：おはようございます。4階用のデスクをお届けに来ました。どこに置きましょうか。／女性：あら、木曜日までは来ないと思っていました。デイブ、このこと知っていた？／男性2：うん、昨日お店から電話があって、配送が前倒しになったんだ。伝え忘れていたよ。／女性：それはいいんですが、エレベーターが正午まで点検中なんです。／男性1：それでは荷物をロビーで降ろして、正午過ぎに運び上げます。デスクが12台、キャビネットが12台です。／女性：そうしてください。デイブ、空き箱用に倉庫のスペースを空けてくれる？／男性2：了解。組み立ても必要ですか。／男性1：組み立てサービスは別料金ですが、よければ明日で予約できます。／女性：ええ、お願いします。見積もりをメールで送ってください。",
+  "questions": [
+   {
+    "question": "What is the conversation mainly about?",
+    "choices": [
+     "A furniture delivery that came early",
+     "A change in an assembly schedule",
+     "An order that is missing items",
+     "A delivery sent to the wrong floor"
+    ],
+    "answer": 0,
+    "explanation_ja": "木曜の予定だった家具の配送が前倒しになって到着した。"
+   },
+   {
+    "question": "Why will the boxes be unloaded in the lobby?",
+    "choices": [
+     "The storage room is full.",
+     "The desks are too large for the doors.",
+     "The elevator is being serviced.",
+     "The fourth floor is under construction."
+    ],
+    "answer": 2,
+    "explanation_ja": "'the elevator is being serviced until noon' のため。"
+   },
+   {
+    "question": "What will the woman receive by email?",
+    "choices": [
+     "A new delivery schedule",
+     "A price quote for assembly",
+     "An assembly manual",
+     "An invoice for the desks"
+    ],
+    "answer": 1,
+    "explanation_ja": "組み立てサービスの見積もりをメールで送ってほしいと言っている。"
+   }
+  ]
+ },
+ {
+  "id": "c358",
+  "part": 3,
+  "topic": "電話",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gender": "female"
+   },
+   {
+    "name": "Man",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Tom, do you have a minute? I have Mr. Silva on the line, and he's asking about an invoice error."
+   },
+   {
+    "s": 1,
+    "text": "Isn't that a billing question? Can't Anna handle it?"
+   },
+   {
+    "s": 0,
+    "text": "She's at lunch until one thirty. He's been waiting a while, and I have to leave for the airport in ten minutes."
+   },
+   {
+    "s": 1,
+    "text": "I see. What exactly did he say?"
+   },
+   {
+    "s": 0,
+    "text": "His July invoice charged him twice for the same service. I've already confirmed it in the system."
+   },
+   {
+    "s": 1,
+    "text": "Okay. I'm in the middle of a report, but I can take over. Transfer him to my line."
+   },
+   {
+    "s": 0,
+    "text": "Thanks. I'll mention that you're helping with a refund."
+   },
+   {
+    "s": 1,
+    "text": "Please don't promise it yet. I need to check with accounting first."
+   }
+  ],
+  "translation_ja": "女性：トム、ちょっといい？シルバさんが電話口にいて、請求書の間違いについて尋ねているの。／男性：それは請求の件じゃない？アンナは対応できないの？／女性：彼女は1時30分までお昼なの。彼はもうしばらく待っているし、私は10分後に空港へ出発しなきゃいけないのよ。／男性：なるほど。彼は具体的に何て言っていた？／女性：7月の請求書で、同じサービスが二重に請求されているの。システムで確認済みよ。／男性：わかった。報告書の途中だけど、代わるよ。彼を僕の回線に転送して。／女性：ありがとう。返金に向けて手伝ってくれると伝えておくわ。／男性：まだそれは約束しないで。先に経理に確認する必要があるから。",
+  "questions": [
+   {
+    "question": "Why does the woman ask for the man's help?",
+    "choices": [
+     "She has to leave before the call ends.",
+     "The customer asked for him by name.",
+     "She cannot access the billing system.",
+     "Her phone is not working."
+    ],
+    "answer": 0,
+    "explanation_ja": "'I have to leave for the airport in ten minutes' と言っている。"
+   },
+   {
+    "question": "What does the man imply when he says, \"I'm in the middle of a report, but I can take over\"?",
+    "choices": [
+     "He cannot speak with the customer.",
+     "He is willing to help despite being busy.",
+     "He thinks Anna should take the call.",
+     "He wants to finish his report first."
+    ],
+    "answer": 1,
+    "explanation_ja": "忙しいが電話を引き継げると言っており、助ける意思を示している。"
+   },
+   {
+    "question": "What does the man say he must do before promising a refund?",
+    "choices": [
+     "Consult the accounting department",
+     "Ask Anna for advice",
+     "Call the customer back later",
+     "Review the July report"
+    ],
+    "answer": 0,
+    "explanation_ja": "'I need to check with accounting first.' と言っている。"
+   }
+  ]
+ },
+ {
+  "id": "c359",
+  "part": 3,
+  "topic": "配送・注文",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gender": "female"
+   },
+   {
+    "name": "Man",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Thanks for meeting with me, Mr. Ortega. We'd like to renew our contract for the packaging boxes."
+   },
+   {
+    "s": 1,
+    "text": "Happy to. As you know, cardboard costs went up this year, so I have to raise the price to ninety-five cents per box."
+   },
+   {
+    "s": 0,
+    "text": "That's a ten percent increase. We order forty thousand boxes a year, so could you keep it at ninety cents?"
+   },
+   {
+    "s": 1,
+    "text": "I can't go that low. But if you commit to fifty thousand boxes, I could offer ninety-two cents."
+   },
+   {
+    "s": 0,
+    "text": "We don't have the storage space for that many. What if we order the same amount but sign for two years?"
+   },
+   {
+    "s": 1,
+    "text": "A two-year contract would work. I'd lock in ninety-two cents for both years."
+   },
+   {
+    "s": 0,
+    "text": "That sounds fair. I need my director's approval first, so I'll email you on Monday."
+   },
+   {
+    "s": 1,
+    "text": "Great. I'll prepare the draft agreement in the meantime."
+   }
+  ],
+  "translation_ja": "女性：お会いいただきありがとうございます、オルテガさん。梱包用の箱の契約を更新したいと思っています。／男性：喜んで。ご存じの通り、今年は段ボールの費用が上がったので、1箱95セントに値上げせざるを得ません。／女性：10パーセントの値上げですね。年に4万箱注文していますので、90セントに据え置いていただけませんか。／男性：そこまで下げることはできません。ただ、5万箱をお約束いただけるなら、92セントでご提供できます。／女性：そんなに多くは保管する場所がありません。同じ数量のまま2年契約にするのはどうでしょう。／男性：2年契約なら大丈夫です。2年間とも92セントで固定します。／女性：それなら妥当ですね。まず部長の承認が必要なので、月曜日にメールします。／男性：結構です。その間に契約書の草案を用意しておきます。",
+  "questions": [
+   {
+    "question": "What are the speakers mainly discussing?",
+    "choices": [
+     "A plan for storing extra supplies",
+     "A shortage of cardboard this year",
+     "A delivery date for a large order",
+     "The price of boxes in a new contract"
+    ],
+    "answer": 3,
+    "explanation_ja": "冒頭で箱の契約更新を話題にし、以降1箱あたりの価格と契約期間の交渉が続く。"
+   },
+   {
+    "question": "Why does the woman decline to order fifty thousand boxes?",
+    "choices": [
+     "She is unsure about the quality.",
+     "She lacks room to store them.",
+     "She thinks ninety-two cents is high.",
+     "She needs her director's approval."
+    ],
+    "answer": 1,
+    "explanation_ja": "女性は \"We don't have the storage space for that many.\" と述べ、保管場所がないことを理由にしている。"
+   },
+   {
+    "question": "What will the woman do on Monday?",
+    "choices": [
+     "Send the man an email",
+     "Write the draft agreement",
+     "Visit the man's factory",
+     "Sign the two-year contract"
+    ],
+    "answer": 0,
+    "explanation_ja": "女性は部長の承認を得た上で \"I'll email you on Monday.\" と言っている。草案を用意するのは男性。"
+   }
+  ]
+ },
+ {
+  "id": "c360",
+  "part": 3,
+  "topic": "会議・イベント",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gender": "female"
+   },
+   {
+    "name": "Man",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "I've narrowed the party venue down to two places, the Garden Room at the Hotel Marlow and a rooftop restaurant called Skyline."
+   },
+   {
+    "s": 1,
+    "text": "How do they compare on cost? We have a budget of three thousand dollars."
+   },
+   {
+    "s": 0,
+    "text": "The Garden Room is twenty-eight hundred with food included. Skyline is twenty-two hundred, but drinks are extra."
+   },
+   {
+    "s": 1,
+    "text": "And how many people can each one hold? We're expecting about sixty."
+   },
+   {
+    "s": 0,
+    "text": "The Garden Room seats eighty. Skyline holds only fifty-five, unless we do a standing reception."
+   },
+   {
+    "s": 1,
+    "text": "A standing reception wouldn't suit our executives. Let's not squeeze everyone in."
+   },
+   {
+    "s": 1,
+    "text": "Let's go with the hotel."
+   },
+   {
+    "s": 0,
+    "text": "Okay. I'll call them this afternoon to ask which Fridays are open."
+   }
+  ],
+  "translation_ja": "女性：パーティーの会場を2か所に絞りました。ホテル・マーロウのガーデンルームと、スカイラインという屋上レストランです。／男性：費用はどう違いますか。予算は3,000ドルです。／女性：ガーデンルームは食事込みで2,800ドルです。スカイラインは2,200ドルですが、飲み物は別料金です。／男性：それぞれ何人入れますか。60人ほどの参加を見込んでいます。／女性：ガーデンルームは80席です。スカイラインは立食にしない限り55人までです。／男性：立食は役員たちには向きません。無理に詰め込むのはやめましょう。／男性：ホテルにしましょう。／女性：わかりました。今日の午後、電話して空いている金曜日を聞いてみます。",
+  "questions": [
+   {
+    "question": "What are the speakers discussing?",
+    "choices": [
+     "Inviting executives to an event",
+     "Hiring a caterer for a reception",
+     "Choosing a place for a party",
+     "Setting a budget for a meal"
+    ],
+    "answer": 2,
+    "explanation_ja": "冒頭で \"narrowed the party venue down to two places\" と会場選びを話題にしている。"
+   },
+   {
+    "question": "What does the man mean when he says, \"Let's not squeeze everyone in\"?",
+    "choices": [
+     "He wants to lower the party cost.",
+     "He wants to hold the party earlier.",
+     "He wants a venue with more room.",
+     "He wants to shorten the guest list."
+    ],
+    "answer": 2,
+    "explanation_ja": "直前で55人しか入らない屋上は立食でないと無理だが役員には不向きと言い、その上で「詰め込まない」と言っている。広い会場を望む意図。"
+   },
+   {
+    "question": "What will the woman do this afternoon?",
+    "choices": [
+     "Survey the executives about food",
+     "Ask the hotel about open dates",
+     "Reserve Skyline for sixty guests",
+     "Compare prices with a caterer"
+    ],
+    "answer": 1,
+    "explanation_ja": "最後に \"I'll call them this afternoon to ask which Fridays are open.\" と述べている。them はホテル。"
+   }
+  ]
+ },
+ {
+  "id": "c361",
+  "part": 3,
+  "topic": "店",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gender": "female"
+   },
+   {
+    "name": "Man",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Hi, I'm visiting for the weekend. Do you rent bicycles by the day?"
+   },
+   {
+    "s": 1,
+    "text": "We do. Standard bikes are twenty dollars a day, and electric ones are forty."
+   },
+   {
+    "s": 0,
+    "text": "I'd like to ride the lake trail. Is it very long?"
+   },
+   {
+    "s": 1,
+    "text": "It's about thirty miles around, with some steep sections on the north side. Most visitors choose an electric bike."
+   },
+   {
+    "s": 0,
+    "text": "Then I'll take an electric one. Do I need to leave a deposit?"
+   },
+   {
+    "s": 1,
+    "text": "Just a photo ID and a credit card. A helmet and a lock are included."
+   },
+   {
+    "s": 0,
+    "text": "Perfect. I'll return it tomorrow, and your sign says you close at five."
+   },
+   {
+    "s": 1,
+    "text": "On Sundays we close at four, so please be back by then."
+   }
+  ],
+  "translation_ja": "女性：こんにちは、週末だけ訪れているのですが、自転車は1日単位で借りられますか。／男性：はい。普通の自転車は1日20ドル、電動は40ドルです。／女性：湖沿いのコースを走りたいのですが、とても長いですか。／男性：1周約30マイルで、北側に急な坂もあります。ほとんどのお客様は電動を選びます。／女性：では電動にします。保証金は必要ですか。／男性：写真付き身分証とクレジットカードだけで結構です。ヘルメットと鍵は付いています。／女性：よかった。明日返却します。看板では5時閉店とありますね。／男性：日曜日は4時に閉まりますので、それまでにお戻しください。",
+  "questions": [
+   {
+    "question": "Why does the woman visit the shop?",
+    "choices": [
+     "To rent a bicycle for her visit",
+     "To buy a helmet for a friend",
+     "To repair a bicycle tire",
+     "To ask about a lake boat tour"
+    ],
+    "answer": 0,
+    "explanation_ja": "女性は \"Do you rent bicycles by the day?\" と尋ねており、滞在中に借りたい。"
+   },
+   {
+    "question": "Why does the man recommend an electric bike?",
+    "choices": [
+     "It has a larger seat.",
+     "The trail is closed on Sundays.",
+     "The trail is long and hilly.",
+     "It costs less per day."
+    ],
+    "answer": 2,
+    "explanation_ja": "コースは約30マイルで急な坂があるため、多くの客が電動を選ぶと説明している。電動は40ドルで高い。"
+   },
+   {
+    "question": "What does the man say about Sundays?",
+    "choices": [
+     "A deposit is required.",
+     "The shop closes at four.",
+     "Rentals cost forty dollars.",
+     "The shop opens at five."
+    ],
+    "answer": 1,
+    "explanation_ja": "最後に \"On Sundays we close at four\" と述べている。"
+   }
+  ]
+ },
+ {
+  "id": "c362",
+  "part": 3,
+  "topic": "職場",
+  "speakers": [
+   {
+    "name": "Woman 1",
+    "gender": "female"
+   },
+   {
+    "name": "Woman 2",
+    "gender": "female"
+   },
+   {
+    "name": "Man",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Thanks for coming, everyone. Starting next month, we're replacing the old key cards with new security badges."
+   },
+   {
+    "s": 2,
+    "text": "Do they work differently from the cards?"
+   },
+   {
+    "s": 0,
+    "text": "Yes. Each badge has a photo, and it opens only the areas your department needs."
+   },
+   {
+    "s": 1,
+    "text": "So I'd need separate permission to enter the lab, right?"
+   },
+   {
+    "s": 0,
+    "text": "Exactly, Hanna. Your manager submits a request through the intranet form."
+   },
+   {
+    "s": 2,
+    "text": "When do we get the badges?"
+   },
+   {
+    "s": 0,
+    "text": "Photos will be taken in the lobby this Wednesday and Thursday. The badges will be ready the following Monday."
+   },
+   {
+    "s": 1,
+    "text": "I'll make sure my team knows."
+   }
+  ],
+  "translation_ja": "女性1：皆さん、お集まりいただきありがとうございます。来月から、古いキーカードを新しいセキュリティバッジに替えます。／男性：カードとは仕組みが違うのですか。／女性1：はい。各バッジには写真が付いていて、部署に必要なエリアだけが開きます。／女性2：では、研究室に入るには別の許可が必要ということですね。／女性1：その通りです、ハンナ。上司がイントラネットのフォームで申請します。／男性：バッジはいつもらえますか。／女性1：写真撮影は今週の水曜と木曜にロビーで行います。バッジは翌週の月曜に用意できます。／女性2：私のチームに必ず伝えておきます。",
+  "questions": [
+   {
+    "question": "What is the main topic of the talk?",
+    "choices": [
+     "A new type of security badge",
+     "An upgrade of the lobby doors",
+     "A change in office hours",
+     "A rule for registering visitors"
+    ],
+    "answer": 0,
+    "explanation_ja": "冒頭で古いキーカードを新しいセキュリティバッジに替えると説明している。"
+   },
+   {
+    "question": "According to the first woman, how can an employee enter the lab?",
+    "choices": [
+     "A guard must open the door.",
+     "An employee must show an old card.",
+     "An employee must take a class.",
+     "A manager must request access."
+    ],
+    "answer": 3,
+    "explanation_ja": "研究室に入るには別の許可が必要で、\"Your manager submits a request\" と述べている。"
+   },
+   {
+    "question": "What will employees do on Wednesday and Thursday?",
+    "choices": [
+     "Have their photos taken",
+     "Pick up their new badges",
+     "Return their old cards",
+     "Fill out an online form"
+    ],
+    "answer": 0,
+    "explanation_ja": "\"Photos will be taken in the lobby this Wednesday and Thursday.\" とある。バッジは翌週月曜。"
+   }
+  ]
+ },
+ {
+  "id": "c363",
+  "part": 3,
+  "topic": "職場",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gender": "female"
+   },
+   {
+    "name": "Man",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 1,
+    "text": "Do you have a minute, Rachel? I'm worried about the beta release of the booking app."
+   },
+   {
+    "s": 0,
+    "text": "The one due on the twentieth? Is testing still behind?"
+   },
+   {
+    "s": 1,
+    "text": "Yes. The payment feature took longer than planned, so testing hasn't even started."
+   },
+   {
+    "s": 0,
+    "text": "I see. Could we release without the payment feature at first?"
+   },
+   {
+    "s": 1,
+    "text": "The client really wants it in the first version. I'd rather not go back to them with that."
+   },
+   {
+    "s": 0,
+    "text": "Then what about asking for a one-week extension?"
+   },
+   {
+    "s": 1,
+    "text": "That might work. I'll check with the client and show them an updated schedule."
+   },
+   {
+    "s": 0,
+    "text": "I can help by lending you two testers from the web team."
+   },
+   {
+    "s": 1,
+    "text": "That would really help. Thank you."
+   }
+  ],
+  "translation_ja": "男性：ちょっといいですか、レイチェル。予約アプリのベータ版リリースが心配です。／女性：20日期限のものですね。テストはまだ遅れているのですか。／男性：はい。決済機能に予定より時間がかかり、テストはまだ始まってもいません。／女性：なるほど。最初は決済機能なしでリリースできませんか。／男性：クライアントは初版にそれを入れることを強く望んでいます。そんな話で相手のところに戻りたくありません。／女性：では、1週間の延期をお願いするのはどうですか。／男性：それならうまくいくかもしれません。クライアントに確認して、更新したスケジュールを見せます。／女性：ウェブチームからテスト担当者を2人貸して手伝えますよ。／男性：本当に助かります。ありがとうございます。",
+  "questions": [
+   {
+    "question": "What problem does the man mention?",
+    "choices": [
+     "Testing has not begun.",
+     "A developer has quit.",
+     "The payment feature failed.",
+     "The client cut the budget."
+    ],
+    "answer": 0,
+    "explanation_ja": "決済機能が遅れ、\"testing hasn't even started\" と述べている。"
+   },
+   {
+    "question": "What does the man mean when he says, \"I'd rather not go back to them with that\"?",
+    "choices": [
+     "He does not want to hire more testers.",
+     "He does not want to delay the release.",
+     "He does not want to remove a feature.",
+     "He does not want to visit the client."
+    ],
+    "answer": 2,
+    "explanation_ja": "\"that\" は決済機能なしでリリースする案。クライアントが望む機能を外すと伝えたくないという意味。延期案は後で受け入れている。"
+   },
+   {
+    "question": "What does the woman offer to do?",
+    "choices": [
+     "Update the schedule",
+     "Contact the client herself",
+     "Build the payment feature",
+     "Lend some testers"
+    ],
+    "answer": 3,
+    "explanation_ja": "最後に \"lending you two testers from the web team\" と申し出ている。"
+   }
+  ]
+ },
+ {
+  "id": "c364",
+  "part": 3,
+  "topic": "出張・旅行",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gender": "female"
+   },
+   {
+    "name": "Man",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 1,
+    "text": "Welcome to Roadway Rentals. May I see your reservation?"
+   },
+   {
+    "s": 0,
+    "text": "Yes, it's under Dana Whitfield. I booked a compact car for four days."
+   },
+   {
+    "s": 1,
+    "text": "I see it. Unfortunately, we're out of compacts this afternoon. I can give you a midsize SUV at the same rate."
+   },
+   {
+    "s": 0,
+    "text": "That's fine, but I'm worried about fuel costs. Is it very expensive to run?"
+   },
+   {
+    "s": 1,
+    "text": "It's fairly efficient for its size. Would you like to add the extra insurance? It's eleven dollars a day."
+   },
+   {
+    "s": 0,
+    "text": "My credit card already covers rental cars, so I'll skip that."
+   },
+   {
+    "s": 1,
+    "text": "Understood. The car is in space fourteen, and please return it with a full tank."
+   },
+   {
+    "s": 0,
+    "text": "Got it. Where's the nearest gas station to the return lot?"
+   },
+   {
+    "s": 1,
+    "text": "There's one right across from the entrance on Pine Street."
+   }
+  ],
+  "translation_ja": "男性：ロードウェイ・レンタルへようこそ。ご予約を確認させてください。／女性：はい、ダナ・ウィットフィールドの名前で、コンパクトカーを4日間予約しました。／男性：確認できました。あいにく午後はコンパクトカーが品切れです。同じ料金で中型SUVをご用意できます。／女性：それで構いませんが、燃料費が心配です。走らせるのにとてもお金がかかりますか。／男性：大きさの割には燃費は良いです。追加保険はお付けになりますか。1日11ドルです。／女性：クレジットカードがすでにレンタカーを補償してくれるので、それは結構です。／男性：承知しました。車は14番のスペースにあります。返却時は満タンにしてください。／女性：わかりました。返却場所から一番近いガソリンスタンドはどこですか。／男性：パイン通りの入口の真向かいにあります。",
+  "questions": [
+   {
+    "question": "What problem does the man mention?",
+    "choices": [
+     "The SUV has not been cleaned.",
+     "The woman's license has expired.",
+     "The reservation cannot be found.",
+     "No compact cars are available."
+    ],
+    "answer": 3,
+    "explanation_ja": "\"we're out of compacts this afternoon\" と、コンパクトカーが品切れであることを伝えている。"
+   },
+   {
+    "question": "Why does the woman decline the extra insurance?",
+    "choices": [
+     "She bought it online earlier.",
+     "She will not drive far.",
+     "The cost is too high for her.",
+     "Her credit card provides coverage."
+    ],
+    "answer": 3,
+    "explanation_ja": "\"My credit card already covers rental cars\" と述べている。"
+   },
+   {
+    "question": "What does the woman ask about?",
+    "choices": [
+     "How to get a refund",
+     "Where to return the keys",
+     "Where to refuel the car",
+     "Where to park the car"
+    ],
+    "answer": 2,
+    "explanation_ja": "返却場所に一番近いガソリンスタンドを尋ねている。"
+   }
+  ]
+ },
+ {
+  "id": "c365",
+  "part": 3,
+  "topic": "店",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gender": "female"
+   },
+   {
+    "name": "Man 1",
+    "gender": "male"
+   },
+   {
+    "name": "Man 2",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Hi, I need a banner for a charity run this Saturday. Can you have it ready by Friday afternoon?"
+   },
+   {
+    "s": 1,
+    "text": "Possibly. What size are you thinking?"
+   },
+   {
+    "s": 0,
+    "text": "Three feet by ten feet, with our logo on the left and the date in large letters."
+   },
+   {
+    "s": 1,
+    "text": "Let me ask our designer. Paulo, can you finish a vinyl banner by Thursday?"
+   },
+   {
+    "s": 2,
+    "text": "If she sends her logo today, I can finish it tomorrow. Vinyl lasts longer outdoors than paper, though it costs a bit more."
+   },
+   {
+    "s": 0,
+    "text": "It will be outside all day, so vinyl is fine. What's the total?"
+   },
+   {
+    "s": 1,
+    "text": "One hundred twenty dollars, including metal rings for hanging."
+   },
+   {
+    "s": 0,
+    "text": "Good. My logo is on my phone, so I'll email it from here."
+   },
+   {
+    "s": 2,
+    "text": "Please send it as a PDF or PNG, not a screenshot, so it prints sharply."
+   }
+  ],
+  "translation_ja": "女性：こんにちは、今週土曜のチャリティーランのためのバナーが必要です。金曜の午後までに仕上がりますか。／男性1：可能かもしれません。サイズはどのくらいをお考えですか。／女性：縦3フィート、横10フィートで、左にロゴ、日付は大きな文字でお願いします。／男性1：デザイナーに聞いてみます。パウロ、木曜までにビニール製のバナーを仕上げられるかな。／男性2：今日ロゴを送っていただければ、明日には仕上げられます。ビニールは屋外では紙より長持ちしますが、少し高くなります。／女性：1日中屋外に出すので、ビニールで構いません。合計はいくらですか。／男性1：吊るための金属リング込みで120ドルです。／女性：いいですね。ロゴは携帯電話に入っているので、ここからメールで送ります。／男性2：画面のスクリーンショットではなく、PDFかPNGで送ってください。きれいに印刷できます。",
+  "questions": [
+   {
+    "question": "What does the woman want to order?",
+    "choices": [
+     "Posters for a school fair",
+     "Tickets for a charity race",
+     "A banner for a charity run",
+     "Flags for a sports team"
+    ],
+    "answer": 2,
+    "explanation_ja": "冒頭で \"I need a banner for a charity run\" と述べている。"
+   },
+   {
+    "question": "Why does the woman agree to a vinyl banner?",
+    "choices": [
+     "The designer prefers it.",
+     "It is cheaper than paper.",
+     "She will use it outdoors.",
+     "She needs it finished sooner."
+    ],
+    "answer": 2,
+    "explanation_ja": "\"It will be outside all day, so vinyl is fine.\" と屋外使用を理由にしている。ビニールは紙より高い。"
+   },
+   {
+    "question": "What does the woman plan to do next?",
+    "choices": [
+     "Pay a deposit in cash",
+     "Send her logo by email",
+     "Pick up the banner today",
+     "Choose a different size"
+    ],
+    "answer": 1,
+    "explanation_ja": "\"I'll email it from here.\" とロゴをメールで送ると言っている。"
+   }
+  ]
+ },
+ {
+  "id": "c366",
+  "part": 3,
+  "topic": "会議・イベント",
+  "speakers": [
+   {
+    "name": "Woman 1",
+    "gender": "female"
+   },
+   {
+    "name": "Woman 2",
+    "gender": "female"
+   },
+   {
+    "name": "Man",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Welcome back, Kenji. How was the food safety conference in Chicago?"
+   },
+   {
+    "s": 2,
+    "text": "Very useful. The biggest topic was tracking ingredients from farm to shelf using QR codes."
+   },
+   {
+    "s": 1,
+    "text": "Is that something we could try? Our supplier records are still on paper."
+   },
+   {
+    "s": 2,
+    "text": "Several speakers said it cut recall times from days to hours. One company started with just its three biggest products."
+   },
+   {
+    "s": 0,
+    "text": "That seems manageable. What would it cost?"
+   },
+   {
+    "s": 2,
+    "text": "Software starts at about two hundred dollars a month, but one speaker said staff training is the real challenge."
+   },
+   {
+    "s": 1,
+    "text": "That's easier said than done. Our warehouse team barely uses the tablets we already have."
+   },
+   {
+    "s": 2,
+    "text": "Then let's start small. I'll write up a one-page summary of the pilot steps and send it to both of you."
+   },
+   {
+    "s": 0,
+    "text": "Please do. I'll put it on Monday's agenda."
+   }
+  ],
+  "translation_ja": "女性1：おかえりなさい、ケンジ。シカゴの食品安全の学会はどうでしたか。／男性：とても有益でした。最大の話題は、QRコードを使って原材料を農場から店頭まで追跡する方法でした。／女性2：それは私たちも試せるでしょうか。うちの仕入先の記録はまだ紙です。／男性：何人もの登壇者が、リコールにかかる時間が数日から数時間に短縮されたと言っていました。ある会社は最も大きい3製品だけで始めたそうです。／女性1：それなら無理なくできそうですね。費用はどのくらいですか。／男性：ソフトは月額200ドルほどからですが、ある登壇者は、スタッフの研修こそ本当の課題だと言っていました。／女性2：それは言うほど簡単ではありません。倉庫チームは今あるタブレットさえほとんど使っていないんです。／男性：では、小さく始めましょう。試験導入の手順を1ページにまとめて、お二人に送ります。／女性1：お願いします。月曜の議題に入れておきます。",
+  "questions": [
+   {
+    "question": "What did the man learn about at the conference?",
+    "choices": [
+     "Methods for training warehouse staff",
+     "New rules for food package labels",
+     "A way to trace ingredients with codes",
+     "A way to speed up supplier payments"
+    ],
+    "answer": 2,
+    "explanation_ja": "\"tracking ingredients from farm to shelf using QR codes\" が最大の話題だった。"
+   },
+   {
+    "question": "What does the second woman mean when she says, \"That's easier said than done\"?",
+    "choices": [
+     "Training her staff would be difficult.",
+     "The software is too expensive to buy.",
+     "Her supplier would refuse to take part.",
+     "The pilot plan is too complicated."
+    ],
+    "answer": 0,
+    "explanation_ja": "直前の「研修が課題」を受け、倉庫チームはタブレットさえ使いこなせていないと続けている。研修の難しさを指す。"
+   },
+   {
+    "question": "What will the man send to the women?",
+    "choices": [
+     "A schedule for Monday's meeting",
+     "A one-page summary of pilot steps",
+     "A cost comparison of products",
+     "Copies of the conference slides"
+    ],
+    "answer": 1,
+    "explanation_ja": "最後の男性の発言 \"I'll write up a one-page summary of the pilot steps and send it to both of you.\" による。"
+   }
+  ]
+ },
+ {
+  "id": "c367",
+  "part": 3,
+  "topic": "電話",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gender": "female"
+   },
+   {
+    "name": "Man",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 1,
+    "text": "IT Help Desk, this is Carlos. How can I help?"
+   },
+   {
+    "s": 0,
+    "text": "Hi, I'm Julia Park in accounting. I'm locked out of my computer after typing my password wrong several times."
+   },
+   {
+    "s": 1,
+    "text": "I can reset that. First I need to verify your identity. What's your employee number?"
+   },
+   {
+    "s": 0,
+    "text": "It's two zero four one eight."
+   },
+   {
+    "s": 1,
+    "text": "Thanks. I've just sent a temporary password to your phone by text. It expires in thirty minutes."
+   },
+   {
+    "s": 0,
+    "text": "I haven't received anything. I changed my phone number last month."
+   },
+   {
+    "s": 1,
+    "text": "That would explain it. I can read it to you instead once you answer your security question."
+   },
+   {
+    "s": 0,
+    "text": "My first pet's name was Biscuit."
+   },
+   {
+    "s": 1,
+    "text": "That's correct. You'll choose a new password when you sign in. Please also update your phone number in the employee portal."
+   }
+  ],
+  "translation_ja": "男性：ITヘルプデスクのカルロスです。ご用件をどうぞ。／女性：こんにちは、経理のジュリア・パークです。パスワードを何度か間違えて、パソコンにログインできなくなりました。／男性：リセットできます。まず本人確認が必要です。社員番号を教えてください。／女性：2、0、4、1、8です。／男性：ありがとうございます。今、仮パスワードをショートメッセージで携帯電話に送りました。30分で無効になります。／女性：何も届いていません。先月、電話番号を変えたんです。／男性：それが理由でしょう。セキュリティの質問に答えていただければ、代わりにお読みします。／女性：最初に飼ったペットの名前はビスケットです。／男性：正解です。サインインの際に新しいパスワードを決めていただきます。社員用ポータルで電話番号も更新してください。",
+  "questions": [
+   {
+    "question": "Why is the woman calling?",
+    "choices": [
+     "She needs new accounting software.",
+     "She lost her company phone.",
+     "She forgot her employee number.",
+     "She cannot sign in to her computer."
+    ],
+    "answer": 3,
+    "explanation_ja": "パスワードを何度も間違えてパソコンにログインできないと述べている。"
+   },
+   {
+    "question": "Why did the woman not receive the text message?",
+    "choices": [
+     "The wrong employee number was typed.",
+     "Her phone was turned off.",
+     "The message had already expired.",
+     "Her phone number has changed."
+    ],
+    "answer": 3,
+    "explanation_ja": "\"I changed my phone number last month.\" と述べ、男性も \"That would explain it.\" と応じている。"
+   },
+   {
+    "question": "What does the man tell the woman to do?",
+    "choices": [
+     "Call her manager for approval",
+     "Visit the help desk in person",
+     "Change her security question",
+     "Update her phone number online"
+    ],
+    "answer": 3,
+    "explanation_ja": "最後に \"update your phone number in the employee portal\" と指示している。"
+   }
+  ]
+ },
+ {
+  "id": "t441",
+  "part": 4,
+  "topic": "社内連絡",
+  "speakers": [
+   {
+    "name": "Speaker",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Good morning, everyone. I have news about our move to the new office on Dalton Street. The moving company will pack the sales floor on Friday, so please label every box with your name and department by noon on Thursday."
+   },
+   {
+    "s": 0,
+    "text": "Your computers will be moved over the weekend, and the technology team will set them up before Monday. You will find a key card waiting on your new desk."
+   },
+   {
+    "s": 0,
+    "text": "If you drive to work, please note that the new building has no staff parking. Check the transit map I sent by email, and tell Ms. Ortega by Wednesday if you need a bus pass."
+   }
+  ],
+  "translation_ja": "皆さん、おはようございます。ダルトン通りの新しいオフィスへの移転についてお知らせがあります。引っ越し業者が金曜日に営業フロアの荷造りをしますので、木曜日の正午までに、すべての箱に氏名と部署名を書いたラベルを貼ってください。パソコンは週末の間に運ばれ、月曜日までに技術チームが設置します。新しい机の上にキーカードが置かれています。車で通勤している方は、新しいビルに従業員用の駐車場がないことにご注意ください。メールで送った交通マップを確認し、バスの定期券が必要な場合は水曜日までにオルテガさんに伝えてください。",
+  "questions": [
+   {
+    "question": "What is the announcement mainly about?",
+    "choices": [
+     "A change in parking rules",
+     "A new work schedule",
+     "A move to a new office",
+     "An upgrade of computers"
+    ],
+    "answer": 2,
+    "explanation_ja": "冒頭で「ダルトン通りの新しいオフィスへの移転についてお知らせ」と述べており、全体が移転の準備について。"
+   },
+   {
+    "question": "What are employees asked to do by Thursday noon?",
+    "choices": [
+     "Pick up their new key cards",
+     "Send Ms. Ortega a message",
+     "Pack their own computers",
+     "Put their names on boxes"
+    ],
+    "answer": 3,
+    "explanation_ja": "第1段落の label every box with your name and department by noon on Thursday が根拠。パソコンは週末に業者が移動する。"
+   },
+   {
+    "question": "Why should employees contact Ms. Ortega?",
+    "choices": [
+     "To receive a new key card",
+     "To reserve a parking space",
+     "To ask for a bus pass",
+     "To report a missing box"
+    ],
+    "answer": 2,
+    "explanation_ja": "最後の文 tell Ms. Ortega by Wednesday if you need a bus pass より。新ビルには従業員用駐車場がない。"
+   }
+  ]
+ },
+ {
+  "id": "t442",
+  "part": 4,
+  "topic": "留守番電話",
+  "speakers": [
+   {
+    "name": "Speaker",
+    "gender": "female"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Hello, this is Priya from Maple Grove Dental, calling for Mr. Chen. I'm calling to confirm your checkup on Tuesday at two fifteen p.m. with Dr. Salazar."
+   },
+   {
+    "s": 0,
+    "text": "Please arrive ten minutes early so you can fill out an updated insurance form. If your coverage has changed, don't forget to bring your new card."
+   },
+   {
+    "s": 0,
+    "text": "If you can't make it, please call us at five five five, oh one four two before Monday at five p.m. so that we can offer the time to another patient. Otherwise, we look forward to seeing you."
+   }
+  ],
+  "translation_ja": "もしもし、メイプルグローブ歯科のプリヤです。チェンさん宛てです。火曜日の午後2時15分、サラザール先生による検診のご予約の確認でお電話しました。更新された保険の書類に記入していただくため、10分早くお越しください。保険の内容が変わった場合は、新しいカードをお忘れなくお持ちください。ご都合がつかない場合は、他の患者様にお時間をお譲りできるよう、月曜日の午後5時までに555-0142までお電話ください。そうでなければ、お会いできるのを楽しみにしております。",
+  "questions": [
+   {
+    "question": "Why is the speaker calling?",
+    "choices": [
+     "To introduce a new dentist",
+     "To explain a bill",
+     "To confirm an appointment",
+     "To cancel a checkup"
+    ],
+    "answer": 2,
+    "explanation_ja": "I'm calling to confirm your checkup とあるので予約確認の電話。"
+   },
+   {
+    "question": "Why is Mr. Chen asked to arrive early?",
+    "choices": [
+     "To have an X-ray taken",
+     "To complete a form",
+     "To meet the dentist",
+     "To pay in advance"
+    ],
+    "answer": 1,
+    "explanation_ja": "arrive ten minutes early so you can fill out an updated insurance form より。"
+   },
+   {
+    "question": "What should Mr. Chen do if he cannot attend?",
+    "choices": [
+     "Email Dr. Salazar directly",
+     "Bring a new insurance card",
+     "Visit the clinic on Tuesday",
+     "Call before Monday evening"
+    ],
+    "answer": 3,
+    "explanation_ja": "If you can't make it, please call us ... before Monday at five p.m. が根拠。"
+   }
+  ]
+ },
+ {
+  "id": "t443",
+  "part": 4,
+  "topic": "店内放送",
+  "speakers": [
+   {
+    "name": "Speaker",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Attention, shoppers. Fairview Foods will close at nine p.m. tonight, one hour earlier than usual, because of a staff meeting. Please bring your final items to the checkout lanes by eight forty five."
+   },
+   {
+    "s": 0,
+    "text": "Before you leave, stop by the customer service desk for a coupon. It takes two dollars off any purchase of twenty dollars or more, and it can be used until the end of the month."
+   },
+   {
+    "s": 0,
+    "text": "Remember that the lanes will not stay open past closing time, so please don't wait until the last minute. Thank you for shopping with us."
+   }
+  ],
+  "translation_ja": "買い物客の皆様にお知らせします。フェアビューフーズは、従業員会議のため、本日は通常より1時間早い午後9時に閉店いたします。最後の商品は8時45分までにレジへお持ちください。お帰りの前に、カスタマーサービスデスクでクーポンをお受け取りください。20ドル以上のお買い物から2ドル引きになり、月末までご利用いただけます。レジは閉店時間を過ぎて開いていることはありませんので、ぎりぎりまでお待ちにならないようお願いします。ご来店ありがとうございます。",
+  "questions": [
+   {
+    "question": "Why is the store closing early tonight?",
+    "choices": [
+     "A holiday begins tomorrow",
+     "An inventory count is needed",
+     "A staff meeting will be held",
+     "A power repair is planned"
+    ],
+    "answer": 2,
+    "explanation_ja": "because of a staff meeting が理由。"
+   },
+   {
+    "question": "What is required to use the coupon?",
+    "choices": [
+     "Shopping before eight p.m.",
+     "Using it before tonight ends",
+     "Spending at least twenty dollars",
+     "Showing a membership card"
+    ],
+    "answer": 2,
+    "explanation_ja": "takes two dollars off any purchase of twenty dollars or more より。有効期限は月末。"
+   },
+   {
+    "question": "What does the speaker mean when he says, \"don't wait until the last minute\"?",
+    "choices": [
+     "Shoppers must use the coupon today",
+     "Shoppers should start checking out soon",
+     "The store will open late tomorrow",
+     "The lanes are closing for repairs"
+    ],
+    "answer": 1,
+    "explanation_ja": "直前で「レジは閉店時間後は開かない」と述べ、8時45分までにレジへ来るよう促している。つまり早めに会計を始めてほしいという意味。"
+   }
+  ]
+ },
+ {
+  "id": "t444",
+  "part": 4,
+  "topic": "空港・駅の案内",
+  "speakers": [
+   {
+    "name": "Speaker",
+    "gender": "female"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "May I have your attention, please. Trains on the Green Line are delayed this evening because of a signal failure near Ashbury Station. At the moment, trains are running about thirty five minutes late."
+   },
+   {
+    "s": 0,
+    "text": "Technicians are working on the problem, and we expect it to be fixed by seven thirty. Passengers traveling to the airport should take the shuttle bus from Platform Two, which leaves every ten minutes."
+   },
+   {
+    "s": 0,
+    "text": "Train tickets will be accepted on the bus at no extra cost. Updates will appear on the screens above each platform. We apologize for the inconvenience."
+   }
+  ],
+  "translation_ja": "お知らせいたします。本日夕方、アッシュベリー駅付近の信号故障のため、グリーンラインの電車に遅れが出ております。現在、電車は約35分遅れで運行しています。技術者が復旧作業にあたっており、7時30分までに直る見込みです。空港へ向かうお客様は、2番ホームから10分おきに出るシャトルバスをご利用ください。電車の切符は追加料金なしでバスでもご利用いただけます。最新情報は各ホーム上の画面に表示されます。ご不便をおかけして申し訳ございません。",
+  "questions": [
+   {
+    "question": "What is the announcement about?",
+    "choices": [
+     "A delay caused by equipment trouble",
+     "A cancelled airport service",
+     "A station closed for repairs",
+     "A change in ticket prices"
+    ],
+    "answer": 0,
+    "explanation_ja": "signal failure による遅延のお知らせ。"
+   },
+   {
+    "question": "How late are the trains running now?",
+    "choices": [
+     "About forty five minutes",
+     "About seventy minutes",
+     "About fifteen minutes",
+     "About thirty five minutes"
+    ],
+    "answer": 3,
+    "explanation_ja": "trains are running about thirty five minutes late より。7時30分は復旧見込み時刻。"
+   },
+   {
+    "question": "What are airport passengers asked to do?",
+    "choices": [
+     "Wait for the next train",
+     "Take a bus from Platform Two",
+     "Go to a different station",
+     "Buy a new ticket at the gate"
+    ],
+    "answer": 1,
+    "explanation_ja": "Passengers traveling to the airport should take the shuttle bus from Platform Two より。"
+   }
+  ]
+ },
+ {
+  "id": "t445",
+  "part": 4,
+  "topic": "ツアー・案内",
+  "speakers": [
+   {
+    "name": "Speaker",
+    "gender": "female"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Welcome to the Harbor Maritime Museum audio guide. Please press the green button to start each track and the red button to pause. Your tour begins in the Navigation Gallery, where you will see compasses and charts from the eighteenth century."
+   },
+   {
+    "s": 0,
+    "text": "The tour has twelve stops and lasts about fifty minutes, but feel free to skip ahead if a gallery does not interest you."
+   },
+   {
+    "s": 0,
+    "text": "Photography is allowed everywhere except the Lantern Room, where the old lenses are sensitive to flash. When you have finished, please return your device to the front desk."
+   }
+  ],
+  "translation_ja": "ハーバー海洋博物館の音声ガイドへようこそ。各トラックを始めるときは緑のボタン、一時停止は赤のボタンを押してください。ツアーは航海術ギャラリーから始まり、18世紀の羅針盤や海図をご覧いただけます。ツアーは12か所で、約50分かかりますが、興味のないギャラリーは遠慮なく飛ばしてください。撮影はランタン室を除くどこでも可能です。そこでは古いレンズがフラッシュに弱いためです。終わりましたら、機器をフロントデスクへお返しください。",
+  "questions": [
+   {
+    "question": "Who is the talk intended for?",
+    "choices": [
+     "Students on a school trip",
+     "New museum employees",
+     "Volunteer tour guides",
+     "Visitors using audio devices"
+    ],
+    "answer": 3,
+    "explanation_ja": "ボタン操作や機器返却の説明から、音声ガイドを使う来館者向けと分かる。"
+   },
+   {
+    "question": "Where is photography not allowed?",
+    "choices": [
+     "In the Lantern Room",
+     "At the front desk",
+     "In every gallery",
+     "In the Navigation Gallery"
+    ],
+    "answer": 0,
+    "explanation_ja": "Photography is allowed everywhere except the Lantern Room より。"
+   },
+   {
+    "question": "What does the speaker mean when she says, \"feel free to skip ahead\"?",
+    "choices": [
+     "Visitors can pass over some stops",
+     "Visitors must hurry to finish",
+     "Visitors should start at the end",
+     "Visitors need staff permission"
+    ],
+    "answer": 0,
+    "explanation_ja": "興味のないギャラリーなら飛ばしてよい、という意味。"
+   }
+  ]
+ },
+ {
+  "id": "t446",
+  "part": 4,
+  "topic": "ニュース・天気",
+  "speakers": [
+   {
+    "name": "Speaker",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Good evening, and welcome to the Lakeshore weather report. A powerful storm will reach our region on Saturday afternoon, bringing winds of up to sixty miles per hour and heavy rain."
+   },
+   {
+    "s": 0,
+    "text": "Residents near the river should expect flooding by Saturday night. The storm is expected to weaken early on Sunday, but some roads may stay closed until the water goes down."
+   },
+   {
+    "s": 0,
+    "text": "Officials ask everyone to move their cars away from low streets and to keep a flashlight ready, since power outages are likely. The Sunday morning farmers' market has already been cancelled. We will bring you another update at eleven."
+   }
+  ],
+  "translation_ja": "こんばんは、レイクショア天気予報です。強力な嵐が土曜日の午後に地域へ到達し、最大風速60マイルの風と大雨をもたらします。川の近くにお住まいの方は、土曜日の夜までに洪水が起こると予想してください。嵐は日曜日の早朝に弱まる見込みですが、水が引くまで通行止めの道路が残る可能性があります。当局は、低い場所にある通りから車を移動させ、停電の可能性が高いので懐中電灯を用意しておくよう呼びかけています。日曜朝のファーマーズマーケットはすでに中止です。次の最新情報は11時にお伝えします。",
+  "questions": [
+   {
+    "question": "What is the report mainly about?",
+    "choices": [
+     "A river boat race",
+     "A road repair project",
+     "A coming weekend storm",
+     "A summer heat wave"
+    ],
+    "answer": 2,
+    "explanation_ja": "A powerful storm will reach our region on Saturday afternoon から、週末の嵐の予報。"
+   },
+   {
+    "question": "When is the storm expected to weaken?",
+    "choices": [
+     "Early on Sunday",
+     "On Sunday evening",
+     "On Saturday afternoon",
+     "On Saturday night"
+    ],
+    "answer": 0,
+    "explanation_ja": "weaken early on Sunday より。"
+   },
+   {
+    "question": "What are residents asked to do?",
+    "choices": [
+     "Move cars off low streets",
+     "Turn off power at noon",
+     "Buy sandbags at the market",
+     "Leave the area by Saturday night"
+    ],
+    "answer": 0,
+    "explanation_ja": "move their cars away from low streets が根拠。"
+   }
+  ]
+ },
+ {
+  "id": "t447",
+  "part": 4,
+  "topic": "広告・宣伝",
+  "speakers": [
+   {
+    "name": "Speaker",
+    "gender": "female"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Looking for a reliable car at a fair price? Come to Redwood Motors this weekend for our Fall Clearance Sale. Every used sedan on our lot is priced at least two thousand dollars below last month."
+   },
+   {
+    "s": 0,
+    "text": "Each car comes with a free one-year service plan. Trade in your old car, and we will add five hundred dollars to its value, no matter what condition it is in."
+   },
+   {
+    "s": 0,
+    "text": "The sale runs Friday through Sunday, from nine a.m. to six p.m., at our showroom on Pine Avenue, next to the river bridge. Don't miss it."
+   }
+  ],
+  "translation_ja": "信頼できる車を手頃な価格でお探しですか。今週末、レッドウッドモーターズの秋の在庫一掃セールへどうぞ。当店の中古セダンはすべて、先月より少なくとも2千ドル値下げしています。どの車にも1年間の無料点検プランが付きます。お乗りの車を下取りに出していただければ、状態にかかわらず、その価値に500ドルを上乗せします。セールは金曜日から日曜日の午前9時から午後6時まで、川の橋の隣、パイン通りのショールームで開催します。お見逃しなく。",
+  "questions": [
+   {
+    "question": "What is being advertised?",
+    "choices": [
+     "A new car model",
+     "A car repair shop",
+     "A weekend sale of used cars",
+     "A car rental service"
+    ],
+    "answer": 2,
+    "explanation_ja": "Fall Clearance Sale と every used sedan から中古車の週末セール。"
+   },
+   {
+    "question": "What comes with every car?",
+    "choices": [
+     "A two-year warranty",
+     "A free car wash",
+     "A full tank of fuel",
+     "A one-year service plan"
+    ],
+    "answer": 3,
+    "explanation_ja": "Each car comes with a free one-year service plan より。"
+   },
+   {
+    "question": "What is offered to customers who trade in a car?",
+    "choices": [
+     "Five hundred dollars added to its value",
+     "A discount of two thousand dollars",
+     "Free delivery to their home",
+     "A free service plan renewal"
+    ],
+    "answer": 0,
+    "explanation_ja": "we will add five hundred dollars to its value が根拠。2千ドルは中古セダンの値下げ額。"
+   }
+  ]
+ },
+ {
+  "id": "t448",
+  "part": 4,
+  "topic": "講演・紹介",
+  "speakers": [
+   {
+    "name": "Speaker",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Good morning, and welcome to the final day of the Annual Logistics Research Conference. It is my honor to introduce today's guest speaker, Dr. Samuel Adeyemi."
+   },
+   {
+    "s": 0,
+    "text": "Dr. Adeyemi leads the supply chain program at Northfield University, and his team has spent six years studying how small ports can reduce delivery delays. His new book, Smaller Ports, Faster Goods, comes out next month."
+   },
+   {
+    "s": 0,
+    "text": "Today he will share findings from his work with harbors in three countries. I can tell you that you're in for a treat. Copies of his book can be preordered at the table by the door. Please join me in welcoming Dr. Adeyemi."
+   }
+  ],
+  "translation_ja": "おはようございます。年次物流研究会議の最終日へようこそ。本日のゲスト講演者、サミュエル・アデイェミ博士をご紹介できることを光栄に思います。アデイェミ博士はノースフィールド大学でサプライチェーンのプログラムを率いており、そのチームは6年間、小さな港が配送の遅れを減らす方法を研究してきました。新刊『Smaller Ports, Faster Goods』は来月発売です。本日は3か国の港湾での研究結果を話してくださいます。きっと楽しめるはずです。本はドア近くのテーブルで予約注文できます。アデイェミ博士を拍手でお迎えください。",
+  "questions": [
+   {
+    "question": "Who is Dr. Adeyemi?",
+    "choices": [
+     "A conference organizer",
+     "A university program director",
+     "A port operations manager",
+     "A book publisher"
+    ],
+    "answer": 1,
+    "explanation_ja": "leads the supply chain program at Northfield University より大学のプログラム責任者。"
+   },
+   {
+    "question": "What does the speaker mean when he says, \"you're in for a treat\"?",
+    "choices": [
+     "Free books will be handed out",
+     "The session will end early",
+     "Refreshments will be served",
+     "The talk will likely be enjoyable"
+    ],
+    "answer": 3,
+    "explanation_ja": "直前の講演内容の紹介を受け、話が楽しめるはずだという意味の表現。"
+   },
+   {
+    "question": "What can attendees do at the table by the door?",
+    "choices": [
+     "Register for next year",
+     "Collect free handouts",
+     "Order a copy of a book",
+     "Meet Dr. Adeyemi's team"
+    ],
+    "answer": 2,
+    "explanation_ja": "Copies of his book can be preordered at the table by the door より。"
+   }
+  ]
+ },
+ {
+  "id": "t449",
+  "part": 4,
+  "topic": "研修・説明",
+  "speakers": [
+   {
+    "name": "Speaker",
+    "gender": "female"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Welcome to today's training on handling customer data. Starting next month, all customer files must be stored in the new secure system instead of on personal computers. Please move any files you keep on your desktop by the end of this week."
+   },
+   {
+    "s": 0,
+    "text": "Never send customer information through personal email, even for a quick question. If you need to share a file with a colleague, use the link function inside the system, which lets you set an expiration date."
+   },
+   {
+    "s": 0,
+    "text": "Finally, you must complete a short online quiz by Friday. Anyone who does not pass will need to attend a second session."
+   }
+  ],
+  "translation_ja": "本日の顧客データの取り扱いに関する研修へようこそ。来月から、すべての顧客ファイルは個人のパソコンではなく、新しい安全なシステムに保存しなければなりません。デスクトップに保存しているファイルは、今週末までに移してください。簡単な質問であっても、顧客情報を個人のメールで送ってはいけません。同僚とファイルを共有する必要がある場合は、システム内のリンク機能を使ってください。有効期限を設定できます。最後に、金曜日までに短いオンラインクイズを終えなければなりません。合格しなかった人は、2回目の研修に出席する必要があります。",
+  "questions": [
+   {
+    "question": "What is the training mainly about?",
+    "choices": [
+     "A change in office hours",
+     "Rules for handling customer data",
+     "Ways to find new customers",
+     "How to write business emails"
+    ],
+    "answer": 1,
+    "explanation_ja": "冒頭で customer data の取り扱いに関する研修と述べ、保存・共有の規則を説明している。"
+   },
+   {
+    "question": "What are employees told never to do?",
+    "choices": [
+     "Share links with colleagues",
+     "Set expiration dates on files",
+     "Send customer details by personal email",
+     "Store files in the secure system"
+    ],
+    "answer": 2,
+    "explanation_ja": "Never send customer information through personal email が根拠。リンク共有は推奨されている。"
+   },
+   {
+    "question": "What will happen to employees who do not pass the quiz?",
+    "choices": [
+     "They will move their files again",
+     "They will attend another session",
+     "They will lose system access",
+     "They will retake it next month"
+    ],
+    "answer": 1,
+    "explanation_ja": "Anyone who does not pass will need to attend a second session より。"
+   }
+  ]
+ },
+ {
+  "id": "t450",
+  "part": 4,
+  "topic": "社内連絡",
+  "speakers": [
+   {
+    "name": "Speaker",
+    "gender": "female"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Good afternoon, everyone. This is Karen from human resources with a notice about the quarterly performance reviews. Meetings will be held next Tuesday through Thursday, and each one will last thirty minutes."
+   },
+   {
+    "s": 0,
+    "text": "Please choose your time slot on the shared calendar by this Friday at noon. If you do not select one, a slot will be assigned to you automatically."
+   },
+   {
+    "s": 0,
+    "text": "Before your meeting, fill out the self-assessment form on the staff portal. Your manager will read it in advance, so please be specific about your goals for the next quarter."
+   }
+  ],
+  "translation_ja": "皆さん、こんにちは。人事部のカレンです。四半期ごとの人事評価についてお知らせします。面談は来週の火曜日から木曜日にかけて行われ、1回の面談は30分です。今週の金曜日の正午までに、共有カレンダーで希望の時間枠を選んでください。選ばなかった場合は、自動的に枠が割り当てられます。面談の前に、社内ポータルで自己評価フォームに記入してください。上司が事前に目を通しますので、来四半期の目標を具体的に書いてください。",
+  "questions": [
+   {
+    "question": "What is the purpose of the announcement?",
+    "choices": [
+     "To recruit managers for a training session",
+     "To introduce a new calendar system",
+     "To inform staff about upcoming performance meetings",
+     "To announce a change in the review schedule"
+    ],
+    "answer": 2,
+    "explanation_ja": "冒頭で「四半期ごとの人事評価(performance reviews)についてのお知らせ」と述べ、面談の日程や準備を説明している。"
+   },
+   {
+    "question": "What should employees do by Friday at noon?",
+    "choices": [
+     "Send their goals to a manager",
+     "Select a meeting time on a calendar",
+     "Submit a self-assessment form",
+     "Contact human resources by phone"
+    ],
+    "answer": 1,
+    "explanation_ja": "第2のまとまりに「金曜の正午までに共有カレンダーで時間枠を選ぶ」とある。自己評価フォームは面談の前に記入するもので、金曜までとは言っていない。"
+   },
+   {
+    "question": "What are employees asked to do before their meetings?",
+    "choices": [
+     "Complete a form on the staff portal",
+     "Email a progress report to a manager",
+     "Print a copy of their goals",
+     "Bring a list of their coworkers"
+    ],
+    "answer": 0,
+    "explanation_ja": "最後に「面談の前に、社内ポータルで自己評価フォームに記入する」と依頼している。"
+   }
+  ]
+ },
+ {
+  "id": "t451",
+  "part": 4,
+  "topic": "留守番電話",
+  "speakers": [
+   {
+    "name": "Speaker",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Hello, this message is for Ms. Okabe. This is Greg from Ridgeway Auto Repair calling about your station wagon. We finished the inspection this morning, and I'm afraid the brakes need more work than we expected."
+   },
+   {
+    "s": 0,
+    "text": "The rear brake pads are worn out, and one of the brake lines has a small leak. The total repair would come to about four hundred twenty dollars, and it would take until Thursday afternoon."
+   },
+   {
+    "s": 0,
+    "text": "Please call me back at five five five, oh one four two before three p.m. today and let me know whether you'd like us to go ahead. If we don't hear from you, we will keep the car as it is and not start any work."
+   }
+  ],
+  "translation_ja": "もしもし、オカベ様へのメッセージです。リッジウェイ自動車修理のグレッグです。お預かりしているステーションワゴンについてご連絡しました。今朝点検が終わりましたが、残念ながらブレーキに想定以上の修理が必要です。後輪のブレーキパッドが摩耗しており、ブレーキラインの1本からわずかに漏れがあります。修理費は合計約420ドルで、木曜日の午後までかかります。本日午後3時までに、555-0142へお電話いただき、修理を進めてよいかお知らせください。ご連絡がない場合は、車はそのままにして、作業には着手しません。",
+  "questions": [
+   {
+    "question": "Why is the speaker calling?",
+    "choices": [
+     "To confirm an appointment for next week",
+     "To report problems found during an inspection",
+     "To say that a repair has been completed",
+     "To ask about a warranty on some parts"
+    ],
+    "answer": 1,
+    "explanation_ja": "「今朝点検が終わり、ブレーキに想定以上の修理が必要」と点検で見つかった問題を伝えている。修理はまだ始まっていない。"
+   },
+   {
+    "question": "When would the repair be finished?",
+    "choices": [
+     "By next Monday",
+     "On Thursday afternoon",
+     "This morning",
+     "Before three p.m. today"
+    ],
+    "answer": 1,
+    "explanation_ja": "「木曜日の午後までかかる(it would take until Thursday afternoon)」と述べている。午後3時は折り返し電話の期限。"
+   },
+   {
+    "question": "What will happen if the speaker does not hear from Ms. Okabe?",
+    "choices": [
+     "The repair will begin anyway",
+     "The price will be raised",
+     "The car will be sent to her home",
+     "No work will be started on the car"
+    ],
+    "answer": 3,
+    "explanation_ja": "最後に「連絡がなければ車はそのままにして作業には着手しない」と言っている。"
+   }
+  ]
+ },
+ {
+  "id": "t452",
+  "part": 4,
+  "topic": "店内放送",
+  "speakers": [
+   {
+    "name": "Speaker",
+    "gender": "female"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Attention, shoppers. Thank you for visiting Kensington Department Store. Our Winter Clearance Sale begins right now on the third floor, with coats, boots, and scarves marked down by up to fifty percent."
+   },
+   {
+    "s": 0,
+    "text": "The sale runs until six p.m. tomorrow, so there's plenty of time. We should mention, though, that the items on the red racks are final sale and cannot be returned."
+   },
+   {
+    "s": 0,
+    "text": "Shoppers who spend over one hundred dollars at the third floor registers today will receive a free gift bag, while supplies last. Thank you, and happy shopping."
+   }
+  ],
+  "translation_ja": "お買い物のお客様にお知らせいたします。ケンジントン百貨店にご来店いただきありがとうございます。ウィンタークリアランスセールが、ただいまより3階で始まります。コート、ブーツ、マフラーが最大50パーセント引きです。セールは明日の午後6時までですので、時間は十分にあります。ただし、赤いラックの商品は最終処分品で、返品はできませんのでご注意ください。本日、3階のレジで100ドルを超えてお買い上げのお客様には、数に限りがございますが、ギフトバッグを無料で差し上げます。ありがとうございます。どうぞお買い物をお楽しみください。",
+  "questions": [
+   {
+    "question": "What is being announced?",
+    "choices": [
+     "A grand opening of a new store",
+     "A clearance sale on winter items",
+     "A fashion show on the third floor",
+     "A holiday gift-wrapping service"
+    ],
+    "answer": 1,
+    "explanation_ja": "「ウィンタークリアランスセールが3階で始まる」と告げている。"
+   },
+   {
+    "question": "What does the speaker imply when she says, \"there's plenty of time\"?",
+    "choices": [
+     "The store will stay open late tonight",
+     "The checkout lines are short now",
+     "More coats will arrive this evening",
+     "The sale will continue after today"
+    ],
+    "answer": 3,
+    "explanation_ja": "直前で「セールは明日の午後6時まで」と言っており、今日中に急がなくてもよい、つまりセールが明日まで続くことを示している。"
+   },
+   {
+    "question": "What can customers receive if they spend over one hundred dollars?",
+    "choices": [
+     "Free delivery to their homes",
+     "A store membership card",
+     "A coupon for fifty percent off",
+     "A free gift bag"
+    ],
+    "answer": 3,
+    "explanation_ja": "最後に「100ドルを超えて買うと、ギフトバッグを無料で受け取れる」とある。"
+   }
+  ]
+ },
+ {
+  "id": "t453",
+  "part": 4,
+  "topic": "空港・駅の案内",
+  "speakers": [
+   {
+    "name": "Speaker",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "May I have your attention, please. Passengers from Flight four eighteen from Lisbon, your baggage is now being unloaded at carousel six, not carousel three as shown on the monitors earlier."
+   },
+   {
+    "s": 0,
+    "text": "Because of a technical problem with the belt on carousel three, it is temporarily out of service. We apologize for any confusion this may have caused."
+   },
+   {
+    "s": 0,
+    "text": "If your bag has not arrived within thirty minutes, please visit the baggage service desk next to the customs entrance. Staff there will help you file a report and arrange delivery to your home or hotel."
+   }
+  ],
+  "translation_ja": "お客様にお知らせいたします。リスボンからの418便をご利用のお客様、お客様のお荷物は、先ほどモニターに表示されていた3番ではなく、6番のターンテーブルで受け取りができます。3番ターンテーブルのベルトに技術的な問題があり、一時的に使用できません。混乱をおかけしたことをお詫びいたします。30分以内にお荷物が出てこない場合は、税関入口の隣にある手荷物サービスデスクにお越しください。係員が届け出の手続きと、ご自宅またはホテルへのお届けの手配をお手伝いします。",
+  "questions": [
+   {
+    "question": "What problem is mentioned?",
+    "choices": [
+     "A flight has been delayed",
+     "A customs line is too long",
+     "A baggage belt is not working",
+     "A monitor has been stolen"
+    ],
+    "answer": 2,
+    "explanation_ja": "「3番ターンテーブルのベルトに技術的な問題があり使用不可」と述べている。"
+   },
+   {
+    "question": "Where should passengers go if their bags do not arrive?",
+    "choices": [
+     "Carousel three",
+     "The customs office",
+     "The arrivals lobby",
+     "The baggage service desk"
+    ],
+    "answer": 3,
+    "explanation_ja": "「30分以内に荷物が出なければ、税関入口の隣の手荷物サービスデスクへ」と案内している。"
+   },
+   {
+    "question": "What will airport staff help passengers do?",
+    "choices": [
+     "Receive a refund for their airfare",
+     "Exchange their flight tickets",
+     "Book a hotel room for the night",
+     "Arrange delivery of a missing bag"
+    ],
+    "answer": 3,
+    "explanation_ja": "最後に「届け出の手続きと、自宅またはホテルへの配送の手配を手伝う」とある。"
+   }
+  ]
+ },
+ {
+  "id": "t454",
+  "part": 4,
+  "topic": "ツアー・案内",
+  "speakers": [
+   {
+    "name": "Speaker",
+    "gender": "female"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Good morning, everyone, and welcome aboard the Downtown Discovery Bus Tour. I'm Lena, and I'll be your guide for the next two hours. We'll visit the Clock Tower, the harbor market, and Founders Park."
+   },
+   {
+    "s": 0,
+    "text": "At the harbor market, we'll stop for forty minutes so you can browse the stalls or grab lunch. Please be back on the bus by twelve fifteen, because we can't wait for latecomers."
+   },
+   {
+    "s": 0,
+    "text": "If you have any questions, I'm happy to answer them. And a quick tip: the left side of the bus has the best view of the river, so you might want to switch seats at our first stop."
+   }
+  ],
+  "translation_ja": "皆さん、おはようございます。ダウンタウン・ディスカバリー・バスツアーへようこそ。ガイドのレナです。これから2時間ご案内します。時計塔、ハーバーマーケット、ファウンダーズ公園を訪れます。ハーバーマーケットでは40分間停車しますので、屋台を見て回ったり昼食をとったりできます。12時15分までにバスにお戻りください。遅れた方をお待ちすることはできません。ご質問があれば喜んでお答えします。それと、ちょっとしたコツですが、バスの左側が川の眺めが一番よいので、最初の停車の際に席を移るとよいかもしれません。",
+  "questions": [
+   {
+    "question": "Who most likely is the speaker?",
+    "choices": [
+     "A park ranger",
+     "A tour guide",
+     "A bus driver",
+     "A market vendor"
+    ],
+    "answer": 1,
+    "explanation_ja": "「ツアーへようこそ。ガイドのレナです」と自己紹介している。"
+   },
+   {
+    "question": "What does the speaker mean when she says, \"we can't wait for latecomers\"?",
+    "choices": [
+     "The tour is too crowded to continue",
+     "The market will close before noon",
+     "Some passengers have not paid yet",
+     "The bus will leave on time even if someone is missing"
+    ],
+    "answer": 3,
+    "explanation_ja": "12時15分までにバスに戻るよう求めた直後の発言で、遅れた人がいても時間通りに出発するという意味。"
+   },
+   {
+    "question": "What does the speaker suggest some passengers do?",
+    "choices": [
+     "Switch to seats on the left side",
+     "Take pictures at the Clock Tower",
+     "Sit closer to the driver",
+     "Buy their tickets at the market"
+    ],
+    "answer": 0,
+    "explanation_ja": "最後に「左側が川の眺めが最高なので、最初の停車で席を移るとよい」と提案している。"
+   }
+  ]
+ },
+ {
+  "id": "t455",
+  "part": 4,
+  "topic": "ニュース・天気",
+  "speakers": [
+   {
+    "name": "Speaker",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "In local news tonight, the Millbrook Public Library will open its new east wing this Saturday at ten a.m. The three-story building has been under construction for two years and cost about eight million dollars."
+   },
+   {
+    "s": 0,
+    "text": "The new wing includes a children's reading room, a quiet study floor, and a café on the ground level. It will also double the library's collection of digital books."
+   },
+   {
+    "s": 0,
+    "text": "Library director Paula Grant says free parking will be available for the first week, and the first two hundred visitors will receive a canvas tote bag. A short ribbon-cutting ceremony will be held at nine forty five, before the doors open."
+   }
+  ],
+  "translation_ja": "今夜の地域ニュースです。ミルブルック公共図書館が、今週土曜日の午前10時に新しい東棟をオープンします。3階建ての建物は2年間にわたり建設され、費用は約800万ドルでした。新棟には、子ども用の読書室、静かな学習フロア、1階のカフェがあります。また、図書館の電子書籍の蔵書数は2倍になります。館長のポーラ・グラントさんによると、最初の1週間は駐車場が無料で、先着200名の来館者にはキャンバス地のトートバッグが贈られます。扉が開く前の9時45分に、短いテープカット式が行われます。",
+  "questions": [
+   {
+    "question": "What is the report about?",
+    "choices": [
+     "The hiring of a new library director",
+     "The opening of a new library wing",
+     "The start of a local book festival",
+     "The closing of a library for repairs"
+    ],
+    "answer": 1,
+    "explanation_ja": "冒頭で「図書館が今週土曜に新しい東棟をオープンする」と報じている。"
+   },
+   {
+    "question": "What is located on the ground level?",
+    "choices": [
+     "A parking garage",
+     "A café",
+     "A quiet study floor",
+     "A children's reading room"
+    ],
+    "answer": 1,
+    "explanation_ja": "「1階(ground level)にカフェがある」と述べている。児童室や学習フロアは階の指定がない。"
+   },
+   {
+    "question": "What will happen at nine forty five?",
+    "choices": [
+     "Tote bags will be given out",
+     "A ribbon-cutting ceremony",
+     "A speech by the mayor",
+     "The doors will open to visitors"
+    ],
+    "answer": 1,
+    "explanation_ja": "「扉が開く前の9時45分に短いテープカット式が行われる」とある。開館は10時。"
+   }
+  ]
+ },
+ {
+  "id": "t456",
+  "part": 4,
+  "topic": "広告・宣伝",
+  "speakers": [
+   {
+    "name": "Speaker",
+    "gender": "female"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Ready to feel stronger by spring? Welcome to Pulse Fitness, the friendliest gym on Cedar Avenue! This week only, we're waiving the sign-up fee for every new member, and that's a savings of sixty dollars."
+   },
+   {
+    "s": 0,
+    "text": "Choose from more than forty classes each week, including yoga, spin, and boxing. Our trainers will also create a personal plan for you at no extra cost during your first month."
+   },
+   {
+    "s": 0,
+    "text": "Stop by our front desk any day before Sunday, or visit pulsefitness dot com to join online. Mention this ad, and bring a friend along for a free day pass."
+   }
+  ],
+  "translation_ja": "春までにもっと強い体になりませんか？シダー通りで一番フレンドリーなジム、パルス・フィットネスへようこそ！今週限り、新規会員の皆様は入会金が無料になり、60ドルお得です。ヨガ、スピン、ボクシングなど、毎週40以上のクラスからお選びいただけます。さらに、最初の1か月は、トレーナーが追加料金なしであなた専用のプランを作成します。日曜日までの毎日、受付にお越しいただくか、pulsefitnessドットコムからオンラインでご入会ください。この広告を伝えていただければ、お友達を連れてきて無料のデイパスをご利用いただけます。",
+  "questions": [
+   {
+    "question": "What is being advertised?",
+    "choices": [
+     "A new yoga studio opening",
+     "A personal training book",
+     "A gym membership offer",
+     "A fitness equipment sale"
+    ],
+    "answer": 2,
+    "explanation_ja": "ジムの新規会員向けに入会金無料などの特典を宣伝している。"
+   },
+   {
+    "question": "What is offered at no extra cost during the first month?",
+    "choices": [
+     "A personalized exercise plan",
+     "A parking pass",
+     "A nutrition class",
+     "A set of workout clothes"
+    ],
+    "answer": 0,
+    "explanation_ja": "「最初の1か月、トレーナーが追加料金なしで個人プランを作る」とある。"
+   },
+   {
+    "question": "What should listeners do to bring a friend for a free day pass?",
+    "choices": [
+     "Pay the sixty dollar sign-up fee",
+     "Join before the end of the month",
+     "Sign up for a boxing class",
+     "Mention the ad at the front desk"
+    ],
+    "answer": 3,
+    "explanation_ja": "最後に「この広告を伝えれば、友人を連れて無料のデイパスを使える」と述べている。入会金は今週免除されている。"
+   }
+  ]
+ },
+ {
+  "id": "t457",
+  "part": 4,
+  "topic": "講演・紹介",
+  "speakers": [
+   {
+    "name": "Speaker",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Thank you so much, and good evening, everyone. I'm truly honored to receive the Community Service Award tonight. When I started the neighborhood food pantry eight years ago, it was just a few shelves in a church basement."
+   },
+   {
+    "s": 0,
+    "text": "Today we serve over three hundred families every week, and that would never have happened without our volunteers. I'd especially like to thank Maria Lopez, who has driven our delivery van every Saturday since day one. Frankly, the pantry would be empty without her."
+   },
+   {
+    "s": 0,
+    "text": "Finally, I have a small request. We're hoping to open a second location next year, so please see me after the ceremony if you can donate time or supplies. Thank you again."
+   }
+  ],
+  "translation_ja": "ありがとうございます、皆さん、こんばんは。今夜、地域奉仕賞をいただけて本当に光栄です。8年前に近所のフードパントリーを始めたときは、教会の地下室にある数段の棚だけでした。今では毎週300以上の家族に食料を提供していますが、ボランティアの皆さんなしにはあり得ませんでした。特に、初日から毎週土曜日に配達用バンを運転してくれているマリア・ロペスさんに感謝します。正直に言って、彼女がいなければパントリーは空っぽです。最後に、ささやかなお願いがあります。来年、2店舗目を開く予定ですので、時間や物資を提供できる方は、式のあとに私のところへお越しください。重ねてありがとうございます。",
+  "questions": [
+   {
+    "question": "Why is the speaker being honored?",
+    "choices": [
+     "For running a neighborhood food pantry",
+     "For volunteering at a local church",
+     "For donating supplies to a school",
+     "For starting a delivery company"
+    ],
+    "answer": 0,
+    "explanation_ja": "「近所のフードパントリーを始めて」地域奉仕賞を受けると述べている。"
+   },
+   {
+    "question": "What does the speaker imply when he says, \"the pantry would be empty without her\"?",
+    "choices": [
+     "The pantry needs a larger building",
+     "Maria should hire more drivers",
+     "Maria's work is essential to the pantry",
+     "Food has been running low lately"
+    ],
+    "answer": 2,
+    "explanation_ja": "毎週土曜に配達を続けるマリアへの感謝の文脈で、彼女の貢献がなければパントリーは成り立たないという意味。"
+   },
+   {
+    "question": "What does the speaker ask the listeners to do?",
+    "choices": [
+     "Buy tickets for a fundraiser",
+     "Offer time or supplies for a new location",
+     "Vote for a place to build a pantry",
+     "Join a church volunteer group"
+    ],
+    "answer": 1,
+    "explanation_ja": "最後に「2店舗目のため、時間や物資を提供できる人は式のあとに声をかけてほしい」と依頼している。"
+   }
+  ]
+ },
+ {
+  "id": "t458",
+  "part": 4,
+  "topic": "研修・説明",
+  "speakers": [
+   {
+    "name": "Speaker",
+    "gender": "female"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Welcome, everyone, and thank you for volunteering with the Eastside Community Garden. I'm Nadia, the volunteer coordinator. In today's orientation, I'll go over our schedule, safety rules, and where to find supplies."
+   },
+   {
+    "s": 0,
+    "text": "Volunteer shifts run from eight to eleven on Saturday mornings. Please sign in at the green shed when you arrive, and wear closed-toe shoes at all times, since we use sharp tools."
+   },
+   {
+    "s": 0,
+    "text": "All tools are kept in the blue cabinet behind the greenhouse. After your shift, wash and return everything you used. Vegetables you help harvest will be donated to local shelters, so please don't take any home."
+   }
+  ],
+  "translation_ja": "皆さん、ようこそ。イーストサイド・コミュニティガーデンのボランティアに参加してくださりありがとうございます。ボランティアコーディネーターのナディアです。今日のオリエンテーションでは、スケジュール、安全規則、備品の場所について説明します。ボランティアの活動は土曜日の朝8時から11時までです。到着したら緑の物置で記帳し、鋭利な道具を使うので、常につま先の覆われた靴を履いてください。道具はすべて温室の裏にある青い戸棚に保管されています。活動が終わったら、使ったものはすべて洗って戻してください。収穫を手伝った野菜は地元のシェルターに寄付されるので、持ち帰らないでください。",
+  "questions": [
+   {
+    "question": "What is the purpose of the talk?",
+    "choices": [
+     "To advertise a vegetable sale",
+     "To prepare new volunteers for their work",
+     "To announce a new shelter opening",
+     "To train a team of garden designers"
+    ],
+    "answer": 1,
+    "explanation_ja": "冒頭で「ボランティアのオリエンテーションでスケジュール、安全規則、備品の場所を説明する」と述べている。"
+   },
+   {
+    "question": "Where should volunteers sign in?",
+    "choices": [
+     "At the front gate",
+     "Behind the greenhouse",
+     "At the green shed",
+     "At the blue cabinet"
+    ],
+    "answer": 2,
+    "explanation_ja": "「到着したら緑の物置(green shed)で記帳する」とある。青い戸棚は道具の保管場所。"
+   },
+   {
+    "question": "What are volunteers told to do after their shifts?",
+    "choices": [
+     "Take some vegetables home",
+     "Wash and return the tools they used",
+     "Lock the greenhouse door",
+     "Sign out at the green shed"
+    ],
+    "answer": 1,
+    "explanation_ja": "「活動後、使ったものはすべて洗って戻す」と指示している。野菜は持ち帰り禁止。"
+   }
+  ]
+ },
+ {
+  "id": "t459",
+  "part": 4,
+  "topic": "社内連絡",
+  "speakers": [
+   {
+    "name": "Speaker",
+    "gender": "female"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Hello, everyone. I'm writing to explain the new parking rules that start on the first of March. From that day, every employee who drives to work must register their car with the security office."
+   },
+   {
+    "s": 0,
+    "text": "Registered cars will receive a blue sticker for the front window. Vehicles without a sticker will not be allowed into the main lot, and they will be directed to the visitor area across the street."
+   },
+   {
+    "s": 0,
+    "text": "To register, bring your license and your car's registration papers to the security desk in the lobby. It takes about five minutes, and the desk is open from eight a.m. to six p.m. Please finish before the end of this month."
+   }
+  ],
+  "translation_ja": "皆さん、こんにちは。3月1日から始まる新しい駐車ルールについてご説明します。その日から、車で通勤する社員は全員、警備室に車を登録しなければなりません。登録された車にはフロントガラス用の青いステッカーが配られます。ステッカーのない車はメイン駐車場に入ることができず、道路の向かいにある来客用エリアに誘導されます。登録するには、ロビーの警備デスクに運転免許証と車の登録書類を持ってきてください。所要時間は約5分で、デスクは午前8時から午後6時まで開いています。今月末までに済ませてください。",
+  "questions": [
+   {
+    "question": "What is the purpose of the announcement?",
+    "choices": [
+     "To explain a new parking requirement",
+     "To ask for drivers for a shuttle service",
+     "To announce a closing of the main lot",
+     "To introduce a new security officer"
+    ],
+    "answer": 0,
+    "explanation_ja": "冒頭で「新しい駐車ルール」を説明すると述べ、車の登録義務を説明している。メイン駐車場が閉鎖されるわけではない。"
+   },
+   {
+    "question": "What will happen to cars without a sticker?",
+    "choices": [
+     "They must use the lot across the street.",
+     "They must be moved by security staff.",
+     "They must pay a fee at the gate.",
+     "They must wait in the lobby."
+    ],
+    "answer": 0,
+    "explanation_ja": "2文目に「ステッカーのない車はメイン駐車場に入れず、道路の向かいの来客用エリアに誘導される」とある。"
+   },
+   {
+    "question": "What are employees asked to do by the end of the month?",
+    "choices": [
+     "Send photos of their cars by e-mail",
+     "Return old parking passes to the office",
+     "Bring documents to the security desk",
+     "Buy a sticker at a nearby store"
+    ],
+    "answer": 2,
+    "explanation_ja": "最後の部分で、免許証と車の登録書類を警備デスクに持参し、今月末までに済ませるよう依頼している。"
+   }
+  ]
+ },
+ {
+  "id": "t460",
+  "part": 4,
+  "topic": "留守番電話",
+  "speakers": [
+   {
+    "name": "Speaker",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Hello, this is Kevin Doyle from Ashford Packaging, calling for Ms. Sato. I'm afraid I have to ask about moving our meeting on Wednesday. Our factory manager has to be at a supplier's site that morning, so he can't join us at ten."
+   },
+   {
+    "s": 0,
+    "text": "Would it be possible to meet on Thursday instead? Any time after one o'clock would work well for us. We can still come to your office, and we'll bring the revised cost estimates."
+   },
+   {
+    "s": 0,
+    "text": "I know this is short notice, so I'm sorry about that. If Thursday is a problem, just let me know, and I'll find another day. You can reach me at five five five, oh one four two."
+   }
+  ],
+  "translation_ja": "もしもし、アシュフォード・パッケージングのケビン・ドイルです。サトウさんにお電話しました。申し訳ありませんが、水曜日の会議の日程を変更していただけないかお願いしたいのです。当社の工場長がその朝、仕入れ先の現場に行かなければならず、10時に参加できません。代わりに木曜日に会うことは可能でしょうか。午後1時以降でしたらいつでも大丈夫です。引き続きそちらの事務所に伺い、改訂した見積もりを持参します。急なお願いで申し訳ありません。木曜日が難しければお知らせください、別の日を探します。連絡先は five five five, oh one four two です。",
+  "questions": [
+   {
+    "question": "Why is the speaker calling?",
+    "choices": [
+     "To cancel an order",
+     "To confirm a factory visit",
+     "To request revised estimates",
+     "To ask to change a meeting day"
+    ],
+    "answer": 3,
+    "explanation_ja": "I have to ask about moving our meeting on Wednesday と述べ、会議日程の変更を依頼している。見積もりは「持参する」側。"
+   },
+   {
+    "question": "Why can't the factory manager attend on Wednesday?",
+    "choices": [
+     "He will be at a supplier's site.",
+     "He will be abroad on business.",
+     "He has a medical appointment.",
+     "He is meeting a new client."
+    ],
+    "answer": 0,
+    "explanation_ja": "1つ目のまとまりに「その朝、仕入れ先の現場に行かなければならない」とある。"
+   },
+   {
+    "question": "What does the speaker mean when he says, \"I know this is short notice\"?",
+    "choices": [
+     "He is worried about the estimates.",
+     "He is asking for an immediate answer.",
+     "He is surprised by the schedule.",
+     "He is apologizing for the late change."
+    ],
+    "answer": 3,
+    "explanation_ja": "直後に so I'm sorry about that とあり、急な日程変更のお願いを詫びる意図である。"
+   }
+  ]
+ },
+ {
+  "id": "t461",
+  "part": 4,
+  "topic": "店内放送",
+  "speakers": [
+   {
+    "name": "Speaker",
+    "gender": "female"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Attention, Fairview Market shoppers. Our in-store pharmacy, located next to the customer service desk, has changed its hours starting this week."
+   },
+   {
+    "s": 0,
+    "text": "The pharmacy will now open at eight a.m. on weekdays, one hour earlier than before. However, it will close at six thirty p.m., and on Sundays it will be closed all day."
+   },
+   {
+    "s": 0,
+    "text": "If you need to pick up a prescription after hours, please use the locker near the main entrance. Just enter the code printed on your text message. Thank you for shopping with us."
+   }
+  ],
+  "translation_ja": "フェアビュー・マーケットにお越しのお客様にお知らせいたします。カスタマーサービスデスクの隣にある店内薬局の営業時間が、今週から変更になりました。薬局は平日午前8時に開き、これまでより1時間早くなります。ただし閉店は午後6時30分で、日曜日は終日休業です。営業時間外に処方薬を受け取りたい場合は、正面入口近くのロッカーをご利用ください。携帯メッセージに記載されたコードを入力するだけです。ご来店ありがとうございます。",
+  "questions": [
+   {
+    "question": "What is being announced?",
+    "choices": [
+     "A sale on health products",
+     "A new prescription service",
+     "A change in pharmacy hours",
+     "A move of the service desk"
+    ],
+    "answer": 2,
+    "explanation_ja": "冒頭で薬局の営業時間が変更になったと述べている。"
+   },
+   {
+    "question": "What does the speaker say about Sundays?",
+    "choices": [
+     "The pharmacy will be closed.",
+     "The pharmacy will open at eight.",
+     "The pharmacy will offer pickups only.",
+     "The pharmacy will close at six thirty."
+    ],
+    "answer": 0,
+    "explanation_ja": "on Sundays it will be closed all day とある。8時開店と6時30分閉店は平日。"
+   },
+   {
+    "question": "What are customers told to do if they need a prescription after hours?",
+    "choices": [
+     "Use a locker near the entrance",
+     "Visit a clinic nearby",
+     "Call the pharmacist on duty",
+     "Leave a request at the service desk"
+    ],
+    "answer": 0,
+    "explanation_ja": "最後に、営業時間外は正面入口近くのロッカーを使うよう案内している。"
+   }
+  ]
+ },
+ {
+  "id": "t462",
+  "part": 4,
+  "topic": "空港・駅の案内",
+  "speakers": [
+   {
+    "name": "Speaker",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Welcome to the Lakeshore Trade Expo. I'd like to explain how our free shuttle buses work. Buses leave from the main train station every fifteen minutes, starting at eight thirty in the morning."
+   },
+   {
+    "s": 0,
+    "text": "The ride to the exhibition hall takes about twenty minutes. Please note that Bus Two stops at the north entrance, while Bus Three stops at the south entrance, where the registration desk is."
+   },
+   {
+    "s": 0,
+    "text": "On the way back, the last bus departs at six forty five. If you miss it, you can take a taxi from the stand outside the hall. Please show your visitor badge to the driver when you board."
+   }
+  ],
+  "translation_ja": "レイクショア貿易展へようこそ。無料シャトルバスの利用方法をご説明します。バスは朝8時30分から15分おきに中央駅を出発します。展示ホールまでは約20分です。2号車は北口、3号車は受付デスクのある南口に停まりますのでご注意ください。帰りの最終バスは6時45分に出発します。乗り遅れた場合は、ホール前のタクシー乗り場からタクシーをご利用いただけます。乗車の際は運転手に来場者バッジをお見せください。",
+  "questions": [
+   {
+    "question": "Who most likely is listening to the announcement?",
+    "choices": [
+     "Guests at a nearby hotel",
+     "Drivers of the shuttle buses",
+     "Staff at a train station",
+     "Visitors going to an expo"
+    ],
+    "answer": 3,
+    "explanation_ja": "Welcome to the Lakeshore Trade Expo と述べ、展示会場へのシャトルバスを案内しているので、来場者向け。"
+   },
+   {
+    "question": "Which bus should a visitor take to reach the registration desk?",
+    "choices": [
+     "Bus One",
+     "Bus Two",
+     "Bus Three",
+     "Bus Four"
+    ],
+    "answer": 2,
+    "explanation_ja": "Bus Three が受付デスクのある南口に停まると述べている。Bus Two は北口。"
+   },
+   {
+    "question": "What are passengers asked to do when they board?",
+    "choices": [
+     "Print a ticket at the station",
+     "Pay the driver a small fee",
+     "Give their names to a guide",
+     "Show a visitor badge"
+    ],
+    "answer": 3,
+    "explanation_ja": "最後に、乗車時に運転手へ来場者バッジを見せるよう依頼している。バスは無料。"
+   }
+  ]
+ },
+ {
+  "id": "t463",
+  "part": 4,
+  "topic": "ツアー・案内",
+  "speakers": [
+   {
+    "name": "Speaker",
+    "gender": "female"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Welcome to the Dunmore Metal Works tour. Before we enter the production floor, I need to go over a few safety rules. Everyone must wear the helmet and safety glasses you were given at the front desk."
+   },
+   {
+    "s": 0,
+    "text": "Please stay inside the yellow lines painted on the floor at all times. Forklifts move through this area, and drivers may not see you if you step outside them. Also, photography is not allowed near the cutting machines."
+   },
+   {
+    "s": 0,
+    "text": "If you hear a long alarm, walk calmly to the green exit door on your left. I'll be with you the whole time. Now, if everyone is ready, let's go inside."
+   }
+  ],
+  "translation_ja": "ダンモア金属工場のツアーへようこそ。生産現場に入る前に、いくつか安全上のルールを確認します。全員、受付で渡されたヘルメットと安全メガネを着用してください。床に引かれた黄色い線の内側から、常に出ないようにしてください。このエリアはフォークリフトが通るので、線の外に出ると運転手から見えないことがあります。また、切断機の近くでは撮影はできません。長い警報が鳴ったら、落ち着いて左手の緑色の非常口へ歩いてください。ツアー中はずっと私が一緒にいます。では、皆さん準備ができたら中に入りましょう。",
+  "questions": [
+   {
+    "question": "What is the speaker mainly doing?",
+    "choices": [
+     "Describing the history of the company",
+     "Handing out protective equipment",
+     "Demonstrating how to run a machine",
+     "Explaining safety rules to visitors"
+    ],
+    "answer": 3,
+    "explanation_ja": "I need to go over a few safety rules と述べ、安全ルールを説明している。保護具は受付で配布済み。"
+   },
+   {
+    "question": "Why should visitors stay inside the yellow lines?",
+    "choices": [
+     "The floor is wet in some places.",
+     "Forklift drivers may not see them.",
+     "The cutting machines are very hot.",
+     "Cameras are watching the area."
+    ],
+    "answer": 1,
+    "explanation_ja": "フォークリフトが通り、線の外に出ると運転手から見えないことがある、と説明している。"
+   },
+   {
+    "question": "What does the speaker imply when she says, \"I'll be with you the whole time\"?",
+    "choices": [
+     "She wants to reassure the visitors.",
+     "She will change the tour route.",
+     "She plans to take photographs.",
+     "She will check the visitors' equipment."
+    ],
+    "answer": 0,
+    "explanation_ja": "警報が鳴った場合の行動を説明した直後の発言で、ずっと同行するので安心してほしいという意図。"
+   }
+  ]
+ },
+ {
+  "id": "t464",
+  "part": 4,
+  "topic": "ニュース・天気",
+  "speakers": [
+   {
+    "name": "Speaker",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "In business news, Bexley Foods announced this morning that it will merge with Crestline Beverages, creating one of the largest food and drink companies in the region. The deal is valued at two point four billion dollars."
+   },
+   {
+    "s": 0,
+    "text": "Company leaders said the merger is expected to be completed by the end of the year, pending approval from regulators. The combined firm will keep the Bexley name, and Crestline's chief executive will serve as its president."
+   },
+   {
+    "s": 0,
+    "text": "Both companies promised that no factories will be closed. Analysts say the news is good for shareholders, and Crestline's stock rose six percent in early trading. We'll have more on this story after the break."
+   }
+  ],
+  "translation_ja": "ビジネスニュースです。ベクスリー・フーズは今朝、クレストライン・ビバレッジズと合併すると発表し、地域最大級の飲食品会社が誕生します。取引額は24億ドルです。経営陣によると、合併は規制当局の承認を条件に年末までに完了する見込みです。新会社はベクスリーの名称を維持し、クレストラインの最高経営責任者が社長を務めます。両社は工場を閉鎖しないと約束しました。アナリストは株主にとって好材料だとしており、クレストラインの株価は取引開始直後に6パーセント上昇しました。この話題の続きはCMの後でお伝えします。",
+  "questions": [
+   {
+    "question": "What is the report mainly about?",
+    "choices": [
+     "A new product launch",
+     "The opening of a new factory",
+     "A merger between two companies",
+     "A rise in food prices"
+    ],
+    "answer": 2,
+    "explanation_ja": "冒頭で、ベクスリー・フーズとクレストライン・ビバレッジズの合併を発表したと述べている。"
+   },
+   {
+    "question": "What must happen before the merger is completed?",
+    "choices": [
+     "Shareholders must hold a vote.",
+     "Regulators must approve it.",
+     "Factories must be closed.",
+     "A new president must be hired."
+    ],
+    "answer": 1,
+    "explanation_ja": "pending approval from regulators とあり、規制当局の承認が必要。工場は閉鎖しないと述べている。"
+   },
+   {
+    "question": "What does the report say about Crestline's stock?",
+    "choices": [
+     "It went up in early trading.",
+     "It will have a new name.",
+     "It was sold at a discount.",
+     "It fell after the news."
+    ],
+    "answer": 0,
+    "explanation_ja": "Crestline's stock rose six percent in early trading とある。"
+   }
+  ]
+ },
+ {
+  "id": "t465",
+  "part": 4,
+  "topic": "広告・宣伝",
+  "speakers": [
+   {
+    "name": "Speaker",
+    "gender": "female"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Do you want to speak Spanish with confidence, but never have time for classes? Try Lingo Pocket, the language app that fits into your day. Each lesson takes only ten minutes, so you can learn on the bus or during lunch."
+   },
+   {
+    "s": 0,
+    "text": "Our lessons are built around real conversations, and you can practice speaking with a tutor whenever you like. This month, new users get fourteen days free, with no credit card needed."
+   },
+   {
+    "s": 0,
+    "text": "After the trial, plans start at nine dollars a month. Download Lingo Pocket from your app store today, or visit our Web site to see a sample lesson."
+   }
+  ],
+  "translation_ja": "自信を持ってスペイン語を話したいのに、授業に通う時間がない。そんなあなたに、一日の中に収まる語学アプリ、リンゴ・ポケットをどうぞ。1回のレッスンはたった10分なので、バスの中や昼休みに学べます。レッスンは実際の会話を軸に作られ、チューターとはいつでも会話の練習ができます。今月は、新規ご利用の方は14日間無料で、クレジットカードの登録は不要です。無料期間の後は、月額9ドルからのプランです。今日アプリストアからダウンロードするか、ウェブサイトでレッスンの見本をご覧ください。",
+  "questions": [
+   {
+    "question": "What is being advertised?",
+    "choices": [
+     "A travel guide to Spain",
+     "A series of classes at a school",
+     "A language-learning app",
+     "A translation service"
+    ],
+    "answer": 2,
+    "explanation_ja": "the language app と述べ、10分のレッスンなどアプリの特徴を紹介している。"
+   },
+   {
+    "question": "What is offered to new users this month?",
+    "choices": [
+     "A fourteen-day free trial",
+     "A nine-dollar discount",
+     "A free printed workbook",
+     "A free upgrade to a yearly plan"
+    ],
+    "answer": 0,
+    "explanation_ja": "new users get fourteen days free とある。9ドルは無料期間後の月額料金。"
+   },
+   {
+    "question": "What can listeners do on the Web site?",
+    "choices": [
+     "Try a sample lesson",
+     "Book a session with a tutor",
+     "Sign up for a live class",
+     "Read reviews from users"
+    ],
+    "answer": 0,
+    "explanation_ja": "最後に、ウェブサイトでレッスンの見本(sample lesson)を見られると述べている。"
+   }
+  ]
+ },
+ {
+  "id": "t466",
+  "part": 4,
+  "topic": "講演・紹介",
+  "speakers": [
+   {
+    "name": "Speaker",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Good afternoon, everyone. Today we say goodbye to Nancy Ortiz, who is retiring after thirty one years in our accounting department. Nancy joined us as a part-time clerk and became our finance director in two thousand twelve."
+   },
+   {
+    "s": 0,
+    "text": "Many of you know her as the person who always has the answer. When our computer system failed last spring, Nancy kept the payroll running by hand. I think it's fair to say we would not have survived without her."
+   },
+   {
+    "s": 0,
+    "text": "Nancy plans to spend more time with her grandchildren and finally visit Portugal. Please join me in the cafeteria at three o'clock for cake. Nancy, thank you for everything."
+   }
+  ],
+  "translation_ja": "皆さん、こんにちは。本日は、経理部で31年間勤めて退職するナンシー・オルティスにお別れを告げます。ナンシーはパートの事務員として入社し、2012年に財務部長になりました。多くの方が、彼女を「いつも答えを知っている人」として知っているでしょう。昨春、コンピューターシステムが停止したとき、ナンシーは手作業で給与支払いを続けてくれました。彼女なしでは私たちは乗り切れなかったと言って差し支えないと思います。ナンシーは孫たちと過ごす時間を増やし、念願のポルトガル旅行をする予定です。3時にカフェテリアでケーキを囲みますので、ご参加ください。ナンシー、本当にありがとう。",
+  "questions": [
+   {
+    "question": "What is the occasion?",
+    "choices": [
+     "A colleague is retiring.",
+     "A department is moving.",
+     "A colleague is being promoted.",
+     "A new director is joining."
+    ],
+    "answer": 0,
+    "explanation_ja": "Today we say goodbye to Nancy Ortiz, who is retiring と冒頭にある。"
+   },
+   {
+    "question": "What does the speaker mean when he says, \"we would not have survived without her\"?",
+    "choices": [
+     "The department has too few workers.",
+     "The payroll system is still broken.",
+     "Nancy should have stayed longer.",
+     "Nancy's work was essential to the company."
+    ],
+    "answer": 3,
+    "explanation_ja": "システム停止時にナンシーが手作業で給与を回したという例の後の発言で、彼女の貢献が不可欠だったという意味。"
+   },
+   {
+    "question": "What are listeners invited to do at three o'clock?",
+    "choices": [
+     "Have cake in the cafeteria",
+     "Watch a video about Nancy",
+     "Sign a card for her",
+     "Attend a finance workshop"
+    ],
+    "answer": 0,
+    "explanation_ja": "Please join me in the cafeteria at three o'clock for cake とある。"
+   }
+  ]
+ },
+ {
+  "id": "t467",
+  "part": 4,
+  "topic": "自動音声",
+  "speakers": [
+   {
+    "name": "Speaker",
+    "gender": "female"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Thank you for calling Clearwater Water and Power. For billing questions, press one. To report a power outage, press two. To start or stop service at an address, press three."
+   },
+   {
+    "s": 0,
+    "text": "If you are calling to pay a bill, you can also pay by phone with a credit card at any time. Please have your account number ready, which is printed in the top right corner of your statement."
+   },
+   {
+    "s": 0,
+    "text": "Please note that due to the recent storm, we are experiencing a high number of calls. If your outage is already reported, you may also check its status on our Web site. To hear these options again, press the star key."
+   }
+  ],
+  "translation_ja": "クリアウォーター水道電力にお電話いただきありがとうございます。料金に関するお問い合わせは1を、停電の報告は2を、ご住所での利用開始または停止は3を押してください。料金のお支払いは、クレジットカードでいつでも電話でお支払いいただけます。明細書の右上に印刷されているアカウント番号をご用意ください。先日の嵐の影響で、通話が大変混み合っております。停電がすでに報告済みの場合は、ウェブサイトでも状況をご確認いただけます。これらの案内をもう一度お聞きになるには、星印キーを押してください。",
+  "questions": [
+   {
+    "question": "What type of business is the speaker's company?",
+    "choices": [
+     "An insurance firm",
+     "A repair shop",
+     "A telephone company",
+     "A utility provider"
+    ],
+    "answer": 3,
+    "explanation_ja": "社名が Water and Power で、料金、停電、サービス開始・停止の案内があるので公共料金会社。"
+   },
+   {
+    "question": "Which button should a caller press to report a power outage?",
+    "choices": [
+     "The star key",
+     "Two",
+     "Three",
+     "One"
+    ],
+    "answer": 1,
+    "explanation_ja": "To report a power outage, press two とある。"
+   },
+   {
+    "question": "What are callers asked to have ready when paying a bill?",
+    "choices": [
+     "Their last payment amount",
+     "Their date of birth",
+     "Their account number",
+     "Their meter reading"
+    ],
+    "answer": 2,
+    "explanation_ja": "Please have your account number ready と述べている。"
+   }
+  ]
  }
 ]
