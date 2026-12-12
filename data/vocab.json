@@ -218,5 +218,885 @@
   "tags": [
    "購買"
   ]
+ },
+ {
+  "id": "v021",
+  "word": "acquire",
+  "pos": "動",
+  "meaning": "取得する、買収する",
+  "example": "The firm plans to acquire a smaller rival next year.",
+  "example_ja": "その会社は来年、より小さな競合会社を買収する予定だ。",
+  "tags": [
+   "経営"
+  ]
+ },
+ {
+  "id": "v022",
+  "word": "adjust",
+  "pos": "動",
+  "meaning": "調整する",
+  "example": "Please adjust the schedule to fit everyone's availability.",
+  "example_ja": "全員の都合に合わせてスケジュールを調整してください。",
+  "tags": [
+   "会議"
+  ]
+ },
+ {
+  "id": "v023",
+  "word": "alternative",
+  "pos": "名",
+  "meaning": "代替案",
+  "example": "We need to find an alternative to the current supplier.",
+  "example_ja": "現在の供給業者に代わる案を見つける必要がある。",
+  "tags": [
+   "購買"
+  ]
+ },
+ {
+  "id": "v024",
+  "word": "applicant",
+  "pos": "名",
+  "meaning": "応募者",
+  "example": "All applicants will be notified by e-mail.",
+  "example_ja": "応募者全員にメールでお知らせします。",
+  "tags": [
+   "人事"
+  ]
+ },
+ {
+  "id": "v025",
+  "word": "appointment",
+  "pos": "名",
+  "meaning": "約束、予約",
+  "example": "I have a dental appointment at three o'clock.",
+  "example_ja": "3時に歯医者の予約があります。",
+  "tags": [
+   "日常"
+  ]
+ },
+ {
+  "id": "v026",
+  "word": "approve",
+  "pos": "動",
+  "meaning": "承認する",
+  "example": "The board approved the new budget yesterday.",
+  "example_ja": "取締役会は昨日、新しい予算を承認した。",
+  "tags": [
+   "経営"
+  ]
+ },
+ {
+  "id": "v027",
+  "word": "assemble",
+  "pos": "動",
+  "meaning": "組み立てる",
+  "example": "The workers assemble the parts on the main floor.",
+  "example_ja": "作業員たちはメインフロアで部品を組み立てる。",
+  "tags": [
+   "製造"
+  ]
+ },
+ {
+  "id": "v028",
+  "word": "assign",
+  "pos": "動",
+  "meaning": "割り当てる",
+  "example": "The manager assigned a new task to each team member.",
+  "example_ja": "部長は各チームメンバーに新しい仕事を割り当てた。",
+  "tags": [
+   "人事"
+  ]
+ },
+ {
+  "id": "v029",
+  "word": "attach",
+  "pos": "動",
+  "meaning": "添付する",
+  "example": "I have attached the document to this e-mail.",
+  "example_ja": "書類をこのメールに添付しました。",
+  "tags": [
+   "事務"
+  ]
+ },
+ {
+  "id": "v030",
+  "word": "authorize",
+  "pos": "動",
+  "meaning": "許可する",
+  "example": "Only managers can authorize overtime work.",
+  "example_ja": "残業を許可できるのは管理職だけだ。",
+  "tags": [
+   "人事"
+  ]
+ },
+ {
+  "id": "v031",
+  "word": "benefit",
+  "pos": "名",
+  "meaning": "利益、福利厚生",
+  "example": "The company offers excellent health benefits.",
+  "example_ja": "その会社は充実した健康面の福利厚生を提供している。",
+  "tags": [
+   "人事"
+  ]
+ },
+ {
+  "id": "v032",
+  "word": "brochure",
+  "pos": "名",
+  "meaning": "パンフレット",
+  "example": "A brochure about the tour is available at the front desk.",
+  "example_ja": "ツアーのパンフレットは受付にあります。",
+  "tags": [
+   "旅行"
+  ]
+ },
+ {
+  "id": "v033",
+  "word": "budget",
+  "pos": "名",
+  "meaning": "予算",
+  "example": "We have to finish the project within the budget.",
+  "example_ja": "私たちは予算内でプロジェクトを終わらせなければならない。",
+  "tags": [
+   "経理"
+  ]
+ },
+ {
+  "id": "v034",
+  "word": "cancel",
+  "pos": "動",
+  "meaning": "取り消す",
+  "example": "The airline canceled several flights because of the storm.",
+  "example_ja": "航空会社は嵐のため何便かを欠航にした。",
+  "tags": [
+   "旅行"
+  ]
+ },
+ {
+  "id": "v035",
+  "word": "capacity",
+  "pos": "名",
+  "meaning": "収容人数、能力",
+  "example": "The hall has a seating capacity of five hundred.",
+  "example_ja": "そのホールの座席数は500人分だ。",
+  "tags": [
+   "施設"
+  ]
+ },
+ {
+  "id": "v036",
+  "word": "certificate",
+  "pos": "名",
+  "meaning": "証明書",
+  "example": "She received a certificate for completing the course.",
+  "example_ja": "彼女はその講座の修了証を受け取った。",
+  "tags": [
+   "人事"
+  ]
+ },
+ {
+  "id": "v037",
+  "word": "client",
+  "pos": "名",
+  "meaning": "顧客",
+  "example": "We are meeting a new client this afternoon.",
+  "example_ja": "私たちは今日の午後、新しい顧客と会う。",
+  "tags": [
+   "営業"
+  ]
+ },
+ {
+  "id": "v038",
+  "word": "commute",
+  "pos": "動",
+  "meaning": "通勤する",
+  "example": "Many employees commute to work by train.",
+  "example_ja": "多くの従業員は電車で通勤している。",
+  "tags": [
+   "日常"
+  ]
+ },
+ {
+  "id": "v039",
+  "word": "competitor",
+  "pos": "名",
+  "meaning": "競合他社",
+  "example": "Our prices are lower than those of our competitors.",
+  "example_ja": "当社の価格は競合他社より低い。",
+  "tags": [
+   "営業"
+  ]
+ },
+ {
+  "id": "v040",
+  "word": "complaint",
+  "pos": "名",
+  "meaning": "苦情",
+  "example": "The store received several complaints about the delay.",
+  "example_ja": "その店は遅れについて何件かの苦情を受けた。",
+  "tags": [
+   "営業"
+  ]
+ },
+ {
+  "id": "v041",
+  "word": "conference",
+  "pos": "名",
+  "meaning": "会議、学会",
+  "example": "He will give a speech at the international conference.",
+  "example_ja": "彼は国際会議で講演する予定だ。",
+  "tags": [
+   "会議"
+  ]
+ },
+ {
+  "id": "v042",
+  "word": "confirm",
+  "pos": "動",
+  "meaning": "確認する",
+  "example": "Please confirm your reservation by Friday.",
+  "example_ja": "金曜日までにご予約をご確認ください。",
+  "tags": [
+   "旅行"
+  ]
+ },
+ {
+  "id": "v043",
+  "word": "consult",
+  "pos": "動",
+  "meaning": "相談する",
+  "example": "You should consult a lawyer before signing the contract.",
+  "example_ja": "契約書に署名する前に弁護士に相談すべきだ。",
+  "tags": [
+   "法務"
+  ]
+ },
+ {
+  "id": "v044",
+  "word": "contract",
+  "pos": "名",
+  "meaning": "契約",
+  "example": "Both parties signed the contract on Monday.",
+  "example_ja": "双方が月曜日に契約書に署名した。",
+  "tags": [
+   "法務"
+  ]
+ },
+ {
+  "id": "v045",
+  "word": "convenient",
+  "pos": "形",
+  "meaning": "便利な、都合のよい",
+  "example": "Is Thursday convenient for you?",
+  "example_ja": "木曜日はご都合いかがですか。",
+  "tags": [
+   "日常"
+  ]
+ },
+ {
+  "id": "v046",
+  "word": "coordinate",
+  "pos": "動",
+  "meaning": "調整する、まとめる",
+  "example": "She coordinates the work of three departments.",
+  "example_ja": "彼女は3つの部署の仕事をまとめている。",
+  "tags": [
+   "経営"
+  ]
+ },
+ {
+  "id": "v047",
+  "word": "delivery",
+  "pos": "名",
+  "meaning": "配達",
+  "example": "The delivery will arrive between ten and noon.",
+  "example_ja": "配達は10時から正午の間に届きます。",
+  "tags": [
+   "物流"
+  ]
+ },
+ {
+  "id": "v048",
+  "word": "decline",
+  "pos": "動",
+  "meaning": "断る、減少する",
+  "example": "He declined the job offer because of the low salary.",
+  "example_ja": "彼は給料が低いため、その仕事の話を断った。",
+  "tags": [
+   "人事"
+  ]
+ },
+ {
+  "id": "v049",
+  "word": "defective",
+  "pos": "形",
+  "meaning": "欠陥のある",
+  "example": "Please return the defective item for a full refund.",
+  "example_ja": "欠陥のある商品は、全額返金のためご返送ください。",
+  "tags": [
+   "購買"
+  ]
+ },
+ {
+  "id": "v050",
+  "word": "demonstrate",
+  "pos": "動",
+  "meaning": "実演する、示す",
+  "example": "The sales rep will demonstrate how the machine works.",
+  "example_ja": "営業担当者がその機械の使い方を実演する。",
+  "tags": [
+   "営業"
+  ]
+ },
+ {
+  "id": "v051",
+  "word": "distribute",
+  "pos": "動",
+  "meaning": "配布する",
+  "example": "Please distribute the handouts before the lecture begins.",
+  "example_ja": "講義が始まる前に資料を配布してください。",
+  "tags": [
+   "事務"
+  ]
+ },
+ {
+  "id": "v052",
+  "word": "donation",
+  "pos": "名",
+  "meaning": "寄付",
+  "example": "The museum accepts donations from local businesses.",
+  "example_ja": "その美術館は地元企業からの寄付を受け付けている。",
+  "tags": [
+   "地域"
+  ]
+ },
+ {
+  "id": "v053",
+  "word": "efficient",
+  "pos": "形",
+  "meaning": "効率的な",
+  "example": "The new system is more efficient than the old one.",
+  "example_ja": "新しいシステムは古いものより効率的だ。",
+  "tags": [
+   "経営"
+  ]
+ },
+ {
+  "id": "v054",
+  "word": "eligible",
+  "pos": "形",
+  "meaning": "資格がある",
+  "example": "Full-time employees are eligible for the bonus.",
+  "example_ja": "正社員はボーナスを受け取る資格がある。",
+  "tags": [
+   "人事"
+  ]
+ },
+ {
+  "id": "v055",
+  "word": "enclose",
+  "pos": "動",
+  "meaning": "同封する",
+  "example": "I have enclosed a copy of the receipt.",
+  "example_ja": "領収書のコピーを同封しました。",
+  "tags": [
+   "事務"
+  ]
+ },
+ {
+  "id": "v056",
+  "word": "estimate",
+  "pos": "名",
+  "meaning": "見積もり",
+  "example": "Could you give me an estimate for the repair?",
+  "example_ja": "修理の見積もりを出していただけますか。",
+  "tags": [
+   "購買"
+  ]
+ },
+ {
+  "id": "v057",
+  "word": "expand",
+  "pos": "動",
+  "meaning": "拡大する",
+  "example": "The restaurant plans to expand into two new cities.",
+  "example_ja": "そのレストランは2つの新しい都市へ事業を拡大する予定だ。",
+  "tags": [
+   "経営"
+  ]
+ },
+ {
+  "id": "v058",
+  "word": "expire",
+  "pos": "動",
+  "meaning": "期限が切れる",
+  "example": "My passport will expire in March.",
+  "example_ja": "私のパスポートは3月に期限が切れる。",
+  "tags": [
+   "旅行"
+  ]
+ },
+ {
+  "id": "v059",
+  "word": "facility",
+  "pos": "名",
+  "meaning": "施設",
+  "example": "The company's new research facility opens in May.",
+  "example_ja": "会社の新しい研究施設は5月に開所する。",
+  "tags": [
+   "施設"
+  ]
+ },
+ {
+  "id": "v060",
+  "word": "feedback",
+  "pos": "名",
+  "meaning": "意見、感想",
+  "example": "We welcome your feedback on our service.",
+  "example_ja": "当社のサービスについてのご意見をお待ちしております。",
+  "tags": [
+   "営業"
+  ]
+ },
+ {
+  "id": "v061",
+  "word": "flexible",
+  "pos": "形",
+  "meaning": "柔軟な",
+  "example": "The firm offers flexible working hours.",
+  "example_ja": "その会社は柔軟な勤務時間を認めている。",
+  "tags": [
+   "人事"
+  ]
+ },
+ {
+  "id": "v062",
+  "word": "forecast",
+  "pos": "名",
+  "meaning": "予測",
+  "example": "The weather forecast says it will rain tomorrow.",
+  "example_ja": "天気予報によると明日は雨だ。",
+  "tags": [
+   "経営"
+  ]
+ },
+ {
+  "id": "v063",
+  "word": "headquarters",
+  "pos": "名",
+  "meaning": "本社",
+  "example": "The company's headquarters is located in Tokyo.",
+  "example_ja": "その会社の本社は東京にある。",
+  "tags": [
+   "経営"
+  ]
+ },
+ {
+  "id": "v064",
+  "word": "implement",
+  "pos": "動",
+  "meaning": "実施する",
+  "example": "The firm will implement the new policy in April.",
+  "example_ja": "その会社は4月に新しい方針を実施する。",
+  "tags": [
+   "経営"
+  ]
+ },
+ {
+  "id": "v065",
+  "word": "incentive",
+  "pos": "名",
+  "meaning": "報奨金、動機",
+  "example": "Employees receive an incentive for meeting their sales targets.",
+  "example_ja": "従業員は売上目標を達成すると報奨金を受け取る。",
+  "tags": [
+   "人事"
+  ]
+ },
+ {
+  "id": "v066",
+  "word": "install",
+  "pos": "動",
+  "meaning": "設置する",
+  "example": "A technician will install the new equipment tomorrow.",
+  "example_ja": "技術者が明日、新しい機器を設置する。",
+  "tags": [
+   "施設"
+  ]
+ },
+ {
+  "id": "v067",
+  "word": "insurance",
+  "pos": "名",
+  "meaning": "保険",
+  "example": "The company provides health insurance for all staff.",
+  "example_ja": "会社は全従業員に健康保険を提供している。",
+  "tags": [
+   "人事"
+  ]
+ },
+ {
+  "id": "v068",
+  "word": "maintenance",
+  "pos": "名",
+  "meaning": "保守点検",
+  "example": "The elevator is closed for maintenance.",
+  "example_ja": "エレベーターは保守点検のため使用できない。",
+  "tags": [
+   "施設"
+  ]
+ },
+ {
+  "id": "v069",
+  "word": "manufacturer",
+  "pos": "名",
+  "meaning": "製造業者",
+  "example": "The manufacturer offers a one-year guarantee.",
+  "example_ja": "その製造業者は1年間の保証を付けている。",
+  "tags": [
+   "製造"
+  ]
+ },
+ {
+  "id": "v070",
+  "word": "merchandise",
+  "pos": "名",
+  "meaning": "商品",
+  "example": "All merchandise is thirty percent off this weekend.",
+  "example_ja": "今週末は全商品が3割引きだ。",
+  "tags": [
+   "営業"
+  ]
+ },
+ {
+  "id": "v071",
+  "word": "negotiate",
+  "pos": "動",
+  "meaning": "交渉する",
+  "example": "They are negotiating the price with the supplier.",
+  "example_ja": "彼らは供給業者と価格を交渉している。",
+  "tags": [
+   "営業"
+  ]
+ },
+ {
+  "id": "v072",
+  "word": "notify",
+  "pos": "動",
+  "meaning": "通知する",
+  "example": "We will notify you when your order has shipped.",
+  "example_ja": "ご注文の品が発送されたらお知らせします。",
+  "tags": [
+   "営業"
+  ]
+ },
+ {
+  "id": "v073",
+  "word": "obtain",
+  "pos": "動",
+  "meaning": "入手する",
+  "example": "You can obtain a permit at the city office.",
+  "example_ja": "許可証は市役所で入手できる。",
+  "tags": [
+   "事務"
+  ]
+ },
+ {
+  "id": "v074",
+  "word": "occupy",
+  "pos": "動",
+  "meaning": "占める、使用する",
+  "example": "The marketing team occupies the entire third floor.",
+  "example_ja": "マーケティングチームは3階全体を使っている。",
+  "tags": [
+   "施設"
+  ]
+ },
+ {
+  "id": "v075",
+  "word": "outstanding",
+  "pos": "形",
+  "meaning": "優れた、未払いの",
+  "example": "She received an award for her outstanding performance.",
+  "example_ja": "彼女は優れた業績で賞を受けた。",
+  "tags": [
+   "人事"
+  ]
+ },
+ {
+  "id": "v076",
+  "word": "overtime",
+  "pos": "名",
+  "meaning": "残業",
+  "example": "Employees are paid extra for overtime.",
+  "example_ja": "従業員は残業に対して割増の賃金を受け取る。",
+  "tags": [
+   "人事"
+  ]
+ },
+ {
+  "id": "v077",
+  "word": "participate",
+  "pos": "動",
+  "meaning": "参加する",
+  "example": "Over two hundred people participated in the survey.",
+  "example_ja": "200人を超える人々がその調査に参加した。",
+  "tags": [
+   "会議"
+  ]
+ },
+ {
+  "id": "v078",
+  "word": "payroll",
+  "pos": "名",
+  "meaning": "給与支払い",
+  "example": "The payroll department issues paychecks on the 25th.",
+  "example_ja": "給与課は25日に給与を支払う。",
+  "tags": [
+   "経理"
+  ]
+ },
+ {
+  "id": "v079",
+  "word": "personnel",
+  "pos": "名",
+  "meaning": "人事、職員",
+  "example": "The personnel department is on the second floor.",
+  "example_ja": "人事部は2階にある。",
+  "tags": [
+   "人事"
+  ]
+ },
+ {
+  "id": "v080",
+  "word": "premises",
+  "pos": "名",
+  "meaning": "敷地、構内",
+  "example": "Smoking is not allowed on the premises.",
+  "example_ja": "構内は禁煙です。",
+  "tags": [
+   "施設"
+  ]
+ },
+ {
+  "id": "v081",
+  "word": "priority",
+  "pos": "名",
+  "meaning": "優先事項",
+  "example": "Customer satisfaction is our top priority.",
+  "example_ja": "顧客満足は当社の最優先事項だ。",
+  "tags": [
+   "経営"
+  ]
+ },
+ {
+  "id": "v082",
+  "word": "productivity",
+  "pos": "名",
+  "meaning": "生産性",
+  "example": "The new software has improved our productivity.",
+  "example_ja": "新しいソフトのおかげで生産性が上がった。",
+  "tags": [
+   "経営"
+  ]
+ },
+ {
+  "id": "v083",
+  "word": "promote",
+  "pos": "動",
+  "meaning": "昇進させる、促進する",
+  "example": "Mr. Ito was promoted to sales manager last month.",
+  "example_ja": "伊藤氏は先月、営業部長に昇進した。",
+  "tags": [
+   "人事"
+  ]
+ },
+ {
+  "id": "v084",
+  "word": "proposal",
+  "pos": "名",
+  "meaning": "提案",
+  "example": "The committee will review the proposal next week.",
+  "example_ja": "委員会は来週その提案を検討する。",
+  "tags": [
+   "会議"
+  ]
+ },
+ {
+  "id": "v085",
+  "word": "purchase",
+  "pos": "動",
+  "meaning": "購入する",
+  "example": "Customers who purchase two items get a discount.",
+  "example_ja": "2点購入したお客様は割引を受けられる。",
+  "tags": [
+   "営業"
+  ]
+ },
+ {
+  "id": "v086",
+  "word": "qualification",
+  "pos": "名",
+  "meaning": "資格、資質",
+  "example": "She has the qualifications required for the job.",
+  "example_ja": "彼女はその仕事に必要な資格を持っている。",
+  "tags": [
+   "人事"
+  ]
+ },
+ {
+  "id": "v087",
+  "word": "receipt",
+  "pos": "名",
+  "meaning": "領収書",
+  "example": "Please keep your receipt in case you need to return the item.",
+  "example_ja": "返品が必要な場合に備えて、領収書は保管してください。",
+  "tags": [
+   "営業"
+  ]
+ },
+ {
+  "id": "v088",
+  "word": "recommend",
+  "pos": "動",
+  "meaning": "推薦する",
+  "example": "I recommend the seafood pasta at this restaurant.",
+  "example_ja": "このレストランではシーフードパスタをおすすめします。",
+  "tags": [
+   "日常"
+  ]
+ },
+ {
+  "id": "v089",
+  "word": "refund",
+  "pos": "名",
+  "meaning": "返金",
+  "example": "You can get a full refund within thirty days.",
+  "example_ja": "30日以内なら全額の返金を受けられる。",
+  "tags": [
+   "営業"
+  ]
+ },
+ {
+  "id": "v090",
+  "word": "register",
+  "pos": "動",
+  "meaning": "登録する",
+  "example": "Please register online before the workshop.",
+  "example_ja": "ワークショップの前にオンラインで登録してください。",
+  "tags": [
+   "会議"
+  ]
+ },
+ {
+  "id": "v091",
+  "word": "renew",
+  "pos": "動",
+  "meaning": "更新する",
+  "example": "You must renew your membership every year.",
+  "example_ja": "会員資格は毎年更新する必要がある。",
+  "tags": [
+   "事務"
+  ]
+ },
+ {
+  "id": "v092",
+  "word": "replace",
+  "pos": "動",
+  "meaning": "取り替える",
+  "example": "The old computers will be replaced next month.",
+  "example_ja": "古いコンピューターは来月入れ替えられる。",
+  "tags": [
+   "施設"
+  ]
+ },
+ {
+  "id": "v093",
+  "word": "representative",
+  "pos": "名",
+  "meaning": "担当者、代表",
+  "example": "A customer service representative will contact you soon.",
+  "example_ja": "顧客サービスの担当者がまもなくご連絡します。",
+  "tags": [
+   "営業"
+  ]
+ },
+ {
+  "id": "v094",
+  "word": "resign",
+  "pos": "動",
+  "meaning": "辞職する",
+  "example": "The director resigned after ten years with the company.",
+  "example_ja": "その取締役は会社に10年勤めた後、辞職した。",
+  "tags": [
+   "人事"
+  ]
+ },
+ {
+  "id": "v095",
+  "word": "revise",
+  "pos": "動",
+  "meaning": "修正する",
+  "example": "Please revise the report and send it back to me.",
+  "example_ja": "報告書を修正して、私に送り返してください。",
+  "tags": [
+   "事務"
+  ]
+ },
+ {
+  "id": "v096",
+  "word": "shipment",
+  "pos": "名",
+  "meaning": "出荷、発送品",
+  "example": "The shipment will arrive at the warehouse on Tuesday.",
+  "example_ja": "発送品は火曜日に倉庫に到着する。",
+  "tags": [
+   "物流"
+  ]
+ },
+ {
+  "id": "v097",
+  "word": "subscription",
+  "pos": "名",
+  "meaning": "定期購読",
+  "example": "I'd like to cancel my subscription to the magazine.",
+  "example_ja": "その雑誌の定期購読を解約したいのですが。",
+  "tags": [
+   "営業"
+  ]
+ },
+ {
+  "id": "v098",
+  "word": "temporary",
+  "pos": "形",
+  "meaning": "一時的な",
+  "example": "We hired temporary workers for the busy season.",
+  "example_ja": "繁忙期のために臨時の従業員を雇った。",
+  "tags": [
+   "人事"
+  ]
+ },
+ {
+  "id": "v099",
+  "word": "transfer",
+  "pos": "動",
+  "meaning": "異動させる、転送する",
+  "example": "She was transferred to the Paris office.",
+  "example_ja": "彼女はパリ支社に異動になった。",
+  "tags": [
+   "人事"
+  ]
+ },
+ {
+  "id": "v100",
+  "word": "vacancy",
+  "pos": "名",
+  "meaning": "欠員、空室",
+  "example": "The hotel has no vacancies this weekend.",
+  "example_ja": "そのホテルは今週末は空室がない。",
+  "tags": [
+   "旅行"
+  ]
  }
 ]
