@@ -5,6 +5,7 @@ import { renderListening } from './listening.js';
 import { renderStats } from './stats.js';
 
 const TITLES = { vocab: '単語', part5: 'Part 5', listening: 'リスニング', stats: '記録' };
+const EYEBROWS = { vocab: 'FLASH CARDS', part5: 'SHORT SENTENCES', listening: 'LISTENING', stats: 'RECORD' };
 
 export const data = { vocab: [], part5: [], listening: [] };
 
@@ -34,28 +35,27 @@ function cycleTheme() {
 }
 
 function showView(name) {
+  document.body.classList.remove('inquiz');
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === `view-${name}`));
-  document.querySelectorAll('.tabbar button').forEach(b => b.classList.toggle('active', b.dataset.view === name));
-  document.getElementById('title').textContent = TITLES[name];
-  location.hash = name;
+  document.querySelectorAll('.tab').forEach(b =>
+    b.dataset.view === name ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  document.getElementById('title').innerHTML = `<em>${TITLES[name]}</em>`;
+  document.getElementById('eyebrow').textContent = EYEBROWS[name];
+  history.replaceState(null, '', `#${name}`);
+  window.scrollTo(0, 0);
   render(name);
 }
 
-// 各機能の画面は後の段階でここに登録する
 const renderers = { vocab: renderVocab, part5: renderPart5, listening: renderListening, stats: renderStats };
-export function register(name, fn) { renderers[name] = fn; }
 
 function render(name) {
-  const el = document.getElementById(`view-${name}`);
-  if (renderers[name]) { renderers[name](el, data); return; }
-  el.innerHTML = `<div class="card"><p>${TITLES[name]}（準備中）</p>
-    <p class="muted">データ ${name === 'stats' ? '' : data[name].length + ' 件読み込み済み'}</p></div>`;
+  renderers[name](document.getElementById(`view-${name}`), data);
 }
 
 async function init() {
   applyTheme();
   document.getElementById('themeBtn').addEventListener('click', cycleTheme);
-  document.querySelectorAll('.tabbar button').forEach(b =>
+  document.querySelectorAll('.tab').forEach(b =>
     b.addEventListener('click', () => showView(b.dataset.view)));
   await loadData();
   const start = location.hash.slice(1);

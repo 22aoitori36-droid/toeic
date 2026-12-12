@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111418" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12151d" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TOEIC">
 <link rel="manifest" href="manifest.webmanifest">
@@ -13,23 +13,29 @@
 <title>TOEIC</title>
 </head>
 <body>
-<header class="topbar">
-  <h1 id="title">単語</h1>
-  <button id="themeBtn" class="icon-btn" aria-label="テーマ切替">◐</button>
-</header>
+<div class="app">
+  <header class="top">
+    <div>
+      <div class="eyebrow" id="eyebrow">FLASH CARDS</div>
+      <h1 class="brand" id="title"><em>単語</em></h1>
+    </div>
+    <button id="themeBtn" class="iconbtn" aria-label="テーマ切替">◐</button>
+  </header>
+  <main>
+    <section id="view-vocab" class="view active"></section>
+    <section id="view-part5" class="view"></section>
+    <section id="view-listening" class="view"></section>
+    <section id="view-stats" class="view"></section>
+  </main>
+</div>
 
-<main>
-  <section id="view-vocab" class="view active"></section>
-  <section id="view-part5" class="view"></section>
-  <section id="view-listening" class="view"></section>
-  <section id="view-stats" class="view"></section>
-</main>
-
-<nav class="tabbar">
-  <button data-view="vocab" class="active"><span>📖</span>単語</button>
-  <button data-view="part5"><span>✏️</span>Part 5</button>
-  <button data-view="listening"><span>🎧</span>リスニング</button>
-  <button data-view="stats"><span>📊</span>記録</button>
+<nav class="tabbar" aria-label="メインメニュー">
+  <div class="in">
+    <button class="tab" data-view="vocab" aria-current="page"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/></svg>単語</button>
+    <button class="tab" data-view="part5"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg>Part 5</button>
+    <button class="tab" data-view="listening"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>リスニング</button>
+    <button class="tab" data-view="stats"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>記録</button>
+  </div>
 </nav>
 
 <script type="module" src="js/app.js"></script>

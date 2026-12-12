@@ -8,22 +8,34 @@ export const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--)
 const LETTERS = 'ABCD';
 
 // 4択の共通部品（Part 5・リスニングで共用）
-// opts: items, kind('p5'|'ls'), question(item)→HTML, bind?(el,item), hideChoices?(item)→bool, extra?(item)→HTML,
-//       review?, onExit()
+// opts: items, kind('p5'|'ls'), question(item)→HTML, bind?(el,item), hideChoices?(item)→bool,
+//       extra?(item)→HTML, summaryText?(item)→string, summaryTag?(item)→string, review?, onExit()
 export function runQuiz(el, opts) {
-  const { items, kind, question, bind, hideChoices, extra, review = false, onExit } = opts;
+  const { items, kind, question, bind, hideChoices, extra, summaryText, summaryTag, review = false, onExit } = opts;
   let i = 0, correct = 0;
+  const results = [];
+  document.body.classList.add('inquiz');
+  window.scrollTo(0, 0);
+
+  const leave = () => { stopSpeech(); document.body.classList.remove('inquiz'); onExit(); };
 
   function show() {
     if (i >= items.length) return summary();
     const q = items[i];
     const hidden = hideChoices?.(q);
-    el.innerHTML = `<p class="muted center">${i + 1} / ${items.length}</p>
-      <div class="card">${question(q)}</div>
-      <div id="qChoices">${q.choices.map((c, k) =>
-        `<button class="btn choice" data-k="${k}">${LETTERS[k]}. ${hidden ? '' : esc(c)}</button>`).join('')}</div>
-      <div id="qResult"></div>`;
+    el.innerHTML = `
+      <div class="qbar">
+        <button class="iconbtn" id="qExit" aria-label="終了">✕</button>
+        <div class="prog"><span style="width:${i / items.length * 100}%"></span></div>
+        <span class="cnt">${i + 1}/${items.length}</span>
+      </div>
+      <div class="qcard">${question(q)}</div>
+      <ul class="choices">${q.choices.map((c, k) => `<li><button class="choice" data-k="${k}">
+        <span class="key">${LETTERS[k]}</span><span class="ctext">${hidden ? '—' : esc(c)}</span></button></li>`).join('')}</ul>
+      <div id="qFb"></div>
+      <div class="actionbar"><div class="in"><button class="btn primary wide" id="qNext" disabled>選択肢を選んでください</button></div></div>`;
     bind?.(el, q);
+    el.querySelector('#qExit').onclick = leave;
     el.querySelectorAll('.choice').forEach(b => b.onclick = () => answer(q, +b.dataset.k, hidden));
   }
 
@@ -31,27 +43,38 @@ export function runQuiz(el, opts) {
     stopSpeech();
     const ok = k === q.answer;
     if (ok) correct++;
+    results.push({ q, ok });
     recordResult(dateStr(), kind, q.id, ok, review, q.genre);
     el.querySelectorAll('.choice').forEach((b, idx) => {
       b.disabled = true;
-      if (hidden) b.textContent = `${LETTERS[idx]}. ${q.choices[idx]}`;
-      if (idx === q.answer) b.classList.add('ok');
-      else if (idx === k) b.classList.add('ng');
+      if (hidden) b.querySelector('.ctext').textContent = q.choices[idx];
+      if (idx === q.answer) b.classList.add('is-correct');
+      else if (idx === k) b.classList.add('is-wrong');
+      else b.classList.add('is-dim');
     });
-    const last = i + 1 >= items.length;
-    el.querySelector('#qResult').innerHTML = `<div class="card explain">
-        <p class="big">${ok ? '✅ 正解' : '❌ 不正解'}　<span class="muted">正解 ${LETTERS[q.answer]}</span></p>
-        <p>${esc(q.explanation_ja)}</p>${extra?.(q) ?? ''}</div>
-      <button class="btn primary" id="qNext">${last ? '結果を見る' : '次へ'}</button>`;
-    el.querySelector('#qNext').onclick = () => { stopSpeech(); i++; show(); };
-    el.querySelector('#qNext').scrollIntoView({ block: 'nearest' });
+    const fb = el.querySelector('#qFb');
+    fb.innerHTML = `<div class="fb">
+      <div class="verdict ${ok ? 'ok' : 'ng'}"><span class="mark">${ok ? '○' : '×'}</span>
+        <div><b>${ok ? '正解' : '不正解'}</b><span>正解は ${LETTERS[q.answer]}. ${esc(q.choices[q.answer])}</span></div></div>
+      <div class="expl"><h3>解説</h3><p>${esc(q.explanation_ja)}</p>${extra?.(q) ?? ''}</div></div>`;
+    const next = el.querySelector('#qNext');
+    next.disabled = false;
+    next.textContent = i + 1 >= items.length ? '結果を見る' : '次へ';
+    next.onclick = () => { stopSpeech(); i++; show(); };
+    fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 
   function summary() {
-    el.innerHTML = `<div class="card center"><p class="big">${correct} / ${items.length} 問正解</p>
-      <p class="muted">正答率 ${Math.round(correct / items.length * 100)}%</p>
-      <button class="btn primary" id="qBack">戻る</button></div>`;
-    el.querySelector('#qBack').onclick = () => { stopSpeech(); onExit(); };
+    const pct = Math.round(correct / items.length * 100);
+    el.innerHTML = `
+      <div class="score"><div class="big">${correct}<small> / ${items.length}</small></div>
+        <p class="hint">正答率 ${pct}%</p></div>
+      <h2 class="sec">結果</h2>
+      <ul class="reslist">${results.map(r => `<li><span class="${r.ok ? 'o' : 'x'}">${r.ok ? '○' : '×'}</span>
+        <div class="t">${esc(summaryText ? summaryText(r.q) : r.q.id)}${summaryTag ? `<small>${esc(summaryTag(r.q))}</small>` : ''}</div></li>`).join('')}</ul>
+      <div class="actionbar"><div class="in"><button class="btn primary wide" id="qBack">戻る</button></div></div>`;
+    el.querySelector('#qBack').onclick = leave;
+    window.scrollTo(0, 0);
   }
 
   show();
