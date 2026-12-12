@@ -215,3 +215,11 @@ body.inquiz .seg{display:none}
 .gap.cur{border-bottom:3px solid var(--accent);background:var(--marker);color:var(--ink);font-weight:700}
 mark.fill{background:var(--ok-soft);color:var(--ink);border-radius:4px;padding:0 3px}
 .docsep{border:0;border-top:1px dashed var(--line);margin:6px 0}
+
+/* Part 1 写真 */
+.photo { margin: 0 0 12px; border-radius: 14px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--line); }
+.photo img { display: block; width: 100%; height: auto; max-height: 52vh; object-fit: cover; }
+.credit { margin: 10px 0 0; font-size: 12px; color: var(--ink-soft); line-height: 1.5; }
+.credit a { color: inherit; }
+.vlist { list-style: none; margin: 0; padding: 0; }
+.vlist li { padding: 2px 0; }

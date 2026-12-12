@@ -1,0 +1,294 @@
+[
+ {
+  "id": "ph001",
+  "src": "a01",
+  "kind": "people",
+  "image": "img/p1/ph001.jpg",
+  "words": [
+   {
+    "en": "carry",
+    "ja": "運ぶ"
+   },
+   {
+    "en": "stack",
+    "ja": "積み重ね"
+   }
+  ],
+  "explanation_ja": "屋外の道で、男性が積み重ねた箱を持って(頭の上に載せて)歩いている。carry は「運ぶ」。誤答は、カートを押している・トラックに積んでいる・箱を開けている、のいずれも写真にない動作や物。",
+  "credit": {
+   "title": "File:Man carrying boxes.jpg",
+   "artist": "Mstephen247",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Man_carrying_boxes.jpg"
+  },
+  "choices": [
+   "A man is walking while carrying a stack of boxes.",
+   "Some boxes are being loaded onto a truck.",
+   "A man is opening a box on the sidewalk.",
+   "A man is pushing a cart full of boxes."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "ph002",
+  "src": "a02",
+  "kind": "people",
+  "image": "img/p1/ph002.jpg",
+  "words": [
+   {
+    "en": "laptop",
+    "ja": "ノートパソコン"
+   },
+   {
+    "en": "stacked",
+    "ja": "積み重ねられた"
+   }
+  ],
+  "explanation_ja": "男性がカフェ風の席でノートパソコンを開いて操作している。正解は机の上にノートパソコンが開いている状態の描写。誤答は、ノートに書いている・椅子が積み重ねてある・電話を耳に当てている、のいずれも写真と異なる。",
+  "credit": {
+   "title": "File:Man working on laptop in a cafe setting.jpg",
+   "artist": "Shixart1985",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Man_working_on_laptop_in_a_cafe_setting.jpg"
+  },
+  "choices": [
+   "A laptop computer is open on a table.",
+   "A man is writing in a notebook at a desk.",
+   "Some chairs are stacked against the wall.",
+   "A man is holding a phone to his ear."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "ph003",
+  "src": "a03",
+  "kind": "people",
+  "image": "img/p1/ph003.jpg",
+  "words": [
+   {
+    "en": "shake hands",
+    "ja": "握手する"
+   }
+  ],
+  "explanation_ja": "机をはさんで2人が握手している。shake hands は「握手する」。誤答は、書類に署名している・水を注いでいる・並んでパソコンを打っている、のいずれも写真にない動作。",
+  "credit": {
+   "title": "File:Business man and woman handshake in work office.jpg",
+   "artist": "perzon seo",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Business_man_and_woman_handshake_in_work_office.jpg"
+  },
+  "choices": [
+   "Two people are typing on computers side by side.",
+   "A man is pouring water into a glass.",
+   "A woman is signing a document at a desk.",
+   "Two people are shaking hands over a desk."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "ph004",
+  "src": "a04",
+  "kind": "people",
+  "image": "img/p1/ph004.jpg",
+  "words": [
+   {
+    "en": "pour",
+    "ja": "注ぐ"
+   }
+  ],
+  "explanation_ja": "人が金属のピッチャーから紙コップにミルクを注いでいる(ラテアートのような模様が見える)。受動の進行形で表せる。誤答は、スープをかき混ぜる・カップを洗う・トレイを渡す、のいずれも写真にない動作。",
+  "credit": {
+   "title": "File:Barista pouring milk (Unsplash).jpg",
+   "artist": "Tim Wright timdwright",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Barista_pouring_milk_(Unsplash).jpg"
+  },
+  "choices": [
+   "Some cups are being washed in a sink.",
+   "A worker is handing a tray to a customer.",
+   "Milk is being poured into a paper cup.",
+   "A worker is stirring soup in a large pot."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "ph005",
+  "src": "a05",
+  "kind": "people",
+  "image": "img/p1/ph005.jpg",
+  "words": [
+   {
+    "en": "platform",
+    "ja": "ホーム"
+   },
+   {
+    "en": "passenger",
+    "ja": "乗客"
+   }
+  ],
+  "explanation_ja": "駅のホームに旅行者や乗客が立って列車を待っている。There are ... で存在を表す。誤答は、線路を修理している・バスに乗り込んでいる・信号のある道を渡っている、のいずれも写真と食い違う。",
+  "credit": {
+   "title": "File:People on a platform waiting for a train, Basel SBB train station, Basel, Switzerland julesvernex2.jpg",
+   "artist": "Jules Verne Times Two",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:People_on_a_platform_waiting_for_a_train,_Basel_SBB_train_station,_Basel,_Switzerland_julesvernex2.jpg"
+  },
+  "choices": [
+   "Travelers are boarding a bus outside a station.",
+   "There are passengers standing on a train platform.",
+   "Some workers are repairing the railway tracks.",
+   "Some people are crossing a street at a traffic light."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "ph006",
+  "src": "b01",
+  "kind": "scene",
+  "image": "img/p1/ph006.jpg",
+  "words": [
+   {
+    "en": "shelf",
+    "ja": "棚"
+   },
+   {
+    "en": "store",
+    "ja": "保管する"
+   }
+  ],
+  "explanation_ja": "高い金属製の棚に荷物（箱やパレット）が収納されている倉庫の写真。人は写っていない。誤答は、カートを押す作業員・トラックへの積み込み・棚を塗る男性と、写っていない人の動作を述べている。",
+  "credit": {
+   "title": "File:Warehouse interior showcasing organized shelving and packages.jpg",
+   "artist": "Shixart1985",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Warehouse_interior_showcasing_organized_shelving_and_packages.jpg"
+  },
+  "choices": [
+   "Packages are stored on tall metal shelves.",
+   "A worker is pushing a cart down the aisle.",
+   "Some boxes are being loaded onto a truck.",
+   "A man is painting the shelves white."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "ph007",
+  "src": "b02",
+  "kind": "scene",
+  "image": "img/p1/ph007.jpg",
+  "words": [
+   {
+    "en": "park",
+    "ja": "駐車する"
+   },
+   {
+    "en": "narrow",
+    "ja": "狭い"
+   }
+  ],
+  "explanation_ja": "細い道に車が一列に並んで駐車され、道の脇は草地と野原。正解は駐車された車の列を述べる。橋を走る車、フェンスの自転車、野原のトラクターは写っていない。",
+  "credit": {
+   "title": "File:Cars parked along Station Road - geograph.org.uk - 6069348.jpg",
+   "artist": "Eirian Evans",
+   "license": "CC BY-SA 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Cars_parked_along_Station_Road_-_geograph.org.uk_-_6069348.jpg"
+  },
+  "choices": [
+   "A tractor is plowing the field beside the road.",
+   "Cars are driving across a bridge over a river.",
+   "Cars are parked in a line along a narrow road.",
+   "A row of bicycles is leaning against the fence."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "ph008",
+  "src": "b03",
+  "kind": "scene",
+  "image": "img/p1/ph008.jpg",
+  "words": [
+   {
+    "en": "wooden",
+    "ja": "木製の"
+   },
+   {
+    "en": "arrange",
+    "ja": "並べる"
+   }
+  ],
+  "explanation_ja": "木のテーブルの周りに白い椅子が並べられている室内。正解は椅子とテーブルの位置関係を述べる。ホワイトボードに書く男性、隅に積まれた椅子、窓辺の植物は写っていない。",
+  "credit": {
+   "title": "File:Chairs in a meeting room (Unsplash).jpg",
+   "artist": "Breather breather",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Chairs_in_a_meeting_room_(Unsplash).jpg"
+  },
+  "choices": [
+   "A man is writing on a whiteboard.",
+   "Some plants are placed on the windowsill.",
+   "Chairs are stacked in a corner of the room.",
+   "There are several chairs around a wooden table."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "ph009",
+  "src": "b04",
+  "kind": "scene",
+  "image": "img/p1/ph009.jpg",
+  "words": [
+   {
+    "en": "umbrella",
+    "ja": "パラソル、傘"
+   },
+   {
+    "en": "outdoors",
+    "ja": "屋外で"
+   }
+  ],
+  "explanation_ja": "木陰の屋外席で、パラソルの下のテーブルに人々が座っている。列に並ぶ客、無人のテーブル、パラソルをたたむ男性は写真と合わない。",
+  "credit": {
+   "title": "File:Easton Lodge Gardens, Little Easton, Essex, England outdoor café 12.jpg",
+   "artist": "Acabashi",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Easton_Lodge_Gardens,_Little_Easton,_Essex,_England_outdoor_caf%C3%A9_12.jpg"
+  },
+  "choices": [
+   "A man is closing an umbrella beside a tree.",
+   "People are sitting at tables under umbrellas.",
+   "Some customers are standing in line at a counter.",
+   "The tables have been cleared and no one is seated."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "ph010",
+  "src": "b05",
+  "kind": "scene",
+  "image": "img/p1/ph010.jpg",
+  "words": [
+   {
+    "en": "pier",
+    "ja": "桟橋"
+   },
+   {
+    "en": "moor",
+    "ja": "係留する"
+   }
+  ],
+  "explanation_ja": "石の桟橋のそばに3隻の小さな船が係留されている。橋の下を航行する船、釣りをする人々、競走するヨットは写っていない。",
+  "credit": {
+   "title": "File:Boats moored by the jetty - geograph.org.uk - 6424115.jpg",
+   "artist": "N Chadwick",
+   "license": "CC BY-SA 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Boats_moored_by_the_jetty_-_geograph.org.uk_-_6424115.jpg"
+  },
+  "choices": [
+   "Several people are fishing from the dock.",
+   "Three boats are tied up beside a stone pier.",
+   "A boat is sailing under a large bridge.",
+   "Two sailboats are racing across the water."
+  ],
+  "answer": 1
+ }
+]

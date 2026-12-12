@@ -7,7 +7,7 @@ import { renderStats } from './stats.js';
 const TITLES = { vocab: '単語', part5: 'リーディング', listening: 'リスニング', stats: '記録' };
 const EYEBROWS = { vocab: 'FLASH CARDS', part5: 'READING', listening: 'LISTENING', stats: 'RECORD' };
 
-export const data = { vocab: [], part5: [], part6: [], part7: [], part34: [], listening: [] };
+export const data = { vocab: [], part5: [], part6: [], part7: [], part34: [], part1: [], listening: [] };
 
 async function loadData() {
   for (const name of Object.keys(data)) {
@@ -18,6 +18,8 @@ async function loadData() {
       console.warn('failed to load', name, e);
     }
   }
+  // Part 1 の写真を先に取得しておく（Service Worker が保存し、オフラインでも表示できる）
+  for (const q of data.part1) fetch(q.image).catch(() => {});
 }
 
 function applyTheme() {

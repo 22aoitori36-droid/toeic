@@ -7,10 +7,11 @@ import { p6Options } from './part6.js';
 import { p7Options } from './part7.js';
 import { lsOptions } from './listening.js';
 import { p3Options, p4Options } from './part34.js';
+import { p1Options } from './part1.js';
 import { speechSupported } from './speech.js';
 
 // 学習の種類（ログのキー）。単語以外は [正解数, 解答数]
-const KINDS = [['ls', 'Part 2'], ['p3', 'Part 3'], ['p4', 'Part 4'], ['p5', 'Part 5'], ['p6', 'Part 6'], ['p7', 'Part 7']];
+const KINDS = [['p1', 'Part 1'], ['ls', 'Part 2'], ['p3', 'Part 3'], ['p4', 'Part 4'], ['p5', 'Part 5'], ['p6', 'Part 6'], ['p7', 'Part 7']];
 const sumKinds = d => KINDS.reduce(([c, n], [k]) => [c + (d?.[k]?.[0] ?? 0), n + (d?.[k]?.[1] ?? 0)], [0, 0]);
 const activity = d => d ? (d.vocab ?? 0) + sumKinds(d)[1] : 0;
 const pct = ([c, n]) => n ? `${Math.round(c / n * 100)}%` : '—';
@@ -54,6 +55,7 @@ export function renderStats(el, data) {
 
   const wrongP5 = data.part5.filter(q => wrong[q.id]);
   const wrongLs = data.listening.filter(q => wrong[q.id]);
+  const wrongP1 = (data.part1 ?? []).filter(q => wrong[q.id]).map(q => ({ ...q, genre: 'Part 1' }));
   // セット問題: 間違えた設問のid（"<セットid>-<番号>"）と、それを含むセット
   const setWrong = sets => {
     const ids = new Set(), hit = [];
@@ -83,7 +85,7 @@ export function renderStats(el, data) {
 
     <h2 class="sec">間違えた問題の復習</h2>
     ${[['rvP5', 'Part 5', wrongP5.length, false], ['rvP6', 'Part 6', w6.ids.size, false], ['rvP7', 'Part 7', w7.ids.size, false],
-       ['rvLs', 'リスニング Part 2', wrongLs.length, true], ['rvP3', 'リスニング Part 3', w3.ids.size, true], ['rvP4', 'リスニング Part 4', w4.ids.size, true]]
+       ['rvP1', 'リスニング Part 1', wrongP1.length, true], ['rvLs', 'リスニング Part 2', wrongLs.length, true], ['rvP3', 'リスニング Part 3', w3.ids.size, true], ['rvP4', 'リスニング Part 4', w4.ids.size, true]]
       .map(([id, name, n, audio]) => `<button class="cta" id="${id}" ${n && (!audio || speechSupported) ? '' : 'disabled'}><b>${name}</b><span>${n} 問</span><i>→</i></button>`).join('')}
     <p class="hint" style="margin-top:8px">復習で正解すると、間違いリストから消えます。</p>
 
@@ -98,6 +100,7 @@ export function renderStats(el, data) {
 
   const review = (items, opts) => runQuiz(el, { items: shuffle(items), ...opts, review: true, onExit: () => renderStats(el, data) });
   el.querySelector('#rvP5').onclick = () => review(wrongP5, p5Options);
+  el.querySelector('#rvP1').onclick = () => review(wrongP1, p1Options);
   el.querySelector('#rvLs').onclick = () => review(wrongLs, lsOptions);
   const reviewSets = (w, opts) => runSetQuiz(el, { sets: shuffle(w.sets), onlyIds: w.ids, ...opts, review: true, onExit: () => renderStats(el, data) });
   el.querySelector('#rvP6').onclick = () => reviewSets(w6, p6Options);
