@@ -1,14 +1,15 @@
 // アプリ本体(js/css/html)を変更して公開したら、VERSION を上げること。
 // data/*.json だけ変えた場合は上げなくてよい（開くたびに裏で更新される）。
-const VERSION = 'v2';
+const VERSION = 'v4';
 const SHELL = `toeic-shell-${VERSION}`;
 const DATA = 'toeic-data';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'css/style.css',
   'js/app.js', 'js/storage.js', 'js/speech.js', 'js/srs.js', 'js/quiz.js',
+  'js/segview.js', 'js/setquiz.js', 'js/part6.js', 'js/part7.js', 'js/part34.js', 'js/reading.js', 'js/listeningtab.js',
   'js/vocab.js', 'js/part5.js', 'js/listening.js', 'js/stats.js',
-  'data/vocab.json', 'data/part5.json', 'data/listening.json',
+  'data/vocab.json', 'data/part5.json', 'data/part6.json', 'data/part7.json', 'data/part34.json', 'data/listening.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
 ];
 

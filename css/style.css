@@ -194,3 +194,24 @@ body.inquiz .top{display:none}
 body.inquiz .app{padding-top:calc(env(safe-area-inset-top,0px) + 4px)}
 
 .chips + .cta, .chips + .hint + .cta { margin-top: 20px; }
+
+/* ---------- segmented (Part switch) ---------- */
+.seg{display:flex;gap:4px;padding:4px;margin-bottom:16px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.segbtn{flex:1;min-height:44px;border:0;border-radius:9px;background:transparent;font-size:15px;font-weight:600;color:var(--ink-soft)}
+.segbtn[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+body.inquiz .seg{display:none}
+
+/* ---------- set quiz (Part 3/4/6/7) ---------- */
+.stim{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;box-shadow:var(--shadow)}
+.stim summary{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;font-weight:700;font-size:14px;cursor:pointer;list-style:none;min-height:44px}
+.stim summary::-webkit-details-marker{display:none}
+.stim summary small{font-weight:500;color:var(--ink-soft);white-space:nowrap}
+.stim summary::after{content:"▾";color:var(--ink-soft);margin-left:4px}
+.stim:not([open]) summary::after{content:"▸"}
+.stimbody{padding:0 16px 16px;display:grid;gap:10px}
+.doc p{font-size:16px;line-height:1.85;margin:0 0 8px;overflow-wrap:anywhere}
+.doc .dh{font-size:13px;color:var(--ink-soft);margin:0}
+.gap{display:inline-block;min-width:2.2em;text-align:center;border-bottom:2px solid var(--ink-soft);font-family:var(--f-num);font-size:14px;color:var(--ink-soft);padding:0 4px}
+.gap.cur{border-bottom:3px solid var(--accent);background:var(--marker);color:var(--ink);font-weight:700}
+mark.fill{background:var(--ok-soft);color:var(--ink);border-radius:4px;padding:0 3px}
+.docsep{border:0;border-top:1px dashed var(--line);margin:6px 0}

@@ -1,13 +1,13 @@
 import { getSettings, setSettings } from './storage.js';
 import { renderVocab } from './vocab.js';
-import { renderPart5 } from './part5.js';
-import { renderListening } from './listening.js';
+import { renderReading } from './reading.js';
+import { renderListeningTab } from './listeningtab.js';
 import { renderStats } from './stats.js';
 
-const TITLES = { vocab: '単語', part5: 'Part 5', listening: 'リスニング', stats: '記録' };
-const EYEBROWS = { vocab: 'FLASH CARDS', part5: 'SHORT SENTENCES', listening: 'LISTENING', stats: 'RECORD' };
+const TITLES = { vocab: '単語', part5: 'リーディング', listening: 'リスニング', stats: '記録' };
+const EYEBROWS = { vocab: 'FLASH CARDS', part5: 'READING', listening: 'LISTENING', stats: 'RECORD' };
 
-export const data = { vocab: [], part5: [], listening: [] };
+export const data = { vocab: [], part5: [], part6: [], part7: [], part34: [], listening: [] };
 
 async function loadData() {
   for (const name of Object.keys(data)) {
@@ -46,7 +46,7 @@ function showView(name) {
   render(name);
 }
 
-const renderers = { vocab: renderVocab, part5: renderPart5, listening: renderListening, stats: renderStats };
+const renderers = { vocab: renderVocab, part5: renderReading, listening: renderListeningTab, stats: renderStats };
 
 function render(name) {
   renderers[name](document.getElementById(`view-${name}`), data);

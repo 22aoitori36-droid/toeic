@@ -1,11 +1,18 @@
 import { load, getSettings, setSettings } from './storage.js';
 import { dateStr, addDays } from './srs.js';
 import { runQuiz, esc, shuffle } from './quiz.js';
+import { runSetQuiz } from './setquiz.js';
 import { p5Options } from './part5.js';
+import { p6Options } from './part6.js';
+import { p7Options } from './part7.js';
 import { lsOptions } from './listening.js';
+import { p3Options, p4Options } from './part34.js';
 import { speechSupported } from './speech.js';
 
-const activity = d => d ? (d.vocab ?? 0) + (d.p5?.[1] ?? 0) + (d.ls?.[1] ?? 0) : 0;
+// 学習の種類（ログのキー）。単語以外は [正解数, 解答数]
+const KINDS = [['ls', 'Part 2'], ['p3', 'Part 3'], ['p4', 'Part 4'], ['p5', 'Part 5'], ['p6', 'Part 6'], ['p7', 'Part 7']];
+const sumKinds = d => KINDS.reduce(([c, n], [k]) => [c + (d?.[k]?.[0] ?? 0), n + (d?.[k]?.[1] ?? 0)], [0, 0]);
+const activity = d => d ? (d.vocab ?? 0) + sumKinds(d)[1] : 0;
 const pct = ([c, n]) => n ? `${Math.round(c / n * 100)}%` : '—';
 const accClass = (c, n) => !n ? '' : c / n >= 0.8 ? 'good' : c / n >= 0.6 ? 'mid' : 'bad';
 
@@ -23,7 +30,16 @@ export function renderStats(el, data) {
   const genre = load('genre', {});
   const today = dateStr();
   const t = log[today] ?? {};
-  const tc = (t.p5?.[0] ?? 0) + (t.ls?.[0] ?? 0), tn = (t.p5?.[1] ?? 0) + (t.ls?.[1] ?? 0);
+  const [tc, tn] = sumKinds(t);
+  const partTotals = Object.fromEntries(KINDS.map(([k]) => [k, [0, 0]]));
+  for (const d of Object.values(log)) for (const [k] of KINDS) {
+    partTotals[k][0] += d[k]?.[0] ?? 0; partTotals[k][1] += d[k]?.[1] ?? 0;
+  }
+  const row = (name, c, n) => `<li class="row"><span class="name">${esc(name)}</span>
+      <span class="acc ${accClass(c, n)}">${pct([c, n])}</span>
+      <div class="bar"><span style="width:${n ? c / n * 100 : 0}%"></span></div>
+      <span class="meta">${c} / ${n} 問正解</span></li>`;
+  const partRows = KINDS.filter(([k]) => partTotals[k][1]).map(([k, name]) => row(name, ...partTotals[k])).join('');
 
   const days = Array.from({ length: 14 }, (_, i) => addDays(today, i - 13));
   const max = Math.max(1, ...days.map(d => activity(log[d])));
@@ -31,14 +47,25 @@ export function renderStats(el, data) {
       <div class="col" style="height:${activity(log[d]) / max * 100}%" title="${d}: ${activity(log[d])}"></div>
       <span>${+d.slice(8)}</span></div>`).join('');
 
-  const genreRows = Object.entries(genre).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1])
-    .map(([g, [c, n]]) => `<li class="row"><span class="name">${esc(g)}</span>
-      <span class="acc ${accClass(c, n)}">${pct([c, n])}</span>
-      <div class="bar"><span style="width:${n ? c / n * 100 : 0}%"></span></div>
-      <span class="meta">${c} / ${n} 問正解</span></li>`).join('');
+  // ジャンル・種類別。Part 3/4 はパート別の行と同じなので除く。接頭辞なしは Part 5 のジャンル。
+  const genreRows = Object.entries(genre).filter(([g]) => !g.startsWith('Part '))
+    .sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1])
+    .map(([g, [c, n]]) => row(/^P[67] /.test(g) ? g.replace(/^P(\d) /, 'Part $1　') : `Part 5　${g}`, c, n)).join('');
 
   const wrongP5 = data.part5.filter(q => wrong[q.id]);
   const wrongLs = data.listening.filter(q => wrong[q.id]);
+  // セット問題: 間違えた設問のid（"<セットid>-<番号>"）と、それを含むセット
+  const setWrong = sets => {
+    const ids = new Set(), hit = [];
+    for (const set of sets ?? []) {
+      let any = false;
+      set.questions.forEach((_, k) => { const id = `${set.id}-${k + 1}`; if (wrong[id]) { ids.add(id); any = true; } });
+      if (any) hit.push(set);
+    }
+    return { ids, sets: hit };
+  };
+  const w6 = setWrong(data.part6), w7 = setWrong(data.part7);
+  const w3 = setWrong((data.part34 ?? []).filter(s => s.part === 3)), w4 = setWrong((data.part34 ?? []).filter(s => s.part === 4));
   const s = getSettings();
 
   el.innerHTML = `
@@ -51,11 +78,13 @@ export function renderStats(el, data) {
     <h2 class="sec">直近14日の学習量</h2>
     <div class="panel"><div class="bars">${bars}</div></div>
 
-    ${genreRows ? `<h2 class="sec">PART 5 ジャンル別正答率（低い順）</h2><ul class="rows">${genreRows}</ul>` : ''}
+    ${partRows ? `<h2 class="sec">パート別の正答率</h2><ul class="rows">${partRows}</ul>` : ''}
+    ${genreRows ? `<h2 class="sec">ジャンル・種類別の正答率（低い順）</h2><ul class="rows">${genreRows}</ul>` : ''}
 
     <h2 class="sec">間違えた問題の復習</h2>
-    <button class="cta" id="rvP5" ${wrongP5.length ? '' : 'disabled'}><b>Part 5</b><span>${wrongP5.length} 問</span><i>→</i></button>
-    <button class="cta" id="rvLs" ${wrongLs.length && speechSupported ? '' : 'disabled'}><b>リスニング</b><span>${wrongLs.length} 問</span><i>→</i></button>
+    ${[['rvP5', 'Part 5', wrongP5.length, false], ['rvP6', 'Part 6', w6.ids.size, false], ['rvP7', 'Part 7', w7.ids.size, false],
+       ['rvLs', 'リスニング Part 2', wrongLs.length, true], ['rvP3', 'リスニング Part 3', w3.ids.size, true], ['rvP4', 'リスニング Part 4', w4.ids.size, true]]
+      .map(([id, name, n, audio]) => `<button class="cta" id="${id}" ${n && (!audio || speechSupported) ? '' : 'disabled'}><b>${name}</b><span>${n} 問</span><i>→</i></button>`).join('')}
     <p class="hint" style="margin-top:8px">復習で正解すると、間違いリストから消えます。</p>
 
     <h2 class="sec">設定</h2>
@@ -70,6 +99,11 @@ export function renderStats(el, data) {
   const review = (items, opts) => runQuiz(el, { items: shuffle(items), ...opts, review: true, onExit: () => renderStats(el, data) });
   el.querySelector('#rvP5').onclick = () => review(wrongP5, p5Options);
   el.querySelector('#rvLs').onclick = () => review(wrongLs, lsOptions);
+  const reviewSets = (w, opts) => runSetQuiz(el, { sets: shuffle(w.sets), onlyIds: w.ids, ...opts, review: true, onExit: () => renderStats(el, data) });
+  el.querySelector('#rvP6').onclick = () => reviewSets(w6, p6Options);
+  el.querySelector('#rvP7').onclick = () => reviewSets(w7, p7Options);
+  el.querySelector('#rvP3').onclick = () => reviewSets(w3, p3Options);
+  el.querySelector('#rvP4').onclick = () => reviewSets(w4, p4Options);
 
   el.querySelector('#setRate').oninput = e => {
     setSettings({ rate: +e.target.value });
