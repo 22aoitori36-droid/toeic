@@ -27,7 +27,13 @@
    "A man is opening a box on the sidewalk.",
    "A man is pushing a cart full of boxes."
   ],
-  "answer": 0
+  "answer": 0,
+  "choices_ja": [
+   "男性が積み重ねた箱を運びながら歩いている。",
+   "箱がトラックに積まれているところだ。",
+   "男性が歩道で箱を開けている。",
+   "男性が箱いっぱいのカートを押している。"
+  ]
  },
  {
   "id": "ph002",
@@ -57,7 +63,13 @@
    "Some chairs are stacked against the wall.",
    "A man is holding a phone to his ear."
   ],
-  "answer": 0
+  "answer": 0,
+  "choices_ja": [
+   "ノートパソコンがテーブルの上で開いている。",
+   "男性が机でノートに書いている。",
+   "椅子が壁に積み重ねてある。",
+   "男性が電話を耳に当てている。"
+  ]
  },
  {
   "id": "ph003",
@@ -83,7 +95,13 @@
    "A woman is signing a document at a desk.",
    "Two people are shaking hands over a desk."
   ],
-  "answer": 3
+  "answer": 3,
+  "choices_ja": [
+   "2人が並んでコンピューターを打っている。",
+   "男性がグラスに水を注いでいる。",
+   "女性が机で書類に署名している。",
+   "2人が机越しに握手している。"
+  ]
  },
  {
   "id": "ph004",
@@ -109,7 +127,13 @@
    "Milk is being poured into a paper cup.",
    "A worker is stirring soup in a large pot."
   ],
-  "answer": 2
+  "answer": 2,
+  "choices_ja": [
+   "カップがシンクで洗われているところだ。",
+   "店員が客にトレーを手渡している。",
+   "ミルクが紙コップに注がれているところだ。",
+   "店員が大きな鍋でスープをかき混ぜている。"
+  ]
  },
  {
   "id": "ph005",
@@ -139,7 +163,13 @@
    "Some workers are repairing the railway tracks.",
    "Some people are crossing a street at a traffic light."
   ],
-  "answer": 1
+  "answer": 1,
+  "choices_ja": [
+   "旅行者が駅の外でバスに乗り込んでいる。",
+   "乗客が列車のホームに立っている。",
+   "作業員が線路を修理している。",
+   "人々が信号のある通りを渡っている。"
+  ]
  },
  {
   "id": "ph006",
@@ -169,7 +199,13 @@
    "Some boxes are being loaded onto a truck.",
    "A man is painting the shelves white."
   ],
-  "answer": 0
+  "answer": 0,
+  "choices_ja": [
+   "荷物が背の高い金属製の棚に保管されている。",
+   "作業員が通路でカートを押している。",
+   "箱がトラックに積まれているところだ。",
+   "男性が棚を白く塗っている。"
+  ]
  },
  {
   "id": "ph007",
@@ -199,7 +235,13 @@
    "Cars are parked in a line along a narrow road.",
    "A row of bicycles is leaning against the fence."
   ],
-  "answer": 2
+  "answer": 2,
+  "choices_ja": [
+   "トラクターが道の脇の畑を耕している。",
+   "車が川にかかる橋を走っている。",
+   "車が狭い道に沿って一列に駐車されている。",
+   "自転車の列がフェンスに立てかけられている。"
+  ]
  },
  {
   "id": "ph008",
@@ -229,7 +271,13 @@
    "Chairs are stacked in a corner of the room.",
    "There are several chairs around a wooden table."
   ],
-  "answer": 3
+  "answer": 3,
+  "choices_ja": [
+   "男性がホワイトボードに書いている。",
+   "植物が窓辺に置かれている。",
+   "椅子が部屋の隅に積み重ねられている。",
+   "木のテーブルの周りに椅子がいくつかある。"
+  ]
  },
  {
   "id": "ph009",
@@ -259,7 +307,13 @@
    "Some customers are standing in line at a counter.",
    "The tables have been cleared and no one is seated."
   ],
-  "answer": 1
+  "answer": 1,
+  "choices_ja": [
+   "男性が木のそばで傘をたたんでいる。",
+   "人々がパラソルの下のテーブルに座っている。",
+   "客数人がカウンターで列に並んでいる。",
+   "テーブルは片付けられ、誰も座っていない。"
+  ]
  },
  {
   "id": "ph010",
@@ -289,7 +343,13 @@
    "A boat is sailing under a large bridge.",
    "Two sailboats are racing across the water."
   ],
-  "answer": 1
+  "answer": 1,
+  "choices_ja": [
+   "数人が桟橋から釣りをしている。",
+   "3隻の船が石の桟橋のそばに係留されている。",
+   "船が大きな橋の下を航行している。",
+   "2隻のヨットが水上で競走している。"
+  ]
  },
  {
   "id": "ph011",
@@ -319,7 +379,13 @@
    "A woman is talking on a mobile phone.",
    "Some people are waiting at a reception counter."
   ],
-  "answer": 0
+  "answer": 0,
+  "choices_ja": [
+   "女性がノートパソコンを前に机に座っている。",
+   "女性がグラスに水を注いでいる。",
+   "女性が携帯電話で話している。",
+   "人々が受付カウンターで待っている。"
+  ]
  },
  {
   "id": "ph012",
@@ -349,7 +415,13 @@
    "A man is typing on a laptop computer.",
    "A man is holding a phone to his ear."
   ],
-  "answer": 2
+  "answer": 2,
+  "choices_ja": [
+   "男性がホワイトボードに書いている。",
+   "男性がテーブルで新聞を読んでいる。",
+   "男性がノートパソコンを打っている。",
+   "男性が電話を耳に当てている。"
+  ]
  },
  {
   "id": "ph013",
@@ -379,7 +451,13 @@
    "The woman is writing on a whiteboard.",
    "The woman is sitting at a conference table."
   ],
-  "answer": 1
+  "answer": 1,
+  "choices_ja": [
+   "女性がファイルの入った箱を運んでいる。",
+   "女性の後ろに棚がある。",
+   "女性がホワイトボードに書いている。",
+   "女性が会議テーブルに座っている。"
+  ]
  },
  {
   "id": "ph014",
@@ -409,7 +487,13 @@
    "A woman is wearing a pair of headphones.",
    "A woman has a notebook open next to a laptop."
   ],
-  "answer": 3
+  "answer": 3,
+  "choices_ja": [
+   "ノートパソコンが部屋を横切って運ばれているところだ。",
+   "書類がホチキスで留められているところだ。",
+   "女性がヘッドホンをつけている。",
+   "女性がノートパソコンの隣でノートを開いている。"
+  ]
  },
  {
   "id": "ph015",
@@ -439,7 +523,13 @@
    "A woman is typing on a keyboard.",
    "A woman is watering a plant."
   ],
-  "answer": 1
+  "answer": 1,
+  "choices_ja": [
+   "女性が同僚に書類を手渡している。",
+   "女性が電話で話している。",
+   "女性がキーボードを打っている。",
+   "女性が植物に水をやっている。"
+  ]
  },
  {
   "id": "ph016",
@@ -469,7 +559,13 @@
    "A waiter is serving food to the guests.",
    "A man is writing on a whiteboard."
   ],
-  "answer": 0
+  "answer": 0,
+  "choices_ja": [
+   "人々が長いテーブルを囲んで座っている。",
+   "従業員数人が一列に並んで立っている。",
+   "ウェイターが客に料理を出している。",
+   "男性がホワイトボードに書いている。"
+  ]
  },
  {
   "id": "ph017",
@@ -499,7 +595,13 @@
    "A woman is hanging a picture on the wall.",
    "The woman is shaking hands with a client."
   ],
-  "answer": 1
+  "answer": 1,
+  "choices_ja": [
+   "女性がマイクに向かって話している。",
+   "机の上のカップの隣に植物がある。",
+   "女性が壁に絵を掛けている。",
+   "女性が客と握手している。"
+  ]
  },
  {
   "id": "ph018",
@@ -529,7 +631,13 @@
    "A man is carrying a bag up the stairs.",
    "A bag is placed on a wooden table."
   ],
-  "answer": 3
+  "answer": 3,
+  "choices_ja": [
+   "数人がカウンターに立っている。",
+   "グラスに水が注がれているところだ。",
+   "男性がバッグを持って階段を上っている。",
+   "バッグが木のテーブルの上に置かれている。"
+  ]
  },
  {
   "id": "ph019",
@@ -559,7 +667,13 @@
    "A person is answering a telephone.",
    "A person is pointing at a screen."
   ],
-  "answer": 1
+  "answer": 1,
+  "choices_ja": [
+   "人がコピー機を使っている。",
+   "人がキーボードを打っている。",
+   "人が電話に出ている。",
+   "人が画面を指さしている。"
+  ]
  },
  {
   "id": "ph020",
@@ -589,7 +703,13 @@
    "A man is plugging in a printer.",
    "A man is talking on the phone."
   ],
-  "answer": 0
+  "answer": 0,
+  "choices_ja": [
+   "男性がノートに書いている。",
+   "男性がはさみで紙を切っている。",
+   "男性がプリンターをつないでいる。",
+   "男性が電話で話している。"
+  ]
  },
  {
   "id": "ph021",
@@ -619,7 +739,13 @@
    "A woman is writing a check at a desk.",
    "A woman is handling items at a checkout counter."
   ],
-  "answer": 3
+  "answer": 3,
+  "choices_ja": [
+   "女性がパンをオーブンに入れている。",
+   "女性がテーブルで服をたたんでいる。",
+   "女性が机で小切手を書いている。",
+   "女性がレジで商品を扱っている。"
+  ]
  },
  {
   "id": "ph022",
@@ -649,7 +775,13 @@
    "There is a clock on the wall above the counter.",
    "A waiter is carrying a tray to a table."
   ],
-  "answer": 2
+  "answer": 2,
+  "choices_ja": [
+   "自転車がカウンターに立てかけられている。",
+   "数人が屋外で火を使って調理している。",
+   "カウンターの上の壁に時計が掛かっている。",
+   "ウェイターがテーブルへトレーを運んでいる。"
+  ]
  },
  {
   "id": "ph023",
@@ -679,7 +811,13 @@
    "A woman is wiping a table with a cloth.",
    "A man is opening a bottle with a tool."
   ],
-  "answer": 0
+  "answer": 0,
+  "choices_ja": [
+   "飲み物がトレーで運ばれているところだ。",
+   "ウェイターがグラスに水を注いでいる。",
+   "女性が布でテーブルを拭いている。",
+   "男性が道具でボトルを開けている。"
+  ]
  },
  {
   "id": "ph024",
@@ -709,7 +847,13 @@
    "A man is cutting vegetables on a board.",
    "There is a glass of wine on a tray."
   ],
-  "answer": 3
+  "answer": 3,
+  "choices_ja": [
+   "トレーの上にコーヒーポットがある。",
+   "ウェイターが注文を書き留めている。",
+   "男性がまな板で野菜を切っている。",
+   "トレーの上にワイングラスがある。"
+  ]
  },
  {
   "id": "ph025",
@@ -739,7 +883,13 @@
    "A woman wearing sunglasses is pushing a cart.",
    "A woman is waiting at a bus stop."
   ],
-  "answer": 2
+  "answer": 2,
+  "choices_ja": [
+   "女性がレジで商品の支払いをしている。",
+   "女性が小道を自転車で走っている。",
+   "サングラスをかけた女性がカートを押している。",
+   "女性がバス停で待っている。"
+  ]
  },
  {
   "id": "ph026",
@@ -769,7 +919,13 @@
    "A man is cleaning the floor with a mop.",
    "Some rice cookers are lined up on a counter."
   ],
-  "answer": 3
+  "answer": 3,
+  "choices_ja": [
+   "数人がカウンターで食事をしている。",
+   "調理用の鍋がたき火にかけられている。",
+   "男性がモップで床を掃除している。",
+   "炊飯器がカウンターに並べられている。"
+  ]
  },
  {
   "id": "ph027",
@@ -799,7 +955,13 @@
    "A man is holding a phone behind a shopping cart.",
    "A man is pushing a cart down a crowded aisle."
   ],
-  "answer": 2
+  "answer": 2,
+  "choices_ja": [
+   "男性がカートに食料品を入れている。",
+   "男性がレジ係に話しかけている。",
+   "男性がショッピングカートの後ろで電話を持っている。",
+   "男性が混雑した通路でカートを押している。"
+  ]
  },
  {
   "id": "ph028",
@@ -829,7 +991,13 @@
    "A man is carrying a tray of dishes.",
    "Some cooks are wearing white hats."
   ],
-  "answer": 3
+  "answer": 3,
+  "choices_ja": [
+   "料理人がお玉でスープの味見をしている。",
+   "客数人が入口で列に並んでいる。",
+   "男性が皿をのせたトレーを運んでいる。",
+   "料理人数人が白い帽子をかぶっている。"
+  ]
  },
  {
   "id": "ph029",
@@ -859,7 +1027,13 @@
    "Some chairs are arranged outside a restaurant.",
    "A waiter is wiping tables inside a dining room."
   ],
-  "answer": 2
+  "answer": 2,
+  "choices_ja": [
+   "客数人が切符売り場の窓口に並んでいる。",
+   "男性が通りを自転車で走っている。",
+   "椅子がレストランの外に配置されている。",
+   "ウェイターが食堂内でテーブルを拭いている。"
+  ]
  },
  {
   "id": "ph030",
@@ -889,7 +1063,13 @@
    "A woman is cutting flowers with scissors.",
    "A woman is carrying a flower pot to a car."
   ],
-  "answer": 1
+  "answer": 1,
+  "choices_ja": [
+   "女性がホースで植物に水をやっている。",
+   "女性が店で植物を調べている。",
+   "女性がはさみで花を切っている。",
+   "女性が植木鉢を車まで運んでいる。"
+  ]
  },
  {
   "id": "ph031",
@@ -923,7 +1103,13 @@
    "A man is riding a bicycle past some parked cars.",
    "A man is sitting on a bench near a brick wall."
   ],
-  "answer": 0
+  "answer": 0,
+  "choices_ja": [
+   "男性がスーツケースを引いて道を渡っている。",
+   "男性がベビーカーを押して歩道を進んでいる。",
+   "男性が駐車中の車の脇を自転車で通り過ぎている。",
+   "男性がレンガの壁の近くでベンチに座っている。"
+  ]
  },
  {
   "id": "ph032",
@@ -957,7 +1143,13 @@
    "A woman is repairing a scooter in a garage.",
    "A woman is waiting beside a parked scooter."
   ],
-  "answer": 1
+  "answer": 1,
+  "choices_ja": [
+   "女性が自転車を押して坂を上っている。",
+   "女性が道路でスクーターに乗っている。",
+   "女性がガレージでスクーターを修理している。",
+   "女性が駐車したスクーターのそばで待っている。"
+  ]
  },
  {
   "id": "ph033",
@@ -991,7 +1183,13 @@
    "Some people are buying tickets at a counter.",
    "Some people are boarding a train at a platform."
   ],
-  "answer": 3
+  "answer": 3,
+  "choices_ja": [
+   "列車が作業員たちによって修理されているところだ。",
+   "人々が停留所でバスに乗り込んでいる。",
+   "人々がカウンターで切符を買っている。",
+   "人々がホームで列車に乗り込んでいる。"
+  ]
  },
  {
   "id": "ph034",
@@ -1025,7 +1223,13 @@
    "Some people are carrying bicycles up a staircase.",
    "Some people are walking with their bicycles."
   ],
-  "answer": 3
+  "answer": 3,
+  "choices_ja": [
+   "人々がトンネルの中を自転車で走っている。",
+   "人々が自転車をフェンスに鍵でつないでいる。",
+   "人々が自転車を持って階段を上っている。",
+   "人々が自転車を押して歩いている。"
+  ]
  },
  {
   "id": "ph035",
@@ -1059,7 +1263,13 @@
    "A person with a backpack is crossing a road.",
    "A person with a backpack is climbing a ladder."
   ],
-  "answer": 1
+  "answer": 1,
+  "choices_ja": [
+   "リュックを背負った人がカウンターで待っている。",
+   "リュックを背負った人がエスカレーターに乗っている。",
+   "リュックを背負った人が道路を渡っている。",
+   "リュックを背負った人がはしごを登っている。"
+  ]
  },
  {
   "id": "ph036",
@@ -1093,7 +1303,13 @@
    "A woman is riding a bicycle across an intersection.",
    "A woman is waiting at a bus stop."
   ],
-  "answer": 2
+  "answer": 2,
+  "choices_ja": [
+   "女性がカートを押して道路を渡っている。",
+   "女性が通りで犬を散歩させている。",
+   "女性が自転車で交差点を横切っている。",
+   "女性がバス停で待っている。"
+  ]
  },
  {
   "id": "ph037",
@@ -1127,7 +1343,13 @@
    "There is a shopping cart in front of a car.",
    "There is a man washing the windows of a car."
   ],
-  "answer": 2
+  "answer": 2,
+  "choices_ja": [
+   "車のそばの地面にスーツケースがある。",
+   "車に自転車が立てかけられている。",
+   "車の前にショッピングカートがある。",
+   "男性が車の窓を洗っている。"
+  ]
  },
  {
   "id": "ph038",
@@ -1161,7 +1383,13 @@
    "A group of people is waiting at a bus stop.",
    "A group of people is waiting at a taxi stand."
   ],
-  "answer": 2
+  "answer": 2,
+  "choices_ja": [
+   "一団の人々が道路脇で雪かきをしている。",
+   "一団の人々が桟橋でフェリーに乗り込んでいる。",
+   "一団の人々がバス停で待っている。",
+   "一団の人々がタクシー乗り場で待っている。"
+  ]
  },
  {
   "id": "ph039",
@@ -1195,7 +1423,13 @@
    "A person is pulling a suitcase down a corridor.",
    "A person is opening a locker in a hallway."
   ],
-  "answer": 2
+  "answer": 2,
+  "choices_ja": [
+   "人が店内でカートを押している。",
+   "人が廊下に沿ってベビーカーを押している。",
+   "人が廊下でスーツケースを引いている。",
+   "人が廊下でロッカーを開けている。"
+  ]
  },
  {
   "id": "ph040",
@@ -1229,7 +1463,13 @@
    "Some people are crossing a street in a city.",
    "Some people are waiting for a train at a platform."
   ],
-  "answer": 2
+  "answer": 2,
+  "choices_ja": [
+   "人々がカフェの外で列に並んでいる。",
+   "人々が運河沿いを自転車で走っている。",
+   "人々が街で道路を渡っている。",
+   "人々がホームで電車を待っている。"
+  ]
  },
  {
   "id": "ph041",
@@ -1259,7 +1499,13 @@
    "A woman is pushing a cart past the containers.",
    "Some people are boarding a bus near the containers."
   ],
-  "answer": 0
+  "answer": 0,
+  "choices_ja": [
+   "作業員数人がトラックから資材を降ろしている。",
+   "作業員たちが赤いコンテナの側面を塗装している。",
+   "女性がコンテナの脇をカートを押して通り過ぎている。",
+   "人々がコンテナの近くでバスに乗り込んでいる。"
+  ]
  },
  {
   "id": "ph042",
@@ -1289,7 +1535,13 @@
    "A ladder is leaning against the house wall.",
    "A lawn mower is being pushed across the grass."
   ],
-  "answer": 3
+  "answer": 3,
+  "choices_ja": [
+   "男性がホースで植物に水をやっている。",
+   "男性が落ち葉を熊手で集めて山にしている。",
+   "はしごが家の壁に立てかけられている。",
+   "芝刈り機が芝生の上を押されているところだ。"
+  ]
  },
  {
   "id": "ph043",
@@ -1319,7 +1571,13 @@
    "Concrete is being poured from a large truck.",
    "A man is cutting a piece of wood with a saw."
   ],
-  "answer": 1
+  "answer": 1,
+  "choices_ja": [
+   "レンガが男性のそばに積まれている。",
+   "ベストを着た男性の前に金属の棒がある。",
+   "大型トラックからコンクリートが流し込まれているところだ。",
+   "男性がのこぎりで木材を切っている。"
+  ]
  },
  {
   "id": "ph044",
@@ -1349,7 +1607,13 @@
    "A car is being washed in a driveway.",
    "A worker is filling a car with gas."
   ],
-  "answer": 0
+  "answer": 0,
+  "choices_ja": [
+   "作業員が車の下の支えを調整している。",
+   "男性が自転車のタイヤを交換している。",
+   "車が私道で洗われているところだ。",
+   "作業員が車にガソリンを入れている。"
+  ]
  },
  {
   "id": "ph045",
@@ -1379,7 +1643,13 @@
    "Some people are looking out of the windows.",
    "A man is standing on a ladder next to a window."
   ],
-  "answer": 1
+  "answer": 1,
+  "choices_ja": [
+   "作業員たちが長い橋を歩いて渡っている。",
+   "2人の作業員が建物の壁にロープでぶら下がっている。",
+   "人々が窓から外を見ている。",
+   "男性が窓の横ではしごの上に立っている。"
+  ]
  },
  {
   "id": "ph046",
@@ -1409,7 +1679,13 @@
    "A crane is lifting a car onto the roof.",
    "Some bicycles are lined up in front of the building."
   ],
-  "answer": 1
+  "answer": 1,
+  "choices_ja": [
+   "男性が建物の近くで木に登っている。",
+   "男性がガラスの壁に向かって上げられたかごの中に立っている。",
+   "クレーンが車を屋根に吊り上げている。",
+   "自転車が建物の前に並べられている。"
+  ]
  },
  {
   "id": "ph047",
@@ -1439,7 +1715,13 @@
    "A man is digging a hole next to a tree.",
    "A man is sweeping the floor with a broom."
   ],
-  "answer": 1
+  "answer": 1,
+  "choices_ja": [
+   "男性が木の板に釘を打ち込んでいる。",
+   "モルタルがレンガの列に塗られているところだ。",
+   "男性が木の隣で穴を掘っている。",
+   "男性がほうきで床を掃いている。"
+  ]
  },
  {
   "id": "ph048",
@@ -1469,7 +1751,13 @@
    "Scaffolding is set up along the front of a building.",
    "Some people are waiting at a bus stop."
   ],
-  "answer": 2
+  "answer": 2,
+  "choices_ja": [
+   "作業員が高層ビルのガラスを掃除している。",
+   "作業員数人が通り沿いに木を植えている。",
+   "建物の正面に足場が組まれている。",
+   "人々がバス停で待っている。"
+  ]
  },
  {
   "id": "ph049",
@@ -1499,7 +1787,13 @@
    "A man is operating the yellow machine.",
    "A man is repairing the roof of a house."
   ],
-  "answer": 1
+  "answer": 1,
+  "choices_ja": [
+   "管がトラックに積み重ねられている。",
+   "大きな管が屋外で溶接されているところだ。",
+   "男性が黄色い機械を操作している。",
+   "男性が家の屋根を修理している。"
+  ]
  },
  {
   "id": "ph050",
@@ -1529,7 +1823,13 @@
    "A woman is pushing a cart through a market.",
    "Two people are sitting on the ground among green plants."
   ],
-  "answer": 3
+  "answer": 3,
+  "choices_ja": [
+   "人々が野原を馬に乗って横切っている。",
+   "作業員たちが背の高い木からりんごを収穫している。",
+   "女性が市場でカートを押している。",
+   "2人が緑の植物の中で地面に座っている。"
+  ]
  },
  {
   "id": "ph051",
@@ -1559,7 +1859,13 @@
    "A laptop is open on a sofa.",
    "A man is typing on a keyboard."
   ],
-  "answer": 0
+  "answer": 0,
+  "choices_ja": [
+   "ランプがコンピューターのモニターの横に置かれている。",
+   "書類が机の上に積み重ねられているところだ。",
+   "ノートパソコンがソファの上で開いている。",
+   "男性がキーボードを打っている。"
+  ]
  },
  {
   "id": "ph052",
@@ -1589,7 +1895,13 @@
    "Chairs are arranged along a long table.",
    "Some people are having a meeting."
   ],
-  "answer": 2
+  "answer": 2,
+  "choices_ja": [
+   "椅子が壁に積み重ねられている。",
+   "女性がホワイトボードに書いている。",
+   "椅子が長いテーブルに沿って並べられている。",
+   "人々が会議をしている。"
+  ]
  },
  {
   "id": "ph053",
@@ -1619,7 +1931,13 @@
    "Rows of seats are lined up facing a stage.",
    "There are sofas on both sides of a large hall."
   ],
-  "answer": 3
+  "answer": 3,
+  "choices_ja": [
+   "シャンデリアが床に下ろされているところだ。",
+   "客数人がカウンターでチェックインしている。",
+   "座席が舞台に向かって何列も並んでいる。",
+   "広いホールの両側にソファがある。"
+  ]
  },
  {
   "id": "ph054",
@@ -1649,7 +1967,13 @@
    "Place settings have been laid out on a table.",
    "Some dishes are being washed in a sink."
   ],
-  "answer": 2
+  "answer": 2,
+  "choices_ja": [
+   "客が丸いテーブルで食事をしている。",
+   "ウェイターがグラスに水を注いでいる。",
+   "テーブルに食器類が並べられている。",
+   "食器がシンクで洗われているところだ。"
+  ]
  },
  {
   "id": "ph055",
@@ -1679,7 +2003,13 @@
    "A man is sleeping under a blanket.",
    "A bed is positioned beneath a large painting."
   ],
-  "answer": 3
+  "answer": 3,
+  "choices_ja": [
+   "机が窓の前に置かれている。",
+   "タオルが床の上でたたまれているところだ。",
+   "男性が毛布をかぶって眠っている。",
+   "ベッドが大きな絵の下に配置されている。"
+  ]
  },
  {
   "id": "ph056",
@@ -1709,7 +2039,13 @@
    "Students are listening to a lecture.",
    "A teacher is writing on the board."
   ],
-  "answer": 0
+  "answer": 0,
+  "choices_ja": [
+   "机が教室に並んでいる。",
+   "本がクラスに配られているところだ。",
+   "生徒たちが講義を聞いている。",
+   "教師が黒板に書いている。"
+  ]
  },
  {
   "id": "ph057",
@@ -1739,7 +2075,13 @@
    "Some books are being shelved on a cart.",
    "Some people are seated at tables in a library."
   ],
-  "answer": 3
+  "answer": 3,
+  "choices_ja": [
+   "人々が本を借りるために列に並んでいる。",
+   "司書が受付で本にスタンプを押している。",
+   "本がカートで棚に戻されているところだ。",
+   "数人が図書館のテーブルに座っている。"
+  ]
  },
  {
   "id": "ph058",
@@ -1769,7 +2111,13 @@
    "Luggage has been left in the corridor.",
    "A door is being painted at the end."
   ],
-  "answer": 1
+  "answer": 1,
+  "choices_ja": [
+   "数人が廊下を歩いている。",
+   "長い廊下の両側に窓がある。",
+   "荷物が廊下に置き去りにされている。",
+   "突き当たりのドアが塗装されているところだ。"
+  ]
  },
  {
   "id": "ph059",
@@ -1799,7 +2147,13 @@
    "Some tables are being moved outside.",
    "Tables are set in front of an open kitchen."
   ],
-  "answer": 3
+  "answer": 3,
+  "choices_ja": [
+   "ウェイターがテーブルへトレーを運んでいる。",
+   "客がカウンターに並んでいる。",
+   "テーブルが外へ移動されているところだ。",
+   "テーブルがオープンキッチンの前に配置されている。"
+  ]
  },
  {
   "id": "ph060",
@@ -1829,7 +2183,13 @@
    "A floor lamp is standing next to a small table.",
    "A woman is pouring tea into a cup."
   ],
-  "answer": 2
+  "answer": 2,
+  "choices_ja": [
+   "クッションが床に積まれている。",
+   "テレビが戸棚の上に取り付けられている。",
+   "フロアランプが小さなテーブルの横に立っている。",
+   "女性がカップにお茶を注いでいる。"
+  ]
  },
  {
   "id": "ph061",
@@ -1859,7 +2219,13 @@
    "There are some cups on the bench.",
    "A bench is placed in front of some leafy plants."
   ],
-  "answer": 3
+  "answer": 3,
+  "choices_ja": [
+   "作業員がベンチを緑色に塗っている。",
+   "男性が公園のベンチで休んでいる。",
+   "ベンチの上にカップがいくつかある。",
+   "ベンチが葉の茂った植物の前に置かれている。"
+  ]
  },
  {
   "id": "ph062",
@@ -1889,7 +2255,13 @@
    "Open umbrellas are shading all of the tables.",
    "Cars are parked beside the wooden deck."
   ],
-  "answer": 0
+  "answer": 0,
+  "choices_ja": [
+   "テーブルと椅子が木のデッキに出されている。",
+   "ウェイターがテーブルへ皿を運んでいる。",
+   "開いた傘がすべてのテーブルに日陰を作っている。",
+   "車が木のデッキの脇に駐車されている。"
+  ]
  },
  {
   "id": "ph063",
@@ -1919,7 +2291,13 @@
    "Passengers are waiting under the roof.",
    "A bus is stopped at the shelter."
   ],
-  "answer": 0
+  "answer": 0,
+  "choices_ja": [
+   "道路沿いに屋根付きの待合所がある。",
+   "自転車が待合所に立てかけられている。",
+   "乗客が屋根の下で待っている。",
+   "バスが待合所に停車している。"
+  ]
  },
  {
   "id": "ph064",
@@ -1949,7 +2327,13 @@
    "Fishing boats are tied up beneath the bridge.",
    "A train is crossing the bridge."
   ],
-  "answer": 1
+  "answer": 1,
+  "choices_ja": [
+   "橋は雪で覆われている。",
+   "金属製の橋が川を渡っている。",
+   "漁船が橋の下に係留されている。",
+   "列車が橋を渡っている。"
+  ]
  },
  {
   "id": "ph065",
@@ -1979,7 +2363,13 @@
    "The harbor is completely covered with ice.",
    "A large ferry is docked at a modern terminal."
   ],
-  "answer": 0
+  "answer": 0,
+  "choices_ja": [
+   "船が砂の上に置かれている。",
+   "すべての船が沖へ出航している。",
+   "港は完全に氷で覆われている。",
+   "大型フェリーが近代的なターミナルに停泊している。"
+  ]
  },
  {
   "id": "ph066",
@@ -2009,7 +2399,13 @@
    "A paved walkway runs alongside a large building.",
    "Luggage carts are stacked beside the doors."
   ],
-  "answer": 2
+  "answer": 2,
+  "choices_ja": [
+   "飛行機がターミナルの上空を離陸している。",
+   "旅行者が搭乗手続きカウンターに並んでいる。",
+   "舗装された通路が大きな建物に沿って延びている。",
+   "手荷物カートがドアの脇に積み重ねられている。"
+  ]
  },
  {
   "id": "ph067",
@@ -2039,7 +2435,13 @@
    "A cashier is wrapping gifts at the counter.",
    "Some bicycles are parked in front of the shop."
   ],
-  "answer": 1
+  "answer": 1,
+  "choices_ja": [
+   "客が店内で靴を選んでいる。",
+   "台所用品がショーウィンドウに陳列されている。",
+   "レジ係がカウンターで贈り物を包んでいる。",
+   "自転車が店の前に停められている。"
+  ]
  },
  {
   "id": "ph068",
@@ -2069,7 +2471,13 @@
    "A bridge is being built across the river.",
    "The riverbank is crowded with tourists."
   ],
-  "answer": 0
+  "answer": 0,
+  "choices_ja": [
+   "川のそばに大きな白い建物がある。",
+   "数隻のヨットが家のそばに停泊している。",
+   "川に橋が建設されているところだ。",
+   "川岸は観光客でごった返している。"
+  ]
  },
  {
   "id": "ph069",
@@ -2099,7 +2507,13 @@
    "A jet is landing on the runway.",
    "Some airplanes are parked near a building."
   ],
-  "answer": 3
+  "answer": 3,
+  "choices_ja": [
+   "消防車が格納庫の前に並んでいる。",
+   "乗客が階段で搭乗している。",
+   "ジェット機が滑走路に着陸している。",
+   "飛行機数機が建物の近くに駐機している。"
+  ]
  },
  {
   "id": "ph070",
@@ -2129,7 +2543,13 @@
    "Swimmers are diving off the dock.",
    "Snow is falling on the trees."
   ],
-  "answer": 0
+  "answer": 0,
+  "choices_ja": [
+   "木々が穏やかな水面に映っている。",
+   "フェリーが桟橋を出発している。",
+   "泳ぐ人たちが桟橋から飛び込んでいる。",
+   "木々に雪が降っている。"
+  ]
  },
  {
   "id": "ph071",
@@ -2159,7 +2579,13 @@
    "Some bicycles are parked in front of a building.",
    "A bicycle is leaning against a tree."
   ],
-  "answer": 2
+  "answer": 2,
+  "choices_ja": [
+   "自転車が店の中で修理されているところだ。",
+   "男性が通りを自転車で走っている。",
+   "自転車が数台、建物の前に停められている。",
+   "自転車が木に立てかけられている。"
+  ]
  },
  {
   "id": "ph072",
@@ -2189,7 +2615,13 @@
    "A ladder is leaning against a wall.",
    "A painter is climbing up the ladder."
   ],
-  "answer": 2
+  "answer": 2,
+  "choices_ja": [
+   "カーテンが窓にかかっている。",
+   "窓辺に花がある。",
+   "はしごが壁に立てかけられている。",
+   "塗装工がはしごを登っている。"
+  ]
  },
  {
   "id": "ph073",
@@ -2219,7 +2651,13 @@
    "Watermelons are displayed at a market stall.",
    "Customers are lining up to buy fruit."
   ],
-  "answer": 2
+  "answer": 2,
+  "choices_ja": [
+   "パイナップルが地面に積み重ねられている。",
+   "りんごがかごに山積みになっている。",
+   "スイカが市場の露店に並べられている。",
+   "客が果物を買うために列に並んでいる。"
+  ]
  },
  {
   "id": "ph074",
@@ -2249,7 +2687,13 @@
    "There is fruit on the top shelf.",
    "A worker is stocking the shelves."
   ],
-  "answer": 1
+  "answer": 1,
+  "choices_ja": [
+   "シャツがラックに掛かっている。",
+   "瓶が店の棚に並べられている。",
+   "一番上の棚に果物がある。",
+   "作業員が棚に商品を補充している。"
+  ]
  },
  {
   "id": "ph075",
@@ -2279,7 +2723,13 @@
    "Shopping carts are lined up in a row.",
    "Some baskets are stacked on the floor."
   ],
-  "answer": 2
+  "answer": 2,
+  "choices_ja": [
+   "車がカートの脇に駐車されている。",
+   "女性がカートを押している。",
+   "ショッピングカートが一列に並んでいる。",
+   "かごが床に積み重ねられている。"
+  ]
  },
  {
   "id": "ph076",
@@ -2309,7 +2759,13 @@
    "Some plates are stacked beside the cup.",
    "A waiter is pouring tea into a cup."
   ],
-  "answer": 1
+  "answer": 1,
+  "choices_ja": [
+   "カップがシンクで洗われているところだ。",
+   "受け皿の上にコーヒーカップがある。",
+   "皿がカップの横に積み重ねられている。",
+   "ウェイターがカップにお茶を注いでいる。"
+  ]
  },
  {
   "id": "ph077",
@@ -2339,7 +2795,13 @@
    "Some tools are scattered on a table.",
    "A man is hammering a nail into wood."
   ],
-  "answer": 2
+  "answer": 2,
+  "choices_ja": [
+   "絵筆が壁に掛かっている。",
+   "本が棚に積み重ねられている。",
+   "工具がテーブルの上に散らばっている。",
+   "男性が木に釘を打ち込んでいる。"
+  ]
  },
  {
   "id": "ph078",
@@ -2369,7 +2831,13 @@
    "Cardboard boxes are stacked on top of each other.",
    "A worker is loading boxes onto a truck."
   ],
-  "answer": 2
+  "answer": 2,
+  "choices_ja": [
+   "かごが天井から吊るされている。",
+   "箱が階段で運び上げられているところだ。",
+   "段ボール箱が積み重ねられている。",
+   "作業員が箱をトラックに積み込んでいる。"
+  ]
  },
  {
   "id": "ph079",
@@ -2399,7 +2867,13 @@
    "Passengers are boarding an airplane.",
    "A traveler is pulling a suitcase."
   ],
-  "answer": 0
+  "answer": 0,
+  "choices_ja": [
+   "荷物が床に置き去りにされている。",
+   "スーツケースが棚に置かれているところだ。",
+   "乗客が飛行機に搭乗している。",
+   "旅行者がスーツケースを引いている。"
+  ]
  },
  {
   "id": "ph080",
@@ -2429,7 +2903,13 @@
    "A lamp is hanging above the desk.",
    "A man is typing on a keyboard."
   ],
-  "answer": 1
+  "answer": 1,
+  "choices_ja": [
+   "マグカップがノートパソコンの上に置かれている。",
+   "ノートパソコンがマグカップの隣で開いている。",
+   "ランプが机の上に吊り下げられている。",
+   "男性がキーボードを打っている。"
+  ]
  },
  {
   "id": "ph081",
@@ -2459,7 +2939,13 @@
    "A group of cyclists is riding down the road.",
    "Many people are walking along a street."
   ],
-  "answer": 3
+  "answer": 3,
+  "choices_ja": [
+   "客が店内のレジで支払いをしている。",
+   "作業員数人が舗装を修理している。",
+   "自転車に乗る一団が道を走っている。",
+   "大勢の人が通りを歩いている。"
+  ]
  },
  {
   "id": "ph082",
@@ -2489,7 +2975,13 @@
    "A crowd is boarding a ferry at the dock.",
    "Many people are gathered on a cobblestone square."
   ],
-  "answer": 3
+  "answer": 3,
+  "choices_ja": [
+   "乗客が列車の車内で待っている。",
+   "数人が橋の近くで泳いでいる。",
+   "群衆が桟橋でフェリーに乗り込んでいる。",
+   "大勢の人が石畳の広場に集まっている。"
+  ]
  },
  {
   "id": "ph083",
@@ -2519,7 +3011,13 @@
    "Performers are bowing on an empty stage.",
    "Some people are lining up at a ticket window."
   ],
-  "answer": 0
+  "answer": 0,
+  "choices_ja": [
+   "観客が劇場で席に着いている。",
+   "食事客がバルコニーのテーブルで食事をしている。",
+   "出演者が空の舞台でお辞儀をしている。",
+   "数人がチケット窓口に並んでいる。"
+  ]
  },
  {
   "id": "ph084",
@@ -2549,7 +3047,13 @@
    "The people are walking down a hallway.",
    "Some chairs are stacked against the wall."
   ],
-  "answer": 1
+  "answer": 1,
+  "choices_ja": [
+   "女性がホワイトボードに書いている。",
+   "水のボトルがテーブルの上に置かれている。",
+   "人々が廊下を歩いている。",
+   "椅子が壁に積み重ねられている。"
+  ]
  },
  {
   "id": "ph085",
@@ -2579,7 +3083,13 @@
    "People are crossing a street at a crosswalk.",
    "A train is pulling into the station."
   ],
-  "answer": 0
+  "answer": 0,
+  "choices_ja": [
+   "乗客がバスの車内に座っている。",
+   "運転手が外でバスを洗っている。",
+   "人々が横断歩道で道を渡っている。",
+   "列車が駅に入ってきている。"
+  ]
  },
  {
   "id": "ph086",
@@ -2609,7 +3119,13 @@
    "Some customers are sitting at a restaurant table.",
    "A vendor is handing out umbrellas."
   ],
-  "answer": 0
+  "answer": 0,
+  "choices_ja": [
+   "2人の女性が市場の露店の横で話している。",
+   "男性が果物の箱を運んでいる。",
+   "客数人がレストランのテーブルに座っている。",
+   "売り子が傘を配っている。"
+  ]
  },
  {
   "id": "ph087",
@@ -2639,7 +3155,13 @@
    "A speaker is giving a talk on a stage.",
    "Some people are sitting in rows of chairs."
   ],
-  "answer": 0
+  "answer": 0,
+  "choices_ja": [
+   "一団の人々がテーブルの周りに立っている。",
+   "客が衣料品店で買い物をしている。",
+   "講演者が舞台で話をしている。",
+   "数人が何列もの椅子に座っている。"
+  ]
  },
  {
   "id": "ph088",
@@ -2669,7 +3191,13 @@
    "Red chairs are arranged around round tables.",
    "Some customers are ordering at a counter."
   ],
-  "answer": 2
+  "answer": 2,
+  "choices_ja": [
+   "シェフがオープンキッチンで調理している。",
+   "ウェイターたちが通路でトレーを運んでいる。",
+   "赤い椅子が丸いテーブルの周りに並べられている。",
+   "客数人がカウンターで注文している。"
+  ]
  },
  {
   "id": "ph089",
@@ -2699,7 +3227,13 @@
    "Cars are stopped at a traffic light.",
    "Some pedestrians are walking along a shopping street."
   ],
-  "answer": 3
+  "answer": 3,
+  "choices_ja": [
+   "買い物客がモールでエスカレーターに乗っている。",
+   "人々が雨の中、傘を持っている。",
+   "車が信号で止まっている。",
+   "歩行者数人が商店街を歩いている。"
+  ]
  },
  {
   "id": "ph090",
@@ -2729,7 +3263,13 @@
    "Passengers are buying tickets from a machine.",
    "Luggage is being loaded onto a truck."
   ],
-  "answer": 0
+  "answer": 0,
+  "choices_ja": [
+   "数人が列車のホームで待っている。",
+   "列車がトンネルを出ようとしている。",
+   "乗客が機械で切符を買っている。",
+   "荷物がトラックに積み込まれているところだ。"
+  ]
  },
  {
   "id": "ph091",
@@ -2759,7 +3299,13 @@
    "A man is handing a key to a guest.",
    "A vase of flowers is lying on the floor."
   ],
-  "answer": 0
+  "answer": 0,
+  "choices_ja": [
+   "2人の女性がカウンターの後ろに立っている。",
+   "スーツケースがロビーを押して運ばれているところだ。",
+   "男性が客に鍵を手渡している。",
+   "花瓶に生けた花が床に倒れている。"
+  ]
  },
  {
   "id": "ph092",
@@ -2789,7 +3335,13 @@
    "Some luggage is being loaded onto a truck.",
    "A man is repairing the roof of a train."
   ],
-  "answer": 0
+  "answer": 0,
+  "choices_ja": [
+   "乗客数人が列車のそばを歩いている。",
+   "乗客が切符売り場の窓口に並んでいる。",
+   "荷物がトラックに積み込まれているところだ。",
+   "男性が列車の屋根を修理している。"
+  ]
  },
  {
   "id": "ph093",
@@ -2819,7 +3371,13 @@
    "A person is filling a car with fuel.",
    "A worker is polishing the side mirror."
   ],
-  "answer": 2
+  "answer": 2,
+  "choices_ja": [
+   "男性が車のトランクを開けている。",
+   "運転手が車の窓を洗っている。",
+   "人が車に燃料を入れている。",
+   "作業員がサイドミラーを磨いている。"
+  ]
  },
  {
   "id": "ph094",
@@ -2849,7 +3407,13 @@
    "A vendor is cooking food on a grill.",
    "Some people are sitting on benches eating lunch."
   ],
-  "answer": 1
+  "answer": 1,
+  "choices_ja": [
+   "果物が配送トラックに詰め込まれているところだ。",
+   "野菜が青い日よけの下に並べられている。",
+   "売り子がグリルで料理を作っている。",
+   "数人がベンチに座って昼食をとっている。"
+  ]
  },
  {
   "id": "ph095",
@@ -2879,7 +3443,13 @@
    "Some workers are painting the containers.",
    "A man is riding a bicycle across the yard."
   ],
-  "answer": 1
+  "answer": 1,
+  "choices_ja": [
+   "作業員がトラックを手作業で荷下ろししている。",
+   "男性がフォークリフトを操作している。",
+   "作業員数人がコンテナを塗装している。",
+   "男性が構内を自転車で横切っている。"
+  ]
  },
  {
   "id": "ph096",
@@ -2909,7 +3479,13 @@
    "Some bicycles are leaning against the pumps.",
    "A car is parked next to a gas pump."
   ],
-  "answer": 3
+  "answer": 3,
+  "choices_ja": [
+   "トラックが洗車場で洗われているところだ。",
+   "フェンスがガソリンスタンドの周りに設置されているところだ。",
+   "自転車が給油機に立てかけられている。",
+   "車が給油機の隣に駐車されている。"
+  ]
  },
  {
   "id": "ph097",
@@ -2939,7 +3515,13 @@
    "Some suitcases are stacked on a cart.",
    "A cart is standing on the grass."
   ],
-  "answer": 3
+  "answer": 3,
+  "choices_ja": [
+   "カートが駐車場を押されて進んでいるところだ。",
+   "列車がホームに到着している。",
+   "スーツケースがカートに積み重ねられている。",
+   "カートが芝生の上に置かれている。"
+  ]
  },
  {
   "id": "ph098",
@@ -2969,7 +3551,13 @@
    "A truck is parked in front of the building.",
    "Workers are sorting packages at long tables."
   ],
-  "answer": 1
+  "answer": 1,
+  "choices_ja": [
+   "木箱が船に積み込まれているところだ。",
+   "箱が倉庫内のパレットの上に積み重ねられている。",
+   "トラックが建物の前に駐車されている。",
+   "作業員たちが長いテーブルで荷物を仕分けている。"
+  ]
  },
  {
   "id": "ph099",
@@ -2999,7 +3587,13 @@
    "A bridge crosses over the water.",
    "A lighthouse stands on a stone pier."
   ],
-  "answer": 3
+  "answer": 3,
+  "choices_ja": [
+   "大型船が数隻、桟橋に停泊している。",
+   "漁網が浜辺で干されている。",
+   "橋が水面を渡っている。",
+   "灯台が石の桟橋に立っている。"
+  ]
  },
  {
   "id": "ph100",
@@ -3029,6 +3623,12 @@
    "A crowd is gathering in a town square.",
    "Many cars are parked in a large lot."
   ],
-  "answer": 3
+  "answer": 3,
+  "choices_ja": [
+   "車が長い橋を走っている。",
+   "飛行機が滑走路に並んでいる。",
+   "群衆が町の広場に集まっている。",
+   "多くの車が広い駐車場に駐車されている。"
+  ]
  }
 ]

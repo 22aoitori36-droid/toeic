@@ -257,3 +257,11 @@ mark.fill{background:var(--ok-soft);color:var(--ink);border-radius:4px;padding:0
 
 .vflag { margin-top: 10px; }
 .vflag[aria-pressed="true"] { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+
+/* 選択肢の訳 */
+.ctr { list-style: none; margin: 6px 0 0; padding: 0; }
+.ctr li { display: flex; gap: 10px; padding: 4px 0; line-height: 1.7; }
+.ctr li b { flex: none; width: 22px; height: 22px; margin-top: 2px; border-radius: 50%; background: var(--surface-2); text-align: center; font-size: 12px; line-height: 22px; }
+.ctr li.ok { font-weight: 700; }
+.ctr li.ok b { background: var(--ok); color: #fff; }
+.qja { margin: 0 0 6px; font-weight: 600; }

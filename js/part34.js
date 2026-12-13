@@ -3,6 +3,7 @@ import { esc, shuffle } from './quiz.js';
 import { speakDialogue, speechSupported } from './speech.js';
 import { load } from './storage.js';
 import { dateStr } from './srs.js';
+import { choicesTr, lines } from './trhtml.js';
 
 const COUNT = 3; // 1回に出すセットの数
 const WHO = { female: '女性', male: '男性' };
@@ -24,9 +25,10 @@ function makeOptions(part) {
     },
     question: (q, set) => `<div class="qmeta"><span class="tag subj">Part ${part}</span>
       ${set.topic ? `<span class="tag">${esc(set.topic)}</span>` : ''}</div><p class="qtext">${esc(q.question)}</p>`,
-    extra: (q, set, n) => n !== set.questions.length ? '' : `<div class="point"><div class="pt">スクリプト</div>${
-      set.lines.map(l => `<p style="margin:4px 0"><b>${esc(set.speakers[l.s]?.name ?? '')}</b>　${esc(l.text)}</p>`).join('')}${
-      set.translation_ja ? `<p style="margin:8px 0 0;color:var(--ink-soft)">${esc(set.translation_ja)}</p>` : ''}</div>`,
+    // 設問・選択肢の訳は毎問、英文スクリプトと全文の訳は最後の設問のあと（途中で出すと、あとの設問の答えがわかるため）
+    extra: (q, set, n) => choicesTr(q, { question: q.question_ja }) + (n !== set.questions.length ? '' : `<div class="point"><div class="pt">スクリプト</div>${
+      set.lines.map(l => `<p class="en" style="font-weight:400;margin:4px 0"><b>${esc(set.speakers[l.s]?.name ?? '')}</b>　${esc(l.text)}</p>`).join('')}${
+      set.translation_ja ? `<div class="pt" style="margin-top:12px">全文の訳</div>${lines(set.translation_ja)}` : ''}</div>`),
     genre: () => `Part ${part}`,
     summaryText: (set, q) => q.question,
   };

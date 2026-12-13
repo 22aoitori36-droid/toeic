@@ -1,6 +1,7 @@
 import { runQuiz, esc, shuffle } from './quiz.js';
 import { speakSequence, speechSupported } from './speech.js';
 import { load } from './storage.js';
+import { choicesTr } from './trhtml.js';
 import { dateStr } from './srs.js';
 
 const COUNT = 6;
@@ -32,7 +33,7 @@ export const p1Options = {
   },
   extra: q => {
     const words = (q.words ?? []).map(w => `<li><b>${esc(w.en)}</b> ${esc(w.ja)}</li>`).join('');
-    return `${words ? `<div class="point"><div class="pt">語彙</div><ul class="vlist">${words}</ul></div>` : ''}${creditHtml(q.credit)}`;
+    return `${choicesTr(q)}${words ? `<div class="point"><div class="pt">語彙</div><ul class="vlist">${words}</ul></div>` : ''}${creditHtml(q.credit)}`;
   },
   genre: 'Part 1',
   summaryText: q => q.choices[q.answer],

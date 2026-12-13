@@ -1,3 +1,4 @@
+import { choicesTr } from './trhtml.js';
 import { runQuiz, esc, shuffle } from './quiz.js';
 import { speakSequence, speechSupported } from './speech.js';
 import { load } from './storage.js';
@@ -26,7 +27,7 @@ export const lsOptions = {
     root.querySelector('#lsPlay').onclick = () => play();
     root.querySelector('#lsSlow').onclick = () => play(0.65);
   },
-  extra: q => `<div class="point"><div class="pt">スクリプト</div>${esc(q.script)}</div>`,
+  extra: q => `<div class="point"><div class="pt">スクリプト</div><p class="en">${esc(q.script)}</p>${q.script_ja ? `<p class="tr">${esc(q.script_ja)}</p>` : ''}</div>${choicesTr(q, { question: q.type === 'talk' ? q.question_ja : '' })}`,
   summaryText: q => q.script,
   summaryTag: q => TYPE_NAME[q.type],
 };
