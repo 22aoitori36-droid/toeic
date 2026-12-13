@@ -56,6 +56,7 @@ export function renderVocab(el, data) {
           <p class="vex">${esc(w.example)}</p>
           <p class="hint">${esc(w.example_ja)}</p>
           ${speechSupported ? '<button class="btn sm" id="vSpeakEx">🔊 例文</button>' : ''}
+          <button class="btn sm vflag" id="vFlag" aria-pressed="${!!load('flag', {})[w.id]}">⚑ わからない単語としてチェック</button>
         </div>
       </div>
       <div class="actionbar">
@@ -69,6 +70,11 @@ export function renderVocab(el, data) {
     el.querySelector('#vExit').onclick = leave;
     el.querySelector('#vSpeak')?.addEventListener('click', () => speak(w.word));
     el.querySelector('#vSpeakEx')?.addEventListener('click', () => speak(w.example));
+    el.querySelector('#vFlag').onclick = e => {
+      const f = load('flag', {});
+      if (f[w.id]) delete f[w.id]; else f[w.id] = 1;
+      save('flag', f); e.currentTarget.setAttribute('aria-pressed', String(!!f[w.id]));
+    };
     el.querySelector('#vShow').onclick = () => {
       el.querySelector('#vBack').hidden = false;
       el.querySelector('#vShowRow').hidden = true;

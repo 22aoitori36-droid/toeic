@@ -16,6 +16,9 @@ export const p7Options = {
   stimulus: set => set.passages.map((p, i) => docHtml(p, set.passages.length > 1 ? `文書${i + 1}` : '')).join('<hr class="docsep">'),
   question: (q, set) => `<div class="qmeta"><span class="tag subj">${FORMAT[set.format] ?? '読解'}</span></div>
     <p class="qtext">${esc(q.question)}</p>`,
+  extra: (q, set) => set.passages.some(p => p.translation_ja)
+    ? `<div class="point"><div class="pt">全文の訳</div>${set.passages.map((p, i) => p.translation_ja
+        ? `${set.passages.length > 1 ? `<p class="dh"><b>文書${i + 1}</b>　${esc(p.docType)}</p>` : ''}<p class="tr">${esc(p.translation_ja)}</p>` : '').join('<hr class="docsep">')}</div>` : '',
   genre: (q, set) => `P7 ${FORMAT[set.format] ?? '読解'}`,
   summaryText: (set, q) => q.question,
 };

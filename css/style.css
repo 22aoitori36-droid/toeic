@@ -246,3 +246,14 @@ mark.fill{background:var(--ok-soft);color:var(--ink);border-radius:4px;padding:0
 .vl-ex { margin-top: 8px; padding: 8px 10px; border-left: 3px solid var(--accent); font-size: 14px; }
 .vl-ex p { margin: 0 0 2px; }
 .vl-more { margin: 14px 0 24px; }
+
+/* 解説の全訳 */
+.tr { white-space: pre-line; margin: 4px 0 0; line-height: 1.8; }
+.point .en { margin: 4px 0 6px; font-weight: 600; }
+
+.vl-flag { flex: none; width: 36px; height: 36px; margin: -6px -6px -6px 0; border: 0; background: transparent; border-radius: 50%; font-size: 20px; line-height: 1; color: var(--line); }
+.vl-flag[aria-pressed="true"] { color: var(--warn); background: var(--warn-soft); }
+.vl-dot { margin-left: auto; }
+
+.vflag { margin-top: 10px; }
+.vflag[aria-pressed="true"] { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }

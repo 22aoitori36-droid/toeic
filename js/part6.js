@@ -19,8 +19,8 @@ export const p6Options = {
   stimulus: (set, ctx) => `<div class="doc">${passageHtml(set, ctx)}</div>`,
   question: (q, set, n) => `<div class="qmeta"><span class="tag subj">${esc(q.kind)}</span></div>
     <p class="qtext">空所 <b>${n}</b> に入る最も適切なものを選びましょう。</p>`,
-  extra: (q, set, n) => n === set.questions.length && set.translation_ja
-    ? `<div class="point"><div class="pt">全文の訳</div>${esc(set.translation_ja)}</div>` : '',
+  extra: (q, set) => set.translation_ja
+    ? `<div class="point"><div class="pt">全文の訳</div><p class="tr">${esc(set.translation_ja)}</p></div>` : '',
   genre: q => `P6 ${q.kind}`,
   summaryText: (set, q, n) => `空所 ${n}（${q.kind}）`,
 };

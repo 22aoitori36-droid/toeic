@@ -10,7 +10,8 @@
    "gradualness"
   ],
   "answer": 1,
-  "explanation_ja": "be動詞と過去分詞 implemented の間で動詞を修飾するので副詞 gradually。"
+  "explanation_ja": "be動詞と過去分詞 implemented の間で動詞を修飾するので副詞 gradually。",
+  "translation_ja": "新しい方針は、来月から段階的に実施されます。"
  },
  {
   "id": "p002",
@@ -23,7 +24,8 @@
    "among"
   ],
   "answer": 0,
-  "explanation_ja": "「金曜日までに(期限)」は by。during は期間、since は起点、among は3者以上の間。"
+  "explanation_ja": "「金曜日までに(期限)」は by。during は期間、since は起点、among は3者以上の間。",
+  "translation_ja": "全従業員は、金曜日までに報告書を提出しなければなりません。"
  },
  {
   "id": "p003",
@@ -36,7 +38,8 @@
    "Unless"
   ],
   "answer": 0,
-  "explanation_ja": "後ろが主語+動詞の節なので接続詞。意味が通るのは「〜なので」の Because。Despite は前置詞、However は副詞。"
+  "explanation_ja": "後ろが主語+動詞の節なので接続詞。意味が通るのは「〜なので」の Because。Despite は前置詞、However は副詞。",
+  "translation_ja": "フライトが遅れたため、私たちはホテルに遅く到着しました。"
  },
  {
   "id": "p004",
@@ -49,7 +52,8 @@
    "sent"
   ],
   "answer": 1,
-  "explanation_ja": "ask + 人 + to不定詞「人に〜するよう頼む」。"
+  "explanation_ja": "ask + 人 + to不定詞「人に〜するよう頼む」。",
+  "translation_ja": "タナカさんは、スタッフに正午までに書類を送るよう頼みました。"
  },
  {
   "id": "p005",
@@ -62,7 +66,8 @@
    "express"
   ],
   "answer": 0,
-  "explanation_ja": "product line(製品ラインナップ)を目的語にとるのは「拡大する」の expand。"
+  "explanation_ja": "product line(製品ラインナップ)を目的語にとるのは「拡大する」の expand。",
+  "translation_ja": "同社は、来春に製品ラインを拡大する計画です。"
  },
  {
   "id": "p006",
@@ -75,7 +80,8 @@
    "himself"
   ],
   "answer": 3,
-  "explanation_ja": "主語と目的語が同じ人物の強調・再帰用法で himself。「自分自身で」の意味。"
+  "explanation_ja": "主語と目的語が同じ人物の強調・再帰用法で himself。「自分自身で」の意味。",
+  "translation_ja": "リーさんは、顧客に送る前に自ら提案書を確認しました。"
  },
  {
   "id": "p007",
@@ -88,7 +94,8 @@
    "reliability"
   ],
   "answer": 1,
-  "explanation_ja": "名詞 employee を修飾するのは形容詞 reliable。"
+  "explanation_ja": "名詞 employee を修飾するのは形容詞 reliable。",
+  "translation_ja": "パクさんは、常に期限どおりに仕事を終える信頼できる従業員です。"
  },
  {
   "id": "p008",
@@ -101,7 +108,8 @@
    "enthusiast"
   ],
   "answer": 2,
-  "explanation_ja": "動詞 spoke を修飾するので副詞 enthusiastically。"
+  "explanation_ja": "動詞 spoke を修飾するので副詞 enthusiastically。",
+  "translation_ja": "部長は、新しい販売戦略について熱心に語りました。"
  },
  {
   "id": "p009",
@@ -114,7 +122,8 @@
    "have signed"
   ],
   "answer": 1,
-  "explanation_ja": "主語 contract は「署名される」側なので受動態。助動詞 must の後は be + 過去分詞。"
+  "explanation_ja": "主語 contract は「署名される」側なので受動態。助動詞 must の後は be + 過去分詞。",
+  "translation_ja": "契約書は、今月末までに署名されなければなりません。"
  },
  {
   "id": "p010",
@@ -127,7 +136,8 @@
    "opened"
   ],
   "answer": 2,
-  "explanation_ja": "consider は動名詞を目的語にとる動詞。considering opening「開設することを検討している」。"
+  "explanation_ja": "consider は動名詞を目的語にとる動詞。considering opening「開設することを検討している」。",
+  "translation_ja": "私たちは、名古屋に2店舗目を開くことを検討しています。"
  },
  {
   "id": "p011",
@@ -140,7 +150,8 @@
    "during"
   ],
   "answer": 1,
-  "explanation_ja": "時刻の前には at。on は曜日・日付、in は月・年・午前午後などに使う。"
+  "explanation_ja": "時刻の前には at。on は曜日・日付、in は月・年・午前午後などに使う。",
+  "translation_ja": "スタッフ会議は、明日の午前9時に開かれます。"
  },
  {
   "id": "p012",
@@ -153,7 +164,8 @@
    "beside"
   ],
   "answer": 1,
-  "explanation_ja": "「購入から30日以内に」は within。"
+  "explanation_ja": "「購入から30日以内に」は within。",
+  "translation_ja": "お客様は、購入から30日以内であれば商品を返品できます。"
  },
  {
   "id": "p013",
@@ -166,7 +178,8 @@
    "Whether"
   ],
   "answer": 2,
-  "explanation_ja": "「もし質問があれば」の条件を表す If。Although は逆接、During は前置詞。"
+  "explanation_ja": "「もし質問があれば」の条件を表す If。Although は逆接、During は前置詞。",
+  "translation_ja": "ご質問がございましたら、ヘルプデスクまでご連絡ください。"
  },
  {
   "id": "p014",
@@ -179,7 +192,8 @@
    "either"
   ],
   "answer": 2,
-  "explanation_ja": "後ろが主語+動詞の節で「〜の間」を表す接続詞 while。during と despite は前置詞。"
+  "explanation_ja": "後ろが主語+動詞の節で「〜の間」を表す接続詞 while。during と despite は前置詞。",
+  "translation_ja": "イトウさんが休暇中の間、サトウさんがプロジェクトを指揮します。"
  },
  {
   "id": "p015",
@@ -192,7 +206,8 @@
    "mine"
   ],
   "answer": 2,
-  "explanation_ja": "let の目的語になるので目的格 me。"
+  "explanation_ja": "let の目的語になるので目的格 me。",
+  "translation_ja": "ワークショップに出席できない場合は、お知らせください。"
  },
  {
   "id": "p016",
@@ -205,7 +220,8 @@
    "these"
   ],
   "answer": 1,
-  "explanation_ja": "比較の対象は複数の prices なので、「〜のそれら」を表す those。単数なら that。"
+  "explanation_ja": "比較の対象は複数の prices なので、「〜のそれら」を表す those。単数なら that。",
+  "translation_ja": "当社の価格は、競合他社の価格よりも低くなっています。"
  },
  {
   "id": "p017",
@@ -218,7 +234,8 @@
    "whose"
   ],
   "answer": 1,
-  "explanation_ja": "先行詞は人 The woman で、関係詞節の主語になるので主格の who。"
+  "explanation_ja": "先行詞は人 The woman で、関係詞節の主語になるので主格の who。",
+  "translation_ja": "ドアの近くに立っている女性は、私たちの新しい部長です。"
  },
  {
   "id": "p018",
@@ -231,7 +248,8 @@
    "whose"
   ],
   "answer": 2,
-  "explanation_ja": "先行詞は物 The report で、sent の目的語になるので which。人には who を使う。what は先行詞をとらない。"
+  "explanation_ja": "先行詞は物 The report で、sent の目的語になるので which。人には who を使う。what は先行詞をとらない。",
+  "translation_ja": "あなたが昨日送ってくれた報告書には、いくつか誤りがありました。"
  },
  {
   "id": "p019",
@@ -244,7 +262,8 @@
    "remained"
   ],
   "answer": 2,
-  "explanation_ja": "be required to ~「〜することが求められている」。"
+  "explanation_ja": "be required to ~「〜することが求められている」。",
+  "translation_ja": "従業員は、常に身分証明書のバッジを着用することが求められています。"
  },
  {
   "id": "p020",
@@ -257,7 +276,8 @@
    "frequent"
   ],
   "answer": 3,
-  "explanation_ja": "shuttle service を修飾して「頻繁に運行する」の frequent。"
+  "explanation_ja": "shuttle service を修飾して「頻繁に運行する」の frequent。",
+  "translation_ja": "そのホテルは、空港と市の中心部の間で頻繁にシャトルサービスを提供しています。"
  },
  {
   "id": "p021",
@@ -270,7 +290,8 @@
    "rapids"
   ],
   "answer": 0,
-  "explanation_ja": "名詞 growth を修飾するのは形容詞 rapid。"
+  "explanation_ja": "名詞 growth を修飾するのは形容詞 rapid。",
+  "translation_ja": "同社の急成長は、多くのアナリストを驚かせました。"
  },
  {
   "id": "p022",
@@ -283,7 +304,8 @@
    "carefulness"
   ],
   "answer": 2,
-  "explanation_ja": "動詞 read を修飾するので副詞 carefully。"
+  "explanation_ja": "動詞 read を修飾するので副詞 carefully。",
+  "translation_ja": "機械を使用する前に、説明書をよくお読みください。"
  },
  {
   "id": "p023",
@@ -296,7 +318,8 @@
    "installation"
   ],
   "answer": 3,
-  "explanation_ja": "冠詞 The の後で of が続くので名詞 installation。"
+  "explanation_ja": "冠詞 The の後で of が続くので名詞 installation。",
+  "translation_ja": "新しいソフトウェアの導入には、約2週間かかります。"
  },
  {
   "id": "p024",
@@ -309,7 +332,8 @@
    "responsible"
   ],
   "answer": 3,
-  "explanation_ja": "be動詞の補語になる形容詞 responsible。be responsible for ~「〜に責任がある」。"
+  "explanation_ja": "be動詞の補語になる形容詞 responsible。be responsible for ~「〜に責任がある」。",
+  "translation_ja": "デイビスさんは、販売チーム全体の管理を担当しています。"
  },
  {
   "id": "p025",
@@ -322,7 +346,8 @@
    "responsive"
   ],
   "answer": 3,
-  "explanation_ja": "extremely の後、be動詞の補語になる形容詞 responsive。responsive to ~「〜に敏感に対応する」。"
+  "explanation_ja": "extremely の後、be動詞の補語になる形容詞 responsive。responsive to ~「〜に敏感に対応する」。",
+  "translation_ja": "ホテルのスタッフは、私たちの要望に対して非常に迅速に対応してくれました。"
  },
  {
   "id": "p026",
@@ -335,7 +360,8 @@
    "attended"
   ],
   "answer": 0,
-  "explanation_ja": "be expected to ~「〜することが期待されている」。"
+  "explanation_ja": "be expected to ~「〜することが期待されている」。",
+  "translation_ja": "新入社員は、月曜日のオリエンテーションに出席することになっています。"
  },
  {
   "id": "p027",
@@ -348,7 +374,8 @@
    "was starting"
   ],
   "answer": 1,
-  "explanation_ja": "We arrived という過去の時点より前に始まっていたので過去完了 had started。"
+  "explanation_ja": "We arrived という過去の時点より前に始まっていたので過去完了 had started。",
+  "translation_ja": "私たちが到着したときには、映画はすでに始まっていました。"
  },
  {
   "id": "p028",
@@ -361,7 +388,8 @@
    "is"
   ],
   "answer": 3,
-  "explanation_ja": "時・条件を表す副詞節では、未来のことも現在形で表す。"
+  "explanation_ja": "時・条件を表す副詞節では、未来のことも現在形で表す。",
+  "translation_ja": "明日の天気が悪ければ、ピクニックは中止になります。"
  },
  {
   "id": "p029",
@@ -374,7 +402,8 @@
    "reviewing"
   ],
   "answer": 0,
-  "explanation_ja": "report は「検討される」側なので受動態。last week があるので過去形。"
+  "explanation_ja": "report は「検討される」側なので受動態。last week があるので過去形。",
+  "translation_ja": "報告書は、先週、委員会によって審査されました。"
  },
  {
   "id": "p030",
@@ -387,7 +416,8 @@
    "be seeing"
   ],
   "answer": 0,
-  "explanation_ja": "look forward to の to は前置詞なので、後ろは動名詞 seeing。"
+  "explanation_ja": "look forward to の to は前置詞なので、後ろは動名詞 seeing。",
+  "translation_ja": "会議でお会いできることを楽しみにしています。"
  },
  {
   "id": "p031",
@@ -400,7 +430,8 @@
    "is leading"
   ],
   "answer": 2,
-  "explanation_ja": "since 2018 は「〜以来ずっと」なので現在完了 has led。"
+  "explanation_ja": "since 2018 は「〜以来ずっと」なので現在完了 has led。",
+  "translation_ja": "キムさんは、2018年からその部署を率いています。"
  },
  {
   "id": "p032",
@@ -413,7 +444,8 @@
    "for"
   ],
   "answer": 0,
-  "explanation_ja": "特定の日付の前には on。in は月・年、at は時刻に使う。"
+  "explanation_ja": "特定の日付の前には on。in は月・年、at は時刻に使う。",
+  "translation_ja": "セミナーは6月15日に予定されています。"
  },
  {
   "id": "p033",
@@ -426,7 +458,8 @@
    "while"
   ],
   "answer": 1,
-  "explanation_ja": "「10年間」と期間の長さを表すので for。since は起点、during は特定の期間の名詞を伴う。"
+  "explanation_ja": "「10年間」と期間の長さを表すので for。since は起点、during は特定の期間の名詞を伴う。",
+  "translation_ja": "彼女はその銀行で10年間働いています。"
  },
  {
   "id": "p034",
@@ -439,7 +472,8 @@
    "in"
   ],
   "answer": 3,
-  "explanation_ja": "in case ~「〜の場合に備えて」。"
+  "explanation_ja": "in case ~「〜の場合に備えて」。",
+  "translation_ja": "商品を返品する必要が生じた場合に備えて、レシートを保管しておいてください。"
  },
  {
   "id": "p035",
@@ -452,7 +486,8 @@
    "across"
   ],
   "answer": 2,
-  "explanation_ja": "2つのものの間は between。among は3つ以上。"
+  "explanation_ja": "2つのものの間は between。among は3つ以上。",
+  "translation_ja": "新しい支店は、郵便局と図書館の間にあります。"
  },
  {
   "id": "p036",
@@ -465,7 +500,8 @@
    "by"
   ],
   "answer": 3,
-  "explanation_ja": "増減の差・幅を表す by。increased by 15 percent「15%増えた」。"
+  "explanation_ja": "増減の差・幅を表す by。increased by 15 percent「15%増えた」。",
+  "translation_ja": "売上は、昨年と比べて15パーセント増加しました。"
  },
  {
   "id": "p037",
@@ -478,7 +514,8 @@
    "Since"
   ],
   "answer": 3,
-  "explanation_ja": "「〜なので」と理由を表す接続詞 Since。Unless は「〜しない限り」、Although は逆接。"
+  "explanation_ja": "「〜なので」と理由を表す接続詞 Since。Unless は「〜しない限り」、Although は逆接。",
+  "translation_ja": "プリンターが壊れているので、私たちは階下のものを使わなければなりません。"
  },
  {
   "id": "p038",
@@ -491,7 +528,8 @@
    "even if"
   ],
   "answer": 1,
-  "explanation_ja": "as soon as ~「〜したらすぐに」。as well as は「〜に加えて」。"
+  "explanation_ja": "as soon as ~「〜したらすぐに」。as well as は「〜に加えて」。",
+  "translation_ja": "空港に着いたら、すぐに私に電話してください。"
  },
  {
   "id": "p039",
@@ -504,7 +542,8 @@
    "while"
   ],
   "answer": 1,
-  "explanation_ja": "not ~ until ...「…するまで〜しない」。during・by は前置詞。"
+  "explanation_ja": "not ~ until ...「…するまで〜しない」。during・by は前置詞。",
+  "translation_ja": "招待客全員が到着するまで、プレゼンテーションは始めません。"
  },
  {
   "id": "p040",
@@ -517,7 +556,8 @@
    "Neither"
   ],
   "answer": 3,
-  "explanation_ja": "後ろに nor があるので Neither ~ nor ...「〜も…も〜ない」。"
+  "explanation_ja": "後ろに nor があるので Neither ~ nor ...「〜も…も〜ない」。",
+  "translation_ja": "ブラウンさんもグリーンさんも、会議に出席できませんでした。"
  },
  {
   "id": "p041",
@@ -530,7 +570,8 @@
    "although"
   ],
   "answer": 3,
-  "explanation_ja": "「困難があったが期限内に終わった」と逆接になる although。"
+  "explanation_ja": "「困難があったが期限内に終わった」と逆接になる although。",
+  "translation_ja": "チームは多くの困難に直面しましたが、プロジェクトは期限どおりに完了しました。"
  },
  {
   "id": "p042",
@@ -543,7 +584,8 @@
    "herself"
   ],
   "answer": 2,
-  "explanation_ja": "名詞 assistant の前に置くので所有格 her。"
+  "explanation_ja": "名詞 assistant の前に置くので所有格 her。",
+  "translation_ja": "ロペスさんは、アシスタントにスライドを準備するよう頼みました。"
  },
  {
   "id": "p043",
@@ -556,7 +598,8 @@
    "himself"
   ],
   "answer": 0,
-  "explanation_ja": "「トムの傘」を表す所有代名詞 his（= his umbrella）。"
+  "explanation_ja": "「トムの傘」を表す所有代名詞 his（= his umbrella）。",
+  "translation_ja": "私は自分の傘が見つからなかったので、トムが自分の傘を貸してくれました。"
  },
  {
   "id": "p044",
@@ -569,7 +612,8 @@
    "theirs"
   ],
   "answer": 1,
-  "explanation_ja": "名詞 belongings の前に置くので所有格 their。"
+  "explanation_ja": "名詞 belongings の前に置くので所有格 their。",
+  "translation_ja": "従業員は、私物をロッカーに保管してください。"
  },
  {
   "id": "p045",
@@ -582,7 +626,8 @@
    "his"
   ],
   "answer": 2,
-  "explanation_ja": "主語と目的語が同じ人（部長自身）なので再帰代名詞 himself。"
+  "explanation_ja": "主語と目的語が同じ人（部長自身）なので再帰代名詞 himself。",
+  "translation_ja": "部長は、新しい顧客に自己紹介をしました。"
  },
  {
   "id": "p046",
@@ -595,7 +640,8 @@
    "any"
   ],
   "answer": 3,
-  "explanation_ja": "「どの席でも」の意味になる any。every・each は単数名詞につくが、この意味にならない。"
+  "explanation_ja": "「どの席でも」の意味になる any。every・each は単数名詞につくが、この意味にならない。",
+  "translation_ja": "お好きな席にお座りください。"
  },
  {
   "id": "p047",
@@ -608,7 +654,8 @@
    "who"
   ],
   "answer": 0,
-  "explanation_ja": "カンマの後ろ（非制限用法）では that は使えない。先行詞が物なので which。"
+  "explanation_ja": "カンマの後ろ（非制限用法）では that は使えない。先行詞が物なので which。",
+  "translation_ja": "ボストンで開催されたその会議には、1,000人を超える来場者が集まりました。"
  },
  {
   "id": "p048",
@@ -621,7 +668,8 @@
    "which"
   ],
   "answer": 0,
-  "explanation_ja": "後ろに名詞 office が続き「彼のオフィス」の意味なので所有格 whose。"
+  "explanation_ja": "後ろに名詞 office が続き「彼のオフィス」の意味なので所有格 whose。",
+  "translation_ja": "オフィスが5階にあるタナカさんが、会議を進行します。"
  },
  {
   "id": "p049",
@@ -634,7 +682,8 @@
    "whom"
   ],
   "answer": 2,
-  "explanation_ja": "「その会社の製品」と所有を表すので whose。"
+  "explanation_ja": "「その会社の製品」と所有を表すので whose。",
+  "translation_ja": "製品が世界中で販売されているその会社は、大阪に本社があります。"
  },
  {
   "id": "p050",
@@ -647,7 +696,8 @@
    "where"
   ],
   "answer": 3,
-  "explanation_ja": "先行詞 restaurant は場所で、後ろが完全な文なので関係副詞 where。"
+  "explanation_ja": "先行詞 restaurant は場所で、後ろが完全な文なので関係副詞 where。",
+  "translation_ja": "ここは、私たちが先週夕食をとったレストランです。"
  },
  {
   "id": "p051",
@@ -660,7 +710,8 @@
    "what"
   ],
   "answer": 1,
-  "explanation_ja": "先行詞は人で、関係詞節の主語になるので主格 who。"
+  "explanation_ja": "先行詞は人で、関係詞節の主語になるので主格 who。",
+  "translation_ja": "私たちは、英語と中国語の両方を話せる人を必要としています。"
  },
  {
   "id": "p052",
@@ -673,7 +724,8 @@
    "whose"
   ],
   "answer": 2,
-  "explanation_ja": "前置詞 to の後ろに置く人の関係詞は目的格 whom。"
+  "explanation_ja": "前置詞 to の後ろに置く人の関係詞は目的格 whom。",
+  "translation_ja": "私が昨日話した従業員は、経理部で働いています。"
  },
  {
   "id": "p053",
@@ -686,7 +738,8 @@
    "appoint"
   ],
   "answer": 3,
-  "explanation_ja": "「(役職に)任命する」の appoint。appoint a new CEO。"
+  "explanation_ja": "「(役職に)任命する」の appoint。appoint a new CEO。",
+  "translation_ja": "同社は、来月、新しいCEOを任命します。"
  },
  {
   "id": "p054",
@@ -699,7 +752,8 @@
    "remarks"
   ],
   "answer": 0,
-  "explanation_ja": "職の「必要条件」は requirements。"
+  "explanation_ja": "職の「必要条件」は requirements。",
+  "translation_ja": "その職の応募要件には、学士号が含まれています。"
  },
  {
   "id": "p055",
@@ -712,7 +766,8 @@
    "decided"
   ],
   "answer": 2,
-  "explanation_ja": "大雪のため「遅れた」の delayed。"
+  "explanation_ja": "大雪のため「遅れた」の delayed。",
+  "translation_ja": "大雪のため、すべてのフライトが遅れています。"
  },
  {
   "id": "p056",
@@ -725,7 +780,8 @@
    "compose"
   ],
   "answer": 0,
-  "explanation_ja": "書式に「記入する」は complete。compete は競う、compare は比べる。"
+  "explanation_ja": "書式に「記入する」は complete。compete は競う、compare は比べる。",
+  "translation_ja": "添付の用紙に記入し、金曜日までに返送してください。"
  },
  {
   "id": "p057",
@@ -738,7 +794,8 @@
    "eagerly"
   ],
   "answer": 0,
-  "explanation_ja": "数字の前で「約」を表す approximately。"
+  "explanation_ja": "数字の前で「約」を表す approximately。",
+  "translation_ja": "その工場では、1日に約500個を生産しています。"
  },
  {
   "id": "p058",
@@ -751,7 +808,8 @@
    "renounce"
   ],
   "answer": 1,
-  "explanation_ja": "「発表する」の announce。that 節を伴う。"
+  "explanation_ja": "「発表する」の announce。that 節を伴う。",
+  "translation_ja": "プロジェクトが承認されたことをお知らせいたします。"
  },
  {
   "id": "p059",
@@ -764,7 +822,8 @@
    "rouse"
   ],
   "answer": 0,
-  "explanation_ja": "自動詞「上がった」の rose。raised は他動詞で目的語が必要。"
+  "explanation_ja": "自動詞「上がった」の rose。raised は他動詞で目的語が必要。",
+  "translation_ja": "新しいキャンペーンの効果で、第3四半期の売上は急激に伸びました。"
  },
  {
   "id": "p060",
@@ -777,7 +836,8 @@
    "advised"
   ],
   "answer": 3,
-  "explanation_ja": "be advised to ~「〜するよう勧められている」。"
+  "explanation_ja": "be advised to ~「〜するよう勧められている」。",
+  "translation_ja": "乗客の皆様は、出発の2時間前に空港にお越しになることをお勧めします。"
  },
  {
   "id": "p061",
@@ -790,7 +850,8 @@
    "bring"
   ],
   "answer": 1,
-  "explanation_ja": "「締め切りに間に合わせる」は meet a deadline。win は「勝つ」、bring は「持ってくる」、fix は「修理する・固定する」で deadline と結びつかない。"
+  "explanation_ja": "「締め切りに間に合わせる」は meet a deadline。win は「勝つ」、bring は「持ってくる」、fix は「修理する・固定する」で deadline と結びつかない。",
+  "translation_ja": "私たちは、ヘイスティングス・プロジェクトの締め切りに間に合わせるため、一週間ずっと残業しました。"
  },
  {
   "id": "p062",
@@ -803,7 +864,8 @@
    "stand"
   ],
   "answer": 2,
-  "explanation_ja": "「注文する」は place an order。lay は「置く」、rest は「休む」、stand は「立つ」でこの語法は成り立たない。"
+  "explanation_ja": "「注文する」は place an order。lay は「置く」、rest は「休む」、stand は「立つ」でこの語法は成り立たない。",
+  "translation_ja": "お客様は、お電話または当社のウェブサイトからご注文いただけます。"
  },
  {
   "id": "p063",
@@ -816,7 +878,8 @@
    "reserve"
   ],
   "answer": 3,
-  "explanation_ja": "「席を予約する」は reserve。deserve は「値する」、preserve は「保存する」、observe は「観察する・守る」で文意に合わない。"
+  "explanation_ja": "「席を予約する」は reserve。deserve は「値する」、preserve は「保存する」、observe は「観察する・守る」で文意に合わない。",
+  "translation_ja": "オフィスを出る前に、そのレストランに6名分のテーブルを予約してください。"
  },
  {
   "id": "p064",
@@ -829,7 +892,8 @@
    "promoted"
   ],
   "answer": 3,
-  "explanation_ja": "「昇進した」は promoted to 〜。prompted は「促した」、produced は「生産した」、protected は「守った」で役職への to と合わない。"
+  "explanation_ja": "「昇進した」は promoted to 〜。prompted は「促した」、produced は「生産した」、protected は「守った」で役職への to と合わない。",
+  "translation_ja": "アルバレスさんは、2年間の好調な販売実績を経て、地域マネージャーに昇進しました。"
  },
  {
   "id": "p065",
@@ -842,7 +906,8 @@
    "revoke"
   ],
   "answer": 1,
-  "explanation_ja": "決定前に応募書類を「審査する」は review。revive は「復活させる」、reverse は「覆す」、revoke は「取り消す」で不自然。"
+  "explanation_ja": "決定前に応募書類を「審査する」は review。revive は「復活させる」、reverse は「覆す」、revoke は「取り消す」で不自然。",
+  "translation_ja": "委員会は、最終決定を下す前にすべての応募書類を慎重に審査します。"
  },
  {
   "id": "p066",
@@ -855,7 +920,8 @@
    "induce"
   ],
   "answer": 2,
-  "explanation_ja": "コストを「削減する」は reduce。induce は「誘発する」、deduce は「推論する」、seduce は「誘惑する」で costs に合わない。"
+  "explanation_ja": "コストを「削減する」は reduce。induce は「誘発する」、deduce は「推論する」、seduce は「誘惑する」で costs に合わない。",
+  "translation_ja": "この合併により、年間の運営コストがほぼ10パーセント削減される見込みです。"
  },
  {
   "id": "p067",
@@ -868,7 +934,8 @@
    "preside"
   ],
   "answer": 3,
-  "explanation_ja": "「会議の議長を務める」は preside over。provide は over と結びつかず、proceed は「進む」、prevail は「普及する・勝つ」で意味が合わない。"
+  "explanation_ja": "「会議の議長を務める」は preside over。provide は over と結びつかず、proceed は「進む」、prevail は「普及する・勝つ」で意味が合わない。",
+  "translation_ja": "部長が不在の間、オカダさんが週例会議の議長を務めます。"
  },
  {
   "id": "p068",
@@ -881,7 +948,8 @@
    "denote"
   ],
   "answer": 1,
-  "explanation_ja": "notify A of B で「AにBを知らせる」。notice は of を伴わず、denote は「示す」、quote は「引用する」で成り立たない。"
+  "explanation_ja": "notify A of B で「AにBを知らせる」。notice は of を伴わず、denote は「示す」、quote は「引用する」で成り立たない。",
+  "translation_ja": "郵送先住所に変更がある場合は、できるだけ早く私にお知らせください。"
  },
  {
   "id": "p069",
@@ -894,7 +962,8 @@
    "vacate"
   ],
   "answer": 3,
-  "explanation_ja": "賃貸契約の終了時に部屋を「明け渡す」は vacate。validate は「有効にする」、violate は「違反する」、vanish は自動詞で目的語を取れない。"
+  "explanation_ja": "賃貸契約の終了時に部屋を「明け渡す」は vacate。validate は「有効にする」、violate は「違反する」、vanish は自動詞で目的語を取れない。",
+  "translation_ja": "賃貸契約が満了する月末までに、すべての入居者はアパートを退去しなければなりません。"
  },
  {
   "id": "p070",
@@ -907,7 +976,8 @@
    "compel"
   ],
   "answer": 0,
-  "explanation_ja": "「乗客に補償する」は compensate A for B。complement は「補完する」、comprise は「構成する」、compel は「強いる」で文意に合わない。"
+  "explanation_ja": "「乗客に補償する」は compensate A for B。complement は「補完する」、comprise は「構成する」、compel は「強いる」で文意に合わない。",
+  "translation_ja": "航空会社は、長時間の遅延に対するお詫びとして、乗客に食事券を提供します。"
  },
  {
   "id": "p071",
@@ -920,7 +990,8 @@
    "rise"
   ],
   "answer": 1,
-  "explanation_ja": "資金を「集める」は他動詞の raise。rise と arise は自動詞で目的語を取れず、arouse は「呼び起こす」で資金には使わない。"
+  "explanation_ja": "資金を「集める」は他動詞の raise。rise と arise は自動詞で目的語を取れず、arouse は「呼び起こす」で資金には使わない。",
+  "translation_ja": "その慈善団体は、新しい児童図書館のために5万ドルを集めたいと考えています。"
  },
  {
   "id": "p072",
@@ -933,7 +1004,8 @@
    "differ"
   ],
   "answer": 1,
-  "explanation_ja": "料理を「提供する」は offer。suffer は「苦しむ」、differ は「異なる」、defer は「延期する」で目的語に dishes を取る意味にならない。"
+  "explanation_ja": "料理を「提供する」は offer。suffer は「苦しむ」、differ は「異なる」、defer は「延期する」で目的語に dishes を取る意味にならない。",
+  "translation_ja": "3月から、社員食堂ではより幅広いベジタリアン料理を提供します。"
  },
  {
   "id": "p073",
@@ -946,7 +1018,8 @@
    "present"
   ],
   "answer": 3,
-  "explanation_ja": "数字を役員会に「発表する」は present。prevent は「防ぐ」、preset は「あらかじめ設定する」、prescribe は「処方する」で不適切。"
+  "explanation_ja": "数字を役員会に「発表する」は present。prevent は「防ぐ」、preset は「あらかじめ設定する」、prescribe は「処方する」で不適切。",
+  "translation_ja": "イトウさんは、火曜日に最新の売上数字を取締役会に報告します。"
  },
  {
   "id": "p074",
@@ -959,7 +1032,8 @@
    "enhance"
   ],
   "answer": 0,
-  "explanation_ja": "書類を「同封する」は enclose。enhance は「高める」、endorse は「支持する」、endure は「耐える」で文意に合わない。"
+  "explanation_ja": "書類を「同封する」は enclose。enhance は「高める」、endorse は「支持する」、endure は「耐える」で文意に合わない。",
+  "translation_ja": "応募用紙に、履歴書のコピーを同封してください。"
  },
  {
   "id": "p075",
@@ -972,7 +1046,8 @@
    "reform"
   ],
   "answer": 2,
-  "explanation_ja": "キャンセル時の「返金」は refund。refusal は「拒否」、reform は「改革」、refrain は「控えること」で full とつながらない。"
+  "explanation_ja": "キャンセル時の「返金」は refund。refusal は「拒否」、reform は「改革」、refrain は「控えること」で full とつながらない。",
+  "translation_ja": "そのホテルは、宿泊客が48時間以上前までにキャンセルすれば、全額返金を保証しています。"
  },
  {
   "id": "p076",
@@ -985,7 +1060,8 @@
    "receipt"
   ],
   "answer": 3,
-  "explanation_ja": "購入証明になる「レシート」は receipt。recipe は「レシピ」、reception は「受付」、receiver は「受取人・受話器」。"
+  "explanation_ja": "購入証明になる「レシート」は receipt。recipe は「レシピ」、reception は「受付」、receiver は「受取人・受話器」。",
+  "translation_ja": "商品の交換が必要になった場合に備えて、購入証明としてレシートを保管してください。"
  },
  {
   "id": "p077",
@@ -998,7 +1074,8 @@
    "composition"
   ],
   "answer": 2,
-  "explanation_ja": "給与・福利厚生をまとめた「報酬」は compensation package。competition は「競争」、composition は「構成」、complication は「複雑化」。"
+  "explanation_ja": "給与・福利厚生をまとめた「報酬」は compensation package。competition は「競争」、composition は「構成」、complication は「複雑化」。",
+  "translation_ja": "同社は、健康保険や有給休暇を含む、手厚い報酬パッケージを提供しています。"
  },
  {
   "id": "p078",
@@ -1011,7 +1088,8 @@
    "workload"
   ],
   "answer": 1,
-  "explanation_ja": "1日の「研修会」は workshop。workforce は「労働力」、workload は「仕事量」、workplace は「職場」で attend の対象にならない。"
+  "explanation_ja": "1日の「研修会」は workshop。workforce は「労働力」、workload は「仕事量」、workplace は「職場」で attend の対象にならない。",
+  "translation_ja": "新入社員は全員、来週の月曜日に行われるデータセキュリティに関する1日研修に出席しなければなりません。"
  },
  {
   "id": "p079",
@@ -1024,7 +1102,8 @@
    "destruction"
   ],
   "answer": 1,
-  "explanation_ja": "新館の「建設」は construction。instruction は「指示」、destruction は「破壊」、obstruction は「妨害」で文意に合わない。"
+  "explanation_ja": "新館の「建設」は construction。instruction は「指示」、destruction は「破壊」、obstruction は「妨害」で文意に合わない。",
+  "translation_ja": "博物館の新館の建設は、10月に着工する予定です。"
  },
  {
   "id": "p080",
@@ -1037,7 +1116,8 @@
    "requirement"
   ],
   "answer": 0,
-  "explanation_ja": "払い戻しの「申請」を提出するは submit a request。requirement は「必要条件」、reaction は「反応」、resource は「資源」で合わない。"
+  "explanation_ja": "払い戻しの「申請」を提出するは submit a request。requirement は「必要条件」、reaction は「反応」、resource は「資源」で合わない。",
+  "translation_ja": "ペレスさんは、出張費の払い戻しを申請しました。"
  },
  {
   "id": "p081",
@@ -1050,7 +1130,8 @@
    "expedition"
   ],
   "answer": 0,
-  "explanation_ja": "「豊富な経験」は extensive experience。experiment は「実験」、expectation は「期待」、expedition は「遠征」で職歴の説明にならない。"
+  "explanation_ja": "「豊富な経験」は extensive experience。experiment は「実験」、expectation は「期待」、expedition は「遠征」で職歴の説明にならない。",
+  "translation_ja": "ウォンさんは、国際マーケティングとブランド管理において豊富な経験を持っています。"
  },
  {
   "id": "p082",
@@ -1063,7 +1144,8 @@
    "distribution"
   ],
   "answer": 0,
-  "explanation_ja": "2つの事務所の「距離」は distance。distinction は「区別」、distribution は「配布」、district は「地区」で between と意味が合わない。"
+  "explanation_ja": "2つの事務所の「距離」は distance。distinction は「区別」、distribution は「配布」、district は「地区」で between と意味が合わない。",
+  "translation_ja": "2つのオフィスの間の距離は、電車でわずか10分です。"
  },
  {
   "id": "p083",
@@ -1076,7 +1158,8 @@
    "insurance"
   ],
   "answer": 0,
-  "explanation_ja": "「ご不便」は inconvenience。independence は「独立」、influence は「影響」、insurance は「保険」で、お詫びの対象として不自然。"
+  "explanation_ja": "「ご不便」は inconvenience。independence は「独立」、influence は「影響」、insurance は「保険」で、お詫びの対象として不自然。",
+  "translation_ja": "工事によりお客様にご迷惑をおかけしたことがありましたら、お詫び申し上げます。"
  },
  {
   "id": "p084",
@@ -1089,7 +1172,8 @@
    "permission"
   ],
   "answer": 0,
-  "explanation_ja": "製品の「業績・成果」は performance。permission は「許可」、personnel は「人員」、perspective は「視点」で exceeded expectations に合わない。"
+  "explanation_ja": "製品の「業績・成果」は performance。permission は「許可」、personnel は「人員」、perspective は「視点」で exceeded expectations に合わない。",
+  "translation_ja": "新製品の業績は、発売後最初の1か月で会社の期待を上回りました。"
  },
  {
   "id": "p085",
@@ -1102,7 +1186,8 @@
    "bulletin"
   ],
   "answer": 2,
-  "explanation_ja": "部署ごとの「予算」は budget。bulletin は「会報」、brochure は「パンフレット」、bargain は「お買い得品」で金額の上限を表せない。"
+  "explanation_ja": "部署ごとの「予算」は budget。bulletin は「会報」、brochure は「パンフレット」、bargain は「お買い得品」で金額の上限を表せない。",
+  "translation_ja": "各部署には、来会計年度に向けて2万ドルの予算があります。"
  },
  {
   "id": "p086",
@@ -1115,7 +1200,8 @@
    "massage"
   ],
   "answer": 1,
-  "explanation_ja": "机に残す「伝言」は message。massage は「マッサージ」、mess は「散らかり」、messenger は「使者」で文意に合わない。"
+  "explanation_ja": "机に残す「伝言」は message。massage は「マッサージ」、mess は「散らかり」、messenger は「使者」で文意に合わない。",
+  "translation_ja": "ロペスさんは、リードさんに顧客へ電話するよう頼むメッセージを机の上に残しました。"
  },
  {
   "id": "p087",
@@ -1128,7 +1214,8 @@
    "commodity"
   ],
   "answer": 0,
-  "explanation_ja": "契約成立ごとの「歩合」は commission。committee は「委員会」、commitment は「約束」、commodity は「商品」で paid の目的語にならない。"
+  "explanation_ja": "契約成立ごとの「歩合」は commission。committee は「委員会」、commitment は「約束」、commodity は「商品」で paid の目的語にならない。",
+  "translation_ja": "営業担当者には、成立させた契約ごとに歩合が支払われます。"
  },
  {
   "id": "p088",
@@ -1141,7 +1228,8 @@
    "term"
   ],
   "answer": 3,
-  "explanation_ja": "賃貸契約の「期間」は term。trend は「傾向」、tone は「口調」、tide は「潮」で契約には使わない。"
+  "explanation_ja": "賃貸契約の「期間」は term。trend は「傾向」、tone は「口調」、tide は「潮」で契約には使わない。",
+  "translation_ja": "賃貸借の期間は3年で、その後は更新できるオプションが付いています。"
  },
  {
   "id": "p089",
@@ -1154,7 +1242,8 @@
    "efficient"
   ],
   "answer": 3,
-  "explanation_ja": "電力を半分しか使わない「効率的な」は efficient。sufficient は「十分な」、proficient は「熟達した」、deficient は「不足した」で比較の文脈に合わない。"
+  "explanation_ja": "電力を半分しか使わない「効率的な」は efficient。sufficient は「十分な」、proficient は「熟達した」、deficient は「不足した」で比較の文脈に合わない。",
+  "translation_ja": "新しいプリンターは古いものよりはるかに効率が良く、電力消費は半分です。"
  },
  {
   "id": "p090",
@@ -1167,7 +1256,8 @@
    "available"
   ],
   "answer": 3,
-  "explanation_ja": "外出中で「手が空いていない」は not available。valuable は「貴重な」、variable は「変わりやすい」、vulnerable は「傷つきやすい」。"
+  "explanation_ja": "外出中で「手が空いていない」は not available。valuable は「貴重な」、variable は「変わりやすい」、vulnerable は「傷つきやすい」。",
+  "translation_ja": "チョーさんは顧客のオフィスを訪問しているため、今日の午後は不在です。"
  },
  {
   "id": "p091",
@@ -1180,7 +1270,8 @@
    "thick"
   ],
   "answer": 2,
-  "explanation_ja": "「徹底的な」調査は thorough review。thoughtful は「思慮深い」、thirsty は「喉が渇いた」、thick は「厚い」で review に合わない。"
+  "explanation_ja": "「徹底的な」調査は thorough review。thoughtful は「思慮深い」、thirsty は「喉が渇いた」、thick は「厚い」で review に合わない。",
+  "translation_ja": "監査人は、その部署のすべての勘定について徹底的な調査を行いました。"
  },
  {
   "id": "p092",
@@ -1193,7 +1284,8 @@
    "authorized"
   ],
   "answer": 3,
-  "explanation_ja": "立入りが許可された「権限のある」従業員は authorized。authentic は「本物の」、automatic は「自動の」、autonomous は「自律した」で人には合わない。"
+  "explanation_ja": "立入りが許可された「権限のある」従業員は authorized。authentic は「本物の」、automatic は「自動の」、autonomous は「自律した」で人には合わない。",
+  "translation_ja": "許可された従業員のみが、2階のサーバー室に入ることができます。"
  },
  {
   "id": "p093",
@@ -1206,7 +1298,8 @@
    "secure"
   ],
   "answer": 1,
-  "explanation_ja": "「厳しい」悪天候は severe weather。several は数量を表し単数名詞に付かず、sincere は「誠実な」、secure は「安全な」で合わない。"
+  "explanation_ja": "「厳しい」悪天候は severe weather。several は数量を表し単数名詞に付かず、sincere は「誠実な」、secure は「安全な」で合わない。",
+  "translation_ja": "悪天候のため、主催者は屋外コンサートの延期を余儀なくされました。"
  },
  {
   "id": "p094",
@@ -1219,7 +1312,8 @@
    "sensible"
   ],
   "answer": 0,
-  "explanation_ja": "環境意識の高い客に人気の「持続可能な」製品は sustainable。sustained は「持続した」、suitable は「適した」、sensible は「賢明な」。"
+  "explanation_ja": "環境意識の高い客に人気の「持続可能な」製品は sustainable。sustained は「持続した」、suitable は「適した」、sensible は「賢明な」。",
+  "translation_ja": "同社の持続可能な製品は、環境意識の高い買い物客の間で人気があります。"
  },
  {
   "id": "p095",
@@ -1232,7 +1326,8 @@
    "deficient"
   ],
   "answer": 1,
-  "explanation_ja": "「〜に堪能な」は proficient in。efficient は「効率的な」、sufficient は「十分な」、deficient は「不足した」で in 〜 languages と合わない。"
+  "explanation_ja": "「〜に堪能な」は proficient in。efficient は「効率的な」、sufficient は「十分な」、deficient は「不足した」で in 〜 languages と合わない。",
+  "translation_ja": "グレイさんは3か国語に堪能で、それは私たちが海外の顧客に対応する助けになっています。"
  },
  {
   "id": "p096",
@@ -1245,7 +1340,8 @@
    "elementary"
   ],
   "answer": 2,
-  "explanation_ja": "「〜の資格がある」は eligible for。elegant は「優雅な」、eloquent は「雄弁な」、elementary は「初歩的な」で bonus に合わない。"
+  "explanation_ja": "「〜の資格がある」は eligible for。elegant は「優雅な」、eloquent は「雄弁な」、elementary は「初歩的な」で bonus に合わない。",
+  "translation_ja": "従業員は、丸1年勤務した後、業績賞与を受け取る資格があります。"
  },
  {
   "id": "p097",
@@ -1258,7 +1354,8 @@
    "affordable"
   ],
   "answer": 3,
-  "explanation_ja": "学生を引きつける「手頃な」価格は affordable。affectionate は「愛情深い」、affirmative は「肯定的な」、affluent は「裕福な」で価格には使わない。"
+  "explanation_ja": "学生を引きつける「手頃な」価格は affordable。affectionate は「愛情深い」、affirmative は「肯定的な」、affluent は「裕福な」で価格には使わない。",
+  "translation_ja": "そのレストランの手頃な価格は、近くの大学から多くの学生を引きつけています。"
  },
  {
   "id": "p098",
@@ -1271,7 +1368,8 @@
    "defective"
   ],
   "answer": 3,
-  "explanation_ja": "無料交換の対象となる「欠陥のある」商品は defective。deductive は「演繹的な」、decisive は「決定的な」、defensive は「防御的な」。"
+  "explanation_ja": "無料交換の対象となる「欠陥のある」商品は defective。deductive は「演繹的な」、decisive は「決定的な」、defensive は「防御的な」。",
+  "translation_ja": "その店では、30日以内であれば、欠陥のある商品を無料で交換いたします。"
  },
  {
   "id": "p099",
@@ -1284,7 +1382,8 @@
    "hostile"
   ],
   "answer": 0,
-  "explanation_ja": "昼食の時間もない「多忙な」日程は hectic。hostile は「敵意のある」、hollow は「空洞の」、humble は「謙虚な」で schedule に合わない。"
+  "explanation_ja": "昼食の時間もない「多忙な」日程は hectic。hostile は「敵意のある」、hollow は「空洞の」、humble は「謙虚な」で schedule に合わない。",
+  "translation_ja": "ロッシさんは多忙なスケジュールのため、昼食をとる時間がほとんどありません。"
  },
  {
   "id": "p100",
@@ -1297,7 +1396,8 @@
    "considered"
   ],
   "answer": 2,
-  "explanation_ja": "「かなりの」影響は considerable impact。considerate は「思いやりのある」、consecutive は「連続した」、considered は「熟慮された」で impact に合わない。"
+  "explanation_ja": "「かなりの」影響は considerable impact。considerate は「思いやりのある」、consecutive は「連続した」、considered は「熟慮された」で impact に合わない。",
+  "translation_ja": "新しい税制は、中小企業にかなりの影響を与えるでしょう。"
  },
  {
   "id": "p101",
@@ -1310,7 +1410,8 @@
    "slightly"
   ],
   "answer": 3,
-  "explanation_ja": "「わずかに」上昇は rise slightly。lightly は「軽く」、brightly は「明るく」、tightly は「きつく」で価格の変化を表せない。"
+  "explanation_ja": "「わずかに」上昇は rise slightly。lightly は「軽く」、brightly は「明るく」、tightly は「きつく」で価格の変化を表せない。",
+  "translation_ja": "今年は価格がわずかしか上がっていないので、顧客から苦情は出ていません。"
  },
  {
   "id": "p102",
@@ -1323,7 +1424,8 @@
    "reluctantly"
   ],
   "answer": 0,
-  "explanation_ja": "毎週月曜に「定期的に」確認するは regularly。regretfully は「残念ながら」、relatively は「比較的」、reluctantly は「しぶしぶ」で習慣を表せない。"
+  "explanation_ja": "毎週月曜に「定期的に」確認するは regularly。regretfully は「残念ながら」、relatively は「比較的」、reluctantly は「しぶしぶ」で習慣を表せない。",
+  "translation_ja": "ダン氏は毎週月曜日の朝に定期的に予算を確認しているので、すべての数字を把握しています。"
  },
  {
   "id": "p103",
@@ -1336,7 +1438,8 @@
    "heavily"
   ],
   "answer": 0,
-  "explanation_ja": "「非常に資格がある」は highly qualified。hardly は「ほとんど〜ない」で意味が逆になり、hugely と heavily は qualified とは結びつかない。"
+  "explanation_ja": "「非常に資格がある」は highly qualified。hardly は「ほとんど〜ない」で意味が逆になり、hugely と heavily は qualified とは結びつかない。",
+  "translation_ja": "シルバ氏はその分野で15年間働いてきたため、このポジションに十分な資格を備えています。"
  },
  {
   "id": "p104",
@@ -1349,7 +1452,8 @@
    "stiffly"
   ],
   "answer": 0,
-  "explanation_ja": "「強く勧める」は strongly recommend。stoutly、stiffly、sturdily は recommend と結びつかない。"
+  "explanation_ja": "「強く勧める」は strongly recommend。stoutly、stiffly、sturdily は recommend と結びつかない。",
+  "translation_ja": "夏は座席がすぐに売り切れるため、チケットは早めにご予約されることを強くお勧めします。"
  },
  {
   "id": "p105",
@@ -1362,7 +1466,8 @@
    "previously"
   ],
   "answer": 1,
-  "explanation_ja": "現在進行形 is hiring には「現在」の currently が合う。formerly と previously は過去、eventually は「最終的に」で進行中の動作に合わない。"
+  "explanation_ja": "現在進行形 is hiring には「現在」の currently が合う。formerly と previously は過去、eventually は「最終的に」で進行中の動作に合わない。",
+  "translation_ja": "当社のソウル事務所では、現在、確定申告の繁忙期に向けて会計士を2名採用しています。"
  },
  {
   "id": "p106",
@@ -1375,7 +1480,8 @@
    "rapidly"
   ],
   "answer": 1,
-  "explanation_ja": "別支店勤務なので会議に「めったに」出ないは rarely。rapidly は「急速に」、randomly は「無作為に」、readily は「快く」で理由と合わない。"
+  "explanation_ja": "別支店勤務なので会議に「めったに」出ないは rarely。rapidly は「急速に」、randomly は「無作為に」、readily は「快く」で理由と合わない。",
+  "translation_ja": "ベイカーさんは大阪支店で勤務しているため、スタッフ会議にはめったに出席しません。"
  },
  {
   "id": "p107",
@@ -1388,7 +1494,8 @@
    "hardly"
   ],
   "answer": 0,
-  "explanation_ja": "割れやすいので「注意深く」扱うは carefully。carelessly は逆の意味、hardly と barely は「ほとんど〜ない」で命令文に合わない。"
+  "explanation_ja": "割れやすいので「注意深く」扱うは carefully。carelessly は逆の意味、hardly と barely は「ほとんど〜ない」で命令文に合わない。",
+  "translation_ja": "ガラス製品は壊れやすいので、慎重に取り扱ってください。"
  },
  {
   "id": "p108",
@@ -1401,7 +1508,8 @@
    "steadily"
   ],
   "answer": 1,
-  "explanation_ja": "「突然」止まったは suddenly。steadily は「着実に」、slightly は「わずかに」、surely は「確かに」で stopped working を修飾できない。"
+  "explanation_ja": "「突然」止まったは suddenly。steadily は「着実に」、slightly は「わずかに」、surely は「確かに」で stopped working を修飾できない。",
+  "translation_ja": "プレゼンテーションの最中に、プリンターが突然動かなくなりました。"
  },
  {
   "id": "p109",
@@ -1414,7 +1522,8 @@
    "hardly"
   ],
   "answer": 2,
-  "explanation_ja": "「まもなく」は shortly after 〜。briefly は「手短に」、hardly は「ほとんど〜ない」、nearly は「ほぼ」で after と結びつかない。"
+  "explanation_ja": "「まもなく」は shortly after 〜。briefly は「手短に」、hardly は「ほとんど〜ない」、nearly は「ほぼ」で after と結びつかない。",
+  "translation_ja": "新入社員は、オリエンテーションの直後にセキュリティカードを受け取ります。"
  },
  {
   "id": "p110",
@@ -1427,7 +1536,8 @@
    "severely"
   ],
   "answer": 2,
-  "explanation_ja": "「心から」謝罪するは sincerely apologized。severely は「厳しく」、sparsely は「まばらに」、sharply は「鋭く」で謝罪の様子に合わない。"
+  "explanation_ja": "「心から」謝罪するは sincerely apologized。severely は「厳しく」、sparsely は「まばらに」、sharply は「鋭く」で謝罪の様子に合わない。",
+  "translation_ja": "ユン氏は請求書の誤りについて心から謝罪し、訂正することを約束しました。"
  },
  {
   "id": "p111",
@@ -1440,7 +1550,8 @@
    "accurate"
   ],
   "answer": 0,
-  "explanation_ja": "冠詞 The の後で of に続く主語になるので名詞 accuracy。単数扱いの was に合うのも accuracy。"
+  "explanation_ja": "冠詞 The の後で of に続く主語になるので名詞 accuracy。単数扱いの was に合うのも accuracy。",
+  "translation_ja": "四半期報告書の正確性は、2名の独立した監査人によって確認されました。"
  },
  {
   "id": "p112",
@@ -1453,7 +1564,8 @@
    "persuasive"
   ],
   "answer": 3,
-  "explanation_ja": "冠詞と名詞 negotiator の間で名詞を修飾する形容詞 persuasive が入る。"
+  "explanation_ja": "冠詞と名詞 negotiator の間で名詞を修飾する形容詞 persuasive が入る。",
+  "translation_ja": "レイエスさんは非常に説得力のある交渉者で、顧客を失うことはめったにありません。"
  },
  {
   "id": "p113",
@@ -1466,7 +1578,8 @@
    "represent"
   ],
   "answer": 2,
-  "explanation_ja": "所有格 Our の後の主語で「人」を表す名詞 representative が入る。"
+  "explanation_ja": "所有格 Our の後の主語で「人」を表す名詞 representative が入る。",
+  "translation_ja": "弊社の担当者が、2営業日以内にご連絡し、ご注文内容を確認いたします。"
  },
  {
   "id": "p114",
@@ -1479,7 +1592,8 @@
    "eligible"
   ],
   "answer": 3,
-  "explanation_ja": "be動詞の後で to 不定詞を伴う補語になる形容詞 eligible が入る。"
+  "explanation_ja": "be動詞の後で to 不定詞を伴う補語になる形容詞 eligible が入る。",
+  "translation_ja": "応募者は全員、この国で就労する資格がなければなりません。"
  },
  {
   "id": "p115",
@@ -1492,7 +1606,8 @@
    "quickly"
   ],
   "answer": 3,
-  "explanation_ja": "動詞 repaired を修飾するので副詞 quickly。"
+  "explanation_ja": "動詞 repaired を修飾するので副詞 quickly。",
+  "translation_ja": "技術者は10分足らずで手早くコピー機を修理しました。"
  },
  {
   "id": "p116",
@@ -1505,7 +1620,8 @@
    "registrar"
   ],
   "answer": 1,
-  "explanation_ja": "所有格 your の後で confirm の目的語になる名詞が入り、「申し込み」の意味の registration が適切。"
+  "explanation_ja": "所有格 your の後で confirm の目的語になる名詞が入り、「申し込み」の意味の registration が適切。",
+  "translation_ja": "このメールに返信して、ワークショップへの登録を確認してください。"
  },
  {
   "id": "p117",
@@ -1518,7 +1634,8 @@
    "administrative"
   ],
   "answer": 0,
-  "explanation_ja": "冠詞 an の後で hired の目的語となる「人」を表す名詞 administrator。"
+  "explanation_ja": "冠詞 an の後で hired の目的語となる「人」を表す名詞 administrator。",
+  "translation_ja": "その会社は、給与計算とオフィスのスケジュールを統括する管理担当者を雇いました。"
  },
  {
   "id": "p118",
@@ -1531,7 +1648,8 @@
    "interviewing"
   ],
   "answer": 2,
-  "explanation_ja": "質問する側の「人」を表す名詞 interviewer。interviewee は質問される側。"
+  "explanation_ja": "質問する側の「人」を表す名詞 interviewer。interviewee は質問される側。",
+  "translation_ja": "面接官は、各候補者にこれまでの経験とキャリア目標について尋ねました。"
  },
  {
   "id": "p119",
@@ -1544,7 +1662,8 @@
    "applicable"
   ],
   "answer": 2,
-  "explanation_ja": "冠詞 The の後で receive の主語になる「人」の名詞 applicant。"
+  "explanation_ja": "冠詞 The の後で receive の主語になる「人」の名詞 applicant。",
+  "translation_ja": "申請者は、依頼から1週間以内に全額の払い戻しを受けられます。"
  },
  {
   "id": "p120",
@@ -1557,7 +1676,8 @@
    "compatibility"
   ],
   "answer": 1,
-  "explanation_ja": "be動詞の後で with を伴う形容詞 compatible が入る。"
+  "explanation_ja": "be動詞の後で with を伴う形容詞 compatible が入る。",
+  "translation_ja": "このソフトウェアは、WindowsとMacの両方のシステムに対応しています。"
  },
  {
   "id": "p121",
@@ -1570,7 +1690,8 @@
    "reliability"
   ],
   "answer": 1,
-  "explanation_ja": "be動詞と more の後で比較される補語になる形容詞 reliable。"
+  "explanation_ja": "be動詞と more の後で比較される補語になる形容詞 reliable。",
+  "translation_ja": "新しいスマートフォンは、昨年のモデルよりもはるかに信頼性が高いです。"
  },
  {
   "id": "p122",
@@ -1583,7 +1704,8 @@
    "surprisingly"
   ],
   "answer": 2,
-  "explanation_ja": "人が「驚かされた」という受け身なので過去分詞 surprised。"
+  "explanation_ja": "人が「驚かされた」という受け身なので過去分詞 surprised。",
+  "translation_ja": "今月の燃料費の突然の上昇には驚きました。"
  },
  {
   "id": "p123",
@@ -1596,7 +1718,8 @@
    "fascinated"
   ],
   "answer": 2,
-  "explanation_ja": "presentation が「人を魅了する」側なので現在分詞の形容詞 fascinating。"
+  "explanation_ja": "presentation が「人を魅了する」側なので現在分詞の形容詞 fascinating。",
+  "translation_ja": "その魅力的なプレゼンテーションに、聴衆は質問したくてたまらなくなりました。"
  },
  {
   "id": "p124",
@@ -1609,7 +1732,8 @@
    "satisfying"
   ],
   "answer": 0,
-  "explanation_ja": "人の気持ちを表す be動詞の後の補語なので過去分詞形の形容詞 satisfied。"
+  "explanation_ja": "人の気持ちを表す be動詞の後の補語なので過去分詞形の形容詞 satisfied。",
+  "translation_ja": "ヘイル氏は、顧客調査の結果に満足していました。"
  },
  {
   "id": "p125",
@@ -1622,7 +1746,8 @@
    "renovates"
   ],
   "answer": 2,
-  "explanation_ja": "冠詞 The の後で of に続く主語になる単数名詞 renovation。will begin と数も合う。"
+  "explanation_ja": "冠詞 The の後で of に続く主語になる単数名詞 renovation。will begin と数も合う。",
+  "translation_ja": "その古い建物の改修工事は3月に始まります。"
  },
  {
   "id": "p126",
@@ -1635,7 +1760,8 @@
    "directly"
   ],
   "answer": 2,
-  "explanation_ja": "冠詞と名詞 answer の間なので形容詞 direct。"
+  "explanation_ja": "冠詞と名詞 answer の間なので形容詞 direct。",
+  "translation_ja": "チョーさんは、取締役会からのすべての質問に率直に答えました。"
  },
  {
   "id": "p127",
@@ -1648,7 +1774,8 @@
    "availability"
   ],
   "answer": 1,
-  "explanation_ja": "be動詞の後の補語になる形容詞 available。"
+  "explanation_ja": "be動詞の後の補語になる形容詞 available。",
+  "translation_ja": "チケットは、金曜日の深夜0時まで当社のウェブサイトでご購入いただけます。"
  },
  {
   "id": "p128",
@@ -1661,7 +1788,8 @@
    "competitive"
   ],
   "answer": 2,
-  "explanation_ja": "冠詞 The の後で between 以下に修飾される主語の名詞 competition。"
+  "explanation_ja": "冠詞 The の後で between 以下に修飾される主語の名詞 competition。",
+  "translation_ja": "その2社の競争は、10年近く続きました。"
  },
  {
   "id": "p129",
@@ -1674,7 +1802,8 @@
    "contributor"
   ],
   "answer": 1,
-  "explanation_ja": "所有格 Her の後の主語で「寄付・貢献」を表す名詞 contribution。"
+  "explanation_ja": "所有格 Her の後の主語で「寄付・貢献」を表す名詞 contribution。",
+  "translation_ja": "彼女の慈善事業への寄付は、毎年恒例の晩餐会で発表されました。"
  },
  {
   "id": "p130",
@@ -1687,7 +1816,8 @@
    "clearly"
   ],
   "answer": 3,
-  "explanation_ja": "過去分詞 written を修飾する副詞 clearly。"
+  "explanation_ja": "過去分詞 written を修飾する副詞 clearly。",
+  "translation_ja": "報告書は明確に書かれていたため、誰もが容易に理解できました。"
  },
  {
   "id": "p131",
@@ -1700,7 +1830,8 @@
    "appointments"
   ],
   "answer": 1,
-  "explanation_ja": "所有格の後の主語になる単数名詞 appointment。was と数も合う。"
+  "explanation_ja": "所有格の後の主語になる単数名詞 appointment。was と数も合う。",
+  "translation_ja": "伊藤氏の営業部長への任命は、スタッフに歓迎されました。"
  },
  {
   "id": "p132",
@@ -1713,7 +1844,8 @@
    "automatic"
   ],
   "answer": 2,
-  "explanation_ja": "動詞 shuts off を修飾する副詞 automatically。"
+  "explanation_ja": "動詞 shuts off を修飾する副詞 automatically。",
+  "translation_ja": "その機械は、水タンクが空になると自動的に電源が切れます。"
  },
  {
   "id": "p133",
@@ -1726,7 +1858,8 @@
    "unwilling"
   ],
   "answer": 2,
-  "explanation_ja": "所有格 your の後で appreciate の目的語になる名詞 willingness。"
+  "explanation_ja": "所有格 your の後で appreciate の目的語になる名詞 willingness。",
+  "translation_ja": "このように迅速にアンケートにご回答いただき、ありがとうございます。"
  },
  {
   "id": "p134",
@@ -1739,7 +1872,8 @@
    "thorough"
   ],
   "answer": 1,
-  "explanation_ja": "動詞 reviews を修飾する副詞 thoroughly。"
+  "explanation_ja": "動詞 reviews を修飾する副詞 thoroughly。",
+  "translation_ja": "その代理店は、署名される前にすべての契約書を徹底的に確認します。"
  },
  {
   "id": "p135",
@@ -1752,7 +1886,8 @@
    "compensate"
   ],
   "answer": 2,
-  "explanation_ja": "形容詞 extra の後で前置詞 for の前に来る名詞 compensation。"
+  "explanation_ja": "形容詞 extra の後で前置詞 for の前に来る名詞 compensation。",
+  "translation_ja": "残業をする従業員には、その時間に対して追加の手当が支給されます。"
  },
  {
   "id": "p136",
@@ -1765,7 +1900,8 @@
    "locate"
   ],
   "answer": 2,
-  "explanation_ja": "冠詞 The の後の主語になる名詞 location。"
+  "explanation_ja": "冠詞 The の後の主語になる名詞 location。",
+  "translation_ja": "その倉庫は立地がよく、幹線道路から簡単に行くことができます。"
  },
  {
   "id": "p137",
@@ -1778,7 +1914,8 @@
    "luxuriate"
   ],
   "answer": 0,
-  "explanation_ja": "過去分詞 furnished を修飾する副詞 luxuriously。"
+  "explanation_ja": "過去分詞 furnished を修飾する副詞 luxuriously。",
+  "translation_ja": "そのホテルの客室は豪華に装飾されており、長期滞在にもとても快適です。"
  },
  {
   "id": "p138",
@@ -1791,7 +1928,8 @@
    "recipient"
   ],
   "answer": 3,
-  "explanation_ja": "冠詞 the の後で人を表す名詞 recipient。receipt は「領収書」で意味が合わない。"
+  "explanation_ja": "冠詞 the の後で人を表す名詞 recipient。receipt は「領収書」で意味が合わない。",
+  "translation_ja": "ングさんは、この賞を3度目に受賞します。"
  },
  {
   "id": "p139",
@@ -1804,7 +1942,8 @@
    "originate"
   ],
   "answer": 1,
-  "explanation_ja": "冠詞と名詞 instructions の間なので形容詞 original。"
+  "explanation_ja": "冠詞と名詞 instructions の間なので形容詞 original。",
+  "translation_ja": "今後の使用に備えて、元の説明書は安全な場所に保管してください。"
  },
  {
   "id": "p140",
@@ -1817,7 +1956,8 @@
    "consistency"
   ],
   "answer": 0,
-  "explanation_ja": "has と過去分詞 met の間で動詞を修飾する副詞 consistently。"
+  "explanation_ja": "has と過去分詞 met の間で動詞を修飾する副詞 consistently。",
+  "translation_ja": "そのチームは、過去1年間、一貫して売上目標を達成してきました。"
  },
  {
   "id": "p141",
@@ -1830,7 +1970,8 @@
    "delivered"
   ],
   "answer": 2,
-  "explanation_ja": "冠詞 The の後で of に続く主語になる名詞 delivery。"
+  "explanation_ja": "冠詞 The の後で of に続く主語になる名詞 delivery。",
+  "translation_ja": "注文品の配達は、激しい嵐のために遅れました。"
  },
  {
   "id": "p142",
@@ -1843,7 +1984,8 @@
    "protect"
   ],
   "answer": 0,
-  "explanation_ja": "名詞 shoes を修飾する形容詞 protective。"
+  "explanation_ja": "名詞 shoes を修飾する形容詞 protective。",
+  "translation_ja": "工場の現場を見学する際は、来訪者は保護靴を着用してください。"
  },
  {
   "id": "p143",
@@ -1856,7 +1998,8 @@
    "conveniences"
   ],
   "answer": 0,
-  "explanation_ja": "過去分詞 located を修飾する副詞 conveniently。"
+  "explanation_ja": "過去分詞 located を修飾する副詞 conveniently。",
+  "translation_ja": "当社の新しい支店は、中央駅の近くにあり便利です。"
  },
  {
   "id": "p144",
@@ -1869,7 +2012,8 @@
    "organize"
   ],
   "answer": 0,
-  "explanation_ja": "冠詞 The の後で of に続く、人を表す主語の名詞 organizer。"
+  "explanation_ja": "冠詞 The の後で of に続く、人を表す主語の名詞 organizer。",
+  "translation_ja": "イベントの主催者が、9時に開会のあいさつをします。"
  },
  {
   "id": "p145",
@@ -1882,7 +2026,8 @@
    "occasionally"
   ],
   "answer": 3,
-  "explanation_ja": "動詞 offers を修飾する副詞 occasionally。"
+  "explanation_ja": "動詞 offers を修飾する副詞 occasionally。",
+  "translation_ja": "そのカフェは、最も忠実な顧客に、ときどき無料のコーヒーを提供しています。"
  },
  {
   "id": "p146",
@@ -1895,7 +2040,8 @@
    "will finish"
   ],
   "answer": 0,
-  "explanation_ja": "By the time ... arrived（過去）より前に完了した出来事なので過去完了 had finished。"
+  "explanation_ja": "By the time ... arrived（過去）より前に完了した出来事なので過去完了 had finished。",
+  "translation_ja": "月曜日に監査人が到着するまでに、経理チームはすべての記録の確認を終えていました。"
  },
  {
   "id": "p147",
@@ -1908,7 +2054,8 @@
    "would be"
   ],
   "answer": 2,
-  "explanation_ja": "as soon as は時を表す副詞節で、未来のことも現在形で表す。主語 payment は単数なので is。"
+  "explanation_ja": "as soon as は時を表す副詞節で、未来のことも現在形で表す。主語 payment は単数なので is。",
+  "translation_ja": "当社の経理部で支払いが処理され次第、ご注文品を発送いたします。"
  },
  {
   "id": "p148",
@@ -1921,7 +2068,8 @@
    "installed"
   ],
   "answer": 1,
-  "explanation_ja": "last week があり、ソフトは「インストールされる」側なので過去の受動態 was installed。"
+  "explanation_ja": "last week があり、ソフトは「インストールされる」側なので過去の受動態 was installed。",
+  "translation_ja": "新しい会計ソフトウェアは、先週IT部門によってインストールされました。"
  },
  {
   "id": "p149",
@@ -1934,7 +2082,8 @@
    "have been"
   ],
   "answer": 0,
-  "explanation_ja": "主語は単数の list なので is。every Monday と習慣的なことを表すので現在形（are・were・have been は複数主語用）。"
+  "explanation_ja": "主語は単数の list なので is。every Monday と習慣的なことを表すので現在形（are・were・have been は複数主語用）。",
+  "translation_ja": "更新された出席者リストは、毎週月曜日にメイン会議室の外に掲示されます。"
  },
  {
   "id": "p150",
@@ -1947,7 +2096,8 @@
    "postpone"
   ],
   "answer": 1,
-  "explanation_ja": "suggest は動名詞を目的語にとる動詞なので postponing。to不定詞は続けられない。"
+  "explanation_ja": "suggest は動名詞を目的語にとる動詞なので postponing。to不定詞は続けられない。",
+  "translation_ja": "アルバレスさんは、祝日のため、四半期会議を木曜日に延期することを提案しました。"
  },
  {
   "id": "p151",
@@ -1960,7 +2110,8 @@
    "hire"
   ],
   "answer": 2,
-  "explanation_ja": "decide は to不定詞を目的語にとるので to hire。"
+  "explanation_ja": "decide は to不定詞を目的語にとるので to hire。",
+  "translation_ja": "マネージャーは、繁忙な休暇シーズンに向けて、追加で2名の従業員を雇うことに決めました。"
  },
  {
   "id": "p152",
@@ -1973,7 +2124,8 @@
    "will hold"
   ],
   "answer": 0,
-  "explanation_ja": "If + 過去完了 の仮定法過去完了なので、主節は would have held。"
+  "explanation_ja": "If + 過去完了 の仮定法過去完了なので、主節は would have held。",
+  "translation_ja": "もし出荷品が時間どおりに到着していたら、当初の計画どおりに製品発表会を開催していたでしょう。"
  },
  {
   "id": "p153",
@@ -1986,7 +2138,8 @@
    "am"
   ],
   "answer": 0,
-  "explanation_ja": "主節が would accept なので仮定法過去。If I ------- you は were を使う。"
+  "explanation_ja": "主節が would accept なので仮定法過去。If I ------- you は were を使う。",
+  "translation_ja": "もし私があなたなら、シアトルの会社からの採用の申し出をすぐに受け入れるでしょう。"
  },
  {
   "id": "p154",
@@ -1999,7 +2152,8 @@
    "completing"
   ],
   "answer": 2,
-  "explanation_ja": "依頼の命令文は動詞の原形で始まるので complete。"
+  "explanation_ja": "依頼の命令文は動詞の原形で始まるので complete。",
+  "translation_ja": "添付の用紙に記入し、金曜日までに人事部に返送してください。"
  },
  {
   "id": "p155",
@@ -2012,7 +2166,8 @@
    "read"
   ],
   "answer": 3,
-  "explanation_ja": "使役動詞 make + 目的語 の後は原形不定詞なので read。"
+  "explanation_ja": "使役動詞 make + 目的語 の後は原形不定詞なので read。",
+  "translation_ja": "上司は、新入社員に、仕事を始める前に安全マニュアルを読ませました。"
  },
  {
   "id": "p156",
@@ -2025,7 +2180,8 @@
    "carrying"
   ],
   "answer": 3,
-  "explanation_ja": "名詞 Passengers を後ろから修飾する現在分詞（乗客が運ぶ）で carrying。"
+  "explanation_ja": "名詞 Passengers を後ろから修飾する現在分詞（乗客が運ぶ）で carrying。",
+  "translation_ja": "20キログラムを超える荷物をお持ちの乗客は、カウンターで追加料金をお支払いいただく必要があります。"
  },
  {
   "id": "p157",
@@ -2038,7 +2194,8 @@
    "writing"
   ],
   "answer": 1,
-  "explanation_ja": "by Ms. Ono とあり、report は「書かれた」側なので過去分詞 written が後置修飾する。"
+  "explanation_ja": "by Ms. Ono とあり、report は「書かれた」側なので過去分詞 written が後置修飾する。",
+  "translation_ja": "小野さんが書いた報告書は、取締役会から好評を得ました。"
  },
  {
   "id": "p158",
@@ -2051,7 +2208,8 @@
    "completed"
   ],
   "answer": 0,
-  "explanation_ja": "will receive が述語動詞なので空所は Customers を修飾する現在分詞。目的語 survey があるので completing。"
+  "explanation_ja": "will receive が述語動詞なので空所は Customers を修飾する現在分詞。目的語 survey があるので completing。",
+  "translation_ja": "オンラインアンケートにご回答いただいたお客様には、割引クーポンをメールでお送りします。"
  },
  {
   "id": "p159",
@@ -2064,7 +2222,8 @@
    "to wait"
   ],
   "answer": 2,
-  "explanation_ja": "have been の後は現在分詞。for two weeks と合わせて現在完了進行形 have been waiting。"
+  "explanation_ja": "have been の後は現在分詞。for two weeks と合わせて現在完了進行形 have been waiting。",
+  "translation_ja": "私たちは2週間検査結果を待っていますが、まだ何も届いていません。"
  },
  {
   "id": "p160",
@@ -2077,7 +2236,8 @@
    "transfers"
   ],
   "answer": 1,
-  "explanation_ja": "in 2019 という過去の一時点があるので過去形 transferred。現在完了は過去の時点と使えない。"
+  "explanation_ja": "in 2019 という過去の一時点があるので過去形 transferred。現在完了は過去の時点と使えない。",
+  "translation_ja": "チェンさんは2019年に東京事務所に異動し、それ以来ずっとそこで働いています。"
  },
  {
   "id": "p161",
@@ -2090,7 +2250,8 @@
    "is running"
   ],
   "answer": 0,
-  "explanation_ja": "主語 trains は複数で、時刻表のような習慣的事実なので現在形 run。runs は単数用。"
+  "explanation_ja": "主語 trains は複数で、時刻表のような習慣的事実なので現在形 run。runs は単数用。",
+  "translation_ja": "急行列車は、ラッシュアワーの間、空港と市内の間を10分おきに運行しています。"
  },
  {
   "id": "p162",
@@ -2103,7 +2264,8 @@
    "are"
   ],
   "answer": 1,
-  "explanation_ja": "Each of ... は単数扱いなので is。are・were・have been は複数主語用。"
+  "explanation_ja": "Each of ... は単数扱いなので is。are・were・have been は複数主語用。",
+  "translation_ja": "エンジニアは全員、火曜日の朝の安全セミナーに出席することが求められています。"
  },
  {
   "id": "p163",
@@ -2116,7 +2278,8 @@
    "are"
   ],
   "answer": 0,
-  "explanation_ja": "The number of ... は単数扱い。since 以降の継続を表す現在完了なので has increased。"
+  "explanation_ja": "The number of ... は単数扱い。since 以降の継続を表す現在完了なので has increased。",
+  "translation_ja": "会社が新しい福利厚生を発表して以来、求職者の数が大幅に増加しています。"
  },
  {
   "id": "p164",
@@ -2129,7 +2292,8 @@
    "made"
   ],
   "answer": 0,
-  "explanation_ja": "avoid は動名詞を目的語にとるので making。"
+  "explanation_ja": "avoid は動名詞を目的語にとるので making。",
+  "translation_ja": "従業員は、所定の勤務時間中に私用の電話をかけることを避けてください。"
  },
  {
   "id": "p165",
@@ -2142,7 +2306,8 @@
    "meeting"
   ],
   "answer": 3,
-  "explanation_ja": "look forward to の to は前置詞なので後ろは動名詞 meeting。"
+  "explanation_ja": "look forward to の to は前置詞なので後ろは動名詞 meeting。",
+  "translation_ja": "トラン氏は、来週の国際見本市で顧客に会うことを楽しみにしています。"
  },
  {
   "id": "p166",
@@ -2155,7 +2320,8 @@
    "delay"
   ],
   "answer": 3,
-  "explanation_ja": "would rather の後は原形なので delay。"
+  "explanation_ja": "would rather の後は原形なので delay。",
+  "translation_ja": "最高経営責任者は、すべてのデータが検証されるまで発表を延期したいと考えています。"
  },
  {
   "id": "p167",
@@ -2168,7 +2334,8 @@
    "be revised"
   ],
   "answer": 3,
-  "explanation_ja": "proposal は「修正される」側で、before it is submitted と続くので受動の原形 be revised。"
+  "explanation_ja": "proposal は「修正される」側で、before it is submitted と続くので受動の原形 be revised。",
+  "translation_ja": "その提案書は、取締役会に提出される前に、慎重に修正される必要があります。"
  },
  {
   "id": "p168",
@@ -2181,7 +2348,8 @@
    "to take"
   ],
   "answer": 3,
-  "explanation_ja": "be allowed の後は to不定詞なので to take。"
+  "explanation_ja": "be allowed の後は to不定詞なので to take。",
+  "translation_ja": "来訪者は、書面による許可なく研究所内で写真を撮影することは許可されていません。"
  },
  {
   "id": "p169",
@@ -2194,7 +2362,8 @@
    "is"
   ],
   "answer": 1,
-  "explanation_ja": "insist that 節（要求・主張）では動詞は原形（仮定法現在）なので be submitted。"
+  "explanation_ja": "insist that 節（要求・主張）では動詞は原形（仮定法現在）なので be submitted。",
+  "translation_ja": "マネージャーは、すべての経費報告書を正午までに経理部に提出するよう強く求めました。"
  },
  {
   "id": "p170",
@@ -2207,7 +2376,8 @@
    "is"
   ],
   "answer": 2,
-  "explanation_ja": "I wish + 現在の事実と反対の願望は仮定法過去。主語に関わらず were を使う。"
+  "explanation_ja": "I wish + 現在の事実と反対の願望は仮定法過去。主語に関わらず were を使う。",
+  "translation_ja": "毎日の通勤がとても長いので、私たちのオフィスがもっと駅の近くにあればいいのにと思います。"
  },
  {
   "id": "p171",
@@ -2220,7 +2390,8 @@
    "will ship"
   ],
   "answer": 1,
-  "explanation_ja": "Had we received は If we had received の倒置で仮定法過去完了。主節は would have shipped。"
+  "explanation_ja": "Had we received は If we had received の倒置で仮定法過去完了。主節は would have shipped。",
+  "translation_ja": "もっと早く注文を受けていたら、連休が始まる前に発送していたでしょう。"
  },
  {
   "id": "p172",
@@ -2233,7 +2404,8 @@
    "was giving"
   ],
   "answer": 3,
-  "explanation_ja": "when 以下が過去形の stopped なので、その時進行中だった動作を表す過去進行形 was giving。"
+  "explanation_ja": "when 以下が過去形の stopped なので、その時進行中だった動作を表す過去進行形 was giving。",
+  "translation_ja": "フォード氏がプレゼンテーションをしていたとき、プロジェクターが突然動かなくなりました。"
  },
  {
   "id": "p173",
@@ -2246,7 +2418,8 @@
    "has produced"
   ],
   "answer": 3,
-  "explanation_ja": "since 以降（過去の起点から現在まで）の継続を表す現在完了 has produced。"
+  "explanation_ja": "since 以降（過去の起点から現在まで）の継続を表す現在完了 has produced。",
+  "translation_ja": "新しい組立ラインが稼働して以来、その工場は1日500台以上の車両を生産しています。"
  },
  {
   "id": "p174",
@@ -2259,7 +2432,8 @@
    "will finish"
   ],
   "answer": 0,
-  "explanation_ja": "when は時を表す副詞節で、未来のことも現在形で表す。主語が3人称単数なので finishes。"
+  "explanation_ja": "when は時を表す副詞節で、未来のことも現在形で表す。主語が3人称単数なので finishes。",
+  "translation_ja": "ロペスさんは、今日の午後の予算会議が終わったら、折り返しお電話します。"
  },
  {
   "id": "p175",
@@ -2272,7 +2446,8 @@
    "will open"
   ],
   "answer": 3,
-  "explanation_ja": "Next month という未来を表す語句があるので will open。"
+  "explanation_ja": "Next month という未来を表す語句があるので will open。",
+  "translation_ja": "来月、その会社はソウルの中心部に新しい地域本社を開設します。"
  },
  {
   "id": "p176",
@@ -2285,7 +2460,8 @@
    "had been"
   ],
   "answer": 3,
-  "explanation_ja": "By the time + 過去形 の時点で既に完了していた状態なので過去完了 had been。"
+  "explanation_ja": "By the time + 過去形 の時点で既に完了していた状態なので過去完了 had been。",
+  "translation_ja": "ドアが開く頃には、前列の席はすべて埋まっていました。"
  },
  {
   "id": "p177",
@@ -2298,7 +2474,8 @@
    "designed"
   ],
   "answer": 2,
-  "explanation_ja": "hotel は「設計された」側で、opened と並ぶ過去の事柄なので受動態 was designed。"
+  "explanation_ja": "hotel は「設計された」側で、opened と並ぶ過去の事柄なので受動態 was designed。",
+  "translation_ja": "その高級ホテルは、著名な建築家によって設計され、2010年に一般公開されました。"
  },
  {
   "id": "p178",
@@ -2311,7 +2488,8 @@
    "signed"
   ],
   "answer": 2,
-  "explanation_ja": "agree は to不定詞を目的語にとるので to sign。"
+  "explanation_ja": "agree は to不定詞を目的語にとるので to sign。",
+  "translation_ja": "パク氏は、法務チームがいくつかの軽微な修正を行った後、契約書に署名することに同意しました。"
  },
  {
   "id": "p179",
@@ -2324,7 +2502,8 @@
    "inspect"
   ],
   "answer": 2,
-  "explanation_ja": "使役 have + 目的語 + 過去分詞（〜してもらう）。network は点検される側なので inspected。"
+  "explanation_ja": "使役 have + 目的語 + 過去分詞（〜してもらう）。network は点検される側なので inspected。",
+  "translation_ja": "私たちは昨日の午後、資格を持つ技術者に社内ネットワークを点検してもらいました。"
  },
  {
   "id": "p180",
@@ -2337,7 +2516,8 @@
    "found"
   ],
   "answer": 0,
-  "explanation_ja": "help + 目的語 の後は原形（または to不定詞）。選択肢では find のみ成り立つ。"
+  "explanation_ja": "help + 目的語 の後は原形（または to不定詞）。選択肢では find のみ成り立つ。",
+  "translation_ja": "店員は、閉店前に、お客様が合うサイズのジャケットを見つけるのを手伝いました。"
  },
  {
   "id": "p181",
@@ -2350,7 +2530,8 @@
    "for"
   ],
   "answer": 2,
-  "explanation_ja": "締め切り（期限）を表す完了動詞には by を使う。「正午までに」は by noon。until は継続状態に使う。"
+  "explanation_ja": "締め切り（期限）を表す完了動詞には by を使う。「正午までに」は by noon。until は継続状態に使う。",
+  "translation_ja": "早期割引を受けるには、登録用紙を3月3日の正午までに記入して提出しなければなりません。"
  },
  {
   "id": "p182",
@@ -2363,7 +2544,8 @@
    "until"
   ],
   "answer": 3,
-  "explanation_ja": "「追って通知があるまで」は継続を表す until further notice。"
+  "explanation_ja": "「追って通知があるまで」は継続を表す until further notice。",
+  "translation_ja": "繁華街の店舗は、修理のため、追って通知があるまで閉店したままとなります。"
  },
  {
   "id": "p183",
@@ -2376,7 +2558,8 @@
    "within"
   ],
   "answer": 1,
-  "explanation_ja": "現在完了と共に「〜以来」の起点を示すのは since。for は期間の長さを表す。"
+  "explanation_ja": "現在完了と共に「〜以来」の起点を示すのは since。for は期間の長さを表す。",
+  "translation_ja": "アルバレスさんは、入社した2015年からデンバー事務所で働いています。"
  },
  {
   "id": "p184",
@@ -2389,7 +2572,8 @@
    "since"
   ],
   "answer": 0,
-  "explanation_ja": "期間の長さ（five years）には for を用いる。since は起点を示す語が必要。"
+  "explanation_ja": "期間の長さ（five years）には for を用いる。since は起点を示す語が必要。",
+  "translation_ja": "その会社は、過去5年間、一度の苦情もなく当社のアカウントを管理してきました。"
  },
  {
   "id": "p185",
@@ -2402,7 +2586,8 @@
    "until"
   ],
   "answer": 2,
-  "explanation_ja": "場所の「〜のあらゆる所で」は throughout。during は時間にしか使えない。"
+  "explanation_ja": "場所の「〜のあらゆる所で」は throughout。during は時間にしか使えない。",
+  "translation_ja": "ロビーやカフェテリアを含め、コンベンションセンター全体で無料Wi-Fiをご利用いただけます。"
  },
  {
   "id": "p186",
@@ -2415,7 +2600,8 @@
    "within"
   ],
   "answer": 3,
-  "explanation_ja": "「今後2年以内に」は within the next two years。"
+  "explanation_ja": "「今後2年以内に」は within the next two years。",
+  "translation_ja": "ウォンさんは、今後2年以内に退職し、海岸沿いの地域に引っ越す予定です。"
  },
  {
   "id": "p187",
@@ -2428,7 +2614,8 @@
    "prior to"
   ],
   "answer": 3,
-  "explanation_ja": "「〜する前に」は prior to＋動名詞。他は意味・形が合わない。"
+  "explanation_ja": "「〜する前に」は prior to＋動名詞。他は意味・形が合わない。",
+  "translation_ja": "来訪者は全員、研究所に入る前に、受付で記帳しなければなりません。"
  },
  {
   "id": "p188",
@@ -2441,7 +2628,8 @@
    "regardless of"
   ],
   "answer": 0,
-  "explanation_ja": "延期の理由は due to「〜のために」。in spite of や regardless of では意味が通らない。"
+  "explanation_ja": "延期の理由は due to「〜のために」。in spite of や regardless of では意味が通らない。",
+  "translation_ja": "屋外の式典は、早朝に降り始めた大雨のため延期されました。"
  },
  {
   "id": "p189",
@@ -2454,7 +2642,8 @@
    "owing to"
   ],
   "answer": 1,
-  "explanation_ja": "「予報にもかかわらず」予定通り行うので in spite of。owing to は原因を表し不適切。"
+  "explanation_ja": "「予報にもかかわらず」予定通り行うので in spite of。owing to は原因を表し不適切。",
+  "translation_ja": "にわか雨の予報にもかかわらず、コンサートは予定どおり開催されます。"
  },
  {
   "id": "p190",
@@ -2467,7 +2656,8 @@
    "regardless of"
   ],
   "answer": 0,
-  "explanation_ja": "「〜を代表して」は on behalf of。"
+  "explanation_ja": "「〜を代表して」は on behalf of。",
+  "translation_ja": "チェンさんは、デザインチーム全体を代表して、業界賞を受け取りました。"
  },
  {
   "id": "p191",
@@ -2480,7 +2670,8 @@
    "According to"
   ],
   "answer": 3,
-  "explanation_ja": "情報源を示す「〜によると」は according to。"
+  "explanation_ja": "情報源を示す「〜によると」は according to。",
+  "translation_ja": "天気予報によると、今週末は地域全体で気温が急激に下がるでしょう。"
  },
  {
   "id": "p192",
@@ -2493,7 +2684,8 @@
    "In addition to"
   ],
   "answer": 3,
-  "explanation_ja": "「〜に加えて」は in addition to。"
+  "explanation_ja": "「〜に加えて」は in addition to。",
+  "translation_ja": "競争力のある給与に加えて、会社はすべての正社員に無料の健康保険を提供しています。"
  },
  {
   "id": "p193",
@@ -2506,7 +2698,8 @@
    "in need of"
   ],
   "answer": 2,
-  "explanation_ja": "「年齢に関係なく」は regardless of。"
+  "explanation_ja": "「年齢に関係なく」は regardless of。",
+  "translation_ja": "地域コンサートのチケットは、年齢にかかわらず、すべての住民がご利用いただけます。"
  },
  {
   "id": "p194",
@@ -2519,7 +2712,8 @@
    "for"
   ],
   "answer": 2,
-  "explanation_ja": "comply with 〜 で「〜に従う」。"
+  "explanation_ja": "comply with 〜 で「〜に従う」。",
+  "translation_ja": "全従業員は、月末までに新しい安全規則を遵守することが求められています。"
  },
  {
   "id": "p195",
@@ -2532,7 +2726,8 @@
    "for"
   ],
   "answer": 3,
-  "explanation_ja": "be responsible for 〜 で「〜に責任がある」。"
+  "explanation_ja": "be responsible for 〜 で「〜に責任がある」。",
+  "translation_ja": "岡田氏は、営業部のすべての新入社員の研修を担当しています。"
  },
  {
   "id": "p196",
@@ -2545,7 +2740,8 @@
    "in"
   ],
   "answer": 1,
-  "explanation_ja": "be eligible for 〜 で「〜の資格がある」。"
+  "explanation_ja": "be eligible for 〜 で「〜の資格がある」。",
+  "translation_ja": "パートタイム従業員は、最初の6か月間は有給休暇を取る資格がありません。"
  },
  {
   "id": "p197",
@@ -2558,7 +2754,8 @@
    "from"
   ],
   "answer": 2,
-  "explanation_ja": "be compatible with 〜 で「〜と互換性がある」。"
+  "explanation_ja": "be compatible with 〜 で「〜と互換性がある」。",
+  "translation_ja": "新しい会計ソフトウェアは、主要なほとんどのオペレーティングシステムに対応しています。"
  },
  {
   "id": "p198",
@@ -2571,7 +2768,8 @@
    "between"
   ],
   "answer": 3,
-  "explanation_ja": "2つのものの間は between。among は3つ以上、during は時間用。"
+  "explanation_ja": "2つのものの間は between。among は3つ以上、during は時間用。",
+  "translation_ja": "新しいカフェは、メープル通りの銀行と郵便局の間にあります。"
  },
  {
   "id": "p199",
@@ -2584,7 +2782,8 @@
    "across"
   ],
   "answer": 2,
-  "explanation_ja": "3つ以上の集団の中の一人は among。between は2者間。"
+  "explanation_ja": "3つ以上の集団の中の一人は among。between は2者間。",
+  "translation_ja": "レイエスさんは、今年の年間優秀社員賞の5人の最終候補者の1人です。"
  },
  {
   "id": "p200",
@@ -2597,7 +2796,8 @@
    "along"
   ],
   "answer": 3,
-  "explanation_ja": "「川に沿って」は along。"
+  "explanation_ja": "「川に沿って」は along。",
+  "translation_ja": "散歩道をより魅力的にするため、川沿いに桜の木が植えられています。"
  },
  {
   "id": "p201",
@@ -2610,7 +2810,8 @@
    "between"
   ],
   "answer": 0,
-  "explanation_ja": "「国全体にわたって」は across the entire country。"
+  "explanation_ja": "「国全体にわたって」は across the entire country。",
+  "translation_ja": "当社の配送網は現在、離島を含む全国に広がっています。"
  },
  {
   "id": "p202",
@@ -2623,7 +2824,8 @@
    "during"
   ],
   "answer": 0,
-  "explanation_ja": "「入口のそばに」は beside。between は2者が必要。"
+  "explanation_ja": "「入口のそばに」は beside。between は2者が必要。",
+  "translation_ja": "駐車場は正面入口の隣にあるため、来訪者にとても便利です。"
  },
  {
   "id": "p203",
@@ -2636,7 +2838,8 @@
    "on"
   ],
   "answer": 3,
-  "explanation_ja": "discount on 〜 で「〜に対する割引」。"
+  "explanation_ja": "discount on 〜 で「〜に対する割引」。",
+  "translation_ja": "6月より前にお申し込みいただいた大口注文に対し、10パーセント割引を実施することをお知らせいたします。"
  },
  {
   "id": "p204",
@@ -2649,7 +2852,8 @@
    "to"
   ],
   "answer": 2,
-  "explanation_ja": "insist on -ing で「〜することを主張する」。"
+  "explanation_ja": "insist on -ing で「〜することを主張する」。",
+  "translation_ja": "部長は、署名される前にすべての契約書を自ら確認すると主張しました。"
  },
  {
   "id": "p205",
@@ -2662,7 +2866,8 @@
    "at"
   ],
   "answer": 3,
-  "explanation_ja": "be good at -ing で「〜が得意だ」。"
+  "explanation_ja": "be good at -ing で「〜が得意だ」。",
+  "translation_ja": "ホールさんは海外の仕入先との価格交渉がとても得意です。"
  },
  {
   "id": "p206",
@@ -2675,7 +2880,8 @@
    "of"
   ],
   "answer": 2,
-  "explanation_ja": "praise A for B で「B のことで A を称賛する」。"
+  "explanation_ja": "praise A for B で「B のことで A を称賛する」。",
+  "translation_ja": "デイビスさんは、年次会議での素晴らしい発表が広く称賛されました。"
  },
  {
   "id": "p207",
@@ -2688,7 +2894,8 @@
    "by"
   ],
   "answer": 0,
-  "explanation_ja": "期間の長さ（three days）には for。since は起点、by は期限を表す。"
+  "explanation_ja": "期間の長さ（three days）には for。since は起点、by は期限を表す。",
+  "translation_ja": "倉庫は、月曜日から改修工事のため3日間閉鎖されます。"
  },
  {
   "id": "p208",
@@ -2701,7 +2908,8 @@
    "On behalf of"
   ],
   "answer": 1,
-  "explanation_ja": "「〜の場合には」は in case of。"
+  "explanation_ja": "「〜の場合には」は in case of。",
+  "translation_ja": "停電の際には、非常用発電機が数秒以内に自動的に作動します。"
  },
  {
   "id": "p209",
@@ -2714,7 +2922,8 @@
    "because of"
   ],
   "answer": 1,
-  "explanation_ja": "「予定より早く」は ahead of schedule。"
+  "explanation_ja": "「予定より早く」は ahead of schedule。",
+  "translation_ja": "改装工事が予定より早く終わったため、店は早めに営業を再開することができました。"
  },
  {
   "id": "p210",
@@ -2727,7 +2936,8 @@
    "beside"
   ],
   "answer": 1,
-  "explanation_ja": "特定の出来事の最中は during。"
+  "explanation_ja": "特定の出来事の最中は during。",
+  "translation_ja": "オンライン予約システムは、日曜日の夜に予定されているアップグレードの間、ご利用いただけません。"
  },
  {
   "id": "p211",
@@ -2740,7 +2950,8 @@
    "However"
   ],
   "answer": 0,
-  "explanation_ja": "後ろが名詞句 the heavy snowstorm なので前置詞 Despite が入る。Although と Because は節を、However は副詞なので不可。"
+  "explanation_ja": "後ろが名詞句 the heavy snowstorm なので前置詞 Despite が入る。Although と Because は節を、However は副詞なので不可。",
+  "translation_ja": "激しい吹雪にもかかわらず、デンバー発のすべての便が予定通り出発しました。"
  },
  {
   "id": "p212",
@@ -2753,7 +2964,8 @@
    "whereas"
   ],
   "answer": 1,
-  "explanation_ja": "後ろは名詞句なので前置詞句 because of が正解。because, whereas, so that は後ろに節が必要。"
+  "explanation_ja": "後ろは名詞句なので前置詞句 because of が正解。because, whereas, so that は後ろに節が必要。",
+  "translation_ja": "年次安全セミナーは、主な講演者が急に病気になったため、来月に延期されました。"
  },
  {
   "id": "p213",
@@ -2766,7 +2978,8 @@
    "while"
   ],
   "answer": 3,
-  "explanation_ja": "後ろが節で「〜の間」を表すので接続詞 while。during と despite は前置詞、however は副詞。"
+  "explanation_ja": "後ろが節で「〜の間」を表すので接続詞 while。during と despite は前置詞、however は副詞。",
+  "translation_ja": "メインの駐車棟が修理されている間、従業員は来客用駐車場に駐車してかまいません。"
  },
  {
   "id": "p214",
@@ -2779,7 +2992,8 @@
    "Because"
   ],
   "answer": 3,
-  "explanation_ja": "後ろが節で理由を表すので接続詞 Because。Despite は前置詞、Instead は副詞、Either は相関接続詞の一部で不適。"
+  "explanation_ja": "後ろが節で理由を表すので接続詞 Because。Despite は前置詞、Instead は副詞、Either は相関接続詞の一部で不適。",
+  "translation_ja": "食堂は改装のため閉鎖されているので、従業員は通りの向かいのカフェから昼食を注文できます。"
  },
  {
   "id": "p215",
@@ -2792,7 +3006,8 @@
    "although"
   ],
   "answer": 1,
-  "explanation_ja": "「〜しない限り」を表す unless が文意に合う。although と whereas は意味が合わず、during は前置詞。"
+  "explanation_ja": "「〜しない限り」を表す unless が文意に合う。although と whereas は意味が合わず、during は前置詞。",
+  "translation_ja": "アルバレスさんは、経理部から修正後の数字を受け取らない限り、予算を承認しません。"
  },
  {
   "id": "p216",
@@ -2805,7 +3020,8 @@
    "Despite"
   ],
   "answer": 0,
-  "explanation_ja": "「いったん〜したら」を表す接続詞 Once が自然。Despite は前置詞、Unless は意味が通らず、Neither は不可。"
+  "explanation_ja": "「いったん〜したら」を表す接続詞 Once が自然。Despite は前置詞、Unless は意味が通らず、Neither は不可。",
+  "translation_ja": "契約が締結されたら、法務チームがすべての部署にその写しを送付します。"
  },
  {
   "id": "p217",
@@ -2818,7 +3034,8 @@
    "in spite of"
   ],
   "answer": 1,
-  "explanation_ja": "後ろが節で条件を表す provided that が正解。in spite of と owing to は前置詞、as well as は句で節を導けない。"
+  "explanation_ja": "後ろが節で条件を表す provided that が正解。in spite of と owing to は前置詞、as well as は句で節を導けない。",
+  "translation_ja": "当社は、領収書が2週間以内に提出されることを条件に、出張費を払い戻します。"
  },
  {
   "id": "p218",
@@ -2831,7 +3048,8 @@
    "in case"
   ],
   "answer": 2,
-  "explanation_ja": "目的を表す so that が適切。even though と whereas は意味が逆接・対比になり、in case は「万一に備えて」で合わない。"
+  "explanation_ja": "目的を表す so that が適切。even though と whereas は意味が逆接・対比になり、in case は「万一に備えて」で合わない。",
+  "translation_ja": "クォンさんは、聴衆の全員がメモを取れるように、ゆっくりと話しました。"
  },
  {
   "id": "p219",
@@ -2844,7 +3062,8 @@
    "During"
   ],
   "answer": 0,
-  "explanation_ja": "後ろが節で譲歩を表す Even though が正解。Despite と During は前置詞で、Either は不可。"
+  "explanation_ja": "後ろが節で譲歩を表す Even though が正解。Despite と During は前置詞で、Either は不可。",
+  "translation_ja": "新しいプリンターは値段が高いものの、旧モデルよりもインクの使用量がはるかに少なくて済みます。"
  },
  {
   "id": "p220",
@@ -2857,7 +3076,8 @@
    "even though"
   ],
   "answer": 0,
-  "explanation_ja": "「万一〜に備えて」を表す in case が文意に合う。whereas と even though は意味が合わず、owing to は前置詞。"
+  "explanation_ja": "「万一〜に備えて」を表す in case が文意に合う。whereas と even though は意味が合わず、owing to は前置詞。",
+  "translation_ja": "今日の午後の屋外イベント中に雨が降る場合に備えて、傘を持って行ってください。"
  },
  {
   "id": "p221",
@@ -2870,7 +3090,8 @@
    "in case"
   ],
   "answer": 2,
-  "explanation_ja": "二つの事務所の対比を表す whereas が正解。unless, so that, in case はいずれも意味が通らない。"
+  "explanation_ja": "二つの事務所の対比を表す whereas が正解。unless, so that, in case はいずれも意味が通らない。",
+  "translation_ja": "ソウルのオフィスはハードウェアの販売を担当し、一方、釜山のオフィスはソフトウェアサービスに重点を置いています。"
  },
  {
   "id": "p222",
@@ -2883,7 +3104,8 @@
    "or"
   ],
   "answer": 2,
-  "explanation_ja": "both A and B の形なので and が入る。or, nor, but は both と組み合わない。"
+  "explanation_ja": "both A and B の形なので and が入る。or, nor, but は both と組み合わない。",
+  "translation_ja": "マーケティング部長と営業部長の両方が、ミラノでの見本市に出席します。"
  },
  {
   "id": "p223",
@@ -2896,7 +3118,8 @@
    "or"
   ],
   "answer": 3,
-  "explanation_ja": "either A or B の形なので or が正解。and, nor, but は either と対応しない。"
+  "explanation_ja": "either A or B の形なので or が正解。and, nor, but は either と対応しない。",
+  "translation_ja": "参加者は金曜日までに、オンラインまたは電話のどちらかで登録できます。"
  },
  {
   "id": "p224",
@@ -2909,7 +3132,8 @@
    "nor"
   ],
   "answer": 3,
-  "explanation_ja": "neither A nor B の形なので nor が正解。or, and, but は neither と対応しない。"
+  "explanation_ja": "neither A nor B の形なので nor が正解。or, and, but は neither と対応しない。",
+  "translation_ja": "今朝は、204号室のプリンターもスキャナーも動いていませんでした。"
  },
  {
   "id": "p225",
@@ -2922,7 +3146,8 @@
    "so"
   ],
   "answer": 2,
-  "explanation_ja": "not only A but also B の形なので but が入る。so, or, nor は相関表現を作れない。"
+  "explanation_ja": "not only A but also B の形なので but が入る。so, or, nor は相関表現を作れない。",
+  "translation_ja": "新しいソフトウェアは、データ入力を速めるだけでなく、ミスも減らします。"
  },
  {
   "id": "p226",
@@ -2935,7 +3160,8 @@
    "that"
   ],
   "answer": 1,
-  "explanation_ja": "後ろに to 不定詞と or が続くので whether to do or ... の形になる whether が正解。if は to 不定詞を直接続けられず、that と unless も不可。"
+  "explanation_ja": "後ろに to 不定詞と or が続くので whether to do or ... の形になる whether が正解。if は to 不定詞を直接続けられず、that と unless も不可。",
+  "translation_ja": "私たちは、賃貸契約を更新するか、より広いオフィスに移るかをまだ決めていません。"
  },
  {
   "id": "p227",
@@ -2948,7 +3174,8 @@
    "despite"
   ],
   "answer": 2,
-  "explanation_ja": "後ろが節で「〜した後」を表す接続詞 after。during と despite は前置詞、instead は副詞。"
+  "explanation_ja": "後ろが節で「〜した後」を表す接続詞 after。during と despite は前置詞、instead は副詞。",
+  "translation_ja": "委員会は、投票が集計された後に優勝者を発表します。"
  },
  {
   "id": "p228",
@@ -2961,7 +3188,8 @@
    "during"
   ],
   "answer": 1,
-  "explanation_ja": "後ろが節で時の前後関係を表す接続詞 before。during と despite は前置詞、however は副詞。"
+  "explanation_ja": "後ろが節で時の前後関係を表す接続詞 before。during と despite は前置詞、however は副詞。",
+  "translation_ja": "タナカさんは、2020年にデザインチームに加わる前は会計士として働いていました。"
  },
  {
   "id": "p229",
@@ -2974,7 +3202,8 @@
    "in case"
   ],
   "answer": 3,
-  "explanation_ja": "「万一〜の場合に備えて」を表す接続詞 in case が正解。because of, despite, during は前置詞で節を続けられない。"
+  "explanation_ja": "「万一〜の場合に備えて」を表す接続詞 in case が正解。because of, despite, during は前置詞で節を続けられない。",
+  "translation_ja": "入場ゲートでモバイルアプリが作動しない場合に備えて、チケットを印刷したものを持参してください。"
  },
  {
   "id": "p230",
@@ -2987,7 +3216,8 @@
    "nor"
   ],
   "answer": 1,
-  "explanation_ja": "前後が逆接の関係なので等位接続詞 but が正解。or, nor は意味が合わず、for は理由を表すため文意に合わない。"
+  "explanation_ja": "前後が逆接の関係なので等位接続詞 but が正解。or, nor は意味が合わず、for は理由を表すため文意に合わない。",
+  "translation_ja": "そのホテルは無料の朝食を提供していますが、宿泊客は前夜にテーブルを予約しなければなりません。"
  },
  {
   "id": "p231",
@@ -3000,7 +3230,8 @@
    "for"
   ],
   "answer": 1,
-  "explanation_ja": "洪水が原因で遅れたので結果を導く so が正解。for は理由を後ろに置くため因果が逆になり、nor と or は不可。"
+  "explanation_ja": "洪水が原因で遅れたので結果を導く so が正解。for は理由を後ろに置くため因果が逆になり、nor と or は不可。",
+  "translation_ja": "大雨で道路が冠水したため、配送トラックは2時間遅れて到着しました。"
  },
  {
   "id": "p232",
@@ -3013,7 +3244,8 @@
    "Both"
   ],
   "answer": 2,
-  "explanation_ja": "後ろが節で「〜するときはいつでも」を表す Whenever が正解。Despite は前置詞、However と Both は不適。"
+  "explanation_ja": "後ろが節で「〜するときはいつでも」を表す Whenever が正解。Despite は前置詞、However と Both は不適。",
+  "translation_ja": "プリンターが紙詰まりを起こしたときはいつでも、赤いボタンを押して前面カバーを開けてください。"
  },
  {
   "id": "p233",
@@ -3026,7 +3258,8 @@
    "because"
   ],
   "answer": 3,
-  "explanation_ja": "後ろが節なので接続詞 because。because of, despite, during は前置詞で節を続けられない。"
+  "explanation_ja": "後ろが節なので接続詞 because。because of, despite, during は前置詞で節を続けられない。",
+  "translation_ja": "デュボアさんは、3年連続で販売目標を上回ったため昇進しました。"
  },
  {
   "id": "p234",
@@ -3039,7 +3272,8 @@
    "During"
   ],
   "answer": 0,
-  "explanation_ja": "平日と週末の対比で譲歩を表す Although が正解。Because と Unless は意味が合わず、During は前置詞。"
+  "explanation_ja": "平日と週末の対比で譲歩を表す Although が正解。Because と Unless は意味が合わず、During は前置詞。",
+  "translation_ja": "その美術館は平日は普段静かですが、週末はとても混雑します。"
  },
  {
   "id": "p235",
@@ -3052,7 +3286,8 @@
    "whereas"
   ],
   "answer": 2,
-  "explanation_ja": "「〜しない限り」を表す unless が正解。whereas と although は意味が合わず、during は前置詞。"
+  "explanation_ja": "「〜しない限り」を表す unless が正解。whereas と although は意味が合わず、during は前置詞。",
+  "translation_ja": "保護ゴーグルを着用しない限り、実験室への入室は認められません。"
  },
  {
   "id": "p236",
@@ -3065,7 +3300,8 @@
    "both"
   ],
   "answer": 1,
-  "explanation_ja": "後ろが節で「〜するとすぐに」を表す as soon as が正解。despite は前置詞、however は副詞、both は不可。"
+  "explanation_ja": "後ろが節で「〜するとすぐに」を表す as soon as が正解。despite は前置詞、however は副詞、both は不可。",
+  "translation_ja": "部長は、チームが明日プレゼンテーションを終え次第、その提案を検討します。"
  },
  {
   "id": "p237",
@@ -3078,7 +3314,8 @@
    "Because"
   ],
   "answer": 2,
-  "explanation_ja": "後ろに or があり「〜であろうと」を表す Whether が正解。Because と Despite は or と呼応せず、Neither は nor と対になる。"
+  "explanation_ja": "後ろに or があり「〜であろうと」を表す Whether が正解。Because と Despite は or と呼応せず、Neither は nor と対になる。",
+  "translation_ja": "仕事での旅行でも、楽しみでの旅行でも、その航空会社のアプリは旅程の管理に役立ちます。"
  },
  {
   "id": "p238",
@@ -3091,7 +3328,8 @@
    "while"
   ],
   "answer": 2,
-  "explanation_ja": "後ろが名詞句なので前置詞 during。while, although, unless は接続詞で節が必要。"
+  "explanation_ja": "後ろが名詞句なので前置詞 during。while, although, unless は接続詞で節が必要。",
+  "translation_ja": "工場は、来週の安全点検の間、閉鎖されたままとなります。"
  },
  {
   "id": "p239",
@@ -3104,7 +3342,8 @@
    "not only"
   ],
   "answer": 3,
-  "explanation_ja": "but also と呼応するのは not only。either, both, whether は but also と組まない。"
+  "explanation_ja": "but also と呼応するのは not only。either, both, whether は but also と組まない。",
+  "translation_ja": "今週のワークショップは、勉強になるだけでなく、小規模事業者にとってとても手頃な価格です。"
  },
  {
   "id": "p240",
@@ -3117,7 +3356,8 @@
    "or"
   ],
   "answer": 3,
-  "explanation_ja": "二つの選択肢をつなぐ等位接続詞 or が正解。nor は否定文で使い、as と because は文意が合わない。"
+  "explanation_ja": "二つの選択肢をつなぐ等位接続詞 or が正解。nor は否定文で使い、as と because は文意が合わない。",
+  "translation_ja": "お客様は、ご注文品を店頭で受け取るか、ご自宅へ配達してもらうことができます。"
  },
  {
   "id": "p241",
@@ -3130,7 +3370,8 @@
    "he"
   ],
   "answer": 0,
-  "explanation_ja": "文の主語 Mr. Chen 自身が修理したという強調用法なので再帰代名詞 himself。him や his はこの位置に入らない。"
+  "explanation_ja": "文の主語 Mr. Chen 自身が修理したという強調用法なので再帰代名詞 himself。him や his はこの位置に入らない。",
+  "translation_ja": "チェンさんは、その日の午後は技術者が誰も対応できなかったため、自分でプリンターを修理しました。"
  },
  {
   "id": "p242",
@@ -3143,7 +3384,8 @@
    "her"
   ],
   "answer": 3,
-  "explanation_ja": "動詞 invited の目的語になるので目的格 her。"
+  "explanation_ja": "動詞 invited の目的語になるので目的格 her。",
+  "translation_ja": "オカダさんのプレゼンテーションは非常に印象的だったので、取締役会は彼女を来四半期にも再び講演するよう招きました。"
  },
  {
   "id": "p243",
@@ -3156,7 +3398,8 @@
    "they"
   ],
   "answer": 0,
-  "explanation_ja": "名詞 research data の前に置くので所有格 their。"
+  "explanation_ja": "名詞 research data の前に置くので所有格 their。",
+  "translation_ja": "その2社は、研究データを互いに共有することで合意しました。"
  },
  {
   "id": "p244",
@@ -3169,7 +3412,8 @@
    "them"
   ],
   "answer": 1,
-  "explanation_ja": "文の主語になる所有代名詞 (their proposal の意味) なので theirs。their は名詞なしで単独では使えない。"
+  "explanation_ja": "文の主語になる所有代名詞 (their proposal の意味) なので theirs。their は名詞なしで単独では使えない。",
+  "translation_ja": "私たちの提案は却下されましたが、彼らの提案は委員会に承認されました。"
  },
  {
   "id": "p245",
@@ -3182,7 +3426,8 @@
    "hers"
   ],
   "answer": 0,
-  "explanation_ja": "by oneself で「一人で」の意味。主語に合わせて herself。"
+  "explanation_ja": "by oneself で「一人で」の意味。主語に合わせて herself。",
+  "translation_ja": "期限が迫っていたため、レイエスさんは監査全体を一人で完了させました。"
  },
  {
   "id": "p246",
@@ -3195,7 +3440,8 @@
    "theirs"
   ],
   "answer": 2,
-  "explanation_ja": "on one's own の形で、主語に対応する所有格 their が own の前に入る。"
+  "explanation_ja": "on one's own の形で、主語に対応する所有格 their が own の前に入る。",
+  "translation_ja": "数人のインターンは、助けを求めるのではなく、自分たちだけでプロジェクトを終わらせることを選びました。"
  },
  {
   "id": "p247",
@@ -3208,7 +3454,8 @@
    "these"
   ],
   "answer": 1,
-  "explanation_ja": "「〜する人々」は those who。they who や them who は使えない。"
+  "explanation_ja": "「〜する人々」は those who。they who や them who は使えない。",
+  "translation_ja": "午前8時前に出社した方には、無料の駐車券が配布されます。"
  },
  {
   "id": "p248",
@@ -3221,7 +3468,8 @@
    "us"
   ],
   "answer": 3,
-  "explanation_ja": "前置詞 of の目的語になるので目的格 us。"
+  "explanation_ja": "前置詞 of の目的語になるので目的格 us。",
+  "translation_ja": "部長は、年次監査の間に残業してくれた私たち全員に感謝しました。"
  },
  {
   "id": "p249",
@@ -3234,7 +3482,8 @@
    "themselves"
   ],
   "answer": 2,
-  "explanation_ja": "「お互い」を表す代名詞は each other。前置詞 with の目的語になる。"
+  "explanation_ja": "「お互い」を表す代名詞は each other。前置詞 with の目的語になる。",
+  "translation_ja": "その2人の部門長は、10年以上にわたってお互いに協力して働いてきました。"
  },
  {
   "id": "p250",
@@ -3247,7 +3496,8 @@
    "one another"
   ],
   "answer": 3,
-  "explanation_ja": "3人以上の「お互い」は one another。他の選択肢は代名詞として単独で使えない。"
+  "explanation_ja": "3人以上の「お互い」は one another。他の選択肢は代名詞として単独で使えない。",
+  "translation_ja": "3人の共著者は、論文を提出する前に、しばしばお互いにフィードバックを交換します。"
  },
  {
   "id": "p251",
@@ -3260,7 +3510,8 @@
    "each"
   ],
   "answer": 1,
-  "explanation_ja": "単数名詞 one の前で「別の」を表すのは another。other は単独の冠詞なしで単数名詞に付けられない。"
+  "explanation_ja": "単数名詞 one の前で「別の」を表すのは another。other は単独の冠詞なしで単数名詞に付けられない。",
+  "translation_ja": "このプリンターはトナー切れですので、2階にある別のものをお使いください。"
  },
  {
   "id": "p252",
@@ -3273,7 +3524,8 @@
    "the other"
   ],
   "answer": 3,
-  "explanation_ja": "2者のうち「もう一方」は the other。"
+  "explanation_ja": "2者のうち「もう一方」は the other。",
+  "translation_ja": "2人の候補者のうち、1人は財務の経歴があり、もう1人は物流の経験があります。"
  },
  {
   "id": "p253",
@@ -3286,7 +3538,8 @@
    "others"
   ],
   "answer": 3,
-  "explanation_ja": "「他の人々」を表す複数形の代名詞は others。動詞 like が複数形である点も手がかり。"
+  "explanation_ja": "「他の人々」を表す複数形の代名詞は others。動詞 like が複数形である点も手がかり。",
+  "translation_ja": "リモートワークを好む従業員もいれば、毎日出社したい従業員もいます。"
  },
  {
   "id": "p254",
@@ -3299,7 +3552,8 @@
    "any"
   ],
   "answer": 0,
-  "explanation_ja": "「いくつかは」の意味の some of them。any は肯定文では不自然で、every や much は of them の前に置けない。"
+  "explanation_ja": "「いくつかは」の意味の some of them。any は肯定文では不自然で、every や much は of them の前に置けない。",
+  "translation_ja": "私たちは椅子を20脚注文しましたが、そのうちいくつかは破損した状態で届きました。"
  },
  {
   "id": "p255",
@@ -3312,7 +3566,8 @@
    "both"
   ],
   "answer": 2,
-  "explanation_ja": "否定文で「少しも〜ない」の意味になるのは any。each や both は不可算名詞 information に使えない。"
+  "explanation_ja": "否定文で「少しも〜ない」の意味になるのは any。each や both は不可算名詞 information に使えない。",
+  "translation_ja": "その報告書には、会社の海外売上に関する情報は一切含まれていません。"
  },
  {
   "id": "p256",
@@ -3325,7 +3580,8 @@
    "both"
   ],
   "answer": 0,
-  "explanation_ja": "or を使った二択で「どちらの方法でも」の意味になるのは either。"
+  "explanation_ja": "or を使った二択で「どちらの方法でも」の意味になるのは either。",
+  "translation_ja": "お支払いはクレジットカードまたは銀行振込でかまいません。どちらの方法でも当社は受け付けます。"
  },
  {
   "id": "p257",
@@ -3338,7 +3594,8 @@
    "neither"
   ],
   "answer": 3,
-  "explanation_ja": "「どちらも〜ない」の neither of them。単数動詞 has とも合う。"
+  "explanation_ja": "「どちらも〜ない」の neither of them。単数動詞 has とも合う。",
+  "translation_ja": "私は昨日2社の仕入先に連絡しましたが、どちらもまだ私の問い合わせに返信していません。"
  },
  {
   "id": "p258",
@@ -3351,7 +3608,8 @@
    "each"
   ],
   "answer": 1,
-  "explanation_ja": "動詞 offer が複数形で、「両方とも」の意味になる both。"
+  "explanation_ja": "動詞 offer が複数形で、「両方とも」の意味になる both。",
+  "translation_ja": "2つの提案はどちらも優れており、どちらも大幅なコスト削減をもたらします。"
  },
  {
   "id": "p259",
@@ -3364,7 +3622,8 @@
    "which"
   ],
   "answer": 0,
-  "explanation_ja": "単数名詞 revenue の反復を避ける代名詞は that。"
+  "explanation_ja": "単数名詞 revenue の反復を避ける代名詞は that。",
+  "translation_ja": "当社の大阪支店の収益は、名古屋支店の収益よりも高いです。"
  },
  {
   "id": "p260",
@@ -3377,7 +3636,8 @@
    "one"
   ],
   "answer": 1,
-  "explanation_ja": "複数名詞 fees の反復を避ける代名詞は those。"
+  "explanation_ja": "複数名詞 fees の反復を避ける代名詞は those。",
+  "translation_ja": "プレミアム会員の料金は、一般会員の料金よりも安いです。"
  },
  {
   "id": "p261",
@@ -3390,7 +3650,8 @@
    "which"
   ],
   "answer": 1,
-  "explanation_ja": "先行詞 consultant は人で、空所の後ろは we hired の形で目的語が欠けているので目的格の whom。"
+  "explanation_ja": "先行詞 consultant は人で、空所の後ろは we hired の形で目的語が欠けているので目的格の whom。",
+  "translation_ja": "先月私たちが雇ったコンサルタントは、すでに私たちの業務の流れをかなり改善してくれました。"
  },
  {
   "id": "p262",
@@ -3403,7 +3664,8 @@
    "who"
   ],
   "answer": 0,
-  "explanation_ja": "後ろに名詞 résumés が続き「応募者の履歴書」の意味なので所有格 whose。"
+  "explanation_ja": "後ろに名詞 résumés が続き「応募者の履歴書」の意味なので所有格 whose。",
+  "translation_ja": "履歴書に推薦者の記載がない応募者は、その職の選考対象にはなりません。"
  },
  {
   "id": "p263",
@@ -3416,7 +3678,8 @@
    "what"
   ],
   "answer": 1,
-  "explanation_ja": "カンマの後の非制限用法なので that は使えず、先行詞 software（物）に対する主格の which。"
+  "explanation_ja": "カンマの後の非制限用法なので that は使えず、先行詞 software（物）に対する主格の which。",
+  "translation_ja": "3月に発売された当社の新しいソフトウェアは、ユーザーから多くの好意的なレビューを受けています。"
  },
  {
   "id": "p264",
@@ -3429,7 +3692,8 @@
    "Who"
   ],
   "answer": 2,
-  "explanation_ja": "先行詞を含み「顧客が最も望むもの」という名詞節を作るので what。"
+  "explanation_ja": "先行詞を含み「顧客が最も望むもの」という名詞節を作るので what。",
+  "translation_ja": "顧客がオンラインストアに最も求めるものは、迅速で信頼できる配送です。"
  },
  {
   "id": "p265",
@@ -3442,7 +3706,8 @@
    "which"
   ],
   "answer": 3,
-  "explanation_ja": "前置詞 in の直後には that は置けず、先行詞 room（物）を受ける which。"
+  "explanation_ja": "前置詞 in の直後には that は置けず、先行詞 room（物）を受ける which。",
+  "translation_ja": "セミナーが開催される部屋は、人事部によって予約されています。"
  },
  {
   "id": "p266",
@@ -3455,7 +3720,8 @@
    "which"
   ],
   "answer": 2,
-  "explanation_ja": "前置詞 to の後ろで先行詞 director は人なので whom。"
+  "explanation_ja": "前置詞 to の後ろで先行詞 director は人なので whom。",
+  "translation_ja": "アルバレスさんは、すべての経費報告書を月末までに提出すべき相手の部長です。"
  },
  {
   "id": "p267",
@@ -3468,7 +3734,8 @@
    "where"
   ],
   "answer": 3,
-  "explanation_ja": "先行詞は場所の warehouse で、後ろの文 we store seasonal goods は完全な文なので関係副詞 where。"
+  "explanation_ja": "先行詞は場所の warehouse で、後ろの文 we store seasonal goods は完全な文なので関係副詞 where。",
+  "translation_ja": "季節商品を保管している倉庫は、より多くの在庫を収容するため、来年拡張される予定です。"
  },
  {
   "id": "p268",
@@ -3481,7 +3748,8 @@
    "why"
   ],
   "answer": 1,
-  "explanation_ja": "先行詞は時を表す day で、後ろは完全な文なので関係副詞 when。"
+  "explanation_ja": "先行詞は時を表す day で、後ろは完全な文なので関係副詞 when。",
+  "translation_ja": "月曜日は、新しい会計システムが当社のすべての支店で稼働を開始する日です。"
  },
  {
   "id": "p269",
@@ -3494,7 +3762,8 @@
    "when"
   ],
   "answer": 1,
-  "explanation_ja": "先行詞は理由を表す reason で、後ろは完全な文なので関係副詞 why。"
+  "explanation_ja": "先行詞は理由を表す reason で、後ろは完全な文なので関係副詞 why。",
+  "translation_ja": "出荷品が当初の予定より2週間遅れて到着した理由を説明してください。"
  },
  {
   "id": "p270",
@@ -3507,7 +3776,8 @@
    "which"
   ],
   "answer": 0,
-  "explanation_ja": "後ろの副詞 quickly を修飾して「どれほど速く」の意味になるのは how。"
+  "explanation_ja": "後ろの副詞 quickly を修飾して「どれほど速く」の意味になるのは how。",
+  "translation_ja": "私たちは、サポートチームが顧客の苦情をいかに迅速に解決したかに感銘を受けました。"
  },
  {
   "id": "p271",
@@ -3520,7 +3790,8 @@
    "Whatever"
   ],
   "answer": 0,
-  "explanation_ja": "空所の直後に動詞 completes が続く主語の位置で「〜する人は誰でも」の意味なので whoever。"
+  "explanation_ja": "空所の直後に動詞 completes が続く主語の位置で「〜する人は誰でも」の意味なので whoever。",
+  "translation_ja": "研修コースを最初に修了した人は誰でも、修了証と少額のボーナスを受け取ります。"
  },
  {
   "id": "p272",
@@ -3533,7 +3804,8 @@
    "wherever"
   ],
   "answer": 1,
-  "explanation_ja": "「必要なことは何でも」の意味で、is の主語になる複合関係代名詞 whatever。"
+  "explanation_ja": "「必要なことは何でも」の意味で、is の主語になる複合関係代名詞 whatever。",
+  "translation_ja": "当社のスタッフは、期限前に注文品を届けるために必要なことは何でもいたします。"
  },
  {
   "id": "p273",
@@ -3546,7 +3818,8 @@
    "however"
   ],
   "answer": 0,
-  "explanation_ja": "限られた選択肢（two service plans）から「どちらでも」の意味なので whichever。"
+  "explanation_ja": "限られた選択肢（two service plans）から「どちらでも」の意味なので whichever。",
+  "translation_ja": "お客様は、2つのサービスプランのうち、ご予算により合う方をお選びいただけます。"
  },
  {
   "id": "p274",
@@ -3559,7 +3832,8 @@
    "whenever"
   ],
   "answer": 1,
-  "explanation_ja": "「顧客がどこにいても」という場所の譲歩・任意の意味なので wherever。"
+  "explanation_ja": "「顧客がどこにいても」という場所の譲歩・任意の意味なので wherever。",
+  "translation_ja": "当社の営業担当者は、世界中のどこにお客様がいらっしゃっても、技術サポートを提供します。"
  },
  {
   "id": "p275",
@@ -3572,7 +3846,8 @@
    "whoever"
   ],
   "answer": 0,
-  "explanation_ja": "「エラーが表示されるときはいつでも」という時の意味なので whenever。"
+  "explanation_ja": "「エラーが表示されるときはいつでも」という時の意味なので whenever。",
+  "translation_ja": "システムが画面にエラーメッセージを表示したときはいつでも、ヘルプデスクにお電話ください。"
  },
  {
   "id": "p276",
@@ -3585,7 +3860,8 @@
    "that"
   ],
   "answer": 2,
-  "explanation_ja": "カンマの後の非制限用法で that は不可。先行詞は人で I met の目的語が欠けているので whom。"
+  "explanation_ja": "カンマの後の非制限用法で that は不可。先行詞は人で I met の目的語が欠けているので whom。",
+  "translation_ja": "先週の会議でお会いしたチェンさんは、当社の顧問委員会に加わることに同意してくれました。"
  },
  {
   "id": "p277",
@@ -3598,7 +3874,8 @@
    "who"
   ],
   "answer": 1,
-  "explanation_ja": "カンマの後で前の節全体を先行詞とする主格の which。that と what は不可。"
+  "explanation_ja": "カンマの後で前の節全体を先行詞とする主格の which。that と what は不可。",
+  "translation_ja": "店は今日6時に閉まります。つまり、棚卸しを早めに終えなければなりません。"
  },
  {
   "id": "p278",
@@ -3611,7 +3888,8 @@
    "who"
   ],
   "answer": 0,
-  "explanation_ja": "後ろに名詞 headquarters が続き「その会社の本社」の意味なので所有格 whose。"
+  "explanation_ja": "後ろに名詞 headquarters が続き「その会社の本社」の意味なので所有格 whose。",
+  "translation_ja": "本社がソウルにあるその会社は、来春ボストンに新しい事務所を開設する計画です。"
  },
  {
   "id": "p279",
@@ -3624,7 +3902,8 @@
    "whom"
   ],
   "answer": 1,
-  "explanation_ja": "前置詞 by の後ろで先行詞 process（物）を受ける which。what や that は前置詞の直後に使えない。"
+  "explanation_ja": "前置詞 by の後ろで先行詞 process（物）を受ける which。what や that は前置詞の直後に使えない。",
+  "translation_ja": "そのマニュアルは、社内ですべての発注書が承認される手順を説明しています。"
  },
  {
   "id": "p280",
@@ -3637,7 +3916,8 @@
    "whose"
   ],
   "answer": 0,
-  "explanation_ja": "先行詞 technician は人で、空所の直後に動詞 repaired が続くので主格の who。"
+  "explanation_ja": "先行詞 technician は人で、空所の直後に動詞 repaired が続くので主格の who。",
+  "translation_ja": "今朝コピー機を修理した技術者は、受付カウンターに請求書を置いていきました。"
  },
  {
   "id": "p281",
@@ -3650,7 +3930,8 @@
    "so"
   ],
   "answer": 2,
-  "explanation_ja": "比較級 more efficient を強調できるのは much。very, so, too は比較級を直接修飾できない。"
+  "explanation_ja": "比較級 more efficient を強調できるのは much。very, so, too は比較級を直接修飾できない。",
+  "translation_ja": "新モデルは前のモデルよりはるかに効率的で、エネルギーコストを半分に削減します。"
  },
  {
   "id": "p282",
@@ -3663,7 +3944,8 @@
    "most"
   ],
   "answer": 3,
-  "explanation_ja": "the の後で最上級を作る most が入り、「最も多くの経験」となる。mostly と almost は副詞で名詞を修飾できない。"
+  "explanation_ja": "the の後で最上級を作る most が入り、「最も多くの経験」となる。mostly と almost は副詞で名詞を修飾できない。",
+  "translation_ja": "部署の応募者全員の中で、レイエスさんが物流で最も豊富な経験を持っています。"
  },
  {
   "id": "p283",
@@ -3676,7 +3958,8 @@
    "crowded"
   ],
   "answer": 3,
-  "explanation_ja": "as 〜 as の原級構文では間に形容詞の原級 crowded が入る。"
+  "explanation_ja": "as 〜 as の原級構文では間に形容詞の原級 crowded が入る。",
+  "translation_ja": "食堂は、改装以来、以前ほど混雑しなくなりました。"
  },
  {
   "id": "p284",
@@ -3689,7 +3972,8 @@
    "a little"
   ],
   "answer": 0,
-  "explanation_ja": "seats は可算複数名詞なので a few が入る。a little と much は不可算用で、a number は of が必要。"
+  "explanation_ja": "seats は可算複数名詞なので a few が入る。a little と much は不可算用で、a number は of が必要。",
+  "translation_ja": "金曜日のコンサートの席は残りわずかですので、お早めにチケットをご予約ください。"
  },
  {
   "id": "p285",
@@ -3702,7 +3986,8 @@
    "more"
   ],
   "answer": 2,
-  "explanation_ja": "「the 比較級 〜, the 比較級 …」の構文なので the more が入る。"
+  "explanation_ja": "「the 比較級 〜, the 比較級 …」の構文なので the more が入る。",
+  "translation_ja": "契約書を注意深く確認すればするほど、誤りが見つかる可能性は高くなります。"
  },
  {
   "id": "p286",
@@ -3715,7 +4000,8 @@
    "Many"
   ],
   "answer": 0,
-  "explanation_ja": "動詞が has と単数なので、単数扱いの Each が入る。All, Many, Most は複数扱いになる。"
+  "explanation_ja": "動詞が has と単数なので、単数扱いの Each が入る。All, Many, Most は複数扱いになる。",
+  "translation_ja": "スタッフ一人ひとりが、更新された安全マニュアルの写しを受け取っています。"
  },
  {
   "id": "p287",
@@ -3728,7 +4014,8 @@
    "number"
   ],
   "answer": 3,
-  "explanation_ja": "可算名詞 customers には a large number of を使う。amount は不可算名詞に用いる。"
+  "explanation_ja": "可算名詞 customers には a large number of を使う。amount は不可算名詞に用いる。",
+  "translation_ja": "その製品がリコールされて以来、多数の顧客が返金を求めています。"
  },
  {
   "id": "p288",
@@ -3741,7 +4028,8 @@
    "little"
   ],
   "answer": 2,
-  "explanation_ja": "後ろに than があるので比較級の less が入る。"
+  "explanation_ja": "後ろに than があるので比較級の less が入る。",
+  "translation_ja": "昨年、会社は研修よりも採用に多くの時間を費やしました。"
  },
  {
   "id": "p289",
@@ -3754,7 +4042,8 @@
    "closer"
   ],
   "answer": 3,
-  "explanation_ja": "than があるので比較級の closer が入る。"
+  "explanation_ja": "than があるので比較級の closer が入る。",
+  "translation_ja": "私たちの新しい支店は、以前の支店よりも駅に近い場所にあります。"
  },
  {
   "id": "p290",
@@ -3767,7 +4056,8 @@
    "too"
   ],
   "answer": 1,
-  "explanation_ja": "3人の中で最も、という最上級なので the most qualified となる。"
+  "explanation_ja": "3人の中で最も、という最上級なので the most qualified となる。",
+  "translation_ja": "オカダさんは、営業部長職の3人の候補者の中で最も適任です。"
  },
  {
   "id": "p291",
@@ -3780,7 +4070,8 @@
    "simpler"
   ],
   "answer": 1,
-  "explanation_ja": "as 〜 as の間は原級。be 動詞の補語なので形容詞 simple が入る。"
+  "explanation_ja": "as 〜 as の間は原級。be 動詞の補語なので形容詞 simple が入る。",
+  "translation_ja": "マニュアルの説明はこれ以上ないほど簡単なので、誰でもその机を組み立てられます。"
  },
  {
   "id": "p292",
@@ -3793,7 +4084,8 @@
    "such"
   ],
   "answer": 1,
-  "explanation_ja": "比較級 longer を強調できるのは far。very は比較級を修飾できず、more longer は二重比較で誤り。"
+  "explanation_ja": "比較級 longer を強調できるのは far。very は比較級を修飾できず、more longer は二重比較で誤り。",
+  "translation_ja": "カナダへの発送は、国内への発送よりもはるかに時間がかかります。"
  },
  {
   "id": "p293",
@@ -3806,7 +4098,8 @@
    "a few"
   ],
   "answer": 2,
-  "explanation_ja": "room は不可算名詞で、否定的な「ほとんどない」を表す little が入る。few や many は可算名詞用。"
+  "explanation_ja": "room は不可算名詞で、否定的な「ほとんどない」を表す little が入る。few や many は可算名詞用。",
+  "translation_ja": "収納庫にはほとんど余裕が残っていないので、より広い場所を見つける必要があります。"
  },
  {
   "id": "p294",
@@ -3819,7 +4112,8 @@
    "few"
   ],
   "answer": 2,
-  "explanation_ja": "than があるので可算名詞 participants に対する比較級 fewer が入る。"
+  "explanation_ja": "than があるので可算名詞 participants に対する比較級 fewer が入る。",
+  "translation_ja": "そのワークショップは、主催者が期待していたよりも少ない参加者しか集められませんでした。"
  },
  {
   "id": "p295",
@@ -3832,7 +4126,8 @@
    "Mostly"
   ],
   "answer": 0,
-  "explanation_ja": "Most of the budget の形で「大部分」を表す。Almost, Mostly, Every の後に of は続かない。"
+  "explanation_ja": "Most of the budget の形で「大部分」を表す。Almost, Mostly, Every の後に of は続かない。",
+  "translation_ja": "予算の大部分は、第2四半期の間に広告に使われました。"
  },
  {
   "id": "p296",
@@ -3845,7 +4140,8 @@
    "more fast"
   ],
   "answer": 1,
-  "explanation_ja": "the と of all があるので最上級 fastest が入る。"
+  "explanation_ja": "the と of all があるので最上級 fastest が入る。",
+  "translation_ja": "このプリンターは、私たちが試験したすべてのモデルの中で、印刷速度の点で最も速いです。"
  },
  {
   "id": "p297",
@@ -3858,7 +4154,8 @@
    "many"
   ],
   "answer": 3,
-  "explanation_ja": "twice as 〜 as の構文で、可算名詞 employees の前には many が入る。"
+  "explanation_ja": "twice as 〜 as の構文で、可算名詞 employees の前には many が入る。",
+  "translation_ja": "大阪のオフィスには、東京のオフィスの2倍の従業員がいます。"
  },
  {
   "id": "p298",
@@ -3871,7 +4168,8 @@
    "employees"
   ],
   "answer": 0,
-  "explanation_ja": "every の後には単数可算名詞が続くので employee が入る。"
+  "explanation_ja": "every の後には単数可算名詞が続くので employee が入る。",
+  "translation_ja": "建物内のすべての従業員は、常に来訪者用またはスタッフ用のバッジを着用することが義務付けられています。"
  },
  {
   "id": "p299",
@@ -3884,7 +4182,8 @@
    "many"
   ],
   "answer": 1,
-  "explanation_ja": "paperwork は不可算名詞なので the amount of を使う。number は可算名詞用。"
+  "explanation_ja": "paperwork は不可算名詞なので the amount of を使う。number は可算名詞用。",
+  "translation_ja": "建築許可に必要な書類の量は、今年大幅に増加しました。"
  },
  {
   "id": "p300",
@@ -3897,6 +4196,7 @@
    "several"
   ],
   "answer": 2,
-  "explanation_ja": "time は不可算名詞で、「少しある」という肯定的な意味の a little が入る。"
+  "explanation_ja": "time は不可算名詞で、「少しある」という肯定的な意味の a little が入る。",
+  "translation_ja": "プレゼンテーションまで少し時間があるので、もう一度スライドを見直しましょう。"
  }
 ]

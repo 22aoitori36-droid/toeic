@@ -9,6 +9,8 @@ export const p5Options = {
   kind: 'p5',
   question: q => `<div class="qmeta"><span class="tag subj">${esc(q.genre)}</span></div>
     <p class="qtext">${esc(q.sentence).replace(/-{3,}/g, '<span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>')}</p>`,
+  extra: q => q.translation_ja
+    ? `<div class="point"><div class="pt">全訳</div><p class="en">${esc(q.sentence.replace(/-{3,}/, q.choices[q.answer]))}</p><p class="tr">${esc(q.translation_ja)}</p></div>` : '',
   summaryText: q => blankText(q.sentence),
   summaryTag: q => q.genre,
 };
