@@ -290,5 +290,2745 @@
    "Two sailboats are racing across the water."
   ],
   "answer": 1
+ },
+ {
+  "id": "ph011",
+  "src": "c01",
+  "kind": "people",
+  "image": "img/p1/ph011.jpg",
+  "words": [
+   {
+    "en": "laptop",
+    "ja": "ノートパソコン"
+   },
+   {
+    "en": "desk",
+    "ja": "机"
+   }
+  ],
+  "explanation_ja": "女性が机に向かい、ノートパソコンとノートを前に座っている。携帯電話は机の上に置かれているだけで通話はしておらず、水を注いでいる場面も受付カウンターもない。",
+  "credit": {
+   "title": "File:Professional woman working at desk with laptop and documents in bright office setting.jpg",
+   "artist": "Shixart1985",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Professional_woman_working_at_desk_with_laptop_and_documents_in_bright_office_setting.jpg"
+  },
+  "choices": [
+   "A woman is sitting at a desk with a laptop.",
+   "A woman is pouring water into a glass.",
+   "A woman is talking on a mobile phone.",
+   "Some people are waiting at a reception counter."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "ph012",
+  "src": "c02",
+  "kind": "people",
+  "image": "img/p1/ph012.jpg",
+  "words": [
+   {
+    "en": "type",
+    "ja": "(キーボードを)打つ"
+   },
+   {
+    "en": "laptop",
+    "ja": "ノートパソコン"
+   }
+  ],
+  "explanation_ja": "男性が木のテーブルでノートパソコンのキーボードを打っている。新聞を読んでおらず、電話は机の上に置かれたまま、ホワイトボードも写っていない。",
+  "credit": {
+   "title": "File:Man typing on laptop (Unsplash).jpg",
+   "artist": "Alejandro Escamilla alejandroescamilla",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Man_typing_on_laptop_(Unsplash).jpg"
+  },
+  "choices": [
+   "A man is writing on a whiteboard.",
+   "A man is reading a newspaper at a table.",
+   "A man is typing on a laptop computer.",
+   "A man is holding a phone to his ear."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "ph013",
+  "src": "c03",
+  "kind": "people",
+  "image": "img/p1/ph013.jpg",
+  "words": [
+   {
+    "en": "shelf",
+    "ja": "棚"
+   },
+   {
+    "en": "behind",
+    "ja": "~の後ろに"
+   }
+  ],
+  "explanation_ja": "女性の後ろに棚がある。女性は立って黒いノートを抱えており、会議テーブルには座っておらず、ファイルの箱も運んでおらず、ホワイトボードにも書いていない。",
+  "credit": {
+   "title": "File:Smiling woman holding a black notebook in a modern office setting with shelves behind her.jpg",
+   "artist": "Shixart1985",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Smiling_woman_holding_a_black_notebook_in_a_modern_office_setting_with_shelves_behind_her.jpg"
+  },
+  "choices": [
+   "The woman is carrying a box of files.",
+   "There is a shelf behind the woman.",
+   "The woman is writing on a whiteboard.",
+   "The woman is sitting at a conference table."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "ph014",
+  "src": "c04",
+  "kind": "people",
+  "image": "img/p1/ph014.jpg",
+  "words": [
+   {
+    "en": "notebook",
+    "ja": "ノート"
+   },
+   {
+    "en": "lie",
+    "ja": "置かれている"
+   }
+  ],
+  "explanation_ja": "ノートが開かれ、その隣にノートパソコンがある。open は「開いている」。誤答は、ヘッドホンをつけている・ノートパソコンを運んでいる・書類をホチキスで留めている、のいずれも写真にない。",
+  "credit": {
+   "title": "File:Woman sitting on her office table and turning notebook pages.jpg",
+   "artist": "Shixart1985",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Woman_sitting_on_her_office_table_and_turning_notebook_pages.jpg"
+  },
+  "choices": [
+   "A laptop is being carried across a room.",
+   "Some papers are being stapled together.",
+   "A woman is wearing a pair of headphones.",
+   "A woman has a notebook open next to a laptop."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "ph015",
+  "src": "c05",
+  "kind": "people",
+  "image": "img/p1/ph015.jpg",
+  "words": [
+   {
+    "en": "telephone",
+    "ja": "電話"
+   },
+   {
+    "en": "hand",
+    "ja": "手渡す"
+   }
+  ],
+  "explanation_ja": "女性が受話器を耳に当てて電話で話している。ノートパソコンはあるが打っておらず、書類を渡す相手も水やりもない。",
+  "credit": {
+   "title": "File:Middle-aged female doctor consulting with a patient over the phone while taking notes at a home office desk.jpg",
+   "artist": "Shixart1985",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Middle-aged_female_doctor_consulting_with_a_patient_over_the_phone_while_taking_notes_at_a_home_office_desk.jpg"
+  },
+  "choices": [
+   "A woman is handing a document to a colleague.",
+   "A woman is talking on the telephone.",
+   "A woman is typing on a keyboard.",
+   "A woman is watering a plant."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "ph016",
+  "src": "c06",
+  "kind": "people",
+  "image": "img/p1/ph016.jpg",
+  "words": [
+   {
+    "en": "seated",
+    "ja": "座っている"
+   },
+   {
+    "en": "around",
+    "ja": "~を囲んで"
+   }
+  ],
+  "explanation_ja": "会議室で、全員が長いテーブルを囲んで座っている。ホワイトボードに書く人も、並んで立つ人も、給仕する人もいない。",
+  "credit": {
+   "title": "File:Workshop tagesschau mit Team WLB 2023 03.jpg",
+   "artist": "Wikiuka",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Workshop_tagesschau_mit_Team_WLB_2023_03.jpg"
+  },
+  "choices": [
+   "People are seated around a long table.",
+   "Some employees are standing in a line.",
+   "A waiter is serving food to the guests.",
+   "A man is writing on a whiteboard."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "ph017",
+  "src": "c07",
+  "kind": "people",
+  "image": "img/p1/ph017.jpg",
+  "words": [
+   {
+    "en": "plant",
+    "ja": "植物"
+   },
+   {
+    "en": "next to",
+    "ja": "~の隣に"
+   }
+  ],
+  "explanation_ja": "机の上のカップの隣に鉢植えがある。女性は頭に手を当ててパソコンに向かっており、マイクに話してはおらず、絵を掛けても握手もしていない。",
+  "credit": {
+   "title": "File:Tired woman working in her office.jpg",
+   "artist": "Shixart1985",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Tired_woman_working_in_her_office.jpg"
+  },
+  "choices": [
+   "A woman is speaking into a microphone.",
+   "There is a plant next to a cup on the desk.",
+   "A woman is hanging a picture on the wall.",
+   "The woman is shaking hands with a client."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "ph018",
+  "src": "c08",
+  "kind": "people",
+  "image": "img/p1/ph018.jpg",
+  "words": [
+   {
+    "en": "place",
+    "ja": "置く"
+   },
+   {
+    "en": "wooden",
+    "ja": "木製の"
+   }
+  ],
+  "explanation_ja": "木のテーブルの上にバッグが置かれ、その前にノートやタブレットがある。階段を上る人も、カウンターに立つ人もおらず、グラスに水を注いでもいない。",
+  "credit": {
+   "title": "File:Two people meeting with iphone and ipad (Unsplash).jpg",
+   "artist": "Alejandro Escamilla alejandroescamilla",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Two_people_meeting_with_iphone_and_ipad_(Unsplash).jpg"
+  },
+  "choices": [
+   "Some people are standing at a counter.",
+   "A glass is being filled with water.",
+   "A man is carrying a bag up the stairs.",
+   "A bag is placed on a wooden table."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "ph019",
+  "src": "c09",
+  "kind": "people",
+  "image": "img/p1/ph019.jpg",
+  "words": [
+   {
+    "en": "keyboard",
+    "ja": "キーボード"
+   },
+   {
+    "en": "type",
+    "ja": "打つ"
+   }
+  ],
+  "explanation_ja": "人の両手がキーボードの上にあり、入力している。コピー機も電話もなく、画面を指さしてもいない。",
+  "credit": {
+   "title": "File:ERT3.jpg",
+   "artist": "William Iven firmbee",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:ERT3.jpg"
+  },
+  "choices": [
+   "A person is using a photocopier.",
+   "A person is typing on a keyboard.",
+   "A person is answering a telephone.",
+   "A person is pointing at a screen."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "ph020",
+  "src": "c10",
+  "kind": "people",
+  "image": "img/p1/ph020.jpg",
+  "words": [
+   {
+    "en": "write",
+    "ja": "書く"
+   },
+   {
+    "en": "notebook",
+    "ja": "ノート"
+   }
+  ],
+  "explanation_ja": "男性がペンを持ってノートに書き込んでおり、手前にノートパソコンがある。携帯電話は机に置かれたままで、紙を切ってもプリンターをつないでもいない。",
+  "credit": {
+   "title": "File:Businessman working and writing notes in office (Unsplash).jpg",
+   "artist": "JESHOOTS.COM jeshoots",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Businessman_working_and_writing_notes_in_office_(Unsplash).jpg"
+  },
+  "choices": [
+   "A man is writing in a notebook.",
+   "A man is cutting paper with scissors.",
+   "A man is plugging in a printer.",
+   "A man is talking on the phone."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "ph021",
+  "src": "d01",
+  "kind": "people",
+  "image": "img/p1/ph021.jpg",
+  "words": [
+   {
+    "en": "checkout counter",
+    "ja": "レジ"
+   },
+   {
+    "en": "handle",
+    "ja": "〜を扱う"
+   }
+  ],
+  "explanation_ja": "店のレジで女性が商品（米の袋など）に手を添えている場面。正解は「レジで商品を扱っている」。パンをオーブンに入れる、服をたたむ、小切手を書くは写真にない動作。",
+  "credit": {
+   "title": "File:South African supermarket checkout woman.jpg",
+   "artist": "Phumzilesk",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:South_African_supermarket_checkout_woman.jpg"
+  },
+  "choices": [
+   "A woman is putting bread into an oven.",
+   "A woman is folding clothes on a table.",
+   "A woman is writing a check at a desk.",
+   "A woman is handling items at a checkout counter."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "ph022",
+  "src": "d02",
+  "kind": "people",
+  "image": "img/p1/ph022.jpg",
+  "words": [
+   {
+    "en": "counter",
+    "ja": "カウンター"
+   },
+   {
+    "en": "clock",
+    "ja": "時計"
+   }
+  ],
+  "explanation_ja": "店の厨房カウンターの奥にスタッフがいて、壁に大きな時計が掛かっている。正解は時計の存在。自転車、屋外で火を使う調理、トレーを運ぶウェイターは写っていない。",
+  "credit": {
+   "title": "File:Open kitchen with young chef and two waitress at Hong Kong style restaurant.jpg",
+   "artist": "Peachyeung316",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Open_kitchen_with_young_chef_and_two_waitress_at_Hong_Kong_style_restaurant.jpg"
+  },
+  "choices": [
+   "There is a bicycle leaning against the counter.",
+   "Some people are cooking outdoors over a fire.",
+   "There is a clock on the wall above the counter.",
+   "A waiter is carrying a tray to a table."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "ph023",
+  "src": "d03",
+  "kind": "people",
+  "image": "img/p1/ph023.jpg",
+  "words": [
+   {
+    "en": "tray",
+    "ja": "盆、トレー"
+   },
+   {
+    "en": "carry",
+    "ja": "運ぶ"
+   }
+  ],
+  "explanation_ja": "ウェイターが飲み物（グラスやボトル）を載せた盆を運んでいる。正解は「飲み物が盆で運ばれている」。水を注ぐ、栓を抜く、テーブルを拭く動作は見られない。",
+  "credit": {
+   "title": "File:Waiter in a restaurant, Paris 2011.jpg",
+   "artist": "Florian Plag",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Waiter_in_a_restaurant,_Paris_2011.jpg"
+  },
+  "choices": [
+   "Some drinks are being carried on a tray.",
+   "A waiter is pouring water into a glass.",
+   "A woman is wiping a table with a cloth.",
+   "A man is opening a bottle with a tool."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "ph024",
+  "src": "d04",
+  "kind": "people",
+  "image": "img/p1/ph024.jpg",
+  "words": [
+   {
+    "en": "tray",
+    "ja": "盆"
+   },
+   {
+    "en": "order",
+    "ja": "注文"
+   }
+  ],
+  "explanation_ja": "マスクをしたウェイターが片手に料理の皿、もう片手に赤ワインのグラスとボトルを載せた盆を持っている。正解はワイングラスが盆の上にあること。コーヒーポットはなく、注文を書いても野菜を切ってもいない。",
+  "credit": {
+   "title": "File:The waiter works in a restaurant in a medical mask, gloves during coronavirus pandemic.jpg",
+   "artist": "Vuong Tran",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:The_waiter_works_in_a_restaurant_in_a_medical_mask,_gloves_during_coronavirus_pandemic.jpg"
+  },
+  "choices": [
+   "There is a coffee pot on the tray.",
+   "A waiter is writing down an order.",
+   "A man is cutting vegetables on a board.",
+   "There is a glass of wine on a tray."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "ph025",
+  "src": "d05",
+  "kind": "people",
+  "image": "img/p1/ph025.jpg",
+  "words": [
+   {
+    "en": "push",
+    "ja": "押す"
+   },
+   {
+    "en": "cart",
+    "ja": "カート"
+   }
+  ],
+  "explanation_ja": "サングラスをかけた女性が屋外でショッピングカートを押している。正解はカートを押していること。会計、自転車、バス停で待つ、はいずれも写真と合わない。",
+  "credit": {
+   "title": "File:Woman pushing shopping cart in a store aisle.jpg",
+   "artist": "Shixart1985",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Woman_pushing_shopping_cart_in_a_store_aisle.jpg"
+  },
+  "choices": [
+   "A woman is paying for her goods at a register.",
+   "A woman is riding a bicycle along a path.",
+   "A woman wearing sunglasses is pushing a cart.",
+   "A woman is waiting at a bus stop."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "ph026",
+  "src": "d06",
+  "kind": "people",
+  "image": "img/p1/ph026.jpg",
+  "words": [
+   {
+    "en": "be lined up",
+    "ja": "並べられている"
+   },
+   {
+    "en": "kitchen",
+    "ja": "厨房"
+   }
+  ],
+  "explanation_ja": "飲食店のカウンターに炊飯器が並び、奥の厨房で調理スタッフが作業している。正解は炊飯器が並んでいること。カウンターで食べる客、モップ掛け、たき火は写っていない。",
+  "credit": {
+   "title": "File:HK TW 荃灣道 Tsuen Wan Road 海之戀 Ocean Pride 商場 OP Mall Kitchen 13 Restaurant open window chef at work October 2021 SS2.jpg",
+   "artist": "Haauwgaou Mauwoo 19perh",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_TW_%E8%8D%83%E7%81%A3%E9%81%93_Tsuen_Wan_Road_%E6%B5%B7%E4%B9%8B%E6%88%80_Ocean_Pride_%E5%95%86%E5%A0%B4_OP_Mall_Kitchen_13_Restaurant_open_window_chef_at_work_October_2021_SS2.jpg"
+  },
+  "choices": [
+   "Some people are eating at the counter.",
+   "Some cooking pots are placed on a campfire.",
+   "A man is cleaning the floor with a mop.",
+   "Some rice cookers are lined up on a counter."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "ph027",
+  "src": "d07",
+  "kind": "people",
+  "image": "img/p1/ph027.jpg",
+  "words": [
+   {
+    "en": "shopping cart",
+    "ja": "ショッピングカート"
+   },
+   {
+    "en": "hold",
+    "ja": "持つ"
+   }
+  ],
+  "explanation_ja": "男性が店の出口付近で、空のショッピングカートの後ろに立ちスマートフォンを手にしている。正解は「カートの後ろで携帯を持っている」。カートは空で、通路でも会計中でもない。",
+  "credit": {
+   "title": "File:Man holding a smartphone while pushing a shopping cart in a grocery store during daytime.jpg",
+   "artist": "Shixart1985",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Man_holding_a_smartphone_while_pushing_a_shopping_cart_in_a_grocery_store_during_daytime.jpg"
+  },
+  "choices": [
+   "A man is putting groceries into a cart.",
+   "A man is talking to a cashier.",
+   "A man is holding a phone behind a shopping cart.",
+   "A man is pushing a cart down a crowded aisle."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "ph028",
+  "src": "d08",
+  "kind": "people",
+  "image": "img/p1/ph028.jpg",
+  "words": [
+   {
+    "en": "cook",
+    "ja": "料理人"
+   },
+   {
+    "en": "uniform",
+    "ja": "制服"
+   }
+  ],
+  "explanation_ja": "白い帽子と白い調理服の料理人たちが、オープンキッチンで菜箸を使って調理している。正解は白い帽子をかぶっていること。スープの味見、入口の行列、皿を運ぶ人は写っていない。",
+  "credit": {
+   "title": "File:Chefs at work (8150562599).jpg",
+   "artist": "Paul Keller",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Chefs_at_work_(8150562599).jpg"
+  },
+  "choices": [
+   "A cook is tasting soup from a ladle.",
+   "Some customers are standing in line at the door.",
+   "A man is carrying a tray of dishes.",
+   "Some cooks are wearing white hats."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "ph029",
+  "src": "d09",
+  "kind": "people",
+  "image": "img/p1/ph029.jpg",
+  "words": [
+   {
+    "en": "arrange",
+    "ja": "配置する"
+   },
+   {
+    "en": "sidewalk",
+    "ja": "歩道"
+   }
+  ],
+  "explanation_ja": "歩道に面した店の外に赤い椅子とテーブルが並び、トレーを持った店員が歩いている。正解は店の外に椅子が配置されていること。屋内の拭き掃除、窓口の行列、自転車は写っていない。",
+  "credit": {
+   "title": "File:Temerario Waiter Chelsea October 2020.jpg",
+   "artist": "Eden, Janine and Jim",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Temerario_Waiter_Chelsea_October_2020.jpg"
+  },
+  "choices": [
+   "Some customers are lined up at a ticket window.",
+   "A man is riding a bicycle down the street.",
+   "Some chairs are arranged outside a restaurant.",
+   "A waiter is wiping tables inside a dining room."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "ph030",
+  "src": "d10",
+  "kind": "people",
+  "image": "img/p1/ph030.jpg",
+  "words": [
+   {
+    "en": "examine",
+    "ja": "調べる"
+   },
+   {
+    "en": "plant",
+    "ja": "植物"
+   }
+  ],
+  "explanation_ja": "女性が店内でカートに手を置き、観葉植物の葉に触れて見ている。正解は店で植物を調べていること。ホースで水やり、車へ鉢を運ぶ、花を切る動作はしていない。",
+  "credit": {
+   "title": "File:Woman shopping for plants in a store during the day with a cart full of items.jpg",
+   "artist": "Shixart1985",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Woman_shopping_for_plants_in_a_store_during_the_day_with_a_cart_full_of_items.jpg"
+  },
+  "choices": [
+   "A woman is watering plants with a hose.",
+   "A woman is examining some plants in a store.",
+   "A woman is cutting flowers with scissors.",
+   "A woman is carrying a flower pot to a car."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "ph031",
+  "src": "e01",
+  "kind": "people",
+  "image": "img/p1/ph031.jpg",
+  "words": [
+   {
+    "en": "pull",
+    "ja": "引く"
+   },
+   {
+    "en": "suitcase",
+    "ja": "スーツケース"
+   },
+   {
+    "en": "across",
+    "ja": "~を横切って"
+   }
+  ],
+  "explanation_ja": "オレンジのジャケットの男性が、スーツケースを引いて横断歩道を渡っている。1は正解。2は乳母車、3は自転車、4はベンチに座っているという点が写真と異なる。",
+  "credit": {
+   "title": "File:Man crossing street in Manhattan.jpg",
+   "artist": "GuardianKC",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Man_crossing_street_in_Manhattan.jpg"
+  },
+  "choices": [
+   "A man is pulling a suitcase across the street.",
+   "A man is pushing a stroller along the sidewalk.",
+   "A man is riding a bicycle past some parked cars.",
+   "A man is sitting on a bench near a brick wall."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "ph032",
+  "src": "e02",
+  "kind": "people",
+  "image": "img/p1/ph032.jpg",
+  "words": [
+   {
+    "en": "ride",
+    "ja": "乗る"
+   },
+   {
+    "en": "scooter",
+    "ja": "スクーター"
+   },
+   {
+    "en": "road",
+    "ja": "道路"
+   }
+  ],
+  "explanation_ja": "女性が道路上でスクーターに乗って走っている。1が正解。2は自転車を押している、3は止まっている、4は修理しているという点が誤り。",
+  "credit": {
+   "title": "File:Woman riding NIU electric bicycle at Dongzhimen (20200813164922).jpg",
+   "artist": "N509FZ",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Woman_riding_NIU_electric_bicycle_at_Dongzhimen_(20200813164922).jpg"
+  },
+  "choices": [
+   "A woman is pushing a bicycle up a hill.",
+   "A woman is riding a scooter on the road.",
+   "A woman is repairing a scooter in a garage.",
+   "A woman is waiting beside a parked scooter."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "ph033",
+  "src": "e03",
+  "kind": "people",
+  "image": "img/p1/ph033.jpg",
+  "words": [
+   {
+    "en": "board",
+    "ja": "乗り込む"
+   },
+   {
+    "en": "platform",
+    "ja": "ホーム"
+   },
+   {
+    "en": "passenger",
+    "ja": "乗客"
+   }
+  ],
+  "explanation_ja": "ホームで人々が電車に乗り込んでいる。1が正解。2は切符を買っている、3はバス、4は電車を修理しているという点が誤り。",
+  "credit": {
+   "title": "File:A woman boarding 01 0866 at Tian'anmen West Station (20210829185351).jpg",
+   "artist": "N509FZ",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:A_woman_boarding_01_0866_at_Tian%27anmen_West_Station_(20210829185351).jpg"
+  },
+  "choices": [
+   "A train is being repaired by some workers.",
+   "Some people are boarding a bus at a stop.",
+   "Some people are buying tickets at a counter.",
+   "Some people are boarding a train at a platform."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "ph034",
+  "src": "e04",
+  "kind": "people",
+  "image": "img/p1/ph034.jpg",
+  "words": [
+   {
+    "en": "bridge",
+    "ja": "橋"
+   },
+   {
+    "en": "bicycle",
+    "ja": "自転車"
+   },
+   {
+    "en": "path",
+    "ja": "小道"
+   }
+  ],
+  "explanation_ja": "数人が自転車を押しながら歩いている。walk with ... は「〜を連れて歩く」。誤答は、トンネルを走る・柵に鍵をかける・階段で運ぶ、のいずれも写真と合わない。",
+  "credit": {
+   "title": "File:Older women walking with bikes bike-ped pfluger bridge austin.jpg",
+   "artist": "Adam Coppola",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Older_women_walking_with_bikes_bike-ped_pfluger_bridge_austin.jpg"
+  },
+  "choices": [
+   "Some people are riding bicycles through a tunnel.",
+   "Some people are locking their bicycles to a fence.",
+   "Some people are carrying bicycles up a staircase.",
+   "Some people are walking with their bicycles."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "ph035",
+  "src": "e05",
+  "kind": "people",
+  "image": "img/p1/ph035.jpg",
+  "words": [
+   {
+    "en": "escalator",
+    "ja": "エスカレーター"
+   },
+   {
+    "en": "backpack",
+    "ja": "リュックサック"
+   },
+   {
+    "en": "ride",
+    "ja": "乗る"
+   }
+  ],
+  "explanation_ja": "リュックを背負った人がエスカレーターに乗っている。1が正解。2ははしご、3はカウンターで待つ、4は道路を渡るという点が誤り。",
+  "credit": {
+   "title": "File:On Escalator in THSR Hsinchu Station.jpg",
+   "artist": "Tbatb",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:On_Escalator_in_THSR_Hsinchu_Station.jpg"
+  },
+  "choices": [
+   "A person with a backpack is waiting at a counter.",
+   "A person with a backpack is riding an escalator.",
+   "A person with a backpack is crossing a road.",
+   "A person with a backpack is climbing a ladder."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "ph036",
+  "src": "e06",
+  "kind": "people",
+  "image": "img/p1/ph036.jpg",
+  "words": [
+   {
+    "en": "intersection",
+    "ja": "交差点"
+   },
+   {
+    "en": "bicycle",
+    "ja": "自転車"
+   },
+   {
+    "en": "traffic light",
+    "ja": "信号"
+   }
+  ],
+  "explanation_ja": "女性が交差点を自転車で横切っている。1が正解。2は犬の散歩、3はカートを押している、4はバス停で待っているという点が誤り。",
+  "credit": {
+   "title": "File:Woman cycling in Quebec City.jpg",
+   "artist": "Wilfredo Rodríguez (Wilfredor)",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Woman_cycling_in_Quebec_City.jpg"
+  },
+  "choices": [
+   "A woman is pushing a cart across the road.",
+   "A woman is walking a dog along the street.",
+   "A woman is riding a bicycle across an intersection.",
+   "A woman is waiting at a bus stop."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "ph037",
+  "src": "e07",
+  "kind": "people",
+  "image": "img/p1/ph037.jpg",
+  "words": [
+   {
+    "en": "trunk",
+    "ja": "トランク"
+   },
+   {
+    "en": "shopping cart",
+    "ja": "ショッピングカート"
+   },
+   {
+    "en": "in front of",
+    "ja": "~の前に"
+   }
+  ],
+  "explanation_ja": "トランクを開けた車の前にショッピングカートがあり、男性が荷物を積んでいる。1が正解。2は自転車、3は窓を洗っている、4はスーツケースが写っていない。",
+  "credit": {
+   "title": "File:Man loading the shopping into the trunk of his car.jpg",
+   "artist": "Polycart",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Man_loading_the_shopping_into_the_trunk_of_his_car.jpg"
+  },
+  "choices": [
+   "There is a suitcase on the ground beside a car.",
+   "There is a bicycle leaning against a car.",
+   "There is a shopping cart in front of a car.",
+   "There is a man washing the windows of a car."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "ph038",
+  "src": "e08",
+  "kind": "people",
+  "image": "img/p1/ph038.jpg",
+  "words": [
+   {
+    "en": "wait",
+    "ja": "待つ"
+   },
+   {
+    "en": "bus stop",
+    "ja": "バス停"
+   },
+   {
+    "en": "snow",
+    "ja": "雪"
+   }
+  ],
+  "explanation_ja": "雪の積もった道のバス停で人々がバスを待っている。1が正解。2はタクシー乗り場、3はフェリー、4は雪かきをしているという点が誤り。",
+  "credit": {
+   "title": "File:Passengers boarding MBTA route 70 bus at Waltham January 2026.jpg",
+   "artist": "4300streetcar",
+   "license": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Passengers_boarding_MBTA_route_70_bus_at_Waltham_January_2026.jpg"
+  },
+  "choices": [
+   "A group of people is shoveling snow beside a road.",
+   "A group of people is boarding a ferry at a dock.",
+   "A group of people is waiting at a bus stop.",
+   "A group of people is waiting at a taxi stand."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "ph039",
+  "src": "e09",
+  "kind": "people",
+  "image": "img/p1/ph039.jpg",
+  "words": [
+   {
+    "en": "corridor",
+    "ja": "通路"
+   },
+   {
+    "en": "suitcase",
+    "ja": "スーツケース"
+   },
+   {
+    "en": "locker",
+    "ja": "ロッカー"
+   }
+  ],
+  "explanation_ja": "通路を、人がスーツケースを引いて歩いている。pull は「引く」。誤答は、ベビーカーを押す・ロッカーを開ける・店内でカートを押す、のいずれも写真にない。",
+  "credit": {
+   "title": "File:Woman walking with luggage in the underpass through the bicycle parking of the Basel SBB railway station.jpg",
+   "artist": "Magdalena Roeseler",
+   "license": "CC BY 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Woman_walking_with_luggage_in_the_underpass_through_the_bicycle_parking_of_the_Basel_SBB_railway_station.jpg"
+  },
+  "choices": [
+   "A person is pushing a cart through a store.",
+   "A person is pushing a stroller along a corridor.",
+   "A person is pulling a suitcase down a corridor.",
+   "A person is opening a locker in a hallway."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "ph040",
+  "src": "e10",
+  "kind": "people",
+  "image": "img/p1/ph040.jpg",
+  "words": [
+   {
+    "en": "cross",
+    "ja": "横断する"
+   },
+   {
+    "en": "crosswalk",
+    "ja": "横断歩道"
+   },
+   {
+    "en": "pedestrian",
+    "ja": "歩行者"
+   }
+  ],
+  "explanation_ja": "街の交差点で人々が横断歩道を渡っている。1が正解。2は電車を待っている、3は自転車に乗っている、4は列に並んでいるという点が誤り。",
+  "credit": {
+   "title": "File:2023 Amsterdam poto - Woman are walking the pedestrian crossing over the city road Stadhouderskade in early Spring sunlight; free download photo in high resolutions by Fons Heijnbroek , street photography in The Netherlands, CCO.jpg",
+   "artist": "Fons Heijnsbroek",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:2023_Amsterdam_poto_-_Woman_are_walking_the_pedestrian_crossing_over_the_city_road_Stadhouderskade_in_early_Spring_sunlight;_free_download_photo_in_high_resolutions_by_Fons_Heijnbroek_,_street_photography_in_The_Netherlands,_CCO.jpg"
+  },
+  "choices": [
+   "Some people are standing in line outside a cafe.",
+   "Some people are riding bicycles along a canal.",
+   "Some people are crossing a street in a city.",
+   "Some people are waiting for a train at a platform."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "ph041",
+  "src": "f01",
+  "kind": "people",
+  "image": "img/p1/ph041.jpg",
+  "words": [
+   {
+    "en": "unload",
+    "ja": "荷を降ろす"
+   },
+   {
+    "en": "container",
+    "ja": "コンテナ"
+   }
+  ],
+  "explanation_ja": "作業員たちがトラックから資材（網状の建材）を降ろしている。背景にはコンテナが積まれている。正解は unloading。他は荷車を押す女性、コンテナの塗装、バスへの乗車で、いずれも写っていない。",
+  "credit": {
+   "title": "File:Workers load onto a truck, Hesco barrier bags.jpg",
+   "artist": "AMISOM Public Information",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Workers_load_onto_a_truck,_Hesco_barrier_bags.jpg"
+  },
+  "choices": [
+   "Some workers are unloading materials from a truck.",
+   "Workers are painting the side of a red container.",
+   "A woman is pushing a cart past the containers.",
+   "Some people are boarding a bus near the containers."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "ph042",
+  "src": "f02",
+  "kind": "people",
+  "image": "img/p1/ph042.jpg",
+  "words": [
+   {
+    "en": "lawn mower",
+    "ja": "芝刈り機"
+   },
+   {
+    "en": "push",
+    "ja": "押す"
+   }
+  ],
+  "explanation_ja": "男性が芝刈り機を押して芝生を刈っている。正解は受動の進行形。ホースで水やり、壁に立てかけたはしご、落ち葉の掃き集めはいずれも写っていない。",
+  "credit": {
+   "title": "File:Man mowing the lawn in a suburban garden.jpg",
+   "artist": "Shixart1985",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Man_mowing_the_lawn_in_a_suburban_garden.jpg"
+  },
+  "choices": [
+   "A man is watering the plants with a hose.",
+   "A man is raking leaves into a pile.",
+   "A ladder is leaning against the house wall.",
+   "A lawn mower is being pushed across the grass."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "ph043",
+  "src": "f03",
+  "kind": "people",
+  "image": "img/p1/ph043.jpg",
+  "words": [
+   {
+    "en": "metal bar",
+    "ja": "金属の棒"
+   },
+   {
+    "en": "vest",
+    "ja": "ベスト"
+   }
+  ],
+  "explanation_ja": "蛍光色のベストを着た男性の手前に、鉄筋（金属の棒）が格子状に組まれている。正解は There are。木材を切る、コンクリートを流す、レンガの山は写っていない。",
+  "credit": {
+   "title": "File:Rebar worker.jpg",
+   "artist": "Tomas Castelazo",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Rebar_worker.jpg"
+  },
+  "choices": [
+   "Some bricks are stacked beside a man.",
+   "There are metal bars in front of a man wearing a vest.",
+   "Concrete is being poured from a large truck.",
+   "A man is cutting a piece of wood with a saw."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "ph044",
+  "src": "f04",
+  "kind": "people",
+  "image": "img/p1/ph044.jpg",
+  "words": [
+   {
+    "en": "adjust",
+    "ja": "調整する"
+   },
+   {
+    "en": "garage",
+    "ja": "整備工場"
+   }
+  ],
+  "explanation_ja": "整備工場で、持ち上げられた車の下にある支え（ジャッキスタンド）を作業員が調整している。洗車、自転車のタイヤ交換、給油は写っていない。",
+  "credit": {
+   "title": "File:Car mechanic worker repairing suspension of lifted automobile at auto repair garage shop.jpg",
+   "artist": "Shixart1985",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Car_mechanic_worker_repairing_suspension_of_lifted_automobile_at_auto_repair_garage_shop.jpg"
+  },
+  "choices": [
+   "A worker is adjusting a stand under a car.",
+   "A man is changing a tire on a bicycle.",
+   "A car is being washed in a driveway.",
+   "A worker is filling a car with gas."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "ph045",
+  "src": "f05",
+  "kind": "people",
+  "image": "img/p1/ph045.jpg",
+  "words": [
+   {
+    "en": "rope",
+    "ja": "ロープ"
+   },
+   {
+    "en": "hang",
+    "ja": "ぶら下がる"
+   }
+  ],
+  "explanation_ja": "2人の作業員がロープで建物の壁にぶら下がって作業している。はしごの上に立つ男性、橋を歩く作業員、窓から外を見る人は写っていない。",
+  "credit": {
+   "title": "File:Window cleaner at work.jpg",
+   "artist": "Daniel Schwen",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Window_cleaner_at_work.jpg"
+  },
+  "choices": [
+   "Workers are walking across a long bridge.",
+   "Two workers are hanging from ropes against a building wall.",
+   "Some people are looking out of the windows.",
+   "A man is standing on a ladder next to a window."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "ph046",
+  "src": "f06",
+  "kind": "people",
+  "image": "img/p1/ph046.jpg",
+  "words": [
+   {
+    "en": "basket",
+    "ja": "かご"
+   },
+   {
+    "en": "glass wall",
+    "ja": "ガラスの壁"
+   }
+  ],
+  "explanation_ja": "黄色い高所作業車のかごに男性が乗り、ガラス張りの壁の前まで上がっている。木登り、車をつり上げるクレーン、並んだ自転車は写っていない。",
+  "credit": {
+   "title": "File:Window cleaner on Haulotte HA15IP lift.jpg",
+   "artist": "Dmitry Ivanov .",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Window_cleaner_on_Haulotte_HA15IP_lift.jpg"
+  },
+  "choices": [
+   "A man is climbing a tree near a building.",
+   "A man is standing in a basket raised against a glass wall.",
+   "A crane is lifting a car onto the roof.",
+   "Some bicycles are lined up in front of the building."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "ph047",
+  "src": "f07",
+  "kind": "people",
+  "image": "img/p1/ph047.jpg",
+  "words": [
+   {
+    "en": "brick",
+    "ja": "レンガ"
+   },
+   {
+    "en": "trowel",
+    "ja": "こて"
+   }
+  ],
+  "explanation_ja": "男性がこてでレンガの列にモルタルを塗り、壁を積んでいる。釘を打つ、床を掃く、穴を掘るはいずれも写っていない。",
+  "credit": {
+   "title": "File:Bricklayer.jpg",
+   "artist": "Brice Blondel for HDPTCAR ( hdptcar.net )",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Bricklayer.jpg"
+  },
+  "choices": [
+   "A man is hammering a nail into a wooden board.",
+   "Mortar is being spread on a row of bricks.",
+   "A man is digging a hole next to a tree.",
+   "A man is sweeping the floor with a broom."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "ph048",
+  "src": "f08",
+  "kind": "people",
+  "image": "img/p1/ph048.jpg",
+  "words": [
+   {
+    "en": "scaffolding",
+    "ja": "足場"
+   },
+   {
+    "en": "building",
+    "ja": "建物"
+   }
+  ],
+  "explanation_ja": "建物の正面に足場が組まれ、上で作業員が働いている。木を植える、高層ビルのガラスを掃除する、バス停で待つ人々は写っていない。",
+  "credit": {
+   "title": "File:Mason on the scaffold in Accra.jpg",
+   "artist": "Amuzujoe",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Mason_on_the_scaffold_in_Accra.jpg"
+  },
+  "choices": [
+   "A worker is cleaning the glass of a tall tower.",
+   "Some workers are planting trees along the street.",
+   "Scaffolding is set up along the front of a building.",
+   "Some people are waiting at a bus stop."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "ph049",
+  "src": "f09",
+  "kind": "people",
+  "image": "img/p1/ph049.jpg",
+  "words": [
+   {
+    "en": "weld",
+    "ja": "溶接する"
+   },
+   {
+    "en": "pipe",
+    "ja": "管"
+   }
+  ],
+  "explanation_ja": "屋外で男性が大きな管を溶接しており、火花が見える。屋根の修理、トラックに積まれた管、黄色い機械の操作は写っていない。",
+  "credit": {
+   "title": "File:Welding pipe.jpg",
+   "artist": "Newfoundlandguy",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Welding_pipe.jpg"
+  },
+  "choices": [
+   "Some pipes are stacked on a truck.",
+   "A large pipe is being welded outdoors.",
+   "A man is operating the yellow machine.",
+   "A man is repairing the roof of a house."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "ph050",
+  "src": "f10",
+  "kind": "people",
+  "image": "img/p1/ph050.jpg",
+  "words": [
+   {
+    "en": "field",
+    "ja": "畑"
+   },
+   {
+    "en": "plant",
+    "ja": "植物"
+   }
+  ],
+  "explanation_ja": "畑で2人が地面に座り、緑の作物（収穫した植物）の中で作業している。馬に乗る人、市場で荷車を押す女性、背の高い木でのりんご収穫は写っていない。",
+  "credit": {
+   "title": "File:Harvest (20181109-FPAC-LSC-1343).jpg",
+   "artist": "USDAgov",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Harvest_(20181109-FPAC-LSC-1343).jpg"
+  },
+  "choices": [
+   "Some people are riding horses across a field.",
+   "Some workers are picking apples from tall trees.",
+   "A woman is pushing a cart through a market.",
+   "Two people are sitting on the ground among green plants."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "ph051",
+  "src": "g01",
+  "kind": "scene",
+  "image": "img/p1/ph051.jpg",
+  "words": [
+   {
+    "en": "monitor",
+    "ja": "モニター"
+   },
+   {
+    "en": "lamp",
+    "ja": "照明、ランプ"
+   }
+  ],
+  "explanation_ja": "机の上にモニターがあり、その右にスタンドライトがある。人は写っていない。誤答は、人の動作(タイピング)、写っていない書類の作業、ソファ上のノートPCで、どれも写真と合わない。",
+  "credit": {
+   "title": "File:Workspace setup with a computer monitor and desk lamp in an office environment.jpg",
+   "artist": "Shixart1985",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Workspace_setup_with_a_computer_monitor_and_desk_lamp_in_an_office_environment.jpg"
+  },
+  "choices": [
+   "A lamp is positioned beside a computer monitor.",
+   "Some papers are being stacked on the desk.",
+   "A laptop is open on a sofa.",
+   "A man is typing on a keyboard."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "ph052",
+  "src": "g02",
+  "kind": "scene",
+  "image": "img/p1/ph052.jpg",
+  "words": [
+   {
+    "en": "arrange",
+    "ja": "並べる"
+   },
+   {
+    "en": "whiteboard",
+    "ja": "ホワイトボード"
+   }
+  ],
+  "explanation_ja": "会議室で長いテーブルに沿って椅子が並んでいる。人はいない。誤答は人の動作(会議・ホワイトボードに書く)や、椅子が積まれているという誤った状態。",
+  "credit": {
+   "title": "File:Conference room table (Unsplash).jpg",
+   "artist": "Breather breather",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Conference_room_table_(Unsplash).jpg"
+  },
+  "choices": [
+   "The chairs are stacked against the wall.",
+   "A woman is writing on the whiteboard.",
+   "Chairs are arranged along a long table.",
+   "Some people are having a meeting."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "ph053",
+  "src": "g03",
+  "kind": "scene",
+  "image": "img/p1/ph053.jpg",
+  "words": [
+   {
+    "en": "lobby",
+    "ja": "ロビー"
+   },
+   {
+    "en": "sofa",
+    "ja": "ソファ"
+   }
+  ],
+  "explanation_ja": "広いロビーの両側にソファが置かれている。チェックインする客、舞台に向く座席、シャンデリアを下ろす作業はいずれも写っていない。",
+  "credit": {
+   "title": "File:Lobby hall with couches at The Fullerton Bay Hotel Singapore.jpg",
+   "artist": "Basile Morin",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Lobby_hall_with_couches_at_The_Fullerton_Bay_Hotel_Singapore.jpg"
+  },
+  "choices": [
+   "A chandelier is being lowered to the floor.",
+   "Some guests are checking in at a counter.",
+   "Rows of seats are lined up facing a stage.",
+   "There are sofas on both sides of a large hall."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "ph054",
+  "src": "g04",
+  "kind": "scene",
+  "image": "img/p1/ph054.jpg",
+  "words": [
+   {
+    "en": "place setting",
+    "ja": "食器の一式"
+   },
+   {
+    "en": "napkin",
+    "ja": "ナプキン"
+   }
+  ],
+  "explanation_ja": "客のいないレストランで、テーブルにランチョンマット・ナプキン・カトラリーが用意されている。給仕、食事中の客、皿洗いは写っていない。",
+  "credit": {
+   "title": "File:Restaurant interior with empty tables prepared for guests.jpg",
+   "artist": "Shixart1985",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Restaurant_interior_with_empty_tables_prepared_for_guests.jpg"
+  },
+  "choices": [
+   "Customers are eating at a round table.",
+   "A waiter is pouring water into glasses.",
+   "Place settings have been laid out on a table.",
+   "Some dishes are being washed in a sink."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "ph055",
+  "src": "g05",
+  "kind": "scene",
+  "image": "img/p1/ph055.jpg",
+  "words": [
+   {
+    "en": "painting",
+    "ja": "絵画"
+   },
+   {
+    "en": "curtain",
+    "ja": "カーテン"
+   }
+  ],
+  "explanation_ja": "ホテルの客室で、大きな絵の下にベッドがある。人は写っていない。窓の前に机はなく、床でタオルをたたむ人もいない。",
+  "credit": {
+   "title": "File:Bed at hotel room at Hotel Palace Tallinn.jpg",
+   "artist": "JIP",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Bed_at_hotel_room_at_Hotel_Palace_Tallinn.jpg"
+  },
+  "choices": [
+   "A desk is set up in front of the window.",
+   "Some towels are being folded on the floor.",
+   "A man is sleeping under a blanket.",
+   "A bed is positioned beneath a large painting."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "ph056",
+  "src": "g06",
+  "kind": "scene",
+  "image": "img/p1/ph056.jpg",
+  "words": [
+   {
+    "en": "classroom",
+    "ja": "教室"
+   },
+   {
+    "en": "desk",
+    "ja": "机"
+   }
+  ],
+  "explanation_ja": "人のいない教室に机が並び、手前に観葉植物がある。生徒や先生は写っていないので、授業の動作を述べる文は誤り。",
+  "credit": {
+   "title": "File:Summer empty classroom, blackboard and flowers on tables, 2023.jpg",
+   "artist": "AKA MBG",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Summer_empty_classroom,_blackboard_and_flowers_on_tables,_2023.jpg"
+  },
+  "choices": [
+   "Desks are lined up in a classroom.",
+   "Some books are being handed out to the class.",
+   "Students are listening to a lecture.",
+   "A teacher is writing on the board."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "ph057",
+  "src": "g07",
+  "kind": "scene",
+  "image": "img/p1/ph057.jpg",
+  "words": [
+   {
+    "en": "library",
+    "ja": "図書館"
+   },
+   {
+    "en": "bookshelf",
+    "ja": "本棚"
+   }
+  ],
+  "explanation_ja": "図書館で数人が木のテーブルに座っている。本棚が壁沿いに並ぶ。司書の作業、カートでの本の整理、貸出の行列は写っていない。",
+  "credit": {
+   "title": "File:Northeast Library reading room washington dc.jpg",
+   "artist": "Cornellrockey",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Northeast_Library_reading_room_washington_dc.jpg"
+  },
+  "choices": [
+   "People are waiting in line to borrow books.",
+   "A librarian is stamping a book at the desk.",
+   "Some books are being shelved on a cart.",
+   "Some people are seated at tables in a library."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "ph058",
+  "src": "g08",
+  "kind": "scene",
+  "image": "img/p1/ph058.jpg",
+  "words": [
+   {
+    "en": "hallway",
+    "ja": "廊下"
+   },
+   {
+    "en": "window",
+    "ja": "窓"
+   }
+  ],
+  "explanation_ja": "両側がガラス窓の長い廊下で、人はいない。歩く人、ドアの塗装、荷物は写っていない。",
+  "credit": {
+   "title": "File:Faculty Office Building hallway (30016016168).jpg",
+   "artist": "Ben P L from Provo, USA",
+   "license": "CC BY-SA 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Faculty_Office_Building_hallway_(30016016168).jpg"
+  },
+  "choices": [
+   "Some people are walking down the hallway.",
+   "A long hallway has windows on both sides.",
+   "Luggage has been left in the corridor.",
+   "A door is being painted at the end."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "ph059",
+  "src": "g09",
+  "kind": "scene",
+  "image": "img/p1/ph059.jpg",
+  "words": [
+   {
+    "en": "kitchen",
+    "ja": "厨房"
+   },
+   {
+    "en": "restaurant",
+    "ja": "レストラン"
+   }
+  ],
+  "explanation_ja": "レストランで、手前に食卓が並び、奥にオープンキッチンがある。トレイを運ぶ給仕、行列、テーブルの移動は写っていない。",
+  "credit": {
+   "title": "File:Kitchen counter of Bucci Restaurant, Brisbane.jpg",
+   "artist": "Kgbo",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Kitchen_counter_of_Bucci_Restaurant,_Brisbane.jpg"
+  },
+  "choices": [
+   "A waiter is carrying a tray to a table.",
+   "Customers are lining up at the counter.",
+   "Some tables are being moved outside.",
+   "Tables are set in front of an open kitchen."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "ph060",
+  "src": "g10",
+  "kind": "scene",
+  "image": "img/p1/ph060.jpg",
+  "words": [
+   {
+    "en": "floor lamp",
+    "ja": "フロアランプ"
+   },
+   {
+    "en": "cabinet",
+    "ja": "戸棚"
+   }
+  ],
+  "explanation_ja": "部屋にフロアランプと小さな丸テーブル、長椅子、戸棚がある。人はいない。お茶を注ぐ人、床のクッションの山、戸棚上のテレビは写っていない。",
+  "credit": {
+   "title": "File:Lobby lounge of Amantaka Suite Amantaka luxury Resort & Hotel Luang Prabang Laos.jpg",
+   "artist": "Basile Morin",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg"
+  },
+  "choices": [
+   "Some cushions are piled on the floor.",
+   "A television is mounted above the cabinet.",
+   "A floor lamp is standing next to a small table.",
+   "A woman is pouring tea into a cup."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "ph061",
+  "src": "h01",
+  "kind": "scene",
+  "image": "img/p1/ph061.jpg",
+  "words": [
+   {
+    "en": "bench",
+    "ja": "ベンチ"
+   },
+   {
+    "en": "leafy",
+    "ja": "葉の茂った"
+   }
+  ],
+  "explanation_ja": "屋外の古いベンチが、つる植物の葉の前に置かれている。人はいない。誤答は、人がベンチで休んでいる・作業員が塗装している・カップがある、といずれも写真にない。",
+  "credit": {
+   "title": "File:Bredevoort (NL), Parkbank -- 2016 -- 1398.jpg",
+   "artist": "Dietmar Rabich",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Bredevoort_(NL),_Parkbank_--_2016_--_1398.jpg"
+  },
+  "choices": [
+   "A worker is painting the bench green.",
+   "A man is resting on a bench in the park.",
+   "There are some cups on the bench.",
+   "A bench is placed in front of some leafy plants."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "ph062",
+  "src": "h02",
+  "kind": "scene",
+  "image": "img/p1/ph062.jpg",
+  "words": [
+   {
+    "en": "deck",
+    "ja": "(木の)テラス、デッキ"
+   },
+   {
+    "en": "arrange",
+    "ja": "並べる"
+   }
+  ],
+  "explanation_ja": "木製のデッキに、テーブルと椅子が置かれ、花の鉢やランプも見える。傘は開いておらず、給仕する人も車も写っていない。",
+  "credit": {
+   "title": "File:DSC 8598 A charming wooden terrace cafe lined with colorful potted flowers vintage lanterns and cozy tables under a clear blue sky.jpg",
+   "artist": "PattayaPatrol",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:DSC_8598_A_charming_wooden_terrace_cafe_lined_with_colorful_potted_flowers_vintage_lanterns_and_cozy_tables_under_a_clear_blue_sky.jpg"
+  },
+  "choices": [
+   "Tables and chairs are set out on a wooden deck.",
+   "A waiter is carrying plates to a table.",
+   "Open umbrellas are shading all of the tables.",
+   "Cars are parked beside the wooden deck."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "ph063",
+  "src": "h03",
+  "kind": "scene",
+  "image": "img/p1/ph063.jpg",
+  "words": [
+   {
+    "en": "shelter",
+    "ja": "雨よけ、待合所"
+   },
+   {
+    "en": "roof",
+    "ja": "屋根"
+   }
+  ],
+  "explanation_ja": "道路沿いに屋根付きの待合所(バス停)がある。バスも乗客も自転車も写っていない。",
+  "credit": {
+   "title": "File:Bus shelter at VDNKh in Moscow.jpg",
+   "artist": "Dmitry Ivanov .",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Bus_shelter_at_VDNKh_in_Moscow.jpg"
+  },
+  "choices": [
+   "There is a covered shelter beside the road.",
+   "A bicycle is leaning against the shelter.",
+   "Passengers are waiting under the roof.",
+   "A bus is stopped at the shelter."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "ph064",
+  "src": "h04",
+  "kind": "scene",
+  "image": "img/p1/ph064.jpg",
+  "words": [
+   {
+    "en": "cross",
+    "ja": "渡る、かかる"
+   },
+   {
+    "en": "bridge",
+    "ja": "橋"
+   }
+  ],
+  "explanation_ja": "鋼鉄製のトラス橋が川の上にかかっている。川に船はなく、雪も積もっておらず、列車も走っていない。",
+  "credit": {
+   "title": "File:Fourth Street Bridge, truss bridge over the Arkansas River, Cañon City, Colorado.jpg",
+   "artist": "Xnatedawgx",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Fourth_Street_Bridge,_truss_bridge_over_the_Arkansas_River,_Ca%C3%B1on_City,_Colorado.jpg"
+  },
+  "choices": [
+   "The bridge is covered with snow.",
+   "A metal bridge crosses over a river.",
+   "Fishing boats are tied up beneath the bridge.",
+   "A train is crossing the bridge."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "ph065",
+  "src": "h05",
+  "kind": "scene",
+  "image": "img/p1/ph065.jpg",
+  "words": [
+   {
+    "en": "harbor",
+    "ja": "港"
+   },
+   {
+    "en": "sand",
+    "ja": "砂"
+   }
+  ],
+  "explanation_ja": "潮が引いて、小さな船が砂地に置かれている。船は航行しておらず、大型フェリーも氷も写っていない。",
+  "credit": {
+   "title": "File:Conwy quayside - geograph.org.uk - 4133879.jpg",
+   "artist": "Richard Croft",
+   "license": "CC BY-SA 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Conwy_quayside_-_geograph.org.uk_-_4133879.jpg"
+  },
+  "choices": [
+   "Some boats are resting on the sand.",
+   "All of the boats are sailing out to sea.",
+   "The harbor is completely covered with ice.",
+   "A large ferry is docked at a modern terminal."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "ph066",
+  "src": "h06",
+  "kind": "scene",
+  "image": "img/p1/ph066.jpg",
+  "words": [
+   {
+    "en": "pavement",
+    "ja": "舗装した歩道"
+   },
+   {
+    "en": "terminal",
+    "ja": "ターミナル"
+   }
+  ],
+  "explanation_ja": "建物の脇に、舗装された通路が伸びている。run alongside は「〜に沿って延びる」。誤答の、搭乗手続きの列・離陸する飛行機・積み重ねた手荷物カートは、写っていない。",
+  "credit": {
+   "title": "File:Exterior of Cairns Airport Domestic Terminal, 2020.jpg",
+   "artist": "Kgbo",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Cairns_Airport_Domestic_Terminal,_2020.jpg"
+  },
+  "choices": [
+   "A plane is taking off above the terminal.",
+   "Travelers are lined up at a check-in counter.",
+   "A paved walkway runs alongside a large building.",
+   "Luggage carts are stacked beside the doors."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "ph067",
+  "src": "h07",
+  "kind": "scene",
+  "image": "img/p1/ph067.jpg",
+  "words": [
+   {
+    "en": "display",
+    "ja": "陳列する"
+   },
+   {
+    "en": "window",
+    "ja": "ショーウィンドウ、窓"
+   }
+  ],
+  "explanation_ja": "店のショーウィンドウに、ポットやミルなどの台所用品が陳列されている。靴を選ぶ客、自転車、ギフトを包む店員は写っていない。",
+  "credit": {
+   "title": "File:Storefront of Cafélia, Avenida de Roma, Lisbon, Portugal julesvernex2.jpg",
+   "artist": "Jules Verne Times Two",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Storefront_of_Caf%C3%A9lia,_Avenida_de_Roma,_Lisbon,_Portugal_julesvernex2.jpg"
+  },
+  "choices": [
+   "Customers are choosing shoes inside a store.",
+   "Kitchenware is displayed in a shop window.",
+   "A cashier is wrapping gifts at the counter.",
+   "Some bicycles are parked in front of the shop."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "ph068",
+  "src": "h08",
+  "kind": "scene",
+  "image": "img/p1/ph068.jpg",
+  "words": [
+   {
+    "en": "riverbank",
+    "ja": "川岸"
+   },
+   {
+    "en": "reflect",
+    "ja": "映す"
+   }
+  ],
+  "explanation_ja": "川沿いに白い大きな建物があり、水面に映っている。橋の工事も帆船も観光客の群れも写っていない。",
+  "credit": {
+   "title": "File:Merchants’ Row, Buell Street, Perryville, KY.jpg",
+   "artist": "w_lemay",
+   "license": "CC BY-SA 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Merchants%E2%80%99_Row,_Buell_Street,_Perryville,_KY.jpg"
+  },
+  "choices": [
+   "There is a large white building next to a river.",
+   "Several sailboats are anchored by the house.",
+   "A bridge is being built across the river.",
+   "The riverbank is crowded with tourists."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "ph069",
+  "src": "h09",
+  "kind": "scene",
+  "image": "img/p1/ph069.jpg",
+  "words": [
+   {
+    "en": "park",
+    "ja": "駐機する、駐車する"
+   },
+   {
+    "en": "airport",
+    "ja": "空港"
+   }
+  ],
+  "explanation_ja": "駐機場に飛行機が何機か止まっている。park は「駐機する」にも使える。誤答の、着陸するジェット機・階段で搭乗する乗客・並んだ消防車は、写真にない。",
+  "credit": {
+   "title": "File:Planes on the apron at Aspen Airport in October 2025.JPG",
+   "artist": "Jeffrey Beall",
+   "license": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Planes_on_the_apron_at_Aspen_Airport_in_October_2025.JPG"
+  },
+  "choices": [
+   "Fire trucks are lined up in front of the hangar.",
+   "Passengers are boarding by a staircase.",
+   "A jet is landing on the runway.",
+   "Some airplanes are parked near a building."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "ph070",
+  "src": "h10",
+  "kind": "scene",
+  "image": "img/p1/ph070.jpg",
+  "words": [
+   {
+    "en": "reflect",
+    "ja": "映す"
+   },
+   {
+    "en": "calm",
+    "ja": "穏やかな"
+   }
+  ],
+  "explanation_ja": "紅葉した木々が、穏やかな水面に映っている。泳ぐ人も出港する船も雪も写っていない。",
+  "credit": {
+   "title": "File:Pond Stawiki, pier and beach, Sosnowiec.jpg",
+   "artist": "Krzysztof Popławski",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Pond_Stawiki,_pier_and_beach,_Sosnowiec.jpg"
+  },
+  "choices": [
+   "Trees are reflected in the calm water.",
+   "A ferry is leaving the pier.",
+   "Swimmers are diving off the dock.",
+   "Snow is falling on the trees."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "ph071",
+  "src": "i01",
+  "kind": "scene",
+  "image": "img/p1/ph071.jpg",
+  "words": [
+   {
+    "en": "park",
+    "ja": "駐輪する、停める"
+   },
+   {
+    "en": "bicycle",
+    "ja": "自転車"
+   }
+  ],
+  "explanation_ja": "建物の前に自転車が停められている。人はおらず、乗っても修理もされていない。木も写っていない。",
+  "credit": {
+   "title": "File:Bicycles parked at bicycle rack in front of building and shops.jpg",
+   "artist": "ItzANormalFioko",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Bicycles_parked_at_bicycle_rack_in_front_of_building_and_shops.jpg"
+  },
+  "choices": [
+   "Bicycles are being repaired inside a shop.",
+   "A man is riding a bicycle down the street.",
+   "Some bicycles are parked in front of a building.",
+   "A bicycle is leaning against a tree."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "ph072",
+  "src": "i02",
+  "kind": "scene",
+  "image": "img/p1/ph072.jpg",
+  "words": [
+   {
+    "en": "lean against",
+    "ja": "〜に立てかける"
+   },
+   {
+    "en": "ladder",
+    "ja": "はしご"
+   }
+  ],
+  "explanation_ja": "はしごが壁に立てかけられている。人は写っておらず、カーテンも花もない。",
+  "credit": {
+   "title": "File:Ladder leaning against the wall, Peabody Institute, 1 E. Mount Vernon Place, Baltimore, MD 21202 (39542915101).jpg",
+   "artist": "Baltimore Heritage from Baltimore, MD, USA",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Ladder_leaning_against_the_wall,_Peabody_Institute,_1_E._Mount_Vernon_Place,_Baltimore,_MD_21202_(39542915101).jpg"
+  },
+  "choices": [
+   "Curtains are hanging over the window.",
+   "There are flowers on the windowsill.",
+   "A ladder is leaning against a wall.",
+   "A painter is climbing up the ladder."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "ph073",
+  "src": "i03",
+  "kind": "scene",
+  "image": "img/p1/ph073.jpg",
+  "words": [
+   {
+    "en": "display",
+    "ja": "陳列する"
+   },
+   {
+    "en": "watermelon",
+    "ja": "スイカ"
+   }
+  ],
+  "explanation_ja": "市場の店先にスイカが並べられている。客の行列はなく、パイナップルやリンゴもない。",
+  "credit": {
+   "title": "File:Fresh Watermelons Stacked.jpg",
+   "artist": "PAULIX04",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Fresh_Watermelons_Stacked.jpg"
+  },
+  "choices": [
+   "Pineapples are stacked on the ground.",
+   "Some apples are piled in a basket.",
+   "Watermelons are displayed at a market stall.",
+   "Customers are lining up to buy fruit."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "ph074",
+  "src": "i04",
+  "kind": "scene",
+  "image": "img/p1/ph074.jpg",
+  "words": [
+   {
+    "en": "arrange",
+    "ja": "並べる"
+   },
+   {
+    "en": "shelf",
+    "ja": "棚"
+   }
+  ],
+  "explanation_ja": "店の棚に容器が並べられている。作業員も衣類も果物もない。",
+  "credit": {
+   "title": "File:Variety of car cleaning and care products in hardware store in Germany.jpg",
+   "artist": "Pittigrilli",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Variety_of_car_cleaning_and_care_products_in_hardware_store_in_Germany.jpg"
+  },
+  "choices": [
+   "Some shirts are hanging on racks.",
+   "Bottles are arranged on store shelves.",
+   "There is fruit on the top shelf.",
+   "A worker is stocking the shelves."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "ph075",
+  "src": "i05",
+  "kind": "scene",
+  "image": "img/p1/ph075.jpg",
+  "words": [
+   {
+    "en": "line up",
+    "ja": "並ぶ、並べる"
+   },
+   {
+    "en": "shopping cart",
+    "ja": "ショッピングカート"
+   }
+  ],
+  "explanation_ja": "ショッピングカートが一列に並んでいる。人はおらず、かごや車は写っていない。",
+  "credit": {
+   "title": "File:Empty shopping carts lined up in a grocery store waiting for customers to begin their shopping tasks.jpg",
+   "artist": "Shixart1985",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Empty_shopping_carts_lined_up_in_a_grocery_store_waiting_for_customers_to_begin_their_shopping_tasks.jpg"
+  },
+  "choices": [
+   "Cars are parked beside the carts.",
+   "A woman is pushing a cart.",
+   "Shopping carts are lined up in a row.",
+   "Some baskets are stacked on the floor."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "ph076",
+  "src": "i06",
+  "kind": "scene",
+  "image": "img/p1/ph076.jpg",
+  "words": [
+   {
+    "en": "saucer",
+    "ja": "受け皿"
+   },
+   {
+    "en": "cup",
+    "ja": "カップ"
+   }
+  ],
+  "explanation_ja": "受け皿の上にコーヒーカップがある。人はおらず、注ぐ・洗う動作も皿の重ねもない。",
+  "credit": {
+   "title": "File:Cup of coffee on café table.jpg",
+   "artist": "Ssu",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Cup_of_coffee_on_caf%C3%A9_table.jpg"
+  },
+  "choices": [
+   "A cup is being washed in a sink.",
+   "There is a cup of coffee on a saucer.",
+   "Some plates are stacked beside the cup.",
+   "A waiter is pouring tea into a cup."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "ph077",
+  "src": "i07",
+  "kind": "scene",
+  "image": "img/p1/ph077.jpg",
+  "words": [
+   {
+    "en": "scatter",
+    "ja": "散らばらせる"
+   },
+   {
+    "en": "tool",
+    "ja": "道具"
+   }
+  ],
+  "explanation_ja": "テーブルの上に工具が散らばっている。人はおらず、筆や本棚は写っていない。",
+  "credit": {
+   "title": "File:Various hand tools and hardware items scattered on an old green workbench in a workshop.jpg",
+   "artist": "Shixart1985",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Various_hand_tools_and_hardware_items_scattered_on_an_old_green_workbench_in_a_workshop.jpg"
+  },
+  "choices": [
+   "Paintbrushes are hanging on the wall.",
+   "Some books are piled on a shelf.",
+   "Some tools are scattered on a table.",
+   "A man is hammering a nail into wood."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "ph078",
+  "src": "i08",
+  "kind": "scene",
+  "image": "img/p1/ph078.jpg",
+  "words": [
+   {
+    "en": "stack",
+    "ja": "積み重ねる"
+   },
+   {
+    "en": "box",
+    "ja": "箱"
+   }
+  ],
+  "explanation_ja": "段ボール箱が積み重ねられている。作業員も運搬もトラックもなく、かごも吊られていない。",
+  "credit": {
+   "title": "File:Stacks of Ontario fruit boxes in Montreal, August 15 2024.jpg",
+   "artist": "Shawn à Montréal",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Stacks_of_Ontario_fruit_boxes_in_Montreal,_August_15_2024.jpg"
+  },
+  "choices": [
+   "Some baskets are hanging from a ceiling.",
+   "Boxes are being carried up the stairs.",
+   "Cardboard boxes are stacked on top of each other.",
+   "A worker is loading boxes onto a truck."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "ph079",
+  "src": "i09",
+  "kind": "scene",
+  "image": "img/p1/ph079.jpg",
+  "words": [
+   {
+    "en": "luggage",
+    "ja": "荷物"
+   },
+   {
+    "en": "leave",
+    "ja": "置いておく"
+   }
+  ],
+  "explanation_ja": "床に荷物が置かれている。人はおらず、搭乗や棚への収納もない。",
+  "credit": {
+   "title": "File:Luggage awaiting loading at airport IMG 3140.JPG",
+   "artist": "Billy Hathorn",
+   "license": "CC BY 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Luggage_awaiting_loading_at_airport_IMG_3140.JPG"
+  },
+  "choices": [
+   "Some luggage has been left on the floor.",
+   "Suitcases are being placed on a shelf.",
+   "Passengers are boarding an airplane.",
+   "A traveler is pulling a suitcase."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "ph080",
+  "src": "i10",
+  "kind": "scene",
+  "image": "img/p1/ph080.jpg",
+  "words": [
+   {
+    "en": "laptop",
+    "ja": "ノートパソコン"
+   },
+   {
+    "en": "mug",
+    "ja": "マグカップ"
+   }
+  ],
+  "explanation_ja": "机の上でノートパソコンが開かれ、横にマグカップがある。人もランプもなく、マグはパソコンの上にない。",
+  "credit": {
+   "title": "File:Laptop with many charts on screen on cluttered desk.jpg",
+   "artist": "rawpixel",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Laptop_with_many_charts_on_screen_on_cluttered_desk.jpg"
+  },
+  "choices": [
+   "A mug is placed on top of the laptop.",
+   "A laptop is open next to a mug.",
+   "A lamp is hanging above the desk.",
+   "A man is typing on a keyboard."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "ph081",
+  "src": "j01",
+  "kind": "people",
+  "image": "img/p1/ph081.jpg",
+  "words": [
+   {
+    "en": "line",
+    "ja": "列"
+   },
+   {
+    "en": "narrow",
+    "ja": "狭い"
+   }
+  ],
+  "explanation_ja": "通りを、大勢の人が歩いている。誤答の、店内で支払う客・自転車の集団・舗装工事は、写っていない。",
+  "credit": {
+   "title": "File:People waiting in line @ Harajuku (9439699385).jpg",
+   "artist": "Guilhem Vellut from Annecy, France",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:People_waiting_in_line_@_Harajuku_(9439699385).jpg"
+  },
+  "choices": [
+   "Customers are paying at a cashier inside a shop.",
+   "Some workers are repairing the pavement.",
+   "A group of cyclists is riding down the road.",
+   "Many people are walking along a street."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "ph082",
+  "src": "j02",
+  "kind": "people",
+  "image": "img/p1/ph082.jpg",
+  "words": [
+   {
+    "en": "gather",
+    "ja": "集まる"
+   },
+   {
+    "en": "square",
+    "ja": "広場"
+   }
+  ],
+  "explanation_ja": "石畳の広場に大勢の人が集まっていて、奥にレンガ造りの建物がある。誤答は、泳ぐ人・フェリーへの乗船・車内での待機で、どれも写っていない。",
+  "credit": {
+   "title": "File:Tourists taking pictures at Prime Meridian monument, Greenwich Observatory, London.jpg",
+   "artist": "Daniel Case",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Tourists_taking_pictures_at_Prime_Meridian_monument,_Greenwich_Observatory,_London.jpg"
+  },
+  "choices": [
+   "Passengers are waiting inside a train carriage.",
+   "Some people are swimming near a bridge.",
+   "A crowd is boarding a ferry at the dock.",
+   "Many people are gathered on a cobblestone square."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "ph083",
+  "src": "j03",
+  "kind": "people",
+  "image": "img/p1/ph083.jpg",
+  "words": [
+   {
+    "en": "audience",
+    "ja": "観客"
+   },
+   {
+    "en": "seated",
+    "ja": "着席した"
+   }
+  ],
+  "explanation_ja": "劇場のような広いホールで、大勢の観客が座席に座っている。上階にバルコニー席も見える。誤答は、空の舞台でお辞儀する出演者・チケット窓口の列・バルコニーでの食事で、いずれも写真に合わない。",
+  "credit": {
+   "title": "File:Lincoln Theater audience.jpg",
+   "artist": "Tim Brown",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Lincoln_Theater_audience.jpg"
+  },
+  "choices": [
+   "Audience members are seated in a theater.",
+   "Diners are eating at tables on a balcony.",
+   "Performers are bowing on an empty stage.",
+   "Some people are lining up at a ticket window."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "ph084",
+  "src": "j04",
+  "kind": "people",
+  "image": "img/p1/ph084.jpg",
+  "words": [
+   {
+    "en": "bottle",
+    "ja": "ボトル、瓶"
+   },
+   {
+    "en": "placed",
+    "ja": "置かれている"
+   }
+  ],
+  "explanation_ja": "黒いテーブルクロスのかかった長いテーブルに4人が並んで座り、机にノートパソコンやペットボトルの水がある。正解は水のボトルが置かれていること。誤答はホワイトボードに書く女性・廊下を歩く人々・壁際に積まれた椅子で、どれも写っていない。",
+  "credit": {
+   "title": "File:WikiCamp Morocco 2026 Day 4 - Five People at Conference Table with Laptops and Water Bottles - 0006.jpg",
+   "artist": "DERDAKI ILIAS",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:WikiCamp_Morocco_2026_Day_4_-_Five_People_at_Conference_Table_with_Laptops_and_Water_Bottles_-_0006.jpg"
+  },
+  "choices": [
+   "A woman is writing on a whiteboard.",
+   "Some bottles of water are placed on the table.",
+   "The people are walking down a hallway.",
+   "Some chairs are stacked against the wall."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "ph085",
+  "src": "j05",
+  "kind": "people",
+  "image": "img/p1/ph085.jpg",
+  "words": [
+   {
+    "en": "passenger",
+    "ja": "乗客"
+   },
+   {
+    "en": "handrail",
+    "ja": "手すり"
+   }
+  ],
+  "explanation_ja": "バスの車内で、乗客が座席に座っている。黄色い手すりも見える。誤答は、洗車する運転手・横断歩道を渡る人々・駅に入る電車で、どれも車内の様子と合わない。",
+  "credit": {
+   "title": "File:Passengers seated and standing in the Bus Rapid Transportation at LifeCamp Junction, Abuja.jpg",
+   "artist": "Dike Chukwuma",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Passengers_seated_and_standing_in_the_Bus_Rapid_Transportation_at_LifeCamp_Junction,_Abuja.jpg"
+  },
+  "choices": [
+   "Passengers are sitting inside a bus.",
+   "A driver is washing the bus outside.",
+   "People are crossing a street at a crosswalk.",
+   "A train is pulling into the station."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "ph086",
+  "src": "j06",
+  "kind": "people",
+  "image": "img/p1/ph086.jpg",
+  "words": [
+   {
+    "en": "stall",
+    "ja": "屋台、出店"
+   },
+   {
+    "en": "vendor",
+    "ja": "売り手"
+   }
+  ],
+  "explanation_ja": "屋外の市場の出店の横で、2人の女性が笑顔で話している。誤答は、果物の箱を運ぶ男性・レストランの席に座る客・傘を配る人で、どれも写っていない。",
+  "credit": {
+   "title": "File:The USDA Farmers Market on the National Mall during the 2023 market season is the Department’s own “living laboratory” for farmers market operations across the country - 10.jpg",
+   "artist": "USDAgov",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:The_USDA_Farmers_Market_on_the_National_Mall_during_the_2023_market_season_is_the_Department%E2%80%99s_own_%E2%80%9Cliving_laboratory%E2%80%9D_for_farmers_market_operations_across_the_country_-_10.jpg"
+  },
+  "choices": [
+   "Two women are talking beside a market stall.",
+   "A man is carrying a box of fruit.",
+   "Some customers are sitting at a restaurant table.",
+   "A vendor is handing out umbrellas."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "ph087",
+  "src": "j07",
+  "kind": "people",
+  "image": "img/p1/ph087.jpg",
+  "words": [
+   {
+    "en": "display",
+    "ja": "展示"
+   },
+   {
+    "en": "gather around",
+    "ja": "~を囲んで集まる"
+   }
+  ],
+  "explanation_ja": "薄暗い部屋で、大勢の人がテーブルを囲んで立ち、展示物を見ている。誤答は、椅子に列で座る人々・舞台で話す講演者・服屋での買い物で、いずれも写真と合わない。",
+  "credit": {
+   "title": "File:25th anniversary of September 11 exhibit Museum of American history Washington DC 2026-09-09 14-28-47.jpg",
+   "artist": "G. Edward Johnson",
+   "license": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:25th_anniversary_of_September_11_exhibit_Museum_of_American_history_Washington_DC_2026-09-09_14-28-47.jpg"
+  },
+  "choices": [
+   "A group of people is standing around tables.",
+   "Customers are shopping in a clothing store.",
+   "A speaker is giving a talk on a stage.",
+   "Some people are sitting in rows of chairs."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "ph088",
+  "src": "j08",
+  "kind": "people",
+  "image": "img/p1/ph088.jpg",
+  "words": [
+   {
+    "en": "arrange",
+    "ja": "配置する"
+   },
+   {
+    "en": "round",
+    "ja": "丸い"
+   }
+  ],
+  "explanation_ja": "夜の屋外フードコートで、人々が白い丸テーブルを囲み、赤い椅子に座っている。正解は赤い椅子が丸テーブルの周りに並べられていること。誤答は、トレーを運ぶ給仕・厨房で調理するシェフ・カウンターで注文する客で、写真からは確認できず合わない。",
+  "credit": {
+   "title": "File:Malaysia - 097 - Penang - dinner at the food courts (3923024200).jpg",
+   "artist": "McKay Savage from London, UK",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Malaysia_-_097_-_Penang_-_dinner_at_the_food_courts_(3923024200).jpg"
+  },
+  "choices": [
+   "A chef is cooking in an open kitchen.",
+   "Waiters are carrying trays through the aisle.",
+   "Red chairs are arranged around round tables.",
+   "Some customers are ordering at a counter."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "ph089",
+  "src": "j09",
+  "kind": "people",
+  "image": "img/p1/ph089.jpg",
+  "words": [
+   {
+    "en": "pedestrian",
+    "ja": "歩行者"
+   },
+   {
+    "en": "shopping street",
+    "ja": "商店街"
+   }
+  ],
+  "explanation_ja": "買い物客でにぎわう歩行者専用の通りで、人々が歩いたり立ち話をしたりしている。誤答は、エスカレーターに乗る人・信号待ちの車・雨の中の傘で、どれも写っていない。",
+  "credit": {
+   "title": "File:Queen Street Mall crowd Queen Street Mall Brisbane P1300780.jpg",
+   "artist": "John Robert McPherson",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Queen_Street_Mall_crowd_Queen_Street_Mall_Brisbane_P1300780.jpg"
+  },
+  "choices": [
+   "Shoppers are riding escalators in a mall.",
+   "People are carrying umbrellas in the rain.",
+   "Cars are stopped at a traffic light.",
+   "Some pedestrians are walking along a shopping street."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "ph090",
+  "src": "j10",
+  "kind": "people",
+  "image": "img/p1/ph090.jpg",
+  "words": [
+   {
+    "en": "platform",
+    "ja": "プラットホーム"
+   },
+   {
+    "en": "wait",
+    "ja": "待つ"
+   }
+  ],
+  "explanation_ja": "駅のホールで、数人が電車の前で待っている。後ろに電車が停まっている。誤答は、トンネルを出る電車・券売機での切符購入・トラックへの荷物の積み込みで、どれも写っていない。",
+  "credit": {
+   "title": "File:Commuters wait on Platforms 8&9 Roma Street Rail Station Brisbane P1290401.jpg",
+   "artist": "John Robert McPherson",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Commuters_wait_on_Platforms_8%269_Roma_Street_Rail_Station_Brisbane_P1290401.jpg"
+  },
+  "choices": [
+   "Some people are waiting on a train platform.",
+   "A train is leaving the tunnel.",
+   "Passengers are buying tickets from a machine.",
+   "Luggage is being loaded onto a truck."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "ph091",
+  "src": "k01",
+  "kind": "people",
+  "image": "img/p1/ph091.jpg",
+  "words": [
+   {
+    "en": "counter",
+    "ja": "カウンター"
+   },
+   {
+    "en": "vase",
+    "ja": "花瓶"
+   }
+  ],
+  "explanation_ja": "ホテルのような受付カウンターの後ろに、制服姿の女性2人が立っています。カウンターの上には花瓶に生けた花があります。誤答は、鍵を渡す男性・荷物を押す場面・花瓶が床に倒れている様子で、どれも写真にありません。",
+  "credit": {
+   "title": "File:Hotelreception.jpg",
+   "artist": "Spensnook",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Hotelreception.jpg"
+  },
+  "choices": [
+   "Two women are standing behind a counter.",
+   "Some suitcases are being pushed through the lobby.",
+   "A man is handing a key to a guest.",
+   "A vase of flowers is lying on the floor."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "ph092",
+  "src": "k02",
+  "kind": "people",
+  "image": "img/p1/ph092.jpg",
+  "words": [
+   {
+    "en": "passenger",
+    "ja": "乗客"
+   },
+   {
+    "en": "platform",
+    "ja": "ホーム"
+   }
+  ],
+  "explanation_ja": "駅のホームで、スーツケースなどを持った乗客が列車のそばを歩いています。誤答は切符売り場に並ぶ、列車の屋根を修理する、荷物をトラックに積むという別の場面です。",
+  "credit": {
+   "title": "File:Passengers boarding a TER train at Narbonne station, May 2010.jpg",
+   "artist": "jean-louis Zimmermann",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Passengers_boarding_a_TER_train_at_Narbonne_station,_May_2010.jpg"
+  },
+  "choices": [
+   "Some passengers are walking beside a train.",
+   "Passengers are lining up at a ticket window.",
+   "Some luggage is being loaded onto a truck.",
+   "A man is repairing the roof of a train."
+  ],
+  "answer": 0
+ },
+ {
+  "id": "ph093",
+  "src": "k03",
+  "kind": "people",
+  "image": "img/p1/ph093.jpg",
+  "words": [
+   {
+    "en": "fuel",
+    "ja": "燃料"
+   },
+   {
+    "en": "nozzle",
+    "ja": "給油ノズル"
+   }
+  ],
+  "explanation_ja": "手袋をした手が、給油ノズルを車の給油口に差し込んでいます。誤答は窓を洗う、トランクを開ける、ミラーを磨くで、写真の動作と異なります。",
+  "credit": {
+   "title": "File:Fueling diesel car 20180227.jpg",
+   "artist": "Santeri Viinamäki",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Fueling_diesel_car_20180227.jpg"
+  },
+  "choices": [
+   "A man is opening the trunk of a car.",
+   "A driver is washing the car windows.",
+   "A person is filling a car with fuel.",
+   "A worker is polishing the side mirror."
+  ],
+  "answer": 2
+ },
+ {
+  "id": "ph094",
+  "src": "k04",
+  "kind": "people",
+  "image": "img/p1/ph094.jpg",
+  "words": [
+   {
+    "en": "canopy",
+    "ja": "日よけ・テント"
+   },
+   {
+    "en": "display",
+    "ja": "陳列する"
+   }
+  ],
+  "explanation_ja": "屋外の市場で、青いテントの下に野菜が並べられ、客が品物を選んでいます。誤答は、グリルで調理する・ベンチで昼食をとる・果物をトラックに積むで、写真にない場面です。",
+  "credit": {
+   "title": "File:Fruit and vegetable stall at the Salamanca Market July 2017.jpg",
+   "artist": "Nick-D",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Fruit_and_vegetable_stall_at_the_Salamanca_Market_July_2017.jpg"
+  },
+  "choices": [
+   "Fruit is being packed into a delivery truck.",
+   "Some vegetables are displayed under blue canopies.",
+   "A vendor is cooking food on a grill.",
+   "Some people are sitting on benches eating lunch."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "ph095",
+  "src": "k05",
+  "kind": "people",
+  "image": "img/p1/ph095.jpg",
+  "words": [
+   {
+    "en": "operate",
+    "ja": "操作する"
+   },
+   {
+    "en": "forklift",
+    "ja": "フォークリフト"
+   }
+  ],
+  "explanation_ja": "ヘルメットと作業服の男性がフォークリフトの運転席に座り、操作しています。誤答は手作業で荷下ろしする、自転車に乗る、コンテナを塗装するで、写真と食い違います。",
+  "credit": {
+   "title": "File:Italian local national employee with U S Army for 36 years witness to huge mission growth in support of USAREUR-AF (6479943).jpg",
+   "artist": "U.S. Army USASC by Cameron Porter",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Italian_local_national_employee_with_U_S_Army_for_36_years_witness_to_huge_mission_growth_in_support_of_USAREUR-AF_(6479943).jpg"
+  },
+  "choices": [
+   "A worker is unloading a truck by hand.",
+   "A man is operating a forklift.",
+   "Some workers are painting the containers.",
+   "A man is riding a bicycle across the yard."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "ph096",
+  "src": "k06",
+  "kind": "scene",
+  "image": "img/p1/ph096.jpg",
+  "words": [
+   {
+    "en": "gas pump",
+    "ja": "給油機"
+   },
+   {
+    "en": "hose",
+    "ja": "ホース"
+   }
+  ],
+  "explanation_ja": "ガソリンスタンドで、車が給油機のそばに止まり、ホースが車につながっています。人は写っていません。誤答は、自転車・洗車中のトラック・フェンスの設置で、写真にありません。",
+  "credit": {
+   "title": "File:Filling station refueling a car.jpg",
+   "artist": "MichalPL",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Filling_station_refueling_a_car.jpg"
+  },
+  "choices": [
+   "A truck is being washed at a car wash.",
+   "A fence is being installed around the station.",
+   "Some bicycles are leaning against the pumps.",
+   "A car is parked next to a gas pump."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "ph097",
+  "src": "k07",
+  "kind": "scene",
+  "image": "img/p1/ph097.jpg",
+  "words": [
+   {
+    "en": "cart",
+    "ja": "台車"
+   },
+   {
+    "en": "track",
+    "ja": "線路"
+   }
+  ],
+  "explanation_ja": "芝生の上に、荷物用のカートが置かれている。誤答の、駐車場でカートを押す・カートにスーツケースを積む・到着する列車は、写真にない。",
+  "credit": {
+   "title": "File:Baggage cart 6040.jpg",
+   "artist": "Chris Light",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Baggage_cart_6040.jpg"
+  },
+  "choices": [
+   "A cart is being pushed across a parking lot.",
+   "A train is arriving at the platform.",
+   "Some suitcases are stacked on a cart.",
+   "A cart is standing on the grass."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "ph098",
+  "src": "k08",
+  "kind": "scene",
+  "image": "img/p1/ph098.jpg",
+  "words": [
+   {
+    "en": "pallet",
+    "ja": "パレット"
+   },
+   {
+    "en": "stack",
+    "ja": "積み重ねる"
+   }
+  ],
+  "explanation_ja": "倉庫の中で、パレットの上に箱が高く積まれています。誤答は、船への積み込み・長い机での仕分け・建物の前のトラックで、写真に合いません。",
+  "credit": {
+   "title": "File:Allentown Project 042.jpg",
+   "artist": "",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Allentown_Project_042.jpg"
+  },
+  "choices": [
+   "Crates are being loaded onto a ship.",
+   "Boxes are stacked on pallets in a warehouse.",
+   "A truck is parked in front of the building.",
+   "Workers are sorting packages at long tables."
+  ],
+  "answer": 1
+ },
+ {
+  "id": "ph099",
+  "src": "k09",
+  "kind": "scene",
+  "image": "img/p1/ph099.jpg",
+  "words": [
+   {
+    "en": "lighthouse",
+    "ja": "灯台"
+   },
+   {
+    "en": "pier",
+    "ja": "桟橋"
+   }
+  ],
+  "explanation_ja": "海に突き出た石造りの桟橋の先に灯台が立っています。大型船、橋、砂浜で乾かされる網は写っていません。",
+  "credit": {
+   "title": "File:Lighthouse, harbor Saint-Martin-de-Ré, Ré island, Charente-Maritime, France.jpg",
+   "artist": "Jebulon",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Lighthouse,_harbor_Saint-Martin-de-R%C3%A9,_R%C3%A9_island,_Charente-Maritime,_France.jpg"
+  },
+  "choices": [
+   "Several large ships are docked at the pier.",
+   "Some fishing nets are drying on the beach.",
+   "A bridge crosses over the water.",
+   "A lighthouse stands on a stone pier."
+  ],
+  "answer": 3
+ },
+ {
+  "id": "ph100",
+  "src": "k10",
+  "kind": "scene",
+  "image": "img/p1/ph100.jpg",
+  "words": [
+   {
+    "en": "parking lot",
+    "ja": "駐車場"
+   },
+   {
+    "en": "aerial",
+    "ja": "空中の"
+   }
+  ],
+  "explanation_ja": "上空から見た写真で、広い駐車場にたくさんの車が止まっています。誤答は、滑走路の飛行機、橋を走る車、広場の群衆で、写真にありません。",
+  "credit": {
+   "title": "File:Parking lot, Gross-Gerau (P1090665).jpg",
+   "artist": "Matti Blume",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Parking_lot,_Gross-Gerau_(P1090665).jpg"
+  },
+  "choices": [
+   "Cars are driving across a long bridge.",
+   "Some planes are lined up on a runway.",
+   "A crowd is gathering in a town square.",
+   "Many cars are parked in a large lot."
+  ],
+  "answer": 3
  }
 ]
