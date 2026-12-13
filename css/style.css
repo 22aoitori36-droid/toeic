@@ -223,3 +223,26 @@ mark.fill{background:var(--ok-soft);color:var(--ink);border-radius:4px;padding:0
 .credit a { color: inherit; }
 .vlist { list-style: none; margin: 0; padding: 0; }
 .vlist li { padding: 2px 0; }
+
+/* 単語一覧 */
+.vl-top { display: flex; align-items: center; gap: 12px; padding-top: 4px; }
+.vl-title { margin: 0; flex: 1; font-family: var(--f-serif, inherit); font-size: 22px; }
+.vl-tools { position: sticky; top: 0; z-index: 5; margin: 10px -16px 0; padding: 10px 16px 8px; background: var(--paper); border-bottom: 1px solid var(--line); }
+.vl-search { width: 100%; box-sizing: border-box; min-height: 46px; padding: 10px 14px; font-size: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); }
+.vl-chips { flex-wrap: nowrap; overflow-x: auto; margin-top: 8px; padding-bottom: 2px; scrollbar-width: none; }
+.vl-chips::-webkit-scrollbar { display: none; }
+.vl-chips .chip { flex: none; min-height: 36px; padding: 6px 12px; font-size: 13px; }
+.vl-hide { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 13px; color: var(--ink-soft); }
+.vl-hide input { width: 18px; height: 18px; }
+.vl-list { list-style: none; margin: 8px 0 0; padding: 0; }
+.vl-row { padding: 12px 2px; border-bottom: 1px solid var(--line); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.vl-main { display: flex; align-items: center; gap: 8px; }
+.vl-w { font-size: 19px; font-weight: 700; }
+.vl-dot { width: 9px; height: 9px; border-radius: 50%; margin-left: auto; background: var(--line); }
+.vl-dot.s1 { background: var(--accent); }
+.vl-dot.s2 { background: var(--ok); }
+.vl-m { margin-top: 3px; font-size: 16px; }
+.vl-m.masked { color: transparent; background: var(--surface-2, var(--line)); border-radius: 6px; width: fit-content; max-width: 100%; user-select: none; }
+.vl-ex { margin-top: 8px; padding: 8px 10px; border-left: 3px solid var(--accent); font-size: 14px; }
+.vl-ex p { margin: 0 0 2px; }
+.vl-more { margin: 14px 0 24px; }

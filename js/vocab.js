@@ -1,6 +1,7 @@
 import { load, save, getSettings, logVocab } from './storage.js';
 import { rate, buildQueue, dateStr, requeueIndex } from './srs.js';
 import { speak, stopSpeech, speechSupported } from './speech.js';
+import { renderVocabList } from './vocablist.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -29,7 +30,9 @@ export function renderVocab(el, data) {
       </div>
       ${q.length
         ? `<button class="cta primary" id="vStart"><b>今日の学習を始める</b><span>復習 ${dueCount} ＋ 新規 ${freshCount}</span><i>→</i></button>`
-        : `<div class="empty" style="margin-top:12px">今日の分は完了です 🎉<br>明日また復習が出ます。</div>`}`;
+        : `<div class="empty" style="margin-top:12px">今日の分は完了です 🎉<br>明日また復習が出ます。</div>`}
+      <button class="cta" id="vList"><b>単語一覧</b><span>全 ${words.length} 語を、意味と一緒に見る</span><i>→</i></button>`;
+    el.querySelector('#vList').addEventListener('click', () => { window.scrollTo(0, 0); renderVocabList(el, words, srs, start); });
     el.querySelector('#vStart')?.addEventListener('click', () => { queue = q; done = 0; total = q.length; showCard(); });
   }
 
