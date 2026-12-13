@@ -93,6 +93,7 @@ export function renderStats(el, data) {
     <div class="panel">
       <label>読み上げ速度 <b id="rateV">${s.rate}</b><input id="setRate" type="range" min="0.6" max="1.2" step="0.1" value="${s.rate}"></label>
       <label>1日の新しい単語数<input id="setNew" type="number" min="1" max="100" value="${s.newPerDay}"></label>
+      <label class="chk"><input id="setAuto" type="checkbox" ${s.autoSpeak !== false ? 'checked' : ''}> 単語カードが出たら自動で発音する</label>
       <button class="btn" id="bkExport">バックアップを書き出す</button>
       <button class="btn" id="bkImport">バックアップを読み込む</button>
       <input type="file" id="bkFile" accept="application/json,.json" hidden>
@@ -112,6 +113,7 @@ export function renderStats(el, data) {
     setSettings({ rate: +e.target.value });
     el.querySelector('#rateV').textContent = e.target.value;
   };
+  el.querySelector('#setAuto').onchange = e => setSettings({ autoSpeak: e.target.checked });
   el.querySelector('#setNew').onchange = e => setSettings({ newPerDay: Math.max(1, +e.target.value || 10) });
 
   el.querySelector('#bkExport').onclick = () => {

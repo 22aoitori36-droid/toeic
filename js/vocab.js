@@ -61,14 +61,14 @@ export function renderVocab(el, data) {
       </div>
       <div class="actionbar">
         <div class="in" id="vShowRow"><button class="btn primary wide" id="vShow">答えを見る</button></div>
-        <div class="in three" id="vRate" hidden>
+        <div class="in two" id="vRate" hidden>
           <button class="btn r-unknown" data-r="unknown">わからない</button>
-          <button class="btn r-unsure" data-r="unsure">あやしい</button>
           <button class="btn r-know" data-r="know">覚えた</button>
         </div>
       </div>`;
     el.querySelector('#vExit').onclick = leave;
     el.querySelector('#vSpeak')?.addEventListener('click', () => speak(w.word));
+    if (speechSupported && getSettings().autoSpeak) speak(w.word);
     el.querySelector('#vSpeakEx')?.addEventListener('click', () => speak(w.example));
     el.querySelector('#vFlag').onclick = e => {
       const f = load('flag', {});
@@ -89,7 +89,11 @@ export function renderVocab(el, data) {
     srs[w.id] = rate(srs[w.id], r);
     save('srs', srs);
     logVocab(dateStr());
-    if (r === 'unknown') queue.splice(requeueIndex(queue.length), 0, w);
+    if (r === 'unknown') {
+      // わからない単語は「チェック」の一覧に入れる（単語一覧の ⚑ チェック で見られる）
+      const f = load('flag', {}); f[w.id] = 1; save('flag', f);
+      queue.splice(requeueIndex(queue.length), 0, w);
+    }
     else done++;
     showCard();
   }

@@ -11,7 +11,7 @@ export function save(key, value) {
   localStorage.setItem(PREFIX + key, JSON.stringify(value));
 }
 
-export const defaultSettings = { theme: 'auto', rate: 0.9, newPerDay: 10 };
+export const defaultSettings = { theme: 'auto', rate: 0.9, newPerDay: 10, autoSpeak: true };
 
 export function getSettings() {
   return { ...defaultSettings, ...load('settings', {}) };

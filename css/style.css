@@ -265,3 +265,7 @@ mark.fill{background:var(--ok-soft);color:var(--ink);border-radius:4px;padding:0
 .ctr li.ok { font-weight: 700; }
 .ctr li.ok b { background: var(--ok); color: #fff; }
 .qja { margin: 0 0 6px; font-weight: 600; }
+
+.actionbar .in.two { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.panel label.chk { display: flex; align-items: center; gap: 10px; }
+.chk input { width: 20px; height: 20px; }
