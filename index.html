@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f4f6f3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#12151d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5F8FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1929" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Q Loop English">
 <meta name="description" content="TOEIC®対策の単語と Part 1〜7 の問題を、登録なしで無料で練習できます。">
@@ -24,21 +24,22 @@
 </head>
 <body>
 <div class="app">
-  <div class="app-brand">
+  <header class="app-brand">
     <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
       <rect width="100" height="100" rx="22" fill="#102A43"/>
       <circle cx="46" cy="46" r="24" fill="none" stroke="#2EC4B6" stroke-width="11"/>
       <path d="M60 60l14 14" fill="none" stroke="#2EC4B6" stroke-width="11" stroke-linecap="round"/>
     </svg>
     <span>Q Loop English</span>
-  </div>
-  <header class="top">
-    <div>
-      <div class="eyebrow" id="eyebrow">FLASH CARDS</div>
-      <h1 class="brand" id="title"><em>単語</em></h1>
-    </div>
-    <button id="themeBtn" class="iconbtn" aria-label="テーマ切替">◐</button>
+    <button id="themeBtn" class="iconbtn" aria-label="テーマ切替">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path data-theme-icon="auto" d="M4 4h16v12H4zM12 16v4m-4 0h8"/>
+        <g data-theme-icon="light"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        <path data-theme-icon="dark" d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>
+      </svg>
+    </button>
   </header>
+  <h1 class="brand" id="title">単語</h1>
   <section class="install-guide" id="installGuide" hidden aria-labelledby="installGuideTitle">
     <h2 id="installGuideTitle" tabindex="-1"></h2>
     <p>はじめに<strong>ホーム画面に追加</strong>してください。アイコンからすぐに TOEIC 学習を始められます。</p>
