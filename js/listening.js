@@ -5,8 +5,9 @@ import { load } from './storage.js';
 import { dateStr } from './srs.js';
 
 const COUNT = 10;
-const TYPES = { すべて: null, '応答': 'response', '会話・アナウンス': 'talk' };
-const TYPE_NAME = { response: '応答問題', talk: '会話・アナウンス' };
+const TALK_LABEL = '会話・アナウンス（1問形式）';
+const TYPES = { すべて: null, '応答': 'response', [TALK_LABEL]: 'talk' };
+const TYPE_NAME = { response: '応答問題', talk: TALK_LABEL };
 const LETTERS = 'ABCD';
 
 export const lsOptions = {
@@ -62,6 +63,7 @@ export function renderListening(el, data) {
         const c = v ? all.filter(q => q.type === v).length : all.length;
         return `<button class="chip" data-t="${esc(t)}" aria-pressed="${t === typeLabel}">${esc(t)}<span class="cn">${c}</span></button>`;
       }).join('')}</div>
+      <p class="hint part2-format">Part 3・4 の形式の問題を、1問ずつ出題します</p>
       <p class="hint" style="margin-top:12px">音声を聞いて答えます。画面に英文は出ません。</p>
       <button class="cta primary" id="lsStart"><b>始める</b><span>${esc(typeLabel)} から ${n} 問</span><i>→</i></button>`;
     el.querySelectorAll('.chip').forEach(c => c.onclick = () => { typeLabel = c.dataset.t; home(); });

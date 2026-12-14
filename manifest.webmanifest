@@ -1,6 +1,6 @@
 {
-  "name": "TOEIC 学習",
-  "short_name": "TOEIC",
+  "name": "Q Loop English",
+  "short_name": "Q Loop",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

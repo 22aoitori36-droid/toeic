@@ -1,4 +1,4 @@
-# StudyCraft（TOEIC学習PWA）
+# Q Loop English（TOEIC学習PWA）
 
 **作業前に `docs/TASKS.md` を読むこと。自分の担当以外は変更しないこと。**
 

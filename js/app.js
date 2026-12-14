@@ -10,14 +10,15 @@ const EYEBROWS = { vocab: 'FLASH CARDS', part5: 'READING', listening: 'LISTENING
 export const data = { vocab: [], part5: [], part6: [], part7: [], part34: [], part1: [], listening: [] };
 
 async function loadData() {
-  for (const name of Object.keys(data)) {
-    try {
-      const res = await fetch(`data/${name}.json`);
-      data[name] = await res.json();
-    } catch (e) {
-      console.warn('failed to load', name, e);
-    }
-  }
+  const entries = await Promise.all(Object.keys(data).map(async name => {
+    const res = await fetch(`data/${name}.json`);
+    if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
+    const items = await res.json();
+    // オフラインでキャッシュがない場合、Service Worker は空配列を返す。
+    if (!Array.isArray(items) || items.length === 0) throw new Error(`${name}: データがありません`);
+    return [name, items];
+  }));
+  Object.assign(data, Object.fromEntries(entries));
   // Part 1 の写真を先に取得しておく（Service Worker が保存し、オフラインでも表示できる）
   for (const q of data.part1) fetch(q.image).catch(() => {});
 }
@@ -91,7 +92,8 @@ function initInstallGuide() {
       return;
     }
     renderGuide();
-    title.focus();
+    title.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
   });
   standalone.addEventListener('change', renderGuide);
   renderGuide();
@@ -101,9 +103,21 @@ async function init() {
   applyTheme();
   initInstallGuide();
   document.getElementById('themeBtn').addEventListener('click', cycleTheme);
+  const status = document.getElementById('loadStatus');
+  const reload = document.getElementById('reloadApp');
+  reload.onclick = () => location.reload();
+  try {
+    await loadData();
+  } catch (error) {
+    console.warn('failed to load study data', error);
+    status.textContent = '学習データを読み込めませんでした。通信状況を確認して、再読み込みしてください。';
+    reload.hidden = false;
+    return;
+  }
+  status.hidden = true;
+  document.querySelector('.tabbar').removeAttribute('inert');
   document.querySelectorAll('.tab').forEach(b =>
     b.addEventListener('click', () => showView(b.dataset.view)));
-  await loadData();
   const start = location.hash.slice(1);
   showView(TITLES[start] ? start : 'vocab');
 }
