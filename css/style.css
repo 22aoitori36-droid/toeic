@@ -445,3 +445,4 @@ body.inquiz .brand, .app:has(#view-vocab.active) .brand { display: none; }
   .ring-fill { stroke: Highlight; }
   .segbtn[aria-selected="true"], .tab[aria-current="page"] { outline: 2px solid Highlight; outline-offset: -3px; }
 }
+input[type="checkbox"] { accent-color: var(--accent); }
