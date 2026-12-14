@@ -269,3 +269,35 @@ mark.fill{background:var(--ok-soft);color:var(--ink);border-radius:4px;padding:0
 .actionbar .in.two { grid-template-columns: repeat(2, 1fr); gap: 10px; }
 .panel label.chk { display: flex; align-items: center; gap: 10px; }
 .chk input { width: 20px; height: 20px; }
+
+/* ホーム画面への追加案内 */
+.install-guide {
+  --guide-teal: #167890;
+  margin-block: 0 16px;
+  padding: 16px 18px 12px;
+  border: 2px solid var(--guide-teal);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-size: 15px;
+}
+:root[data-theme="dark"] .install-guide { --guide-teal: #68c9da; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .install-guide { --guide-teal: #68c9da; }
+}
+.install-guide h2 {
+  margin-block-end: 8px;
+  color: var(--guide-teal);
+  font-family: var(--f-body);
+  font-size: 18px;
+}
+.install-guide p + div p { margin-block-start: 8px; }
+.install-guide ol { margin: 12px 0; padding-inline-start: 1.4em; }
+.install-guide li + li { margin-block-start: 4px; }
+.install-guide-note { display: block; color: var(--ink-soft); font-size: 14px; }
+.install-guide-icon { width: 1.15em; height: 1.15em; color: var(--guide-teal); vertical-align: -0.18em; }
+.install-guide-actions { text-align: center; }
+.install-guide-actions a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-soft); }
+.install-guide-restore { display: none; }
+[data-install-guide-dismissed] .install-guide-restore { display: inline-block; }
+body.inquiz .install-guide { display: none; }

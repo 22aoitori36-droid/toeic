@@ -97,6 +97,7 @@ export function renderStats(el, data) {
       <button class="btn" id="bkExport">バックアップを書き出す</button>
       <button class="btn" id="bkImport">バックアップを読み込む</button>
       <button class="btn" id="resetLearning">学習記録をリセット</button>
+      <button class="btn install-guide-restore" id="restoreInstallGuide" type="button">ホーム画面への追加案内を再表示</button>
       <input type="file" id="bkFile" accept="application/json,.json" hidden>
     </div>`;
 
