@@ -1,4 +1,4 @@
-import { getSettings, setSettings } from './storage.js';
+import { getSettings, setSettings, getInstallGuide, setInstallGuideDismissed } from './storage.js';
 import { renderVocab } from './vocab.js';
 import { renderReading } from './reading.js';
 import { renderListeningTab } from './listeningtab.js';
@@ -54,8 +54,52 @@ function render(name) {
   renderers[name](document.getElementById(`view-${name}`), data);
 }
 
+function initInstallGuide() {
+  const ua = navigator.userAgent;
+  // デスクトップ表示の iPad は Macintosh を名乗る。
+  const apple = /iPhone|iPad/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  const androidChrome = /Android/i.test(ua) && /Chrome\//i.test(ua)
+    && !/EdgA\/|OPR\/|SamsungBrowser\/|\bwv\b/i.test(ua);
+  if (!apple && !androidChrome) return;
+
+  const guide = document.getElementById('installGuide');
+  const title = document.getElementById('installGuideTitle');
+  const standalone = window.matchMedia('(display-mode: standalone)');
+  const canShow = () => !standalone.matches && navigator.standalone !== true;
+  title.textContent = apple ? 'iPhone・iPad の方へ' : 'Android（Chrome）の方へ';
+  document.getElementById(apple ? 'installGuideApple' : 'installGuideAndroid').hidden = false;
+
+  function renderGuide() {
+    const { dismissed } = getInstallGuide();
+    guide.hidden = !canShow() || dismissed;
+    guide.parentElement.toggleAttribute('data-install-guide-dismissed', canShow() && dismissed);
+  }
+
+  document.getElementById('dismissInstallGuide').onclick = event => {
+    event.preventDefault();
+    if (!setInstallGuideDismissed(true)) {
+      alert('案内の設定を保存できませんでした。');
+      return;
+    }
+    renderGuide();
+    document.getElementById('studyContent').focus();
+  };
+  document.getElementById('view-stats').addEventListener('click', event => {
+    if (!event.target.closest('#restoreInstallGuide') || !canShow()) return;
+    if (!setInstallGuideDismissed(false)) {
+      alert('案内の設定を保存できませんでした。');
+      return;
+    }
+    renderGuide();
+    title.focus();
+  });
+  standalone.addEventListener('change', renderGuide);
+  renderGuide();
+}
+
 async function init() {
   applyTheme();
+  initInstallGuide();
   document.getElementById('themeBtn').addEventListener('click', cycleTheme);
   document.querySelectorAll('.tab').forEach(b =>
     b.addEventListener('click', () => showView(b.dataset.view)));
