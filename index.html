@@ -3,17 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f4f6f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12151d" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="TOEIC">
+<meta name="apple-mobile-web-app-title" content="Q Loop English">
+<meta name="description" content="TOEIC®対策の単語と Part 1〜7 の問題を、登録なしで無料で練習できます。">
+<meta property="og:title" content="Q Loop English｜TOEIC®対策ウェブアプリ">
+<meta property="og:description" content="TOEIC®対策の単語と Part 1〜7 の問題を、登録なしで無料で練習できます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://studycraft-jp.github.io/qloop-english/">
+<meta property="og:image" content="https://studycraft-jp.github.io/qloop-english/img/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="icons/q-loop.svg" type="image/svg+xml" sizes="any">
 <link rel="stylesheet" href="css/style.css">
-<title>TOEIC</title>
+<title>Q Loop English｜TOEIC®対策ウェブアプリ</title>
 </head>
 <body>
 <div class="app">
+  <div class="app-brand">
+    <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <rect width="100" height="100" rx="22" fill="#102A43"/>
+      <circle cx="46" cy="46" r="24" fill="none" stroke="#2EC4B6" stroke-width="11"/>
+      <path d="M60 60l14 14" fill="none" stroke="#2EC4B6" stroke-width="11" stroke-linecap="round"/>
+    </svg>
+    <span>Q Loop English</span>
+  </div>
   <header class="top">
     <div>
       <div class="eyebrow" id="eyebrow">FLASH CARDS</div>
@@ -33,25 +51,29 @@
         <li><strong>「ホーム画面に追加」</strong>を選びます。
           <span class="install-guide-note">見当たらないときは、下にスクロールするか「その他」を開きます。</span>
         </li>
-        <li>ホーム画面の<strong>「TOEIC」</strong>アイコンから開きます。</li>
+        <li>ホーム画面の<strong>「Q Loop English」</strong>アイコンから開きます。</li>
       </ol>
     </div>
     <ol id="installGuideAndroid" hidden>
       <li>Chrome の<strong>メニュー（︙）</strong>をタップします。</li>
       <li><strong>「ホーム画面に追加」</strong>または<strong>「アプリをインストール」</strong>を選びます。</li>
-      <li>ホーム画面の<strong>「TOEIC」</strong>アイコンから開きます。</li>
+      <li>ホーム画面の<strong>「Q Loop English」</strong>アイコンから開きます。</li>
     </ol>
     <div class="install-guide-actions"><a id="dismissInstallGuide" href="#studyContent">追加せずにこのまま使う</a></div>
   </section>
   <main id="studyContent" tabindex="-1">
-    <section id="view-vocab" class="view active"></section>
+    <p id="loadStatus" class="load-status" role="status">読み込み中…</p>
+    <button id="reloadApp" class="btn" type="button" hidden>再読み込み</button>
+    <p class="vocab-intro">TOEIC®対策の単語と Part 1〜7 の問題を、登録なしで無料で練習できます。</p>
+    <section id="view-vocab" class="view"></section>
     <section id="view-part5" class="view"></section>
     <section id="view-listening" class="view"></section>
     <section id="view-stats" class="view"></section>
   </main>
+  <footer class="trademark-note">TOEIC®はETSの登録商標です。本サービスはETSの承認・推奨を受けたものではありません（非公式アプリです）。</footer>
 </div>
 
-<nav class="tabbar" aria-label="メインメニュー">
+<nav class="tabbar" aria-label="メインメニュー" inert>
   <div class="in">
     <button class="tab" data-view="vocab" aria-current="page"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/></svg>単語</button>
     <button class="tab" data-view="part5"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg>リーディング</button>
