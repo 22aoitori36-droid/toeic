@@ -446,8 +446,7 @@ body.inquiz .brand, .app:has(#view-vocab.active) .brand { display: none; }
 .stepper input { width: 60px; text-align: center; font-weight: 700; appearance: textfield; }
 .stepper input::-webkit-inner-spin-button { appearance: none; }
 .daily-setting { gap: 8px; }
-.daily-setting .hint { flex-basis: 70%; }
-.daily-setting .btn { min-height: 44px; }
+
 .vl-tools .word-range { display: inline-flex; flex-direction: column; align-items: stretch; gap: 4px; margin: 6px 4px 8px 0; }
 @media (max-height: 600px) { .vl-tools { position: static; } }
 .stepper button:disabled { opacity: .45; cursor: default; }
@@ -462,3 +461,16 @@ body.inquiz .brand, .app:has(#view-vocab.active) .brand { display: none; }
   .segbtn[aria-selected="true"], .tab[aria-current="page"] { outline: 2px solid Highlight; outline-offset: -3px; }
 }
 input[type="checkbox"] { accent-color: var(--accent); }
+
+.study-settings { margin-top: 12px; padding: 0 12px; }
+.study-settings summary, .vl-filter summary { cursor: pointer; padding: 12px 0; font-size: 14px; min-height: 44px; }
+.study-settings summary span, .vl-filter summary span { margin-left: 6px; font-size: 13px; color: var(--ink-soft); }
+.study-settings .hint { margin: 10px 0 14px; }
+.word-range select { max-width: 100%; }
+.vl-filter[open] { max-height: 40vh; overflow: auto; }
+.vl-tools { padding-bottom: 0; }
+.vl-row { padding-block: 7px; }
+.vl-main { flex-wrap: nowrap; }
+.vl-marks { flex-shrink: 0; }
+.vl-m { margin-top: 0; }
+#limitHint:empty { display: none; }

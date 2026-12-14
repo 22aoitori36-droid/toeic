@@ -2,7 +2,7 @@ import { load, save, getSettings, setSettings, logVocab, getKnownWords, setWordM
 import { rate, buildQueue, dateStr, requeueIndex, INTERVALS, addDays } from './srs.js';
 import { speak, stopSpeech, speechSupported } from './speech.js';
 import { streak } from './stats.js';
-import { renderVocabList, rangeOptions, inRange, priorityLabel, priorityOptions } from './vocablist.js';
+import { renderVocabList, rangeOptions, inRange, priorityLabel, rangeLabel, BLOCK, priorityOptions } from './vocablist.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -40,7 +40,7 @@ export function renderVocab(el, data) {
 
   function leave() { stopSpeech(); document.body.classList.remove('inquiz'); start(); }
 
-  function start() {
+  function start(expanded = false) {
     document.body.classList.remove('inquiz');
     if (!words.length) {
       el.innerHTML = `<div class="empty">単語データがありません。data/vocab.json に追加してください。</div>`;
@@ -50,15 +50,14 @@ export function renderVocab(el, data) {
     const knownCount = words.filter(w => known[w.id]).length;
     const today = dateStr();
     const { newPerDay, vocabStart, vocabPriority } = getSettings();
-    const limit = Number.isInteger(newPerDay) && newPerDay >= 1 && newPerDay <= 100 ? newPerDay : 10;
-    const range = Number.isInteger(vocabStart) && words[vocabStart] && vocabStart % 1000 === 0 ? vocabStart : -1;
+    let limit = Number.isInteger(newPerDay) && newPerDay >= 1 && newPerDay <= 100 ? newPerDay : 10;
+    const range = Number.isInteger(vocabStart) && words[vocabStart] && vocabStart % BLOCK === 0 ? vocabStart : -1;
     // 範囲指定は新規のみ。復習と当日の新規上限は単語帳全体で共有する。
     const priority = [1, 2, 3].includes(vocabPriority) ? vocabPriority : 0;
-    const candidates = words.filter((w, i) => !known[w.id] &&
-      (srs[w.id] || (inRange(i, range) && (!priority || (w.priority ?? 2) === priority))));
-    const q = buildQueue(candidates, srs, limit, today);
-    const dueCount = q.filter(w => srs[w.id]).length;
-    const freshCount = q.length - dueCount;
+    const selected = words.filter((w, i) => inRange(i, range) && (!priority || (w.priority ?? 2) === priority));
+    const fresh = selected.filter(w => !known[w.id] && !srs[w.id]);
+    const candidates = [...words.filter(w => !known[w.id] && srs[w.id]), ...fresh];
+    let q;
     const mastered = words.filter(w => srs[w.id]?.box >= 4).length;
     const flags = load('flag', {});
     const flagged = words.filter(w => flags[w.id]).length;
@@ -70,72 +69,98 @@ export function renderVocab(el, data) {
     }).length;
     const days = streak(load('log', {}), today);
     el.innerHTML = `
-      ${progressRing(completed, q.length)}
-      <div class="daily-breakdown">復習 ${dueCount} 語　·　新規 ${freshCount} 語
-        ${days ? `<span>連続 ${days} 日</span>` : ''}
-      </div>
-      ${q.length ? `<button class="btn primary daily-start" id="vStart">
-        ${completed ? '今日の学習を続ける' : '今日の学習を始める'}${icon('M4 12h16m-7-7 7 7-7 7')}</button>` : ''}
+      <div id="vPlan" aria-live="polite"></div>
+      <button class="btn primary daily-start" id="vStart">
+        ${completed ? '今日の学習を続ける' : '今日の学習を始める'}${icon('M4 12h16m-7-7 7 7-7 7')}</button>
       <div class="word-heading"><h2>単語帳</h2><span>定着 ${mastered} / ${words.length.toLocaleString('ja-JP')} 語</span></div>
       <div class="list-card">
-        ${wordRow('vList', '単語一覧', words.length, icon('M4 5h16v14H4zM8 9h8M8 13h5'))}
+        ${wordRow('vList', '単語一覧', selected.length, icon('M4 5h16v14H4zM8 9h8M8 13h5'))}
         ${wordRow('vKnown', '覚えた', knownCount, check)}
         ${wordRow('vChecked', 'チェック', flagged, icon('M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0'))}
       </div>
-      <label class="word-range">新しい単語の範囲<select id="vRange">${rangeOptions(words.length, range)}</select></label>
-      <label class="word-range">新しい単語の優先度<select id="vPriority">${priorityOptions(priority)}</select></label>
-      <p class="hint">熟語・フレーズを含みます。優先度は仕事や出張での使いやすさを基にした学習の目安です。公式の出題頻度ではありません。</p>
-      <p class="hint">復習は全範囲・全優先度から出題します。新規の上限は共通です。</p>
-      ${!freshCount && !candidates.some(w => !srs[w.id]) ? '<p class="hint">この条件の新しい単語はありません。範囲や優先度を変えてみましょう。</p>' : ''}
-      <form class="daily-setting">
+      <details class="study-settings list-card" ${expanded ? 'open' : ''}>
+        <summary>学習設定 <span>${rangeLabel(words.length, range)} · ${priority ? priorityLabel({ priority }) : '全優先度'}</span></summary>
+        <label class="word-range">新規の範囲<select id="vRange">${rangeOptions(words, range, srs, known, priority)}</select></label>
+        <label class="word-range">優先度<select id="vPriority">${priorityOptions(priority)}</select></label>
+        <p class="hint">優先度は仕事や出張で使う場面を想定した目安です。復習は全範囲から出題し、新規の上限は共通です。</p>
+      </details>
+      <div class="daily-setting">
         <label for="vLimit">1日の新しい単語数</label>
         <div class="stepper">
           <button type="button" data-step="-1" aria-label="1日の新しい単語数を減らす">${icon('M5 12h14')}</button>
           <input id="vLimit" type="number" inputmode="numeric" min="1" max="100" required value="${limit}" aria-describedby="limitHint">
           <button type="button" data-step="1" aria-label="1日の新しい単語数を増やす">${icon('M5 12h14M12 5v14')}</button>
         </div>
-        <span class="hint" id="limitHint">1〜100語で直接入力できます。</span>
-        <button class="btn sm" type="submit" hidden>決定</button>
-      </form>`;
+      </div>
+      <p class="hint" id="limitHint" role="status"></p>`;
+
     const input = el.querySelector('#vLimit');
-    const form = input.form;
-    const saveButton = form.querySelector('[type="submit"]');
-    function syncInput() {
-      const valid = input.validity.valid;
-      saveButton.hidden = valid && input.valueAsNumber === limit;
-      form.querySelector('[data-step="-1"]').disabled = !valid || input.valueAsNumber <= 1;
-      form.querySelector('[data-step="1"]').disabled = !valid || input.valueAsNumber >= 100;
+    const hint = el.querySelector('#limitHint');
+    const launch = el.querySelector('#vStart');
+    const buttons = el.querySelectorAll('[data-step]');
+    function refreshPlan() {
+      q = buildQueue(candidates, srs, limit, today);
+      const due = q.filter(w => srs[w.id]).length;
+      const remaining = q.length - due;
+      const reason = !fresh.length ? 'この条件の新規はありません。学習設定を変更できます。'
+        : '今日の新規は上限に達しました。';
+      el.querySelector('#vPlan').innerHTML = `
+        ${progressRing(completed, q.length)}
+        <div class="daily-breakdown">復習 ${due} 語　·　新規 ${remaining} 語
+          ${days ? `<span>連続 ${days} 日</span>` : ''}
+        </div>
+        ${remaining ? '' : `<p class="hint">${reason}</p>`}`;
+      launch.hidden = !q.length;
     }
-    input.oninput = syncInput;
-    input.onclick = () => input.select();
-    syncInput();
-    function apply(key, value, focus) {
+    function syncButtons() {
+      const value = input.validity.valid ? input.valueAsNumber : limit;
+      buttons.forEach(b => { b.disabled = Number(b.dataset.step) > 0 ? value >= 100 : value <= 1; });
+    }
+    function saveSetting(key, value) {
       setSettings({ [key]: value });
-      if (getSettings()[key] !== value) {
-        alert('設定を保存できませんでした。');
-        return;
-      }
-      start();
-      if (focus) el.querySelector(focus)?.focus({ preventScroll: true });
+      if (getSettings()[key] === value) return true;
+      alert('設定を保存できませんでした。');
+      return false;
     }
-    form.onsubmit = event => {
-      event.preventDefault();
-      apply('newPerDay', input.valueAsNumber);
+    function applyLimit(value) {
+      if (value !== limit && saveSetting('newPerDay', value)) {
+        limit = value;
+        refreshPlan();
+      }
+      input.value = limit;
+      syncButtons();
+    }
+    input.oninput = () => {
+      hint.textContent = input.validity.valid ? '' : '1〜100の整数を入力してください。';
+      syncButtons();
     };
-    el.querySelector('#vPriority').onchange = event => apply('vocabPriority', Number(event.target.value), '#vPriority');
-    el.querySelector('#vRange').onchange = event => apply('vocabStart', Number(event.target.value), '#vRange');
-    form.querySelectorAll('[data-step]').forEach(button => {
+    // 入力確定時もボタンを作り直さず、続くタップを受け取る。
+    input.onblur = input.onchange = () => {
+      if (!input.validity.valid) hint.textContent = `1〜100の整数で指定してください。${limit}語に戻しました。`;
+      applyLimit(input.validity.valid ? input.valueAsNumber : limit);
+    };
+    input.onkeydown = e => { if (e.key === 'Enter') input.blur(); };
+    buttons.forEach(button => {
       button.onclick = () => {
-        const step = Number(button.dataset.step);
-        const value = input.valueAsNumber;
-        const next = step > 0 ? Math.floor(value / 5) * 5 + 5 : Math.ceil(value / 5) * 5 - 5;
-        apply('newPerDay', Math.max(1, Math.min(100, next)), `[data-step="${step}"]:enabled`);
+        hint.textContent = '';
+        const value = input.validity.valid ? input.valueAsNumber : limit;
+        const next = value + Number(button.dataset.step) * 5;
+        applyLimit(Math.max(1, Math.min(100, next)));
       };
     });
+    syncButtons();
+    refreshPlan();
+    for (const [id, key] of [['vPriority', 'vocabPriority'], ['vRange', 'vocabStart']]) {
+      el.querySelector('#' + id).onchange = event => {
+        saveSetting(key, Number(event.target.value));
+        start(true);
+        el.querySelector('#' + id).focus({ preventScroll: true });
+      };
+    }
     el.querySelector('#vChecked').onclick = () => renderVocabList(el, words, srs, start, 'flag');
-    el.querySelector('#vList').onclick = () => renderVocabList(el, words, srs, start);
+    el.querySelector('#vList').onclick = () => renderVocabList(el, words, srs, start, 'all', range, priority);
     el.querySelector('#vKnown').onclick = () => renderVocabList(el, words, srs, start, 'known');
-    el.querySelector('#vStart')?.addEventListener('click', () => { queue = q; done = 0; total = q.length; showCard(); });
+    launch.addEventListener('click', () => { queue = q; done = 0; total = q.length; showCard(); });
   }
 
   function showCard() {
