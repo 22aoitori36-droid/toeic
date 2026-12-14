@@ -433,7 +433,23 @@ body.inquiz .brand, .app:has(#view-vocab.active) .brand { display: none; }
   border: 1px solid var(--line);
   border-radius: 12px;
 }
-.stepper output { text-align: center; min-width: 54px; font-weight: 700; }
+.word-range { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 14px; margin: 14px 0 6px; }
+.word-range select, .stepper input {
+  min-height: 44px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 16px;
+  padding: 0 8px;
+}
+.stepper input { width: 60px; text-align: center; font-weight: 700; appearance: textfield; }
+.stepper input::-webkit-inner-spin-button { appearance: none; }
+.daily-setting { gap: 8px; }
+.daily-setting .hint { flex-basis: 70%; }
+.daily-setting .btn { min-height: 44px; }
+.vl-tools .word-range { display: inline-flex; flex-direction: column; align-items: stretch; gap: 4px; margin: 6px 4px 8px 0; }
+@media (max-height: 600px) { .vl-tools { position: static; } }
 .stepper button:disabled { opacity: .45; cursor: default; }
 .word-row:active, .review-list .cta:enabled:active, .stepper button:enabled:active { background: var(--accent-soft); }
 .btn:enabled:active, .cta:enabled:active { opacity: .85; }

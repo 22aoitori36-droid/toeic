@@ -2,7 +2,7 @@ import { load, save, getSettings, setSettings, logVocab, getKnownWords, setWordM
 import { rate, buildQueue, dateStr, requeueIndex, INTERVALS, addDays } from './srs.js';
 import { speak, stopSpeech, speechSupported } from './speech.js';
 import { streak } from './stats.js';
-import { renderVocabList } from './vocablist.js';
+import { renderVocabList, rangeOptions, inRange, priorityLabel, priorityOptions } from './vocablist.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -47,10 +47,16 @@ export function renderVocab(el, data) {
       return;
     }
     const known = getKnownWords();
-    const eligible = words.filter(w => !known[w.id]);
+    const knownCount = words.filter(w => known[w.id]).length;
     const today = dateStr();
-    const limit = getSettings().newPerDay;
-    const q = buildQueue(eligible, srs, limit, today);
+    const { newPerDay, vocabStart, vocabPriority } = getSettings();
+    const limit = Number.isInteger(newPerDay) && newPerDay >= 1 && newPerDay <= 100 ? newPerDay : 10;
+    const range = Number.isInteger(vocabStart) && words[vocabStart] && vocabStart % 1000 === 0 ? vocabStart : -1;
+    // 範囲指定は新規のみ。復習と当日の新規上限は単語帳全体で共有する。
+    const priority = [1, 2, 3].includes(vocabPriority) ? vocabPriority : 0;
+    const candidates = words.filter((w, i) => !known[w.id] &&
+      (srs[w.id] || (inRange(i, range) && (!priority || (w.priority ?? 2) === priority))));
+    const q = buildQueue(candidates, srs, limit, today);
     const dueCount = q.filter(w => srs[w.id]).length;
     const freshCount = q.length - dueCount;
     const mastered = words.filter(w => srs[w.id]?.box >= 4).length;
@@ -73,30 +79,57 @@ export function renderVocab(el, data) {
       <div class="word-heading"><h2>単語帳</h2><span>定着 ${mastered} / ${words.length.toLocaleString('ja-JP')} 語</span></div>
       <div class="list-card">
         ${wordRow('vList', '単語一覧', words.length, icon('M4 5h16v14H4zM8 9h8M8 13h5'))}
-        ${wordRow('vKnown', '覚えた', words.length - eligible.length, check)}
+        ${wordRow('vKnown', '覚えた', knownCount, check)}
         ${wordRow('vChecked', 'チェック', flagged, icon('M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0'))}
       </div>
-      <div class="daily-setting">
-        <span>1日の新しい単語数</span>
+      <label class="word-range">新しい単語の範囲<select id="vRange">${rangeOptions(words.length, range)}</select></label>
+      <label class="word-range">新しい単語の優先度<select id="vPriority">${priorityOptions(priority)}</select></label>
+      <p class="hint">熟語・フレーズを含みます。優先度は仕事や出張での使いやすさを基にした学習の目安です。公式の出題頻度ではありません。</p>
+      <p class="hint">復習は全範囲・全優先度から出題します。新規の上限は共通です。</p>
+      ${!freshCount && !candidates.some(w => !srs[w.id]) ? '<p class="hint">この条件の新しい単語はありません。範囲や優先度を変えてみましょう。</p>' : ''}
+      <form class="daily-setting">
+        <label for="vLimit">1日の新しい単語数</label>
         <div class="stepper">
-          <button data-step="-1" aria-label="1日の新しい単語数を減らす" ${limit <= 5 ? 'disabled' : ''}>${icon('M5 12h14')}</button>
-          <output aria-live="polite">${limit} 語</output>
-          <button data-step="1" aria-label="1日の新しい単語数を増やす" ${limit >= 100 ? 'disabled' : ''}>${icon('M5 12h14M12 5v14')}</button>
+          <button type="button" data-step="-1" aria-label="1日の新しい単語数を減らす">${icon('M5 12h14')}</button>
+          <input id="vLimit" type="number" inputmode="numeric" min="1" max="100" required value="${limit}" aria-describedby="limitHint">
+          <button type="button" data-step="1" aria-label="1日の新しい単語数を増やす">${icon('M5 12h14M12 5v14')}</button>
         </div>
-      </div>`;
-    el.querySelectorAll('[data-step]').forEach(button => {
+        <span class="hint" id="limitHint">1〜100語で直接入力できます。</span>
+        <button class="btn sm" type="submit" hidden>決定</button>
+      </form>`;
+    const input = el.querySelector('#vLimit');
+    const form = input.form;
+    const saveButton = form.querySelector('[type="submit"]');
+    function syncInput() {
+      const valid = input.validity.valid;
+      saveButton.hidden = valid && input.valueAsNumber === limit;
+      form.querySelector('[data-step="-1"]').disabled = !valid || input.valueAsNumber <= 1;
+      form.querySelector('[data-step="1"]').disabled = !valid || input.valueAsNumber >= 100;
+    }
+    input.oninput = syncInput;
+    input.onclick = () => input.select();
+    syncInput();
+    function apply(key, value, focus) {
+      setSettings({ [key]: value });
+      if (getSettings()[key] !== value) {
+        alert('設定を保存できませんでした。');
+        return;
+      }
+      start();
+      if (focus) el.querySelector(focus)?.focus({ preventScroll: true });
+    }
+    form.onsubmit = event => {
+      event.preventDefault();
+      apply('newPerDay', input.valueAsNumber);
+    };
+    el.querySelector('#vPriority').onchange = event => apply('vocabPriority', Number(event.target.value), '#vPriority');
+    el.querySelector('#vRange').onchange = event => apply('vocabStart', Number(event.target.value), '#vRange');
+    form.querySelectorAll('[data-step]').forEach(button => {
       button.onclick = () => {
         const step = Number(button.dataset.step);
-        const next = step > 0 ? Math.floor(limit / 5) * 5 + 5 : Math.ceil(limit / 5) * 5 - 5;
-        const newPerDay = Math.max(5, Math.min(100, next));
-        setSettings({ newPerDay });
-        if (getSettings().newPerDay !== newPerDay) {
-          alert('新しい単語数を保存できませんでした。');
-          return;
-        }
-        start();
-        const target = el.querySelector(`[data-step="${step}"]:enabled`) ?? el.querySelector('[data-step]:enabled');
-        target.focus({ preventScroll: true });
+        const value = input.valueAsNumber;
+        const next = step > 0 ? Math.floor(value / 5) * 5 + 5 : Math.ceil(value / 5) * 5 - 5;
+        apply('newPerDay', Math.max(1, Math.min(100, next)), `[data-step="${step}"]:enabled`);
       };
     });
     el.querySelector('#vChecked').onclick = () => renderVocabList(el, words, srs, start, 'flag');
@@ -117,7 +150,7 @@ export function renderVocab(el, data) {
         <span class="cnt">${done}/${total}</span>
       </div>
       <div class="qcard vcard">
-        <div class="qmeta">${(w.tags ?? []).map(t => `<span class="tag subj">${esc(t)}</span>`).join('')}</div>
+        <div class="qmeta"><span class="tag">${priorityLabel(w)}</span>${(w.tags ?? []).map(t => `<span class="tag subj">${esc(t)}</span>`).join('')}</div>
         <div class="vword">${esc(w.word)}</div>
         ${speechSupported ? '<button class="btn sm" id="vSpeak">🔊 発音</button>' : ''}
         <div class="vback" id="vBack" hidden>
