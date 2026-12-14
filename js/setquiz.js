@@ -1,7 +1,7 @@
-import { recordResult, getSolved } from './storage.js';
+import { recordResult, getSolved, getSettings } from './storage.js';
 import { dateStr } from './srs.js';
 import { stopSpeech } from './speech.js';
-import { esc, shuffle, showResults, partialNotice, addQuestionFlag, addPracticeGroups } from './quiz.js';
+import { createPracticeTimer, esc, shuffle, showResults, partialNotice, addQuestionFlag, addPracticeGroups } from './quiz.js';
 
 const LETTERS = 'ABCD';
 
@@ -44,7 +44,7 @@ export function addSetPractice(el, sets, options, onExit, total) {
       next.slice(0, target - onlyIds.size).forEach(id => onlyIds.add(id));
       selected.push(set);
     }
-    runSetQuiz(el, { ...options, sets: selected, onlyIds, onExit });
+    runSetQuiz(el, { ...options, practice: true, sets: selected, onlyIds, onExit });
   });
 }
 
@@ -78,14 +78,17 @@ export function runSetQuiz(el, opts) {
     });
   }
   const results = [];
+  const timer = opts.practice ? createPracticeTimer(kind) : null;
+  const once = opts.practice && bind && getSettings().listeningExamMode === true;
+  let playback;
   document.body.classList.add('inquiz');
   window.scrollTo(0, 0);
 
-  const leave = () => { stopSpeech(); document.body.classList.remove('inquiz'); onExit(); window.scrollTo(0, 0); };
+  const leave = () => { timer?.stop(); stopSpeech(); document.body.classList.remove('inquiz'); onExit(); window.scrollTo(0, 0); };
   const ctxOf = (it, answered) => ({ n: it.n, filled: filled[it.set.id] ?? {}, answered });
 
   function show() {
-    if (i >= items.length) return showResults(el, results, opts, leave);
+    if (i >= items.length) return showResults(el, results, opts, leave, timer);
     const it = items[i], { set, q, n } = it;
     const hidden = hideChoices?.(q, set);
     const group = items.filter(item => item.set === set);
@@ -106,16 +109,20 @@ export function runSetQuiz(el, opts) {
       <div id="qFb"></div>
       <div class="actionbar"><div class="in"><button class="btn primary wide" id="qNext" disabled>選択肢を選んでください</button></div></div>`;
     el.querySelector('.stim').addEventListener('toggle', e => { stimOpen = e.target.open; });
-    bind?.(el, set);
+    timer?.start(el);
+    if (position === 1) playback = once ? {} : null;
+    bind?.(el, set, playback);
     el.querySelector('#qExit').onclick = leave;
     el.querySelectorAll('.choice').forEach(b => b.onclick = () => answer(it, +b.dataset.k, hidden));
   }
 
   function answer(it, k, hidden) {
-    stopSpeech();
+    timer?.stop();
     const { set, q, n, id } = it;
     // 同じ資料の設問は連続する。絞り込み・復習では今回出題する最後の設問で判定する。
     const lastInSet = items[i + 1]?.set !== set;
+    // 本番モードでは同じ音声の途中で解答しても、次の設問まで再生を続ける。
+    if (!once || lastInSet) stopSpeech();
     const ok = k === q.answer;
     const answers = filled[set.id];
     answers[n] = q.choices[q.answer];
@@ -143,7 +150,7 @@ export function runSetQuiz(el, opts) {
     });
     // 解答後は、文書の空所に正解を入れて見せる（音声ボタンの場合はそのまま）
     el.querySelector('.stimbody').innerHTML = stimulus(set, ctxOf(it, true));
-    bind?.(el, set);
+    bind?.(el, set, lastInSet ? null : playback);
     el.querySelector('#qFb').innerHTML = `<div class="fb">
       <div class="verdict ${ok ? 'ok' : 'ng'}"><span class="mark">${ok ? '○' : '×'}</span>
         <div><b>${ok ? '正解' : '不正解'}</b><span>正解は ${LETTERS[q.answer]}. ${esc(q.choices[q.answer])}</span></div></div>
@@ -152,7 +159,7 @@ export function runSetQuiz(el, opts) {
     const next = el.querySelector('#qNext');
     next.disabled = false;
     next.textContent = i + 1 >= items.length ? '結果を見る' : '次へ';
-    next.onclick = () => { stopSpeech(); i++; show(); };
+    next.onclick = () => { if (!once || lastInSet) stopSpeech(); i++; show(); };
     el.querySelector('#qFb').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 

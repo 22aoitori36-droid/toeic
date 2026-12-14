@@ -1,6 +1,6 @@
 import { addSetPractice } from './setquiz.js';
 import { esc } from './quiz.js';
-import { speakDialogue, speechSupported } from './speech.js';
+import { speakDialogue, speechSupported, bindPlayback } from './speech.js';
 import { load } from './storage.js';
 import { dateStr } from './srs.js';
 import { choicesTr, lines } from './trhtml.js';
@@ -17,10 +17,9 @@ function makeOptions(part) {
         <button class="btn primary" id="lsPlay">▶ 再生</button>
         <button class="btn" id="lsSlow">🐢 遅め</button></div>
         <p class="hint">スクリプトと全文訳は、この音声の全問に答えた後に表示されます。</p>`,
-    bind: (root, set) => {
+    bind: (root, set, state) => {
       const play = rate => speakDialogue(set.lines, set.speakers, { rate });
-      root.querySelector('#lsPlay').onclick = () => play();
-      root.querySelector('#lsSlow').onclick = () => play(0.65);
+      bindPlayback(root, play, state);
     },
     question: (q, set) => `<div class="qmeta"><span class="tag subj">Part ${part}</span>
       ${set.topic ? `<span class="tag">${esc(set.topic)}</span>` : ''}</div><p class="qtext">${esc(q.question)}</p>`,

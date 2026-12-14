@@ -1,5 +1,5 @@
 import { esc, addSinglePractice } from './quiz.js';
-import { speakSequence, speechSupported } from './speech.js';
+import { speakSequence, speechSupported, bindPlayback } from './speech.js';
 import { load } from './storage.js';
 import { choicesTr } from './trhtml.js';
 import { dateStr } from './srs.js';
@@ -25,10 +25,9 @@ export const p1Options = {
       <button class="btn" id="p1Slow">🐢 遅め</button>
     </div>
     <p class="qtext">写真を見て、最も適切な文を選びましょう。</p>`,
-  bind: (root, q) => {
+  bind: (root, q, state) => {
     const play = rate => speakSequence(q.choices.map((c, k) => `${LETTERS[k]}. ${c}`), { rate });
-    root.querySelector('#p1Play').onclick = () => play();
-    root.querySelector('#p1Slow').onclick = () => play(0.65);
+    bindPlayback(root, play, state);
   },
   extra: q => {
     const words = (q.words ?? []).map(w => `<li><b>${esc(w.en)}</b> ${esc(w.ja)}</li>`).join('');
