@@ -18,11 +18,14 @@ function wordRow(id, label, count, symbol) {
 function progressRing(completed, remaining) {
   const planned = completed + remaining;
   const fraction = planned ? completed / planned : 0;
+  // 両端では破線を使わず、12時位置の描画誤差を避ける。
+  const arc = fraction > 0 && fraction < 1
+    ? `pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100 * (1 - fraction)}" transform="rotate(-90 70 70)"`
+    : '';
   return `<div class="daily-ring" role="img" aria-label="今日の単語 残り${remaining}語、完了${completed}語、予定${planned}語">
     <svg class="ring-track" viewBox="0 0 140 140" aria-hidden="true">
       <circle cx="70" cy="70" r="64"/>
-      <circle class="ring-fill" cx="70" cy="70" r="64" pathLength="100"
-        stroke-dasharray="100" stroke-dashoffset="${100 * (1 - fraction)}" transform="rotate(-90 70 70)"/>
+      ${fraction > 0 ? `<circle class="ring-fill" cx="70" cy="70" r="64" ${arc}/>` : ''}
     </svg>
     ${remaining ? `<span>今日の残り</span><strong>${remaining}</strong><span>完了 ${completed} / ${planned}</span>`
       : planned ? `${check}<b>完了</b><span>今日 ${completed} 語達成</span>`

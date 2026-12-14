@@ -37,7 +37,7 @@ export function addPracticeGroups(el, questions, start) {
         ${name}<span>${items.length} 問</span>
       </button>`).join('')}
     </div>
-    <p class="hint practice-note">1回以上解いた問題は、要注意にチェックしたものを除き「学習済み」に入ります。これまでに正解した問題は『新規』と表示されることがあります。</p>`);
+    <p class="hint practice-note">1回以上解いた問題は、要注意にチェックしたものを除き「学習済み」に入ります。これまでに正解した問題は「新規」と表示されることがあります。</p>`);
   el.querySelectorAll('[data-group]').forEach(button => {
     button.onclick = () => start(groups[button.dataset.group]);
   });
