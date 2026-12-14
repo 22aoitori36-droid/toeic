@@ -1,15 +1,116 @@
 const PREFIX = 'toeic.';
+const SCHEMA = 2;
+const LEARNING_KEYS = ['srs', 'flag', 'log', 'wrong', 'genre', 'solved', 'qflag', 'known'];
+const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 
 export function load(key, fallback) {
   try {
     const raw = localStorage.getItem(PREFIX + key);
-    return raw === null ? fallback : JSON.parse(raw);
+    if (raw === null) return fallback;
+    const value = JSON.parse(raw);
+    if (Array.isArray(fallback)) return Array.isArray(value) ? value : fallback;
+    if (isRecord(fallback)) return isRecord(value) ? value : fallback;
+    if (value === null || Array.isArray(value)) return fallback;
+    return fallback == null || typeof value === typeof fallback ? value : fallback;
   } catch { return fallback; }
 }
 
 export function save(key, value) {
-  localStorage.setItem(PREFIX + key, JSON.stringify(value));
+  try {
+    const json = JSON.stringify(value);
+    if (json === undefined) return false;
+    localStorage.setItem(PREFIX + key, json);
+    return true;
+  } catch { return false; }
 }
+
+// fn は新しい値を返す。読み込みから保存までは同期的に行う。
+export function update(key, fallback, fn) {
+  return save(key, fn(load(key, fallback)));
+}
+
+const onlyMarks = value => Object.fromEntries(Object.entries(value).filter(([, mark]) => mark === 1));
+const readMarks = key => onlyMarks(load(key, {}));
+
+function setMark(key, id, marked) {
+  return update(key, {}, current => {
+    const marks = onlyMarks(current);
+    if (marked) return { ...marks, [id]: 1 };
+    delete marks[id];
+    return marks;
+  });
+}
+
+export const getSolved = () => readMarks('solved');
+export const markSolved = id => setMark('solved', id, true);
+export const getQuestionFlags = () => readMarks('qflag');
+export const setQuestionFlag = (id, marked) => setMark('qflag', id, marked);
+export const getKnownWords = () => readMarks('known');
+export const setKnownWord = (id, marked) => setMark('known', id, marked);
+export const getInstallGuide = () => ({ dismissed: load('ui.installGuide', {}).dismissed === true });
+export const setInstallGuideDismissed = dismissed => save('ui.installGuide', { dismissed: dismissed === true });
+export const getSchema = () => load('schema', 1);
+
+function migrate() {
+  if (getSchema() >= SCHEMA) return true;
+  const wrongIds = Object.keys(load('wrong', {}));
+  if (wrongIds.length) {
+    const inherited = Object.fromEntries(wrongIds.map(id => [id, 1]));
+    if (!save('solved', { ...getSolved(), ...inherited })) return false;
+  }
+  return save('schema', SCHEMA);
+}
+
+function snapshot() {
+  const dump = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (!key?.startsWith(PREFIX)) continue;
+    const value = localStorage.getItem(key);
+    if (value !== null) dump[key] = value;
+  }
+  return dump;
+}
+
+export function exportBackup() {
+  if (!migrate()) throw new Error('Unable to save storage schema');
+  return snapshot();
+}
+
+export function parseBackup(json) {
+  const dump = JSON.parse(json);
+  if (!isRecord(dump) || Object.entries(dump).some(
+    ([key, value]) => !key.startsWith(PREFIX) || typeof value !== 'string'
+  )) throw new Error('Invalid backup');
+  return dump;
+}
+
+function replaceBackup(previous, next) {
+  for (const key of Object.keys(previous)) localStorage.removeItem(key);
+  for (const [key, value] of Object.entries(next)) localStorage.setItem(key, value);
+}
+
+export function restoreBackup(json) {
+  const next = parseBackup(json);
+  const previous = snapshot();
+  try {
+    replaceBackup(previous, next);
+    if (!migrate()) throw new Error('Unable to migrate backup');
+  } catch (error) {
+    // 容量不足などで書き込みが途中で失敗した場合は、元の記録に戻す。
+    replaceBackup(snapshot(), previous);
+    throw error;
+  }
+}
+
+export function resetLearning() {
+  try {
+    for (const key of LEARNING_KEYS) localStorage.removeItem(PREFIX + key);
+    return true;
+  } catch { return false; }
+}
+
+migrate();
 
 export const defaultSettings = { theme: 'auto', rate: 0.9, newPerDay: 10, autoSpeak: true };
 
@@ -18,7 +119,7 @@ export function getSettings() {
 }
 
 export function setSettings(patch) {
-  save('settings', { ...getSettings(), ...patch });
+  update('settings', {}, current => ({ ...defaultSettings, ...current, ...patch }));
 }
 
 // 学習ログ: { 'YYYY-MM-DD': { vocab: 件数, p5: [正解,解答], ls: [正解,解答] } }
@@ -31,6 +132,7 @@ export function logVocab(date) {
 
 // kind: 'p5' | 'ls'。日ごとの [正解数, 解答数] と、間違い回数を更新する
 export function recordResult(date, kind, id, ok, review = false, genre = null) {
+  markSolved(id);
   const log = load('log', {});
   const day = log[date] ?? (log[date] = {});
   const [c, n] = day[kind] ?? [0, 0];
