@@ -1,4 +1,4 @@
-import { load, getSettings, setSettings } from './storage.js';
+import { load, getSettings, setSettings, exportBackup, parseBackup, restoreBackup, resetLearning } from './storage.js';
 import { dateStr, addDays } from './srs.js';
 import { runQuiz, esc, shuffle } from './quiz.js';
 import { runSetQuiz } from './setquiz.js';
@@ -96,6 +96,7 @@ export function renderStats(el, data) {
       <label class="chk"><input id="setAuto" type="checkbox" ${s.autoSpeak !== false ? 'checked' : ''}> 単語カードが出たら自動で発音する</label>
       <button class="btn" id="bkExport">バックアップを書き出す</button>
       <button class="btn" id="bkImport">バックアップを読み込む</button>
+      <button class="btn" id="resetLearning">学習記録をリセット</button>
       <input type="file" id="bkFile" accept="application/json,.json" hidden>
     </div>`;
 
@@ -117,23 +118,33 @@ export function renderStats(el, data) {
   el.querySelector('#setNew').onchange = e => setSettings({ newPerDay: Math.max(1, +e.target.value || 10) });
 
   el.querySelector('#bkExport').onclick = () => {
-    const dump = {};
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (k.startsWith('toeic.')) dump[k] = localStorage.getItem(k);
-    }
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(dump)], { type: 'application/json' }));
-    a.download = `toeic-backup-${today}.json`;
-    a.click();
+    try {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(exportBackup())], { type: 'application/json' }));
+      a.download = `toeic-backup-${today}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    } catch { alert('バックアップを書き出せませんでした。'); }
   };
   el.querySelector('#bkImport').onclick = () => el.querySelector('#bkFile').click();
   el.querySelector('#bkFile').onchange = async e => {
+    const input = e.target;
+    const file = input.files[0];
+    if (!file) return;
     try {
-      const dump = JSON.parse(await e.target.files[0].text());
+      const json = await file.text();
+      parseBackup(json);
       if (!confirm('今の記録を上書きして読み込みます。よろしいですか？')) return;
-      for (const [k, v] of Object.entries(dump)) if (k.startsWith('toeic.')) localStorage.setItem(k, v);
-      renderStats(el, data);
+      restoreBackup(json);
+      location.reload();
     } catch { alert('読み込めませんでした。バックアップファイルを確認してください。'); }
+    finally { input.value = ''; }
+  };
+
+  el.querySelector('#resetLearning').onclick = () => {
+    if (!confirm('先にバックアップを書き出すことをおすすめします。リセットの確認に進みますか？')) return;
+    if (!confirm('学習記録をすべて消します。よろしいですか？')) return;
+    if (resetLearning()) location.reload();
+    else alert('学習記録をリセットできませんでした。');
   };
 }
