@@ -1,5 +1,5 @@
 import { choicesTr } from './trhtml.js';
-import { runQuiz, esc, shuffle } from './quiz.js';
+import { runQuiz, esc, shuffle, addPracticeGroups } from './quiz.js';
 import { speakSequence, speechSupported } from './speech.js';
 import { load } from './storage.js';
 import { dateStr } from './srs.js';
@@ -67,11 +67,13 @@ export function renderListening(el, data) {
       <p class="hint" style="margin-top:12px">音声を聞いて答えます。画面に英文は出ません。</p>
       <button class="cta primary" id="lsStart"><b>始める</b><span>${esc(typeLabel)} から ${n} 問</span><i>→</i></button>`;
     el.querySelectorAll('.chip').forEach(c => c.onclick = () => { typeLabel = c.dataset.t; home(); });
-    el.querySelector('#lsStart').onclick = () => runQuiz(el, {
-      items: shuffle(pool()).slice(0, COUNT),
+    const start = questions => runQuiz(el, {
+      items: shuffle(questions).slice(0, COUNT),
       ...lsOptions,
       onExit: home,
     });
+    el.querySelector('#lsStart').onclick = () => start(pool());
+    addPracticeGroups(el, pool(), start);
   }
 
   home();

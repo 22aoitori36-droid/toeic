@@ -1,9 +1,28 @@
 import { recordResult } from './storage.js';
 import { dateStr } from './srs.js';
 import { stopSpeech } from './speech.js';
-import { esc } from './quiz.js';
+import { esc, shuffle, addQuestionFlag, addPracticeGroups } from './quiz.js';
 
 const LETTERS = 'ABCD';
+
+export function setQuestions(sets) {
+  return sets.flatMap(set => set.questions.map((q, k) => ({
+    set, q, n: k + 1, id: `${set.id}-${k + 1}`,
+  })));
+}
+
+export function addSetPractice(el, sets, limit, options, onExit) {
+  addPracticeGroups(el, setQuestions(sets), questions => {
+    // 設問単位で抽出し、同じ文書・音声の設問は元の順番でまとめて出す。
+    const matchingSets = new Set(questions.map(item => item.set));
+    runSetQuiz(el, {
+      ...options,
+      sets: shuffle(matchingSets).slice(0, limit),
+      onlyIds: new Set(questions.map(item => item.id)),
+      onExit,
+    });
+  });
+}
 
 // セット問題（1つの文書／音声に複数の設問）の共通部品。Part 3・4・6・7 で使う。
 // opts:
@@ -21,7 +40,7 @@ const LETTERS = 'ABCD';
 //   review, onExit
 export function runSetQuiz(el, opts) {
   const { sets, kind, onlyIds, title, stimulus, bind, question, hideChoices, extra, genre, summaryText, review = false, onExit } = opts;
-  const items = sets.flatMap(set => set.questions.map((q, k) => ({ set, q, n: k + 1, id: `${set.id}-${k + 1}` })))
+  const items = setQuestions(sets)
     .filter(it => !onlyIds || onlyIds.has(it.id));
   let i = 0, correct = 0, stimOpen = true;
   const filled = {};              // セットid → { 空所番号: 正解の文 }
@@ -61,6 +80,7 @@ export function runSetQuiz(el, opts) {
   function answer(it, k, hidden) {
     stopSpeech();
     const { set, q, n, id } = it;
+    const lastInSet = review ? n === set.questions.length : items[i + 1]?.set !== set;
     const ok = k === q.answer;
     if (ok) correct++;
     results.push({ it, ok });
@@ -79,7 +99,8 @@ export function runSetQuiz(el, opts) {
     el.querySelector('#qFb').innerHTML = `<div class="fb">
       <div class="verdict ${ok ? 'ok' : 'ng'}"><span class="mark">${ok ? '○' : '×'}</span>
         <div><b>${ok ? '正解' : '不正解'}</b><span>正解は ${LETTERS[q.answer]}. ${esc(q.choices[q.answer])}</span></div></div>
-      <div class="expl"><h3>解説</h3><p>${esc(q.explanation_ja)}</p>${extra?.(q, set, n) ?? ''}</div></div>`;
+      <div class="expl"><h3>解説</h3><p>${esc(q.explanation_ja)}</p>${extra?.(q, set, n, lastInSet) ?? ''}</div></div>`;
+    addQuestionFlag(el, id);
     const next = el.querySelector('#qNext');
     next.disabled = false;
     next.textContent = i + 1 >= items.length ? '結果を見る' : '次へ';

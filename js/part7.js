@@ -1,4 +1,4 @@
-import { runSetQuiz } from './setquiz.js';
+import { runSetQuiz, addSetPractice } from './setquiz.js';
 import { esc, shuffle } from './quiz.js';
 import { load } from './storage.js';
 import { dateStr } from './srs.js';
@@ -55,6 +55,7 @@ export function renderPart7(el, data) {
       <p class="hint" style="margin-top:12px">文書を読んで設問に答えます。文書は見出しを押すと閉じられます。</p>
       <button class="cta primary" id="p7Start"><b>始める</b><span>${esc(label(fmt))} から ${n} セット</span><i>→</i></button>`;
     el.querySelectorAll('.chip').forEach(c => c.onclick = () => { fmt = c.dataset.f; home(); });
+    addSetPractice(el, pool(), COUNT, p7Options, home);
     el.querySelector('#p7Start').onclick = () => runSetQuiz(el, {
       sets: shuffle(pool()).slice(0, COUNT),
       ...p7Options,

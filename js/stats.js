@@ -1,7 +1,7 @@
-import { load, getSettings, setSettings, exportBackup, parseBackup, restoreBackup, resetLearning } from './storage.js';
+import { load, getSettings, setSettings, exportBackup, parseBackup, restoreBackup, resetLearning, getQuestionFlags } from './storage.js';
 import { dateStr, addDays } from './srs.js';
 import { runQuiz, esc, shuffle } from './quiz.js';
-import { runSetQuiz } from './setquiz.js';
+import { runSetQuiz, setQuestions } from './setquiz.js';
 import { p5Options } from './part5.js';
 import { p6Options } from './part6.js';
 import { p7Options } from './part7.js';
@@ -22,6 +22,53 @@ function streak(log, today) {
   let n = 0;
   while (activity(log[day])) { n++; day = addDays(day, -1); }
   return n;
+}
+
+function flaggedQuestions(data) {
+  const flags = getQuestionFlags();
+  const parts = [
+    [p1Options, data.part1 ?? []], [lsOptions, data.listening],
+    [p3Options, (data.part34 ?? []).filter(s => s.part === 3)],
+    [p4Options, (data.part34 ?? []).filter(s => s.part === 4)],
+    [p5Options, data.part5], [p6Options, data.part6 ?? []], [p7Options, data.part7 ?? []],
+  ];
+  return parts.flatMap(([options, source]) => {
+    const questions = options.title ? setQuestions(source) : source.map(q => ({ id: q.id, q }));
+    return questions.filter(item => flags[item.id]).map(item => ({ ...item, options }));
+  });
+}
+
+function showFlagged(el, data) {
+  const items = flaggedQuestions(data);
+  el.innerHTML = `
+    <button class="btn sm" id="flagBack">← 記録に戻る</button>
+    <h2 class="sec">要注意の問題（${items.length} 問）</h2>
+    ${items.length ? '' : '<p class="empty">要注意の問題はありません。</p>'}
+    ${items.map(({ options, set, q, n, id }, index) => {
+      const part = options.kind === 'ls' ? 2 : Number(options.kind.slice(1));
+      const label = set ? options.title(set) : options.summaryTag?.(q);
+      // 写真描写の結果用テキストには正解が含まれるため、一覧には写真を使う。
+      const preview = part === 1
+        ? `<img src="${esc(q.image)}" alt="出題写真" loading="lazy" width="96">`
+        : esc(set ? options.summaryText(set, q, n) : options.summaryText(q));
+      const disabled = part <= 4 && !speechSupported;
+      return `<button class="cta flagged-item" data-index="${index}" ${disabled ? 'disabled' : ''}>
+        <b>Part ${part} · ${esc(label)} ${set ? '設問 ' + n : esc(id)}</b>
+        <span>${preview}</span><i>→</i></button>`;
+    }).join('')}`;
+  el.querySelector('#flagBack').onclick = () => renderStats(el, data);
+  el.querySelectorAll('.flagged-item').forEach(button => {
+    button.onclick = () => {
+      const { options, set, q, id } = items[button.dataset.index];
+      const onExit = () => showFlagged(el, data);
+      if (set) runSetQuiz(el, { ...options, sets: [set], onlyIds: new Set([id]), onExit });
+      else {
+        const item = options.kind === 'p1' ? { ...q, genre: 'Part 1' } : q;
+        runQuiz(el, { ...options, items: [item], onExit });
+      }
+    };
+  });
+  window.scrollTo(0, 0);
 }
 
 export function renderStats(el, data) {
@@ -83,6 +130,10 @@ export function renderStats(el, data) {
     ${partRows ? `<h2 class="sec">パート別の正答率</h2><ul class="rows">${partRows}</ul>` : ''}
     ${genreRows ? `<h2 class="sec">ジャンル・種類別の正答率（低い順）</h2><ul class="rows">${genreRows}</ul>` : ''}
 
+    <h2 class="sec">要注意</h2>
+    <button class="cta" id="flagList"><b>要注意の問題一覧</b><span>${flaggedQuestions(data).length} 問</span><i>→</i></button>
+    <p class="hint practice-note">解説で「わからなかった」にチェックした問題を解き直せます。</p>
+
     <h2 class="sec">間違えた問題の復習</h2>
     ${[['rvP5', 'Part 5', wrongP5.length, false], ['rvP6', 'Part 6', w6.ids.size, false], ['rvP7', 'Part 7', w7.ids.size, false],
        ['rvP1', 'リスニング Part 1', wrongP1.length, true], ['rvLs', 'リスニング Part 2', wrongLs.length, true], ['rvP3', 'リスニング Part 3', w3.ids.size, true], ['rvP4', 'リスニング Part 4', w4.ids.size, true]]
@@ -101,6 +152,7 @@ export function renderStats(el, data) {
       <input type="file" id="bkFile" accept="application/json,.json" hidden>
     </div>`;
 
+  el.querySelector('#flagList').onclick = () => showFlagged(el, data);
   const review = (items, opts) => runQuiz(el, { items: shuffle(items), ...opts, review: true, onExit: () => renderStats(el, data) });
   el.querySelector('#rvP5').onclick = () => review(wrongP5, p5Options);
   el.querySelector('#rvP1').onclick = () => review(wrongP1, p1Options);

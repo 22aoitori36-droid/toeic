@@ -1,4 +1,4 @@
-import { runQuiz, esc, shuffle } from './quiz.js';
+import { runQuiz, esc, shuffle, addPracticeGroups } from './quiz.js';
 import { speakSequence, speechSupported } from './speech.js';
 import { load } from './storage.js';
 import { choicesTr } from './trhtml.js';
@@ -69,11 +69,13 @@ export function renderPart1(el, data) {
       <p class="hint" style="margin-top:12px">写真を見て、読み上げられる4つの文から正しいものを選びます。文は解答後に表示されます。</p>
       <button class="cta primary" id="p1Start"><b>始める</b><span>${esc(kindLabel)} から ${n} 問</span><i>→</i></button>`;
     el.querySelectorAll('.chip').forEach(c => c.onclick = () => { kindLabel = c.dataset.t; home(); });
-    el.querySelector('#p1Start').onclick = () => runQuiz(el, {
-      items: shuffle(pool()).slice(0, COUNT),
+    const start = questions => runQuiz(el, {
+      items: shuffle(questions).slice(0, COUNT),
       ...p1Options,
       onExit: home,
     });
+    el.querySelector('#p1Start').onclick = () => start(pool());
+    addPracticeGroups(el, pool(), start);
   }
   home();
 }
