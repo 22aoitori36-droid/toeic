@@ -42,7 +42,7 @@ export function addSetPractice(el, sets, options, onExit) {
 //   bind?(root, set)            stimulus を描いたあとに呼ぶ（音声ボタンの設定など）
 //   question(q, set, n) → HTML  設問の表示
 //   hideChoices?(q, set) → bool 解答前は選択肢の文字を隠す
-//   extra?(q, set, n) → HTML    解答後の解説に足す表示
+//   extra?(q, set, n) → HTML    同じ資料の最後の解答後と結果の見返しで表示する訳・スクリプト
 //   genre?(q, set)              ジャンル別正答率用の名前
 //   summaryText(set, q, n)      結果一覧の1行
 //   review, onExit
@@ -63,7 +63,8 @@ export function runSetQuiz(el, opts) {
     if (i >= items.length) return showResults(el, results, opts, leave);
     const it = items[i], { set, q, n } = it;
     const hidden = hideChoices?.(q, set);
-    const total = set.questions.length;
+    const group = items.filter(item => item.set === set);
+    const position = group.indexOf(it) + 1;
     el.innerHTML = `
       <div class="qbar">
         <button class="iconbtn" id="qExit" aria-label="終了">✕</button>
@@ -71,7 +72,7 @@ export function runSetQuiz(el, opts) {
         <span class="cnt">${i + 1}/${items.length}</span>
       </div>
       <details class="stim" ${stimOpen ? 'open' : ''}>
-        <summary><span>${esc(title(set))}</span><small>設問 ${n}/${total}</small></summary>
+        <summary><span>${esc(title(set))}</span><small>今回の設問 ${position}/${group.length}</small></summary>
         <div class="stimbody">${stimulus(set, ctxOf(it, false))}</div>
       </details>
       <div class="qcard">${question(q, set, n)}</div>
@@ -88,7 +89,9 @@ export function runSetQuiz(el, opts) {
   function answer(it, k, hidden) {
     stopSpeech();
     const { set, q, n, id } = it;
-    const lastInSet = review ? n === set.questions.length : items[i + 1]?.set !== set;
+    // 同じ資料の設問は連続する。絞り込み・復習では今回出題する最後の設問で判定する。
+    const lastInSet = items[i + 1]?.set !== set;
+    const supplement = lastInSet ? extra?.(q, set, n) ?? '' : '';
     const ok = k === q.answer;
     results.push({ ...it, ok, chosen: k });
     recordResult(dateStr(), kind, id, ok, review, genre?.(q, set));
@@ -106,7 +109,7 @@ export function runSetQuiz(el, opts) {
     el.querySelector('#qFb').innerHTML = `<div class="fb">
       <div class="verdict ${ok ? 'ok' : 'ng'}"><span class="mark">${ok ? '○' : '×'}</span>
         <div><b>${ok ? '正解' : '不正解'}</b><span>正解は ${LETTERS[q.answer]}. ${esc(q.choices[q.answer])}</span></div></div>
-      <div class="expl"><h3>解説</h3><p>${esc(q.explanation_ja)}</p>${extra?.(q, set, n, lastInSet) ?? ''}</div></div>`;
+      <div class="expl"><h3>解説</h3><p>${esc(q.explanation_ja)}</p>${supplement}</div></div>`;
     addQuestionFlag(el, id);
     const next = el.querySelector('#qNext');
     next.disabled = false;

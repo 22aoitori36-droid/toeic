@@ -222,7 +222,7 @@ export function showResults(el, results, opts, leave) {
       <div id="qFb"><div class="fb">
         <div class="verdict ${ok ? 'ok' : 'ng'}"><b>${ok ? '正解' : '不正解'}</b>
           <div>あなたの解答　${LETTERS[chosen]}<br>正解　${LETTERS[q.answer]}</div></div>
-        <div class="expl"><h3>解説</h3><p>${esc(q.explanation_ja)}</p>${extra?.(q, set, n, true) ?? ''}</div>
+        <div class="expl"><h3>解説</h3><p>${esc(q.explanation_ja)}</p>${extra?.(q, set, n) ?? ''}</div>
       </div></div>
       <div class="actionbar"><div class="in two">
         <button class="btn" id="qPrev" ${index ? '' : 'disabled'}>前の問題</button>
