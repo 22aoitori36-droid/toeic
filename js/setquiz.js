@@ -1,7 +1,7 @@
-import { recordResult } from './storage.js';
+import { recordResult, getSolved } from './storage.js';
 import { dateStr } from './srs.js';
 import { stopSpeech } from './speech.js';
-import { esc, shuffle, addQuestionFlag, addPracticeGroups } from './quiz.js';
+import { esc, shuffle, showResults, partialNotice, addQuestionFlag, addPracticeGroups } from './quiz.js';
 
 const LETTERS = 'ABCD';
 
@@ -11,16 +11,40 @@ export function setQuestions(sets) {
   })));
 }
 
-export function addSetPractice(el, sets, limit, options, onExit) {
-  addPracticeGroups(el, setQuestions(sets), questions => {
-    // 設問単位で抽出し、同じ文書・音声の設問は元の順番でまとめて出す。
-    const matchingSets = new Set(questions.map(item => item.set));
-    runSetQuiz(el, {
-      ...options,
-      sets: shuffle(matchingSets).slice(0, limit),
-      onlyIds: new Set(questions.map(item => item.id)),
-      onExit,
-    });
+export function addSetPractice(el, sets, options, onExit, total) {
+  addPracticeGroups(el, setQuestions(sets), options.kind, total, (questions, count) => {
+    const grouped = new Map();
+    for (const item of questions) {
+      if (!grouped.has(item.set)) grouped.set(item.set, []);
+      grouped.get(item.set).push(item.id);
+    }
+    // 指定数に届く組み合わせを先に探す。各資料は一度だけ選ぶ。
+    const target = Math.min(count, questions.length);
+    const solved = getSolved();
+    // 「新規」で前回の続きがあるときは、途中まで解いた資料から再開する。
+    const unfinished = set => grouped.get(set).length < set.questions.length &&
+      grouped.get(set).every(id => !solved[id]);
+    const candidates = shuffle(grouped.keys()).sort((a, b) => Number(unfinished(b)) - Number(unfinished(a)));
+    const plans = new Map([[0, []]]);
+    for (const set of candidates) {
+      const size = grouped.get(set).length;
+      for (let n = target; n >= size; n--) {
+        if (!plans.has(n) && plans.has(n - size)) plans.set(n, [...plans.get(n - size), set]);
+      }
+      if (plans.has(target)) break;
+    }
+    const selected = plans.get(Math.max(...plans.keys()));
+    const onlyIds = new Set(selected.flatMap(set => grouped.get(set)));
+    if (onlyIds.size < target) {
+      const rest = candidates.filter(set => !selected.includes(set));
+      // 端数は未解答の設問を優先し、空所を先頭から順に進める。
+      const set = rest.find(s => grouped.get(s).some(id => !solved[id])) ?? rest[0];
+      const ids = grouped.get(set);
+      const next = [...ids.filter(id => !solved[id]), ...ids.filter(id => solved[id])];
+      next.slice(0, target - onlyIds.size).forEach(id => onlyIds.add(id));
+      selected.push(set);
+    }
+    runSetQuiz(el, { ...options, sets: selected, onlyIds, onExit });
   });
 }
 
@@ -34,28 +58,38 @@ export function addSetPractice(el, sets, limit, options, onExit) {
 //   bind?(root, set)            stimulus を描いたあとに呼ぶ（音声ボタンの設定など）
 //   question(q, set, n) → HTML  設問の表示
 //   hideChoices?(q, set) → bool 解答前は選択肢の文字を隠す
-//   extra?(q, set, n) → HTML    解答後の解説に足す表示
+//   extra?(q, set, n, showFull) → HTML   設問訳は毎回、全文は全問解答後のみ
 //   genre?(q, set)              ジャンル別正答率用の名前
 //   summaryText(set, q, n)      結果一覧の1行
 //   review, onExit
 export function runSetQuiz(el, opts) {
-  const { sets, kind, onlyIds, title, stimulus, bind, question, hideChoices, extra, genre, summaryText, review = false, onExit } = opts;
+  const { sets, kind, onlyIds, title, stimulus, bind, question, hideChoices, extra, genre, review = false, onExit } = opts;
   const items = setQuestions(sets)
     .filter(it => !onlyIds || onlyIds.has(it.id));
-  let i = 0, correct = 0, stimOpen = true;
-  const filled = {};              // セットid → { 空所番号: 正解の文 }
+  let i = 0, stimOpen = true;
+  // 今回出さない既習の空所だけ事前に補う。再出題する設問の答えは伏せる。
+  const solved = getSolved();
+  const filled = {};
+  for (const set of sets) {
+    const answers = filled[set.id] = {};
+    set.questions.forEach((q, k) => {
+      const id = `${set.id}-${k + 1}`;
+      if (onlyIds && !onlyIds.has(id) && solved[id]) answers[k + 1] = q.choices[q.answer];
+    });
+  }
   const results = [];
   document.body.classList.add('inquiz');
   window.scrollTo(0, 0);
 
-  const leave = () => { stopSpeech(); document.body.classList.remove('inquiz'); onExit(); };
+  const leave = () => { stopSpeech(); document.body.classList.remove('inquiz'); onExit(); window.scrollTo(0, 0); };
   const ctxOf = (it, answered) => ({ n: it.n, filled: filled[it.set.id] ?? {}, answered });
 
   function show() {
-    if (i >= items.length) return summary();
+    if (i >= items.length) return showResults(el, results, opts, leave);
     const it = items[i], { set, q, n } = it;
     const hidden = hideChoices?.(q, set);
-    const total = set.questions.length;
+    const group = items.filter(item => item.set === set);
+    const position = group.indexOf(it) + 1;
     el.innerHTML = `
       <div class="qbar">
         <button class="iconbtn" id="qExit" aria-label="終了">✕</button>
@@ -63,7 +97,7 @@ export function runSetQuiz(el, opts) {
         <span class="cnt">${i + 1}/${items.length}</span>
       </div>
       <details class="stim" ${stimOpen ? 'open' : ''}>
-        <summary><span>${esc(title(set))}</span><small>設問 ${n}/${total}</small></summary>
+        <summary><span>${esc(title(set))}</span><small>今回の設問 ${position}/${group.length}</small></summary>
         <div class="stimbody">${stimulus(set, ctxOf(it, false))}</div>
       </details>
       <div class="qcard">${question(q, set, n)}</div>
@@ -80,12 +114,26 @@ export function runSetQuiz(el, opts) {
   function answer(it, k, hidden) {
     stopSpeech();
     const { set, q, n, id } = it;
-    const lastInSet = review ? n === set.questions.length : items[i + 1]?.set !== set;
+    // 同じ資料の設問は連続する。絞り込み・復習では今回出題する最後の設問で判定する。
+    const lastInSet = items[i + 1]?.set !== set;
     const ok = k === q.answer;
-    if (ok) correct++;
-    results.push({ it, ok });
+    const answers = filled[set.id];
+    answers[n] = q.choices[q.answer];
+    results.push({ ...it, ok, chosen: k, filled: answers });
     recordResult(dateStr(), kind, id, ok, review, genre?.(q, set));
-    (filled[set.id] ??= {})[n] = q.choices[q.answer];
+    const showFull = lastInSet && Object.keys(answers).length === set.questions.length;
+    const supplement = extra?.(q, set, n, showFull) ?? '';
+    let explanation = '<p class="hint">解説はこの資料の最後にまとめて表示します。</p>';
+    if (lastInSet) {
+      const group = results.filter(item => item.set === set);
+      for (const result of group) result.showFull = showFull;
+      explanation = showFull ? set.questions.map((question, index) => {
+        const item = group.find(result => result.n === index + 1);
+        const mark = item ? (item.ok ? '○' : '×') : '解答済み';
+        return `<div class="set-explanation"><h3>設問 ${index + 1}　${mark}　正解 ${LETTERS[question.answer]}</h3>
+          <p>${esc(question.explanation_ja)}</p></div>`;
+      }).join('') : partialNotice;
+    }
     el.querySelectorAll('.choice').forEach((b, idx) => {
       b.disabled = true;
       if (hidden) b.querySelector('.ctext').textContent = q.choices[idx];
@@ -99,26 +147,13 @@ export function runSetQuiz(el, opts) {
     el.querySelector('#qFb').innerHTML = `<div class="fb">
       <div class="verdict ${ok ? 'ok' : 'ng'}"><span class="mark">${ok ? '○' : '×'}</span>
         <div><b>${ok ? '正解' : '不正解'}</b><span>正解は ${LETTERS[q.answer]}. ${esc(q.choices[q.answer])}</span></div></div>
-      <div class="expl"><h3>解説</h3><p>${esc(q.explanation_ja)}</p>${extra?.(q, set, n, lastInSet) ?? ''}</div></div>`;
+      <div class="expl">${explanation}${supplement}</div></div>`;
     addQuestionFlag(el, id);
     const next = el.querySelector('#qNext');
     next.disabled = false;
     next.textContent = i + 1 >= items.length ? '結果を見る' : '次へ';
     next.onclick = () => { stopSpeech(); i++; show(); };
     el.querySelector('#qFb').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-  }
-
-  function summary() {
-    const pct = items.length ? Math.round(correct / items.length * 100) : 0;
-    el.innerHTML = `
-      <div class="score"><div class="big">${correct}<small> / ${items.length}</small></div>
-        <p class="hint">正答率 ${pct}%</p></div>
-      <h2 class="sec">結果</h2>
-      <ul class="reslist">${results.map(({ it, ok }) => `<li><span class="${ok ? 'o' : 'x'}">${ok ? '○' : '×'}</span>
-        <div class="t">${esc(summaryText(it.set, it.q, it.n))}<small>${esc(title(it.set))} 設問${it.n}</small></div></li>`).join('')}</ul>
-      <div class="actionbar"><div class="in"><button class="btn primary wide" id="qBack">戻る</button></div></div>`;
-    el.querySelector('#qBack').onclick = leave;
-    window.scrollTo(0, 0);
   }
 
   show();

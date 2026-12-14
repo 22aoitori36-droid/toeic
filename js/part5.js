@@ -1,8 +1,7 @@
-import { runQuiz, esc, shuffle, addPracticeGroups } from './quiz.js';
+import { esc, addSinglePractice } from './quiz.js';
 import { load } from './storage.js';
 import { dateStr } from './srs.js';
 
-const COUNT = 10;
 const blankText = s => String(s).replace(/-{3,}/g, '____');
 
 export const p5Options = {
@@ -30,7 +29,6 @@ export function renderPart5(el, data) {
     const wrongCount = all.filter(q => wrong[q.id]).length;
     const genres = ['すべて', ...new Set(all.map(q => q.genre))];
     const pool = () => genre === 'すべて' ? all : all.filter(q => q.genre === genre);
-    const n = Math.min(COUNT, pool().length);
     el.innerHTML = `
       <div class="summary">
         <div class="stat"><div class="num">${all.length}</div><div class="lbl">収録問題</div></div>
@@ -42,15 +40,9 @@ export function renderPart5(el, data) {
         const c = g === 'すべて' ? all.length : all.filter(q => q.genre === g).length;
         return `<button class="chip" data-g="${esc(g)}" aria-pressed="${g === genre}">${esc(g)}<span class="cn">${c}</span></button>`;
       }).join('')}</div>
-      <button class="cta primary" id="p5Start"><b>始める</b><span>${esc(genre)} から ${n} 問</span><i>→</i></button>`;
+      <button class="cta primary" id="p5Start"><b>始める</b><span>${esc(genre)} から <b data-size></b> 問</span><i>→</i></button>`;
     el.querySelectorAll('.chip').forEach(c => c.onclick = () => { genre = c.dataset.g; home(); });
-    const start = questions => runQuiz(el, {
-      items: shuffle(questions).slice(0, COUNT),
-      ...p5Options,
-      onExit: home,
-    });
-    el.querySelector('#p5Start').onclick = () => start(pool());
-    addPracticeGroups(el, pool(), start);
+    addSinglePractice(el, pool(), p5Options, home, all.length);
   }
 
   home();
