@@ -1,4 +1,4 @@
-import { load, save, getSettings, logVocab } from './storage.js';
+import { load, save, getSettings, logVocab, getKnownWords, setWordMark } from './storage.js';
 import { rate, buildQueue, dateStr, requeueIndex } from './srs.js';
 import { speak, stopSpeech, speechSupported } from './speech.js';
 import { renderVocabList } from './vocablist.js';
@@ -18,7 +18,9 @@ export function renderVocab(el, data) {
       el.innerHTML = `<div class="empty">単語データがありません。data/vocab.json に追加してください。</div>`;
       return;
     }
-    const q = buildQueue(words, srs, getSettings().newPerDay);
+    const known = getKnownWords();
+    const eligible = words.filter(w => !known[w.id]);
+    const q = buildQueue(eligible, srs, getSettings().newPerDay);
     const dueCount = q.filter(w => srs[w.id]).length;
     const freshCount = q.length - dueCount;
     const mastered = words.filter(w => srs[w.id]?.box >= 4).length;
@@ -31,8 +33,10 @@ export function renderVocab(el, data) {
       ${q.length
         ? `<button class="cta primary" id="vStart"><b>今日の学習を始める</b><span>復習 ${dueCount} ＋ 新規 ${freshCount}</span><i>→</i></button>`
         : `<div class="empty" style="margin-top:12px">今日の分は完了です 🎉<br>明日また復習が出ます。</div>`}
-      <button class="cta" id="vList"><b>単語一覧</b><span>全 ${words.length} 語を、意味と一緒に見る</span><i>→</i></button>`;
-    el.querySelector('#vList').addEventListener('click', () => { window.scrollTo(0, 0); renderVocabList(el, words, srs, start); });
+      <button class="cta" id="vList"><b>単語一覧</b><span>全 ${words.length} 語を、意味と一緒に見る</span><i>→</i></button>
+      <button class="cta" id="vKnown"><b>覚えた</b><span>${words.length - eligible.length} 語</span><i>→</i></button>`;
+    el.querySelector('#vList').onclick = () => renderVocabList(el, words, srs, start);
+    el.querySelector('#vKnown').onclick = () => renderVocabList(el, words, srs, start, 'known');
     el.querySelector('#vStart')?.addEventListener('click', () => { queue = q; done = 0; total = q.length; showCard(); });
   }
 
@@ -71,9 +75,9 @@ export function renderVocab(el, data) {
     if (speechSupported && getSettings().autoSpeak) speak(w.word);
     el.querySelector('#vSpeakEx')?.addEventListener('click', () => speak(w.example));
     el.querySelector('#vFlag').onclick = e => {
-      const f = load('flag', {});
-      if (f[w.id]) delete f[w.id]; else f[w.id] = 1;
-      save('flag', f); e.currentTarget.setAttribute('aria-pressed', String(!!f[w.id]));
+      const marked = !load('flag', {})[w.id];
+      if (setWordMark(w.id, 'flag', marked)) e.currentTarget.setAttribute('aria-pressed', String(marked));
+      else alert('チェックを保存できませんでした。');
     };
     el.querySelector('#vShow').onclick = () => {
       el.querySelector('#vBack').hidden = false;
@@ -91,7 +95,7 @@ export function renderVocab(el, data) {
     logVocab(dateStr());
     if (r === 'unknown') {
       // わからない単語は「チェック」の一覧に入れる（単語一覧の ⚑ チェック で見られる）
-      const f = load('flag', {}); f[w.id] = 1; save('flag', f);
+      if (!setWordMark(w.id, 'flag', true)) alert('チェックを保存できませんでした。');
       queue.splice(requeueIndex(queue.length), 0, w);
     }
     else done++;
