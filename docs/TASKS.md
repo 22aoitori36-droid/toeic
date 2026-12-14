@@ -51,14 +51,34 @@
 - すでにホーム画面から開いている場合は表示しない
 - iPhoneのChrome等でも共有ボタンから追加できるため、Safari限定の案内にしない
 - iPhoneではSafariとホーム画面のアプリで学習記録が別になることがあるため、その旨を案内に含める
-- manifest.json と apple-touch-icon が不足していれば追加し、Service Workerのキャッシュが更新されるようにする
+- manifest.webmanifest と apple-touch-icon が不足していれば追加し、Service Workerのキャッシュが更新されるようにする
+
+## 確定したキー
+
+| キー | 内容 |
+|---|---|
+| `toeic.srs` | 単語の間隔反復の記録 |
+| `toeic.flag` | わからない単語のチェック |
+| `toeic.log` | 日別の学習記録。Part 2 は `ls` |
+| `toeic.wrong` | 問題ごとの間違い回数 |
+| `toeic.genre` | ジャンル別の正解数・解答数 |
+| `toeic.settings` | アプリの設定 |
+| `toeic.ui.reading` | 最後に開いたリーディングのパート |
+| `toeic.ui.listening` | 最後に開いたリスニングのパート |
+| `toeic.solved` | 解いた問題のIDを `1` で記録 |
+| `toeic.qflag` | わからなかった問題のIDを `1` で記録。手動で外すまで保持 |
+| `toeic.known` | 覚えた単語のIDを `1` で記録。間隔反復の「定着」とは別 |
+| `toeic.ui.installGuide` | ホーム画面への案内を閉じたか。`{ dismissed: true }` または `{ dismissed: false }` |
+| `toeic.schema` | データの版。未設定は版1、移行後は版2 |
+
+版1からは `toeic.wrong` に残っている問題IDを引き継ぐ。過去に正解した問題は、間違い記録が残っているものを除き「新規」扱い。
 
 ## 分担と順番
 
 | 順番 | 担当 | 作業 | ブランチ |
 |---|---|---|---|
 | 0-a | Antigravity | 現状調査（コード変更なし） | なし |
-| 0-b | Claude Code | 学習データ保存の共通の仕組み、データ移行、リセット機能 | feature/state-store |
+| 0-b | Codex | 学習データ保存の共通の仕組み、データ移行、リセット機能 | feature/state-store |
 | 1 | Claude Code | C・D（問題） | feature/question-review |
 | 1 | Codex | A・B（単語） | feature/word-list |
 | 1 | Codex | E（ホーム画面追加の案内） | feature/install-guide |
