@@ -47,6 +47,24 @@ export const getQuestionFlags = () => readMarks('qflag');
 export const setQuestionFlag = (id, marked) => setMark('qflag', id, marked);
 export const getKnownWords = () => readMarks('known');
 export const setKnownWord = (id, marked) => setMark('known', id, marked);
+
+// 印を切り替えるときだけ反対の印を外し、保存に失敗したら元に戻す。
+export function setWordMark(id, key, marked) {
+  const setFlag = enabled => update('flag', {}, flags => {
+    if (enabled) flags[id] = 1;
+    else delete flags[id];
+    return flags;
+  });
+  const setKnown = enabled => setKnownWord(id, enabled);
+  const write = key === 'known' ? setKnown : setFlag;
+  const opposite = key === 'known' ? setFlag : setKnown;
+  const switching = marked && (key === 'known' ? load('flag', {})[id] : getKnownWords()[id]);
+  if (switching && !opposite(false)) return false;
+  if (write(marked)) return true;
+  if (switching) opposite(true);
+  return false;
+}
+
 export const getInstallGuide = () => ({ dismissed: load('ui.installGuide', {}).dismissed === true });
 export const setInstallGuideDismissed = dismissed => save('ui.installGuide', { dismissed: dismissed === true });
 export const getSchema = () => load('schema', 1);
