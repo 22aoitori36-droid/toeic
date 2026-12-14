@@ -1,6 +1,6 @@
 import { choicesTr } from './trhtml.js';
 import { esc, addSinglePractice } from './quiz.js';
-import { speakSequence, speechSupported } from './speech.js';
+import { speakSequence, speechSupported, bindPlayback } from './speech.js';
 import { load } from './storage.js';
 import { dateStr } from './srs.js';
 
@@ -18,14 +18,13 @@ export const lsOptions = {
       <button class="btn" id="lsSlow">🐢 遅め</button>
     </div>
     <p class="qtext">${esc(q.question)}</p>`,
-  bind: (root, q) => {
+  bind: (root, q, state) => {
     const play = rate => {
       const texts = [q.script];
       if (q.readChoices) q.choices.forEach((c, k) => texts.push(`${LETTERS[k]}. ${c}`));
-      speakSequence(texts, { rate });
+      return speakSequence(texts, { rate });
     };
-    root.querySelector('#lsPlay').onclick = () => play();
-    root.querySelector('#lsSlow').onclick = () => play(0.65);
+    bindPlayback(root, play, state);
   },
   extra: q => `<div class="point"><div class="pt">スクリプト</div><p class="en">${esc(q.script)}</p>${q.script_ja ? `<p class="tr">${esc(q.script_ja)}</p>` : ''}</div>${choicesTr(q, { question: q.type === 'talk' ? q.question_ja : '' })}`,
   summaryText: q => q.script,
