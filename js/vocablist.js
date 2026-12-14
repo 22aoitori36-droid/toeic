@@ -5,10 +5,35 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 const PAGE = 48;
 const STATUS = [['all', 'すべて'], ['flag', '⚑ チェック'], ['known', '覚えた'], ['new', '未学習'], ['learning', '学習中'], ['done', '定着']];
 
+export const BLOCK = 1000;
+const PRIORITY = ['すべて', '最優先', '標準', '発展'];
+export const priorityLabel = w => PRIORITY[w.priority] || '標準';
+export const priorityOptions = selected => PRIORITY.map((label, i) =>
+  `<option value="${i}" ${selected === i ? 'selected' : ''}>${label}</option>`).join('');
+
+export function rangeLabel(count, start) {
+  const fmt = n => n.toLocaleString('ja-JP');
+  return start === -1 ? '全範囲' : `${fmt(start + 1)}〜${fmt(Math.min(start + BLOCK, count))}語`;
+}
+
+export function rangeOptions(words, selected, srs, known, priority) {
+  let options = '<option value="-1">すべて</option>';
+  for (let i = 0; i < words.length; i += BLOCK) {
+    const remaining = words.slice(i, i + BLOCK).filter(w =>
+      !srs[w.id] && !known[w.id] && (!priority || (w.priority ?? 2) === priority)).length;
+    options += `<option value="${i}" ${selected === i ? 'selected' : ''}>${rangeLabel(words.length, i)}（新規${remaining}語）</option>`;
+  }
+  return options;
+}
+
+export function inRange(index, start) {
+  return start === -1 || (index >= start && index < start + BLOCK);
+}
+
 // 習熟度: 0=未学習 1=学習中 2=定着（箱4以上）
 const level = e => (!e ? 0 : e.box >= 4 ? 2 : 1);
 
-export function renderVocabList(el, words, srs, onBack, initialStatus = 'all') {
+export function renderVocabList(el, words, srs, onBack, initialStatus = 'all', range = -1, priority = 0) {
   let flags = load('flag', {});
   let known = getKnownWords();
   let q = '', tag = '', status = initialStatus, hide = false;
@@ -27,8 +52,13 @@ export function renderVocabList(el, words, srs, onBack, initialStatus = 'all') {
     <div class="vl-tools">
       <input class="vl-search" id="vlQ" type="search" placeholder="単語・意味で検索" autocomplete="off" autocapitalize="off" enterkeyhint="search">
       <div class="chips vl-chips" id="vlStatus">${STATUS.map(([k, l]) => `<button class="chip" data-s="${k}" aria-pressed="${k === status}">${l}${k === 'flag' || k === 'known' ? `<span class="cn"></span>` : ''}</button>`).join('')}</div>
+      <details class="vl-filter">
+      <summary>絞り込み <span id="vlSummary"></span></summary>
       <div class="chips vl-chips" id="vlTags"><button class="chip" data-t="" aria-pressed="true">全分野</button>${tags.map(([t, n]) => `<button class="chip" data-t="${esc(t)}" aria-pressed="false">${esc(t)}<span class="cn">${n}</span></button>`).join('')}</div>
+      <label class="word-range">表示範囲<select id="vlRange"></select></label>
+      <label class="word-range">優先度<select id="vlPriority">${priorityOptions(priority)}</select></label>
       <label class="vl-hide"><input type="checkbox" id="vlHide"> 意味を隠す（タップで表示）</label>
+      </details>
     </div>
     <ul class="vl-list" id="vlList"></ul>
     <div class="vl-sentinel" aria-hidden="true"></div>`;
@@ -36,10 +66,36 @@ export function renderVocabList(el, words, srs, onBack, initialStatus = 'all') {
   const list = el.querySelector('#vlList');
   const sentinel = el.querySelector('.vl-sentinel');
 
-  function updateCounts() {
-    el.querySelector('[data-s="flag"] .cn').textContent = words.filter(w => flags[w.id]).length;
-    el.querySelector('[data-s="known"] .cn').textContent = words.filter(w => known[w.id]).length;
+  function inSelection(w, i) {
+    return inRange(i, range) && (!priority || (w.priority ?? 2) === priority);
   }
+
+  el.querySelector('#vlPriority').onchange = e => {
+    priority = Number(e.target.value);
+    updateCounts();
+    reset();
+  };
+
+  function updateCounts() {
+    el.querySelector('#vlRange').innerHTML = rangeOptions(words, range, srs, known, priority);
+
+    const counts = new Map();
+    for (const [i, word] of words.entries()) {
+      if (!inSelection(word, i)) continue;
+      for (const t of word.tags ?? []) counts.set(t, (counts.get(t) ?? 0) + 1);
+    }
+    el.querySelectorAll('#vlTags [data-t] .cn').forEach(node => {
+      node.textContent = counts.get(node.parentElement.dataset.t) ?? 0;
+    });
+    el.querySelector('[data-s="flag"] .cn').textContent = words.filter((w, i) => inSelection(w, i) && flags[w.id]).length;
+    el.querySelector('[data-s="known"] .cn').textContent = words.filter((w, i) => inSelection(w, i) && known[w.id]).length;
+  }
+
+  el.querySelector('#vlRange').onchange = e => {
+    range = Number(e.target.value);
+    updateCounts();
+    reset();
+  };
 
   function matchesStatus(w) {
     if (status === 'all') return true;
@@ -50,7 +106,7 @@ export function renderVocabList(el, words, srs, onBack, initialStatus = 'all') {
 
   function matches() {
     const k = q.trim().toLowerCase();
-    return words.filter(w =>
+    return words.filter((w, i) => inSelection(w, i) &&
       (!tag || (w.tags ?? []).includes(tag)) &&
       matchesStatus(w) &&
       (!k || w.word.toLowerCase().includes(k) || (w.meaning ?? '').toLowerCase().includes(k)));
@@ -67,7 +123,7 @@ export function renderVocabList(el, words, srs, onBack, initialStatus = 'all') {
         </div>
       </div>
       <div class="vl-m${hide ? ' masked' : ''}">${esc(w.meaning)}</div>
-      <div class="vl-ex" hidden><p>${esc(w.example)}</p><p class="hint">${esc(w.example_ja)}</p></div>
+      <div class="vl-ex" hidden><span class="tag">${priorityLabel(w)}</span><p>${esc(w.example)}</p><p class="hint">${esc(w.example_ja)}</p></div>
     </li>`;
   }
 
@@ -82,9 +138,14 @@ export function renderVocabList(el, words, srs, onBack, initialStatus = 'all') {
     if (entries.some(entry => entry.isIntersecting)) appendPage();
   });
 
+  function updateSummary() {
+    el.querySelector('#vlSummary').textContent = [rangeLabel(words.length, range), PRIORITY[priority], tag, hide ? '意味を隠す' : ''].filter(Boolean).join(' · ');
+  }
+
   function reset() {
     observer.disconnect();
     observer.takeRecords();
+    updateSummary();
     filtered = matches();
     shown = 0;
     list.replaceChildren();
@@ -133,6 +194,7 @@ export function renderVocabList(el, words, srs, onBack, initialStatus = 'all') {
   };
   el.querySelector('#vlHide').onchange = e => {
     hide = e.target.checked;
+    updateSummary();
     list.querySelectorAll('.vl-m').forEach(n => n.classList.toggle('masked', hide));
   };
   el.querySelector('#vlBack').onclick = () => {
