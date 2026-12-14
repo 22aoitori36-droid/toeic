@@ -1,9 +1,8 @@
-import { runSetQuiz, addSetPractice } from './setquiz.js';
-import { esc, shuffle } from './quiz.js';
+import { addSetPractice } from './setquiz.js';
+import { esc } from './quiz.js';
 import { load } from './storage.js';
 import { dateStr } from './srs.js';
 
-const COUNT = 2; // 1回に出すセットの数
 const FORMAT = { single: '1文書', double: '2文書', triple: '3文書' };
 
 const docHtml = (p, label) => `<div class="doc">
@@ -40,7 +39,6 @@ export function renderPart7(el, data) {
     const fmts = ['すべて', ...Object.keys(FORMAT).filter(f => all.some(s => s.format === f))];
     const label = f => f === 'すべて' ? f : FORMAT[f];
     const pool = () => fmt === 'すべて' ? all : all.filter(s => s.format === fmt);
-    const n = Math.min(COUNT, pool().length);
     el.innerHTML = `
       <div class="summary">
         <div class="stat"><div class="num">${qTotal}</div><div class="lbl">収録設問</div></div>
@@ -49,18 +47,13 @@ export function renderPart7(el, data) {
       </div>
       <h2 class="sec">文書の数</h2>
       <div class="chips">${fmts.map(f => {
-        const c = f === 'すべて' ? all.length : all.filter(s => s.format === f).length;
+        const c = all.reduce((sum, s) => sum + (f === 'すべて' || s.format === f ? s.questions.length : 0), 0);
         return `<button class="chip" data-f="${esc(f)}" aria-pressed="${f === fmt}">${esc(label(f))}<span class="cn">${c}</span></button>`;
       }).join('')}</div>
       <p class="hint" style="margin-top:12px">文書を読んで設問に答えます。文書は見出しを押すと閉じられます。</p>
-      <button class="cta primary" id="p7Start"><b>始める</b><span>${esc(label(fmt))} から ${n} セット</span><i>→</i></button>`;
+      <button class="cta primary" id="p7Start"><b>始める</b><span>${esc(label(fmt))} から <b data-size></b> 問</span><i>→</i></button>`;
     el.querySelectorAll('.chip').forEach(c => c.onclick = () => { fmt = c.dataset.f; home(); });
-    addSetPractice(el, pool(), COUNT, p7Options, home);
-    el.querySelector('#p7Start').onclick = () => runSetQuiz(el, {
-      sets: shuffle(pool()).slice(0, COUNT),
-      ...p7Options,
-      onExit: home,
-    });
+    addSetPractice(el, pool(), p7Options, home);
   }
 
   home();

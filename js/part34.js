@@ -1,11 +1,10 @@
-import { runSetQuiz, addSetPractice } from './setquiz.js';
-import { esc, shuffle } from './quiz.js';
+import { addSetPractice } from './setquiz.js';
+import { esc } from './quiz.js';
 import { speakDialogue, speechSupported } from './speech.js';
 import { load } from './storage.js';
 import { dateStr } from './srs.js';
 import { choicesTr, lines } from './trhtml.js';
 
-const COUNT = 3; // 1回に出すセットの数
 const WHO = { female: '女性', male: '男性' };
 
 function makeOptions(part) {
@@ -39,7 +38,6 @@ export const p4Options = makeOptions(4);
 
 function makeRender(part, opts) {
   const kind = `p${part}`;
-  const noun = part === 3 ? '会話' : '説明文';
   return function (el, data) {
     const all = (data.part34 ?? []).filter(s => s.part === part);
     let topic = 'すべて';
@@ -60,7 +58,6 @@ function makeRender(part, opts) {
       const wrongCount = all.reduce((s, x) => s + x.questions.filter((_, k) => wrong[`${x.id}-${k + 1}`]).length, 0);
       const topics = ['すべて', ...new Set(all.map(s => s.topic).filter(Boolean))];
       const pool = () => topic === 'すべて' ? all : all.filter(s => s.topic === topic);
-      const n = Math.min(COUNT, pool().length);
       el.innerHTML = `
         <div class="summary">
           <div class="stat"><div class="num">${qTotal}</div><div class="lbl">収録設問</div></div>
@@ -69,18 +66,13 @@ function makeRender(part, opts) {
         </div>
         <h2 class="sec">場面</h2>
         <div class="chips">${topics.map(t => {
-          const c = t === 'すべて' ? all.length : all.filter(s => s.topic === t).length;
+          const c = all.reduce((sum, s) => sum + (t === 'すべて' || s.topic === t ? s.questions.length : 0), 0);
           return `<button class="chip" data-t="${esc(t)}" aria-pressed="${t === topic}">${esc(t)}<span class="cn">${c}</span></button>`;
         }).join('')}</div>
         <p class="hint" style="margin-top:12px">${part === 3 ? '2人の会話を聞いて、設問に答えます。男女で声が変わります（端末の声の種類によって聞こえ方は変わります）。' : '1人の話（案内・留守番電話など）を聞いて、設問に答えます。'}</p>
-        <button class="cta primary" id="startBtn"><b>始める</b><span>${esc(topic)} から ${n} ${noun}</span><i>→</i></button>`;
+        <button class="cta primary" id="startBtn"><b>始める</b><span>${esc(topic)} から <b data-size></b> 問</span><i>→</i></button>`;
       el.querySelectorAll('.chip').forEach(c => c.onclick = () => { topic = c.dataset.t; home(); });
-      addSetPractice(el, pool(), COUNT, opts, home);
-      el.querySelector('#startBtn').onclick = () => runSetQuiz(el, {
-        sets: shuffle(pool()).slice(0, COUNT),
-        ...opts,
-        onExit: home,
-      });
+      addSetPractice(el, pool(), opts, home);
     }
     home();
   };

@@ -1,10 +1,9 @@
 import { choicesTr } from './trhtml.js';
-import { runQuiz, esc, shuffle, addPracticeGroups } from './quiz.js';
+import { esc, addSinglePractice } from './quiz.js';
 import { speakSequence, speechSupported } from './speech.js';
 import { load } from './storage.js';
 import { dateStr } from './srs.js';
 
-const COUNT = 10;
 const TALK_LABEL = '会話・アナウンス（1問形式）';
 const TYPES = { すべて: null, '応答': 'response', [TALK_LABEL]: 'talk' };
 const TYPE_NAME = { response: '応答問題', talk: TALK_LABEL };
@@ -51,7 +50,6 @@ export function renderListening(el, data) {
     const today = load('log', {})[dateStr()]?.ls ?? [0, 0];
     const wrongCount = all.filter(q => wrong[q.id]).length;
     const pool = () => TYPES[typeLabel] ? all.filter(q => q.type === TYPES[typeLabel]) : all;
-    const n = Math.min(COUNT, pool().length);
     el.innerHTML = `
       <div class="summary">
         <div class="stat"><div class="num">${all.length}</div><div class="lbl">収録問題</div></div>
@@ -65,15 +63,9 @@ export function renderListening(el, data) {
       }).join('')}</div>
       <p class="hint part2-format">Part 3・4 の形式の問題を、1問ずつ出題します</p>
       <p class="hint" style="margin-top:12px">音声を聞いて答えます。画面に英文は出ません。</p>
-      <button class="cta primary" id="lsStart"><b>始める</b><span>${esc(typeLabel)} から ${n} 問</span><i>→</i></button>`;
+      <button class="cta primary" id="lsStart"><b>始める</b><span>${esc(typeLabel)} から <b data-size></b> 問</span><i>→</i></button>`;
     el.querySelectorAll('.chip').forEach(c => c.onclick = () => { typeLabel = c.dataset.t; home(); });
-    const start = questions => runQuiz(el, {
-      items: shuffle(questions).slice(0, COUNT),
-      ...lsOptions,
-      onExit: home,
-    });
-    el.querySelector('#lsStart').onclick = () => start(pool());
-    addPracticeGroups(el, pool(), start);
+    addSinglePractice(el, pool(), lsOptions, home);
   }
 
   home();

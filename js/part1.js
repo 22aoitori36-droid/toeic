@@ -1,10 +1,9 @@
-import { runQuiz, esc, shuffle, addPracticeGroups } from './quiz.js';
+import { esc, addSinglePractice } from './quiz.js';
 import { speakSequence, speechSupported } from './speech.js';
 import { load } from './storage.js';
 import { choicesTr } from './trhtml.js';
 import { dateStr } from './srs.js';
 
-const COUNT = 6;
 const KINDS = { すべて: null, 人物: 'people', '物・場所': 'scene' };
 const KIND_NAME = { people: '人物', scene: '物・場所' };
 const LETTERS = 'ABCD';
@@ -54,7 +53,6 @@ export function renderPart1(el, data) {
     const today = load('log', {})[dateStr()]?.p1 ?? [0, 0];
     const wrongCount = all.filter(q => wrong[q.id]).length;
     const pool = () => KINDS[kindLabel] ? all.filter(q => q.kind === KINDS[kindLabel]) : all;
-    const n = Math.min(COUNT, pool().length);
     el.innerHTML = `
       <div class="summary">
         <div class="stat"><div class="num">${all.length}</div><div class="lbl">収録問題</div></div>
@@ -67,15 +65,9 @@ export function renderPart1(el, data) {
         return `<button class="chip" data-t="${esc(t)}" aria-pressed="${t === kindLabel}">${esc(t)}<span class="cn">${c}</span></button>`;
       }).join('')}</div>
       <p class="hint" style="margin-top:12px">写真を見て、読み上げられる4つの文から正しいものを選びます。文は解答後に表示されます。</p>
-      <button class="cta primary" id="p1Start"><b>始める</b><span>${esc(kindLabel)} から ${n} 問</span><i>→</i></button>`;
+      <button class="cta primary" id="p1Start"><b>始める</b><span>${esc(kindLabel)} から <b data-size></b> 問</span><i>→</i></button>`;
     el.querySelectorAll('.chip').forEach(c => c.onclick = () => { kindLabel = c.dataset.t; home(); });
-    const start = questions => runQuiz(el, {
-      items: shuffle(questions).slice(0, COUNT),
-      ...p1Options,
-      onExit: home,
-    });
-    el.querySelector('#p1Start').onclick = () => start(pool());
-    addPracticeGroups(el, pool(), start);
+    addSinglePractice(el, pool(), p1Options, home);
   }
   home();
 }
