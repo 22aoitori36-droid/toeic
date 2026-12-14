@@ -1,4 +1,4 @@
-import { recordResult } from './storage.js';
+import { recordResult, getSolved, getQuestionFlags, setQuestionFlag } from './storage.js';
 import { dateStr } from './srs.js';
 import { stopSpeech } from './speech.js';
 
@@ -6,6 +6,42 @@ export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;',
 export const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 const LETTERS = 'ABCD';
+
+export function addQuestionFlag(el, id) {
+  const button = document.createElement('button');
+  button.className = 'btn sm question-flag';
+  button.textContent = '⚑ わからなかった';
+  button.setAttribute('aria-pressed', String(!!getQuestionFlags()[id]));
+  button.onclick = () => {
+    const marked = button.getAttribute('aria-pressed') !== 'true';
+    if (setQuestionFlag(id, marked)) button.setAttribute('aria-pressed', String(marked));
+    else alert('チェックを保存できませんでした。');
+  };
+  el.querySelector('#qFb .expl').before(button);
+}
+
+// 分類は既存のジャンル・場面などで絞り込んだ後の設問に適用する。
+export function addPracticeGroups(el, questions, start) {
+  const solved = getSolved();
+  const flags = getQuestionFlags();
+  const groups = { 新規: [], やった問題: [], 要注意: [] };
+  for (const question of questions) {
+    const id = question.id;
+    const group = flags[id] ? '要注意' : solved[id] ? 'やった問題' : '新規';
+    groups[group].push(question);
+  }
+  el.insertAdjacentHTML('beforeend', `
+    <h2 class="sec">分類から始める</h2>
+    <div class="practice-groups">${Object.entries(groups).map(([name, items]) => `
+      <button class="btn" data-group="${name}" ${items.length ? '' : 'disabled'}>
+        ${name}<span>${items.length} 問</span>
+      </button>`).join('')}
+    </div>
+    <p class="hint practice-note">これまでに正解した問題は『新規』と表示されることがあります</p>`);
+  el.querySelectorAll('[data-group]').forEach(button => {
+    button.onclick = () => start(groups[button.dataset.group]);
+  });
+}
 
 // 4択の共通部品（Part 5・リスニングで共用）
 // opts: items, kind('p5'|'ls'), question(item)→HTML, bind?(el,item), hideChoices?(item)→bool,
@@ -57,6 +93,7 @@ export function runQuiz(el, opts) {
       <div class="verdict ${ok ? 'ok' : 'ng'}"><span class="mark">${ok ? '○' : '×'}</span>
         <div><b>${ok ? '正解' : '不正解'}</b><span>正解は ${LETTERS[q.answer]}. ${esc(q.choices[q.answer])}</span></div></div>
       <div class="expl"><h3>解説</h3><p>${esc(q.explanation_ja)}</p>${extra?.(q) ?? ''}</div></div>`;
+    addQuestionFlag(el, q.id);
     const next = el.querySelector('#qNext');
     next.disabled = false;
     next.textContent = i + 1 >= items.length ? '結果を見る' : '次へ';

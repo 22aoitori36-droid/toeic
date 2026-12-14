@@ -365,3 +365,18 @@ body.inquiz .app-brand { display: none; }
 .vl-known[aria-pressed="true"] { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
 .vl-known[aria-pressed="true"]::before { content: "✓ "; }
 .vl-sentinel { height: 1px; }
+
+/* 設問ごとのチェックと分類 */
+.question-flag { justify-self: start; }
+.question-flag[aria-pressed="true"] {
+  background: var(--warn-soft);
+  border-color: var(--warn);
+  color: var(--warn);
+}
+.question-flag[aria-pressed="true"]::after { content: " ✓"; }
+.practice-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.practice-groups .btn { padding: 8px 2px; font-size: 14px; }
+.practice-groups span { display: block; color: var(--accent); font-variant-numeric: tabular-nums; }
+.practice-note { margin-top: 8px; }
+.flagged-item { overflow-wrap: anywhere; }
+.flagged-item b { font-size: 14px; }

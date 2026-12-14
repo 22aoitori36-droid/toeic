@@ -1,4 +1,4 @@
-import { runSetQuiz } from './setquiz.js';
+import { runSetQuiz, addSetPractice } from './setquiz.js';
 import { esc, shuffle } from './quiz.js';
 import { speakDialogue, speechSupported } from './speech.js';
 import { load } from './storage.js';
@@ -26,7 +26,7 @@ function makeOptions(part) {
     question: (q, set) => `<div class="qmeta"><span class="tag subj">Part ${part}</span>
       ${set.topic ? `<span class="tag">${esc(set.topic)}</span>` : ''}</div><p class="qtext">${esc(q.question)}</p>`,
     // 設問・選択肢の訳は毎問、英文スクリプトと全文の訳は最後の設問のあと（途中で出すと、あとの設問の答えがわかるため）
-    extra: (q, set, n) => choicesTr(q, { question: q.question_ja }) + (n !== set.questions.length ? '' : `<div class="point"><div class="pt">スクリプト</div>${
+    extra: (q, set, n, lastInSet) => choicesTr(q, { question: q.question_ja }) + (!lastInSet ? '' : `<div class="point"><div class="pt">スクリプト</div>${
       set.lines.map(l => `<p class="en" style="font-weight:400;margin:4px 0"><b>${esc(set.speakers[l.s]?.name ?? '')}</b>　${esc(l.text)}</p>`).join('')}${
       set.translation_ja ? `<div class="pt" style="margin-top:12px">全文の訳</div>${lines(set.translation_ja)}` : ''}</div>`),
     genre: () => `Part ${part}`,
@@ -75,6 +75,7 @@ function makeRender(part, opts) {
         <p class="hint" style="margin-top:12px">${part === 3 ? '2人の会話を聞いて、設問に答えます。男女で声が変わります（端末の声の種類によって聞こえ方は変わります）。' : '1人の話（案内・留守番電話など）を聞いて、設問に答えます。'}</p>
         <button class="cta primary" id="startBtn"><b>始める</b><span>${esc(topic)} から ${n} ${noun}</span><i>→</i></button>`;
       el.querySelectorAll('.chip').forEach(c => c.onclick = () => { topic = c.dataset.t; home(); });
+      addSetPractice(el, pool(), COUNT, opts, home);
       el.querySelector('#startBtn').onclick = () => runSetQuiz(el, {
         sets: shuffle(pool()).slice(0, COUNT),
         ...opts,

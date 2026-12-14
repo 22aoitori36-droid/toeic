@@ -1,4 +1,4 @@
-import { runQuiz, esc, shuffle } from './quiz.js';
+import { runQuiz, esc, shuffle, addPracticeGroups } from './quiz.js';
 import { load } from './storage.js';
 import { dateStr } from './srs.js';
 
@@ -44,11 +44,13 @@ export function renderPart5(el, data) {
       }).join('')}</div>
       <button class="cta primary" id="p5Start"><b>始める</b><span>${esc(genre)} から ${n} 問</span><i>→</i></button>`;
     el.querySelectorAll('.chip').forEach(c => c.onclick = () => { genre = c.dataset.g; home(); });
-    el.querySelector('#p5Start').onclick = () => runQuiz(el, {
-      items: shuffle(pool()).slice(0, COUNT),
+    const start = questions => runQuiz(el, {
+      items: shuffle(questions).slice(0, COUNT),
       ...p5Options,
       onExit: home,
     });
+    el.querySelector('#p5Start').onclick = () => start(pool());
+    addPracticeGroups(el, pool(), start);
   }
 
   home();

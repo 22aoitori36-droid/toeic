@@ -1,4 +1,4 @@
-import { runSetQuiz } from './setquiz.js';
+import { runSetQuiz, addSetPractice } from './setquiz.js';
 import { esc, shuffle } from './quiz.js';
 import { load } from './storage.js';
 import { dateStr } from './srs.js';
@@ -56,6 +56,7 @@ export function renderPart6(el, data) {
       <p class="hint" style="margin-top:12px">文書の空所に入る語句・文を選びます。1文書に空所が4つあります。</p>
       <button class="cta primary" id="p6Start"><b>始める</b><span>${esc(docType)} から ${n} 文書</span><i>→</i></button>`;
     el.querySelectorAll('.chip').forEach(c => c.onclick = () => { docType = c.dataset.t; home(); });
+    addSetPractice(el, pool(), COUNT, p6Options, home);
     el.querySelector('#p6Start').onclick = () => runSetQuiz(el, {
       sets: shuffle(pool()).slice(0, COUNT),
       ...p6Options,
