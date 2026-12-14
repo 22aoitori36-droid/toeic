@@ -22,22 +22,22 @@ export function addQuestionFlag(el, id) {
 
 // TOEIC L&R 公開テストの設問数（IIBC「テストの形式と構成」）。
 const EXAM = { p1: 6, ls: 25, p3: 39, p4: 30, p5: 30, p6: 16, p7: 54 };
-const DEFAULT_COUNT = { p1: 6, ls: 10, p3: 9, p4: 9, p5: 10, p6: 12, p7: 7 };
+const DEFAULT_COUNT = { p1: 6, ls: 10, p3: 9, p4: 9, p5: 10, p6: 12, p7: 6 };
 
-function addQuestionCount(el, kind, available) {
+function addQuestionCount(el, kind, available, total, onExam) {
   const exam = EXAM[kind];
   const saved = getSettings().questionCounts?.[kind];
-  let count = Number.isSafeInteger(saved) && saved > 0 ? saved : DEFAULT_COUNT[kind];
+  const count = Number.isSafeInteger(saved) && saved > 0 && saved <= total ? saved : DEFAULT_COUNT[kind];
   const start = el.querySelector('.cta.primary');
   const part = kind === 'ls' ? 2 : kind.slice(1);
   start.insertAdjacentHTML('beforebegin', `
     <div class="question-count">
       <label for="count-${kind}">1回の問題数</label>
-      <div><input id="count-${kind}" type="number" min="1" required inputmode="numeric" value="${count}"> 問</div>
+      <div><input id="count-${kind}" type="number" min="1" max="${total}" aria-describedby="countNote-${kind}" required inputmode="numeric" value="${count}"> 問</div>
       <button class="btn sm" type="button" aria-label="本番と同じ${exam}問に設定">本番の${exam}問にする</button>
     </div>
     <p class="hint">本番の目安　Part ${part} は ${exam}問${kind === 'ls' ? '（応答問題）' : ''} ／ ${part <= 4 ? 'リスニング' : 'リーディング'}全体で100問</p>
-    <p class="hint count-note" role="status"></p>`);
+    <p id="countNote-${kind}" class="hint count-note" role="status"></p>`);
   const input = el.querySelector('.question-count input');
   const note = el.querySelector('.count-note');
   function preview(value) {
@@ -47,43 +47,51 @@ function addQuestionCount(el, kind, available) {
   function valid() {
     return input.validity.valid && Number.isSafeInteger(input.valueAsNumber);
   }
-  function commit() {
-    const value = input.valueAsNumber;
-    if (!valid()) {
-      input.value = count;
-      preview(count);
-      note.textContent = `1以上の整数で指定してください。${count}問に戻しました。`;
-      return;
-    }
-    if (value !== count) {
-      setSettings({ questionCounts: { ...getSettings().questionCounts, [kind]: value } });
-      if (getSettings().questionCounts?.[kind] !== value) alert('問題数を保存できませんでした。');
-      else count = value;
-    }
-    input.value = count;
-    preview(count);
+  function validate() {
+    const ok = valid();
+    input.setAttribute('aria-invalid', String(!ok));
+    if (ok) preview(input.valueAsNumber);
+    else note.textContent = `1〜${total}の整数を入力してください。`;
+    return ok;
   }
-  input.oninput = () => {
-    if (valid()) preview(input.valueAsNumber);
-    else note.textContent = '1以上の整数を入力してください。';
-  };
+  function commit() {
+    if (!validate()) return false;
+    const value = input.valueAsNumber;
+    const counts = getSettings().questionCounts;
+    if (value !== counts?.[kind]) {
+      setSettings({ questionCounts: { ...counts, [kind]: value } });
+      if (getSettings().questionCounts?.[kind] !== value) {
+        note.textContent = '問題数を保存できませんでした。';
+        return false;
+      }
+    }
+    return true;
+  }
+  input.oninput = validate;
+  // 先に blur しても不正な入力を残し、直後の開始操作でも必ず検査する。
   input.onblur = commit;
-  input.onkeydown = event => { if (event.key === 'Enter') input.blur(); };
-  el.querySelector('.question-count button').onclick = () => { input.value = exam; commit(); };
+  input.onkeydown = event => { if (event.key === 'Enter' && commit()) input.blur(); };
+  el.querySelector('.question-count button').onclick = () => {
+    input.value = exam;
+    if (commit()) onExam?.();
+  };
   preview(count);
-  return () => { commit(); return count; };
+  return (pool, start) => {
+    if (!commit()) { input.focus(); return; }
+    start(pool, input.valueAsNumber);
+  };
 }
 
-export function addSinglePractice(el, questions, options, onExit) {
-  addPracticeGroups(el, questions, options.kind, (pool, count) => {
+export function addSinglePractice(el, questions, options, onExit, total, onExam) {
+  addPracticeGroups(el, questions, options.kind, total, (pool, count) => {
     runQuiz(el, { ...options, items: shuffle(pool).slice(0, count), onExit });
-  });
+  }, onExam);
 }
 
 // 分類は既存のジャンル・場面などで絞り込んだ後の設問に適用する。
-export function addPracticeGroups(el, questions, kind, start) {
-  const count = addQuestionCount(el, kind, questions.length);
-  el.querySelector('.cta.primary').onclick = () => start(questions, count());
+export function addPracticeGroups(el, questions, kind, total, start, onExam) {
+  const begin = addQuestionCount(el, kind, questions.length, total, onExam);
+  el.querySelector('.cta.primary').onclick = () => begin(questions, start);
   const solved = getSolved();
   const flags = getQuestionFlags();
   const groups = { 新規: [], 学習済み: [], 要注意: [] };
@@ -101,7 +109,7 @@ export function addPracticeGroups(el, questions, kind, start) {
     </div>
     <p class="hint practice-note">1回以上解いた問題は、要注意にチェックしたものを除き「学習済み」に入ります。これまでに正解した問題は「新規」と表示されることがあります。</p>`);
   el.querySelectorAll('[data-group]').forEach(button => {
-    button.onclick = () => start(groups[button.dataset.group], count());
+    button.onclick = () => begin(groups[button.dataset.group], start);
   });
 }
 
@@ -165,12 +173,14 @@ export function runQuiz(el, opts) {
   show();
 }
 
+export const partialNotice = '<p class="hint">この資料には未解答の設問があります。解説・全文訳・スクリプトは全問解答後に表示します。</p>';
+
 // 終了した回だけをメモリで見返す。解答処理・成績の記録は呼ばない。
 export function showResults(el, results, opts, leave) {
   const { summaryText, summaryTag, title, question, stimulus, bind, extra } = opts;
   const correct = results.filter(r => r.ok).length;
   const pct = results.length ? Math.round(correct / results.length * 100) : 0;
-  const homeLabel = el.id === 'view-stats' ? '記録に戻る' : 'ホームに戻る';
+  const homeLabel = opts.homeLabel ?? (el.id === 'view-stats' ? '記録に戻る' : 'ホームに戻る');
   function list(index) {
     stopSpeech();
     el.innerHTML = `
@@ -200,12 +210,7 @@ export function showResults(el, results, opts, leave) {
   function detail(index) {
     stopSpeech();
     const { q, id, set, n, chosen, ok } = results[index];
-    const filled = {};
-    if (set) {
-      for (const item of results) {
-        if (item.set === set) filled[item.n] = item.q.choices[item.q.answer];
-      }
-    }
+    const { filled, showFull } = results[index];
     el.innerHTML = `
       <div class="qbar">
         <button class="btn sm" id="qResults">結果一覧</button>
@@ -216,13 +221,14 @@ export function showResults(el, results, opts, leave) {
         <div class="stimbody">${stimulus(set, { n, filled, answered: true })}</div></details>` : ''}
       <div class="qcard">${question(q, set, n)}</div>
       <ul class="choices">${q.choices.map((choice, k) => `
-        <li class="choice ${k === q.answer ? 'is-correct' : k === chosen ? 'is-wrong' : ''}">
+        <li class="choice ${k === q.answer ? 'is-correct' : k === chosen ? 'is-wrong' : 'is-dim'}">
           <span class="key">${LETTERS[k]}</span><span class="ctext">${esc(choice)}</span>
         </li>`).join('')}</ul>
       <div id="qFb"><div class="fb">
         <div class="verdict ${ok ? 'ok' : 'ng'}"><b>${ok ? '正解' : '不正解'}</b>
           <div>あなたの解答　${LETTERS[chosen]}<br>正解　${LETTERS[q.answer]}</div></div>
-        <div class="expl"><h3>解説</h3><p>${esc(q.explanation_ja)}</p>${extra?.(q, set, n) ?? ''}</div>
+        <div class="expl">${set && !showFull ? partialNotice : `<h3>解説</h3><p>${esc(q.explanation_ja)}</p>`}
+          ${extra?.(q, set, n, showFull) ?? ''}</div>
       </div></div>
       <div class="actionbar"><div class="in two">
         <button class="btn" id="qPrev" ${index ? '' : 'disabled'}>前の問題</button>

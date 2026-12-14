@@ -61,10 +61,10 @@ function showFlagged(el, data) {
     button.onclick = () => {
       const { options, set, q, id } = items[button.dataset.index];
       const onExit = () => showFlagged(el, data);
-      if (set) runSetQuiz(el, { ...options, sets: [set], onlyIds: new Set([id]), onExit });
+      if (set) runSetQuiz(el, { ...options, homeLabel: '要注意一覧に戻る', sets: [set], onlyIds: new Set([id]), onExit });
       else {
         const item = options.kind === 'p1' ? { ...q, genre: 'Part 1' } : q;
-        runQuiz(el, { ...options, items: [item], onExit });
+        runQuiz(el, { ...options, homeLabel: '要注意一覧に戻る', items: [item], onExit });
       }
     };
   });

@@ -67,7 +67,7 @@ export function renderPart1(el, data) {
       <p class="hint" style="margin-top:12px">写真を見て、読み上げられる4つの文から正しいものを選びます。文は解答後に表示されます。</p>
       <button class="cta primary" id="p1Start"><b>始める</b><span>${esc(kindLabel)} から <b data-size></b> 問</span><i>→</i></button>`;
     el.querySelectorAll('.chip').forEach(c => c.onclick = () => { kindLabel = c.dataset.t; home(); });
-    addSinglePractice(el, pool(), p1Options, home);
+    addSinglePractice(el, pool(), p1Options, home, all.length);
   }
   home();
 }

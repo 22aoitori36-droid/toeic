@@ -18,7 +18,7 @@ export const p6Options = {
   stimulus: (set, ctx) => `<div class="doc">${passageHtml(set, ctx)}</div>`,
   question: (q, set, n) => `<div class="qmeta"><span class="tag subj">${esc(q.kind)}</span></div>
     <p class="qtext">空所 <b>${n}</b> に入る最も適切なものを選びましょう。</p>`,
-  extra: (q, set) => set.translation_ja
+  extra: (q, set, n, showFull) => showFull && set.translation_ja
     ? `<div class="point"><div class="pt">全文の訳</div><p class="tr">${esc(set.translation_ja)}</p></div>` : '',
   genre: q => `P6 ${q.kind}`,
   summaryText: (set, q, n) => `空所 ${n}（${q.kind}）`,
@@ -54,7 +54,7 @@ export function renderPart6(el, data) {
       <p class="hint" style="margin-top:12px">文書の空所に入る語句・文を選びます。1文書に空所が4つあります。</p>
       <button class="cta primary" id="p6Start"><b>始める</b><span>${esc(docType)} から <b data-size></b> 問</span><i>→</i></button>`;
     el.querySelectorAll('.chip').forEach(c => c.onclick = () => { docType = c.dataset.t; home(); });
-    addSetPractice(el, pool(), p6Options, home);
+    addSetPractice(el, pool(), p6Options, home, qTotal);
   }
 
   home();

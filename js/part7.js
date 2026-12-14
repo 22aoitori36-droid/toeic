@@ -15,7 +15,7 @@ export const p7Options = {
   stimulus: set => set.passages.map((p, i) => docHtml(p, set.passages.length > 1 ? `文書${i + 1}` : '')).join('<hr class="docsep">'),
   question: (q, set) => `<div class="qmeta"><span class="tag subj">${FORMAT[set.format] ?? '読解'}</span></div>
     <p class="qtext">${esc(q.question)}</p>`,
-  extra: (q, set) => set.passages.some(p => p.translation_ja)
+  extra: (q, set, n, showFull) => showFull && set.passages.some(p => p.translation_ja)
     ? `<div class="point"><div class="pt">全文の訳</div>${set.passages.map((p, i) => p.translation_ja
         ? `${set.passages.length > 1 ? `<p class="dh"><b>文書${i + 1}</b>　${esc(p.docType)}</p>` : ''}<p class="tr">${esc(p.translation_ja)}</p>` : '').join('<hr class="docsep">')}</div>` : '',
   genre: (q, set) => `P7 ${FORMAT[set.format] ?? '読解'}`,
@@ -53,7 +53,7 @@ export function renderPart7(el, data) {
       <p class="hint" style="margin-top:12px">文書を読んで設問に答えます。文書は見出しを押すと閉じられます。</p>
       <button class="cta primary" id="p7Start"><b>始める</b><span>${esc(label(fmt))} から <b data-size></b> 問</span><i>→</i></button>`;
     el.querySelectorAll('.chip').forEach(c => c.onclick = () => { fmt = c.dataset.f; home(); });
-    addSetPractice(el, pool(), p7Options, home);
+    addSetPractice(el, pool(), p7Options, home, qTotal);
   }
 
   home();

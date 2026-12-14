@@ -65,7 +65,7 @@ export function renderListening(el, data) {
       <p class="hint" style="margin-top:12px">音声を聞いて答えます。画面に英文は出ません。</p>
       <button class="cta primary" id="lsStart"><b>始める</b><span>${esc(typeLabel)} から <b data-size></b> 問</span><i>→</i></button>`;
     el.querySelectorAll('.chip').forEach(c => c.onclick = () => { typeLabel = c.dataset.t; home(); });
-    addSinglePractice(el, pool(), lsOptions, home);
+    addSinglePractice(el, pool(), lsOptions, home, all.length, () => { typeLabel = '応答'; home(); });
   }
 
   home();

@@ -16,7 +16,7 @@ function makeOptions(part) {
     stimulus: () => `<div class="playrow">
         <button class="btn primary" id="lsPlay">▶ 再生</button>
         <button class="btn" id="lsSlow">🐢 遅め</button></div>
-        <p class="hint">スクリプトと訳は、この音声の最後の設問に答えた後に表示されます。</p>`,
+        <p class="hint">スクリプトと全文訳は、この音声の全問に答えた後に表示されます。</p>`,
     bind: (root, set) => {
       const play = rate => speakDialogue(set.lines, set.speakers, { rate });
       root.querySelector('#lsPlay').onclick = () => play();
@@ -24,9 +24,9 @@ function makeOptions(part) {
     },
     question: (q, set) => `<div class="qmeta"><span class="tag subj">Part ${part}</span>
       ${set.topic ? `<span class="tag">${esc(set.topic)}</span>` : ''}</div><p class="qtext">${esc(q.question)}</p>`,
-    extra: (q, set) => choicesTr(q, { question: q.question_ja }) + `<div class="point"><div class="pt">スクリプト</div>${
+    extra: (q, set, n, showFull) => choicesTr(q, { question: q.question_ja }) + (!showFull ? '' : `<div class="point"><div class="pt">スクリプト</div>${
       set.lines.map(l => `<p class="en" style="font-weight:400;margin:4px 0"><b>${esc(set.speakers[l.s]?.name ?? '')}</b>　${esc(l.text)}</p>`).join('')}${
-      set.translation_ja ? `<div class="pt" style="margin-top:12px">全文の訳</div>${lines(set.translation_ja)}` : ''}</div>`,
+      set.translation_ja ? `<div class="pt" style="margin-top:12px">全文の訳</div>${lines(set.translation_ja)}` : ''}</div>`),
     genre: () => `Part ${part}`,
     summaryText: (set, q) => q.question,
   };
@@ -71,7 +71,7 @@ function makeRender(part, opts) {
         <p class="hint" style="margin-top:12px">${part === 3 ? '2人の会話を聞いて、設問に答えます。男女で声が変わります（端末の声の種類によって聞こえ方は変わります）。' : '1人の話（案内・留守番電話など）を聞いて、設問に答えます。'}</p>
         <button class="cta primary" id="startBtn"><b>始める</b><span>${esc(topic)} から <b data-size></b> 問</span><i>→</i></button>`;
       el.querySelectorAll('.chip').forEach(c => c.onclick = () => { topic = c.dataset.t; home(); });
-      addSetPractice(el, pool(), opts, home);
+      addSetPractice(el, pool(), opts, home, qTotal);
     }
     home();
   };

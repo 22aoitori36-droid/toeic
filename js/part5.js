@@ -42,7 +42,7 @@ export function renderPart5(el, data) {
       }).join('')}</div>
       <button class="cta primary" id="p5Start"><b>始める</b><span>${esc(genre)} から <b data-size></b> 問</span><i>→</i></button>`;
     el.querySelectorAll('.chip').forEach(c => c.onclick = () => { genre = c.dataset.g; home(); });
-    addSinglePractice(el, pool(), p5Options, home);
+    addSinglePractice(el, pool(), p5Options, home, all.length);
   }
 
   home();
