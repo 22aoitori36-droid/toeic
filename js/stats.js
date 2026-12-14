@@ -17,7 +17,7 @@ const activity = d => d ? (d.vocab ?? 0) + sumKinds(d)[1] : 0;
 const pct = ([c, n]) => n ? `${Math.round(c / n * 100)}%` : '—';
 const accClass = (c, n) => !n ? '' : c / n >= 0.8 ? 'good' : c / n >= 0.6 ? 'mid' : 'bad';
 
-function streak(log, today) {
+export function streak(log, today) {
   let day = activity(log[today]) ? today : addDays(today, -1); // 今日まだなら昨日から数える
   let n = 0;
   while (activity(log[day])) { n++; day = addDays(day, -1); }
@@ -130,20 +130,19 @@ export function renderStats(el, data) {
     ${partRows ? `<h2 class="sec">パート別の正答率</h2><ul class="rows">${partRows}</ul>` : ''}
     ${genreRows ? `<h2 class="sec">ジャンル・種類別の正答率（低い順）</h2><ul class="rows">${genreRows}</ul>` : ''}
 
-    <h2 class="sec">要注意</h2>
+    <h2 class="sec">問題の復習</h2>
+    <div class="list-card review-list">
     <button class="cta" id="flagList"><b>要注意の問題一覧</b><span>${flaggedQuestions(data).length} 問</span><i>→</i></button>
-    <p class="hint practice-note">解説で「わからなかった」にチェックした問題を解き直せます。</p>
-
-    <h2 class="sec">間違えた問題の復習</h2>
+      <h3>間違えた問題の復習</h3>
     ${[['rvP5', 'Part 5', wrongP5.length, false], ['rvP6', 'Part 6', w6.ids.size, false], ['rvP7', 'Part 7', w7.ids.size, false],
        ['rvP1', 'リスニング Part 1', wrongP1.length, true], ['rvLs', 'リスニング Part 2', wrongLs.length, true], ['rvP3', 'リスニング Part 3', w3.ids.size, true], ['rvP4', 'リスニング Part 4', w4.ids.size, true]]
       .map(([id, name, n, audio]) => `<button class="cta" id="${id}" ${n && (!audio || speechSupported) ? '' : 'disabled'}><b>${name}</b><span>${n} 問</span><i>→</i></button>`).join('')}
-    <p class="hint" style="margin-top:8px">復習で正解すると、間違いリストから消えます。</p>
+    </div>
+    <p class="hint practice-note">復習で正解すると、間違いリストから消えます。要注意のチェックは解説で外せます。</p>
 
     <h2 class="sec">設定</h2>
     <div class="panel">
       <label>読み上げ速度 <b id="rateV">${s.rate}</b><input id="setRate" type="range" min="0.6" max="1.2" step="0.1" value="${s.rate}"></label>
-      <label>1日の新しい単語数<input id="setNew" type="number" min="1" max="100" value="${s.newPerDay}"></label>
       <label class="chk"><input id="setAuto" type="checkbox" ${s.autoSpeak !== false ? 'checked' : ''}> 単語カードが出たら自動で発音する</label>
       <button class="btn" id="bkExport">バックアップを書き出す</button>
       <button class="btn" id="bkImport">バックアップを読み込む</button>
@@ -168,7 +167,6 @@ export function renderStats(el, data) {
     el.querySelector('#rateV').textContent = e.target.value;
   };
   el.querySelector('#setAuto').onchange = e => setSettings({ autoSpeak: e.target.checked });
-  el.querySelector('#setNew').onchange = e => setSettings({ newPerDay: Math.max(1, +e.target.value || 10) });
 
   el.querySelector('#bkExport').onclick = () => {
     try {

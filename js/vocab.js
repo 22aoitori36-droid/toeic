@@ -1,9 +1,34 @@
-import { load, save, getSettings, logVocab, getKnownWords, setWordMark } from './storage.js';
-import { rate, buildQueue, dateStr, requeueIndex } from './srs.js';
+import { load, save, getSettings, setSettings, logVocab, getKnownWords, setWordMark } from './storage.js';
+import { rate, buildQueue, dateStr, requeueIndex, INTERVALS, addDays } from './srs.js';
 import { speak, stopSpeech, speechSupported } from './speech.js';
+import { streak } from './stats.js';
 import { renderVocabList } from './vocablist.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+const icon = path => `<svg class="word-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
+const check = icon('M5 12l4 4L19 6');
+const chevron = icon('M9 5l7 7-7 7');
+
+function wordRow(id, label, count, symbol) {
+  return `<button class="word-row" id="${id}">${symbol}<b>${label}</b>
+    <span>${count.toLocaleString('ja-JP')} 語</span>${chevron}</button>`;
+}
+
+function progressRing(completed, remaining) {
+  const planned = completed + remaining;
+  const fraction = planned ? completed / planned : 0;
+  return `<div class="daily-ring" role="img" aria-label="今日の単語 残り${remaining}語、完了${completed}語、予定${planned}語">
+    <svg class="ring-track" viewBox="0 0 140 140" aria-hidden="true">
+      <circle cx="70" cy="70" r="64"/>
+      <circle class="ring-fill" cx="70" cy="70" r="64" pathLength="100"
+        stroke-dasharray="100" stroke-dashoffset="${100 * (1 - fraction)}" transform="rotate(-90 70 70)"/>
+    </svg>
+    ${remaining ? `<span>今日の残り</span><strong>${remaining}</strong><span>完了 ${completed} / ${planned}</span>`
+      : planned ? `${check}<b>完了</b><span>今日 ${completed} 語達成</span>`
+        : '<b>予定なし</b><span>今日の単語</span>'}
+  </div>`;
+}
 
 export function renderVocab(el, data) {
   const words = data.vocab;
@@ -20,21 +45,58 @@ export function renderVocab(el, data) {
     }
     const known = getKnownWords();
     const eligible = words.filter(w => !known[w.id]);
-    const q = buildQueue(eligible, srs, getSettings().newPerDay);
+    const today = dateStr();
+    const limit = getSettings().newPerDay;
+    const q = buildQueue(eligible, srs, limit, today);
     const dueCount = q.filter(w => srs[w.id]).length;
     const freshCount = q.length - dueCount;
     const mastered = words.filter(w => srs[w.id]?.box >= 4).length;
+    const flags = load('flag', {});
+    const flagged = words.filter(w => flags[w.id]).length;
+    // 「覚えた」で次回復習日が今日から各箱の間隔だけ先に進む。再出題中の箱0は数えない。
+    const dueDates = INTERVALS.map(days => addDays(today, days));
+    const completed = words.filter(w => {
+      const entry = srs[w.id];
+      return entry?.box > 0 && entry.due === dueDates[entry.box];
+    }).length;
+    const days = streak(load('log', {}), today);
     el.innerHTML = `
-      <div class="summary">
-        <div class="stat"><div class="num">${dueCount}</div><div class="lbl">今日の復習</div></div>
-        <div class="stat"><div class="num">${freshCount}</div><div class="lbl">新しい単語</div></div>
-        <div class="stat"><div class="num">${mastered}<small> / ${words.length}</small></div><div class="lbl">定着</div></div>
+      ${progressRing(completed, q.length)}
+      <div class="daily-breakdown">復習 ${dueCount} 語　·　新規 ${freshCount} 語
+        ${days ? `<span>連続 ${days} 日</span>` : ''}
       </div>
-      ${q.length
-        ? `<button class="cta primary" id="vStart"><b>今日の学習を始める</b><span>復習 ${dueCount} ＋ 新規 ${freshCount}</span><i>→</i></button>`
-        : `<div class="empty" style="margin-top:12px">今日の分は完了です 🎉<br>明日また復習が出ます。</div>`}
-      <button class="cta" id="vList"><b>単語一覧</b><span>全 ${words.length} 語を、意味と一緒に見る</span><i>→</i></button>
-      <button class="cta" id="vKnown"><b>覚えた</b><span>${words.length - eligible.length} 語</span><i>→</i></button>`;
+      ${q.length ? `<button class="btn primary daily-start" id="vStart">
+        ${completed ? '今日の学習を続ける' : '今日の学習を始める'}${icon('M4 12h16m-7-7 7 7-7 7')}</button>` : ''}
+      <div class="word-heading"><h2>単語帳</h2><span>定着 ${mastered} / ${words.length.toLocaleString('ja-JP')} 語</span></div>
+      <div class="list-card">
+        ${wordRow('vList', '単語一覧', words.length, icon('M4 5h16v14H4zM8 9h8M8 13h5'))}
+        ${wordRow('vKnown', '覚えた', words.length - eligible.length, check)}
+        ${wordRow('vChecked', 'チェック', flagged, icon('M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0'))}
+      </div>
+      <div class="daily-setting">
+        <span>1日の新しい単語数</span>
+        <div class="stepper">
+          <button data-step="-1" aria-label="1日の新しい単語数を減らす" ${limit <= 5 ? 'disabled' : ''}>${icon('M5 12h14')}</button>
+          <output aria-live="polite">${limit} 語</output>
+          <button data-step="1" aria-label="1日の新しい単語数を増やす" ${limit >= 100 ? 'disabled' : ''}>${icon('M5 12h14M12 5v14')}</button>
+        </div>
+      </div>`;
+    el.querySelectorAll('[data-step]').forEach(button => {
+      button.onclick = () => {
+        const step = Number(button.dataset.step);
+        const next = step > 0 ? Math.floor(limit / 5) * 5 + 5 : Math.ceil(limit / 5) * 5 - 5;
+        const newPerDay = Math.max(5, Math.min(100, next));
+        setSettings({ newPerDay });
+        if (getSettings().newPerDay !== newPerDay) {
+          alert('新しい単語数を保存できませんでした。');
+          return;
+        }
+        start();
+        const target = el.querySelector(`[data-step="${step}"]:enabled`) ?? el.querySelector('[data-step]:enabled');
+        target.focus({ preventScroll: true });
+      };
+    });
+    el.querySelector('#vChecked').onclick = () => renderVocabList(el, words, srs, start, 'flag');
     el.querySelector('#vList').onclick = () => renderVocabList(el, words, srs, start);
     el.querySelector('#vKnown').onclick = () => renderVocabList(el, words, srs, start, 'known');
     el.querySelector('#vStart')?.addEventListener('click', () => { queue = q; done = 0; total = q.length; showCard(); });

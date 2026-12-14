@@ -5,7 +5,6 @@ import { renderListeningTab } from './listeningtab.js';
 import { renderStats } from './stats.js';
 
 const TITLES = { vocab: '単語', part5: 'リーディング', listening: 'リスニング', stats: '記録' };
-const EYEBROWS = { vocab: 'FLASH CARDS', part5: 'READING', listening: 'LISTENING', stats: 'RECORD' };
 
 export const data = { vocab: [], part5: [], part6: [], part7: [], part34: [], part1: [], listening: [] };
 
@@ -27,6 +26,17 @@ function applyTheme() {
   const t = getSettings().theme;
   if (t === 'auto') document.documentElement.removeAttribute('data-theme');
   else document.documentElement.dataset.theme = t;
+  const button = document.getElementById('themeBtn');
+  const labels = { auto: '端末に合わせる', light: 'ライト', dark: 'ダーク' };
+  button.title = `テーマ切替（現在：${labels[t] ?? labels.auto}）`;
+  button.setAttribute('aria-label', button.title);
+  button.querySelectorAll('[data-theme-icon]').forEach(icon => {
+    icon.style.display = icon.dataset.themeIcon === t ? '' : 'none';
+  });
+  document.querySelectorAll('meta[name="theme-color"]').forEach(meta => {
+    const dark = t === 'auto' ? meta.media.includes('dark') : t === 'dark';
+    meta.content = dark ? '#0B1929' : '#F5F8FA';
+  });
 }
 
 function cycleTheme() {
@@ -34,7 +44,6 @@ function cycleTheme() {
   const next = order[(order.indexOf(getSettings().theme) + 1) % 3];
   setSettings({ theme: next });
   applyTheme();
-  document.getElementById('themeBtn').title = next;
 }
 
 function showView(name) {
@@ -42,8 +51,7 @@ function showView(name) {
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === `view-${name}`));
   document.querySelectorAll('.tab').forEach(b =>
     b.dataset.view === name ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-  document.getElementById('title').innerHTML = `<em>${TITLES[name]}</em>`;
-  document.getElementById('eyebrow').textContent = EYEBROWS[name];
+  document.getElementById('title').textContent = TITLES[name];
   history.replaceState(null, '', `#${name}`);
   window.scrollTo(0, 0);
   render(name);

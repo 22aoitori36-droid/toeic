@@ -24,10 +24,10 @@ export function addQuestionFlag(el, id) {
 export function addPracticeGroups(el, questions, start) {
   const solved = getSolved();
   const flags = getQuestionFlags();
-  const groups = { 新規: [], やった問題: [], 要注意: [] };
+  const groups = { 新規: [], 学習済み: [], 要注意: [] };
   for (const question of questions) {
     const id = question.id;
-    const group = flags[id] ? '要注意' : solved[id] ? 'やった問題' : '新規';
+    const group = flags[id] ? '要注意' : solved[id] ? '学習済み' : '新規';
     groups[group].push(question);
   }
   el.insertAdjacentHTML('beforeend', `
@@ -37,7 +37,7 @@ export function addPracticeGroups(el, questions, start) {
         ${name}<span>${items.length} 問</span>
       </button>`).join('')}
     </div>
-    <p class="hint practice-note">これまでに正解した問題は『新規』と表示されることがあります</p>`);
+    <p class="hint practice-note">1回以上解いた問題は、要注意にチェックしたものを除き「学習済み」に入ります。これまでに正解した問題は『新規』と表示されることがあります。</p>`);
   el.querySelectorAll('[data-group]').forEach(button => {
     button.onclick = () => start(groups[button.dataset.group]);
   });

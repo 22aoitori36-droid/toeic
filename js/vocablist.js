@@ -89,7 +89,7 @@ export function renderVocabList(el, words, srs, onBack, initialStatus = 'all') {
     shown = 0;
     list.replaceChildren();
     el.querySelector('#vlCount').textContent = `${filtered.length} 語`;
-    el.querySelector('.vl-title').textContent = status === 'known' ? '覚えた' : '単語一覧';
+    el.querySelector('.vl-title').textContent = status === 'known' ? '覚えた' : status === 'flag' ? 'チェック' : '単語一覧';
     if (filtered.length) {
       appendPage();
       if (shown < filtered.length) observer.observe(sentinel);
