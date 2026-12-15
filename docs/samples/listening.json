@@ -1,0 +1,22 @@
+[
+ {
+  "id": "l001",
+  "type": "response",
+  "script": "When does the next train to Boston leave?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "At three fifteen.",
+   "It's on platform two.",
+   "Yes, I left it there."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "When(いつ)への応答なので、時刻を答える A が正解。B は場所、C は質問と無関係。",
+  "script_ja": "次のボストン行きの電車は何時に出ますか?",
+  "choices_ja": [
+   "3時15分です。",
+   "2番線です。",
+   "はい、そこに置いてきました。"
+  ]
+ }
+]

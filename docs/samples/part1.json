@@ -1,0 +1,38 @@
+[
+ {
+  "id": "ph001",
+  "src": "a01",
+  "kind": "people",
+  "image": "img/p1/ph001.jpg",
+  "words": [
+   {
+    "en": "carry",
+    "ja": "運ぶ"
+   },
+   {
+    "en": "stack",
+    "ja": "積み重ね"
+   }
+  ],
+  "explanation_ja": "屋外の道で、男性が積み重ねた箱を持って(頭の上に載せて)歩いている。carry は「運ぶ」。誤答は、カートを押している・トラックに積んでいる・箱を開けている、のいずれも写真にない動作や物。",
+  "credit": {
+   "title": "File:Man carrying boxes.jpg",
+   "artist": "Mstephen247",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Man_carrying_boxes.jpg"
+  },
+  "choices": [
+   "A man is walking while carrying a stack of boxes.",
+   "Some boxes are being loaded onto a truck.",
+   "A man is opening a box on the sidewalk.",
+   "A man is pushing a cart full of boxes."
+  ],
+  "answer": 0,
+  "choices_ja": [
+   "男性が積み重ねた箱を運びながら歩いている。",
+   "箱がトラックに積まれているところだ。",
+   "男性が歩道で箱を開けている。",
+   "男性が箱いっぱいのカートを押している。"
+  ]
+ }
+]

@@ -1,0 +1,104 @@
+[
+ {
+  "id": "c301",
+  "part": 3,
+  "topic": "職場",
+  "speakers": [
+   {
+    "name": "Woman",
+    "gender": "female"
+   },
+   {
+    "name": "Man",
+    "gender": "male"
+   }
+  ],
+  "lines": [
+   {
+    "s": 0,
+    "text": "Hi Martin, did you get a chance to look at the sales report I sent yesterday?"
+   },
+   {
+    "s": 1,
+    "text": "I did. The numbers look good, but the chart on page four doesn't include the Denver office."
+   },
+   {
+    "s": 0,
+    "text": "Oh, you're right. I must have forgotten to update it after the final figures arrived."
+   },
+   {
+    "s": 1,
+    "text": "No problem. Can you fix it before the managers meet on Thursday?"
+   },
+   {
+    "s": 0,
+    "text": "Sure. I'll send a revised version by noon tomorrow."
+   },
+   {
+    "s": 1,
+    "text": "Great. I'd also like to add a short summary at the front. I can write that this afternoon."
+   },
+   {
+    "s": 0,
+    "text": "That would be a big help. Thanks."
+   }
+  ],
+  "translation_ja": "女性：マーティン、昨日送った売上報告書を見る時間はあった？／男性：見たよ。数字は良さそうだけど、4ページ目のグラフにデンバー支店が入っていないね。／女性：本当だ。最終の数字が届いた後、更新し忘れたに違いないわ。／男性：大丈夫。木曜の管理職の会議までに直せる？／女性：ええ。明日の正午までに修正版を送るわ。／男性：助かる。それと冒頭に短い要約を付けたいんだ。今日の午後に僕が書けるよ。／女性：それはとても助かるわ。ありがとう。",
+  "questions": [
+   {
+    "question": "What problem does the man mention?",
+    "choices": [
+     "A meeting has been canceled.",
+     "A report was sent to the wrong person.",
+     "Some information is missing from a chart.",
+     "Some figures were calculated incorrectly."
+    ],
+    "answer": 2,
+    "explanation_ja": "男性は「4ページ目のグラフにデンバー支店が入っていない」と述べている。",
+    "question_ja": "男性はどのような問題について述べていますか。",
+    "choices_ja": [
+     "会議が中止になった。",
+     "報告書が間違った人に送られた。",
+     "グラフに一部の情報が欠けている。",
+     "一部の数値が誤って計算された。"
+    ]
+   },
+   {
+    "question": "When will the woman send the new version?",
+    "choices": [
+     "This afternoon",
+     "On Thursday morning",
+     "By noon tomorrow",
+     "By the end of the week"
+    ],
+    "answer": 2,
+    "explanation_ja": "女性は「明日の正午までに修正版を送る」と言っている。",
+    "question_ja": "女性はいつ新しい版を送りますか。",
+    "choices_ja": [
+     "今日の午後",
+     "木曜日の午前",
+     "明日の正午までに",
+     "今週末までに"
+    ]
+   },
+   {
+    "question": "What will the man do this afternoon?",
+    "choices": [
+     "Visit the Denver office",
+     "Update the chart",
+     "Write a brief overview",
+     "Meet with the managers"
+    ],
+    "answer": 2,
+    "explanation_ja": "男性は「今日の午後に冒頭の短い要約を書ける」と申し出ている。",
+    "question_ja": "男性は今日の午後に何をしますか。",
+    "choices_ja": [
+     "デンバー支社を訪問する",
+     "グラフを更新する",
+     "短い概要を書く",
+     "管理職と面談する"
+    ]
+   }
+  ]
+ }
+]

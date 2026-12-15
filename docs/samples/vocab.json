@@ -1,0 +1,14 @@
+[
+ {
+  "id": "v001",
+  "word": "postpone",
+  "pos": "動",
+  "meaning": "延期する",
+  "example": "The meeting was postponed until Friday.",
+  "example_ja": "会議は金曜日まで延期された。",
+  "priority": 1,
+  "tags": [
+   "ビジネス"
+  ]
+ }
+]
