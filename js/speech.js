@@ -23,11 +23,13 @@ function pickVoice(lang) {
 }
 
 export const speechSupported = !!synth;
+let cancelPending = null;
 
 // ボタンのタップから呼ぶこと（iOSの制限）。終了時に resolve する Promise を返す。
 export function speak(text, { rate, lang = 'en-US', voice, pitch } = {}) {
   return new Promise(resolve => {
     if (!synth) return resolve(false);
+    cancelPending?.();
     synth.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = lang;
@@ -35,9 +37,32 @@ export function speak(text, { rate, lang = 'en-US', voice, pitch } = {}) {
     const v = voice && (navigator.onLine || voice.localService) ? voice : pickVoice(lang);
     if (v) u.voice = v;
     if (pitch) u.pitch = pitch;
-    u.onend = () => resolve(true);
-    u.onerror = () => resolve(false);
-    synth.speak(u);
+    // 一部の端末では読み上げ開始に失敗してもイベントが届かない。
+    let timeout;
+    function finish(ok) {
+      if (cancelPending !== cancel) return;
+      clearTimeout(timeout);
+      u.onstart = u.onend = u.onerror = null;
+      cancelPending = null;
+      resolve(ok);
+    }
+    function cancel() {
+      finish(false);
+    }
+    cancelPending = cancel;
+    function arm(ms) {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => {
+        if (cancelPending !== cancel) return;
+        finish(false);
+        synth.cancel();
+      }, ms);
+    }
+    arm(8000);
+    u.onstart = () => arm(Math.max(15000, text.length * 350 / u.rate));
+    u.onend = () => finish(true);
+    u.onerror = () => finish(false);
+    try { synth.speak(u); } catch { finish(false); }
   });
 }
 
@@ -50,6 +75,7 @@ export const isPlaying = () => playing !== 0 && playing === sequence;
 
 export function stopSpeech() {
   sequence++;
+  cancelPending?.();
   synth?.cancel();
   onPlayingChange?.();
 }
@@ -192,48 +218,50 @@ export function bindPlayback(root, getSegments, state) {
   const to = row.querySelector('[data-to]');
   const status = row.querySelector('.play-status');
   to.value = String(segments.length - 1);
+  const progress = state ?? {};
   let mode = '';
+  let generation = 0;
   const rate = () => scaledRate(listeningSpeed());
-  // 別のタブへ移ったら止める（区間リピートが裏で鳴り続けないように）。
   const view = root.closest?.('.view') ?? root;
   const viewActive = () => view.isConnected && (!view.classList.contains('view') || view.classList.contains('active'));
 
   function render() {
     if (!row.isConnected) return;
-    const active = isPlaying() && mode;
-    if (!active) mode = '';
-    playBtn.textContent = mode === 'play' ? '■ 停止' : '▶ 再生';
-    loopBtn.textContent = mode === 'loop' ? '■ 停止' : '🔁 くり返し再生';
-    playBtn.disabled = !!state?.used || mode === 'loop';
-    // 本番モードは1回だけなので区間リピートは使わない。
+    if (!isPlaying()) mode = '';
+    const active = mode || (state?.used && isPlaying() ? 'play' : '');
+    playBtn.textContent = active === 'play' ? (state ? '再生中…' : '■ 停止')
+      : progress.failed ? '▶ 再試行' : state?.used ? '再生済み' : progress.finished ? '▶ もう一度' : '▶ 再生';
+    loopBtn.textContent = active === 'loop' ? '■ 停止' : '🔁 くり返し再生';
+    playBtn.disabled = !!state?.used || active === 'loop';
     repeatBtn.hidden = !!state;
     if (state) panel.hidden = true;
-    if (!state) status.textContent = mode === 'loop' ? `区間リピート中（${from.selectedOptions[0]?.textContent}〜${to.selectedOptions[0]?.textContent}）` : '';
-    else if (state.failed) status.textContent = '再生できませんでした。もう一度お試しください。';
-    else status.textContent = state.used ? '本番モード：再生済み' : '本番モード：選んだ速度で1回だけ再生できます。';
+    status.classList.toggle('audio-error', !!progress.failed);
+    if (progress.failed) status.textContent = '音声を再生できませんでした。端末の音声設定を確認して再度お試しください。';
+    else if (active) status.textContent = `${active === 'loop' ? '区間リピート中' : '再生中'}（${progress.index + 1} / ${segments.length}）`;
+    else status.textContent = state ? (state.used ? '本番モードの再生は1回です。' : '本番モードでは1回だけ再生できます。') : '';
   }
   onPlayingChange = render;
 
   async function run(nextMode, opts) {
+    const current = ++generation;
     mode = nextMode;
-    const result = await playSegments(segments, { rate, alive: () => viewActive() && (nextMode !== 'loop' || row.isConnected), ...opts });
-    return result;
+    progress.failed = false;
+    progress.index = opts.from ?? 0;
+    if (state) state.used = true;
+    const result = await playSegments(segments, {
+      rate, alive: () => viewActive() && (!!state || row.isConnected), ...opts,
+      onStart(k) { progress.index = k; (state?.render ?? render)(); }
+    }).catch(() => false);
+    if (current !== generation) return;
+    progress.failed = result === false;
+    if (result) progress.finished = true;
+    if (state && progress.failed) state.used = false;
+    (state?.render ?? render)();
   }
-  async function start() {
+  function start() {
+    if (state?.used) return;
     if (mode === 'play') return stopSpeech();
-    if (!state) return run('play', {});
-    if (state.used) return;
-    state.used = true;
-    state.failed = false;
-    render();
-    let result = false;
-    try { result = await run('play', {}); }
-    catch (error) { console.warn('音声を再生できませんでした', error); }
-    if (result === false) {
-      state.used = false;
-      state.failed = true;
-      state.render?.();
-    }
+    return run('play', {});
   }
   function loop() {
     if (mode === 'loop') return stopSpeech();

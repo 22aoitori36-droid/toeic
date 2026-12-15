@@ -1,7 +1,7 @@
 import { recordResult, getSolved, getSettings } from './storage.js';
 import { dateStr } from './srs.js';
 import { stopSpeech } from './speech.js';
-import { answerTime, questionTools, passageLayout, bindQuizExit, createPracticeTimer, esc, shuffle, showResults, partialNotice, addQuestionFlag, addPracticeGroups } from './quiz.js';
+import { positionAnswer, answerTime, questionTools, passageLayout, bindQuizExit, createPracticeTimer, esc, shuffle, showResults, partialNotice, addQuestionFlag, addPracticeGroups } from './quiz.js';
 
 const LETTERS = 'ABCD';
 
@@ -89,6 +89,7 @@ export function runSetQuiz(el, opts) {
   const ctxOf = (it, answered) => ({ n: it.n, filled: filled[it.set.id] ?? {}, answered });
 
   function show() {
+    window.scrollTo(0, 0);
     if (i >= items.length) return showResults(el, results, opts, leave, timer);
     const it = items[i], { set, q, n } = it;
     const hidden = hideChoices?.(q, set);
@@ -108,7 +109,7 @@ export function runSetQuiz(el, opts) {
       <ul class="choices">${q.choices.map((c, k) => `<li><button class="choice" data-k="${k}">
         <span class="key">${LETTERS[k]}</span><span class="ctext">${hidden ? '—' : esc(c)}</span></button></li>`).join('')}</ul>
       <div id="qFb"></div>
-      <div class="actionbar"><div class="in"><button class="btn primary wide" id="qNext" disabled>選択肢を選んでください</button></div></div>`;
+      <div class="actionbar"><div class="in"><span class="hint" id="answerHint">選択肢を押すと採点します。</span><button class="btn primary wide" id="qNext" hidden></button></div></div>`;
     el.querySelector('.stim').addEventListener('toggle', e => { stimOpen = e.target.open; });
     layoutPassage(el);
     questionTools(el, kind, it.id, q.question || set.passage, group.length);
@@ -153,7 +154,7 @@ export function runSetQuiz(el, opts) {
       else b.classList.add('is-dim');
     });
     // 解答後は、文書の空所に正解を入れて見せる（音声ボタンの場合はそのまま）
-    el.querySelector('.stimbody').innerHTML = stimulus(set, ctxOf(it, true));
+    el.querySelector('.stimbody').innerHTML = stimulus(set, { ...ctxOf(it, true), showFull });
     bind?.(el, set, lastInSet ? null : playback);
     el.querySelector('#qFb').innerHTML = `<div class="fb">
       <div class="verdict ${ok ? 'ok' : 'ng'}"><span class="mark">${ok ? '○' : '×'}</span>
@@ -162,10 +163,11 @@ export function runSetQuiz(el, opts) {
     el.querySelector('.verdict').after(answerTime(duration));
     addQuestionFlag(el, id);
     const next = el.querySelector('#qNext');
-    next.disabled = false;
+    el.querySelector('#answerHint').hidden = true;
+    next.hidden = false;
     next.textContent = i + 1 >= items.length ? '結果を見る' : '次へ';
     next.onclick = () => { if (!once || lastInSet) stopSpeech(); i++; show(); };
-    el.querySelector('#qFb').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    positionAnswer(el);
   }
 
   show();
