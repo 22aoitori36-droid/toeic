@@ -127,11 +127,12 @@ export function renderStats(el, data) {
       <span class="meta">${c} / ${n} 問正解</span></li>`;
   const partRows = KINDS.filter(([k]) => partTotals[k][1]).map(([k, name]) => row(name, ...partTotals[k])).join('');
 
-  const days = Array.from({ length: 14 }, (_, i) => addDays(today, i - 13));
-  const max = Math.max(1, ...days.map(d => activity(log[d])));
+  const days = Array.from({ length: 7 }, (_, i) => addDays(today, i - 6));
+  const step = Math.max(1, Math.ceil(Math.max(...days.map(d => activity(log[d]))) / 2));
+  const max = step * 2;
   const bars = days.map(d => `<div class="bar-col ${d === today ? 'today' : ''}">
-      <div class="col" style="height:${activity(log[d]) / max * 100}%" title="${d}: ${activity(log[d])}"></div>
-      <span>${+d.slice(8)}</span></div>`).join('');
+      <div class="bar-track" title="${d}　${activity(log[d])}問"><div class="col" style="height:${activity(log[d]) / max * 100}%"></div></div>
+      <span aria-label="${d}、${activity(log[d])}問">${+d.slice(5, 7)}/${+d.slice(8)}</span></div>`).join('');
 
   // ジャンル・種類別。Part 3/4 はパート別の行と同じなので除く。接頭辞なしは Part 5 のジャンル。
   const genreRows = Object.entries(genre).filter(([g]) => !g.startsWith('Part '))
@@ -156,22 +157,16 @@ export function renderStats(el, data) {
   const s = getSettings();
 
   el.innerHTML = `
-    ${statsCountdownHTML(today)}
+    <h2 class="sec">今日の学習</h2>
     <div class="summary">
       <div class="stat"><div class="num">${streak(log, today)}<small> 日</small></div><div class="lbl">連続学習</div></div>
       <div class="stat"><div class="num">${t.vocab ?? 0}<small> 枚</small></div><div class="lbl">今日の単語</div></div>
       <div class="stat"><div class="num">${pct([tc, tn])}</div><div class="lbl">今日の正答率</div></div>
     </div>
 
-    <h2 class="sec">直近14日の学習量</h2>
-    <div class="panel"><div class="bars">${bars}</div></div>
-
-    ${partRows ? `<h2 class="sec">パート別の正答率</h2><ul class="rows">${partRows}</ul>` : ''}
-    ${genreRows ? `<h2 class="sec">ジャンル・種類別の正答率（低い順）</h2><ul class="rows">${genreRows}</ul>` : ''}
-
     <h2 class="sec">問題の復習</h2>
     <div class="list-card review-list">
-    <button class="cta" id="findQuestions"><b>問題検索</b><span>キーワード・問題ID</span><i>→</i></button>
+    <button class="cta" id="findQuestions"><b>問題を探す</b><span>キーワード・問題ID</span><i>→</i></button>
     <button class="cta" id="flagList"><b>要注意の問題一覧</b><span>${flaggedQuestions(data).length} 問</span><i>→</i></button>
       <h3>間違えた問題の復習</h3>
     ${[['rvP1', 'リスニング Part 1', wrongP1.length, true], ['rvLs', 'リスニング Part 2', wrongLs.length, true], ['rvP3', 'リスニング Part 3', w3.ids.size, true], ['rvP4', 'リスニング Part 4', w4.ids.size, true],
@@ -180,23 +175,43 @@ export function renderStats(el, data) {
     </div>
     <p class="hint practice-note">復習で正解すると、間違いリストから消えます。要注意のチェックは解説で外せます。</p>
 
-    <h2 class="sec">設定</h2>
+    <h2 class="sec">直近7日の学習量</h2>
+    <div class="panel"><div class="activity-chart">
+      <div class="chart-axis"><span>${max}</span><span>${step}</span><span>0</span></div>
+      <div class="bars">${bars}</div></div><small class="hint">単位は問です。単語カード1枚を1問として数えます。</small></div>
+    ${partRows ? `<h2 class="sec">パート別の正答率</h2><ul class="rows">${partRows}</ul>` : ''}
+    ${genreRows ? `<details class="stats-group"><summary>ジャンル別の正答率</summary><ul class="rows">${genreRows}</ul></details>` : ''}
+    ${statsCountdownHTML(today)}
+    <details class="stats-group" id="statsSettings"><summary><b class="closed-label">設定</b><b class="open-label">設定を閉じる</b></summary>
     <div class="panel">
       ${examSettingsHTML(today)}
-      <label>読み上げ速度 <b id="rateV">${s.rate}</b><input id="setRate" type="range" min="0.6" max="1.2" step="0.1" value="${s.rate}"></label>
-      <p class="hint">リスニングと単語の聞き流しの速度切替（0.75／1.0／1.25倍）は、この速度を1.0倍として調整します。</p>
-      <label class="chk"><input id="setAuto" type="checkbox" ${s.autoSpeak !== false ? 'checked' : ''}> 単語カードが出たら自動で発音する</label>
-      <button class="btn" id="checkUpdate" type="button">更新を確認</button>
+      <label>読み上げ速度 <b id="rateV">${Number(s.rate).toFixed(1)}倍</b><input id="setRate" type="range" min="0.6" max="1.2" step="0.1" value="${s.rate}"></label>
+      <p class="hint">遅い 0.6倍 〜 速い 1.2倍。練習中は、ここで選んだ速さが基準です。</p>
+      <label class="chk"><input id="setAuto" type="checkbox" role="switch" ${s.autoSpeak !== false ? 'checked' : ''}> 単語カードが出たら自動で発音する</label>
+      <button class="btn" id="checkUpdate" type="button">アプリの新しい版を確認</button>
       <p class="hint" id="updateStatus" role="status"></p>
       <p class="hint" id="bkStatus" role="status"></p>
       <button class="btn" id="bkExport">バックアップを書き出す</button>
       <button class="btn" id="bkImport">バックアップを読み込む</button>
-      <button class="btn" id="resetLearning">学習記録をリセット</button>
       <button class="btn install-guide-restore" id="restoreInstallGuide" type="button">ホーム画面への追加案内を再表示</button>
+      <div id="feedbackLink"></div>
+      <div class="reset-setting"><button class="btn danger" id="resetLearning">学習記録をリセット</button></div>
       <input type="file" id="bkFile" accept="application/json,.json" hidden>
-    </div>`;
+    </div></details>`;
 
-  el.append(formLink('feedback'));
+  el.querySelector('#feedbackLink').append(formLink('feedback'));
+  const settings = el.querySelector('#statsSettings');
+  const openGoal = el.querySelector('#openExamSettings');
+  if (openGoal) {
+    settings.ontoggle = () => {
+      openGoal.textContent = settings.open ? '閉じる' : '設定する';
+      openGoal.setAttribute('aria-expanded', String(settings.open));
+    };
+    openGoal.onclick = () => {
+      settings.open = !settings.open;
+      if (settings.open) el.querySelector('#statsGoalDate').focus();
+    };
+  }
   el.querySelector('#findQuestions').onclick = () => showQuestions(el, data, '');
   el.querySelector('#flagList').onclick = () => showQuestions(el, data);
   const review = (items, opts) => runQuiz(el, { items: shuffle(items), ...opts, review: true, onExit: () => renderStats(el, data) });
@@ -208,11 +223,15 @@ export function renderStats(el, data) {
   el.querySelector('#rvP7').onclick = () => reviewSets(w7, p7Options);
   el.querySelector('#rvP3').onclick = () => reviewSets(w3, p3Options);
   el.querySelector('#rvP4').onclick = () => reviewSets(w4, p4Options);
-  bindExamSettings(el, () => renderStats(el, data));
+  bindExamSettings(el, () => {
+    renderStats(el, data);
+    el.querySelector('#statsSettings').open = true;
+    el.querySelector('#statsGoalDate').focus();
+  });
 
   el.querySelector('#setRate').oninput = e => {
     setSettings({ rate: +e.target.value });
-    el.querySelector('#rateV').textContent = e.target.value;
+    el.querySelector('#rateV').textContent = Number(e.target.value).toFixed(1) + '倍';
   };
   el.querySelector('#setAuto').onchange = e => setSettings({ autoSpeak: e.target.checked });
 

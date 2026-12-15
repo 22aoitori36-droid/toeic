@@ -4,8 +4,8 @@ import { speechSupported, bindPlayback, playRow, splitSentences } from './speech
 import { load } from './storage.js';
 import { dateStr } from './srs.js';
 
-const TALK_LABEL = '会話・アナウンス（1問形式）';
-const TYPES = { すべて: null, '応答': 'response', [TALK_LABEL]: 'talk' };
+const TALK_LABEL = '短い会話・アナウンス練習';
+const TYPES = { '応答': 'response', [TALK_LABEL]: 'talk' };
 const TYPE_NAME = { response: '応答問題', talk: TALK_LABEL };
 const LETTERS = 'ABCD';
 
@@ -35,7 +35,7 @@ export const lsOptions = {
 
 export function renderListening(el, data) {
   const all = data.listening;
-  let typeLabel = 'すべて';
+  let typeLabel = '応答';
 
   function home() {
     document.body.classList.remove('inquiz');
@@ -62,9 +62,9 @@ export function renderListening(el, data) {
         const c = v ? all.filter(q => q.type === v).length : all.length;
         return `<button class="chip" data-t="${esc(t)}" aria-pressed="${t === typeLabel}">${esc(t)}<span class="cn">${c}</span></button>`;
       }).join('')}</div>
-      <p class="hint part2-format">Part 3・4 の形式の問題を、1問ずつ出題します</p>
+      ${typeLabel === TALK_LABEL ? '<p class="hint">会話・説明文を聞き、1問ずつ答えます。</p>' : ''}
       <p class="hint" style="margin-top:12px">音声を聞いて答えます。画面に英文は出ません。</p>
-      <button class="cta primary" id="lsStart"><b>始める</b><span>${esc(typeLabel)} から <b data-size></b> 問</span><i>→</i></button>`;
+      <button class="cta primary" id="lsStart"><b><span data-size></span>問を始める</b><span data-condition>${esc(typeLabel)}</span><i>→</i></button>`;
     el.querySelectorAll('.chip').forEach(c => c.onclick = () => { typeLabel = c.dataset.t; home(); });
     addSinglePractice(el, pool(), lsOptions, home, all.length, () => { typeLabel = '応答'; home(); });
   }

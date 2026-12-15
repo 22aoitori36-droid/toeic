@@ -48,16 +48,16 @@ export function renderVocabList(el, words, srs, onBack, initialStatus = 'all', r
       <h2 class="vl-title">単語一覧</h2>
       <span class="cnt" id="vlCount"></span>
     </div>
-    <p class="hint vl-known-note">自分で『覚えた』と判断した単語。間隔反復の『定着』（復習を重ねて到達）とは別です</p>
     <div class="vl-tools">
       <input class="vl-search" id="vlQ" type="search" placeholder="単語・意味で検索" autocomplete="off" autocapitalize="off" enterkeyhint="search">
       <div class="chips vl-chips" id="vlStatus">${STATUS.map(([k, l]) => `<button class="chip" data-s="${k}" aria-pressed="${k === status}">${l}${k === 'flag' || k === 'known' ? `<span class="cn"></span>` : ''}</button>`).join('')}</div>
       <details class="vl-filter">
-      <summary>絞り込み <span id="vlSummary"></span></summary>
+      <summary>詳細な絞り込み <span id="vlSummary"></span></summary>
       <div class="chips vl-chips" id="vlTags"><button class="chip" data-t="" aria-pressed="true">全分野</button>${tags.map(([t, n]) => `<button class="chip" data-t="${esc(t)}" aria-pressed="false">${esc(t)}<span class="cn">${n}</span></button>`).join('')}</div>
       <label class="word-range">表示範囲<select id="vlRange"></select></label>
       <label class="word-range">優先度<select id="vlPriority">${priorityOptions(priority)}</select></label>
-      <label class="vl-hide"><input type="checkbox" id="vlHide"> 意味を隠す（タップで表示）</label>
+      <label class="vl-hide"><input type="checkbox" role="switch" id="vlHide"> 意味を隠す（タップで表示）</label>
+    <p class="hint vl-known-note">自分で『覚えた』と判断した単語。間隔反復の『定着』（復習を重ねて到達）とは別です</p>
       </details>
     </div>
     <ul class="vl-list" id="vlList"></ul>
@@ -115,15 +115,15 @@ export function renderVocabList(el, words, srs, onBack, initialStatus = 'all', r
   function row(w) {
     const lv = level(srs[w.id]);
     return `<li class="vl-row" data-id="${esc(w.id)}">
-      <div class="vl-main"><b class="vl-w">${esc(w.word)}</b><span class="tag">${esc(w.pos)}</span>
+      <div class="vl-main"><div class="vl-entry">
+        <b class="vl-w">${esc(w.word)}</b>
+        <div class="vl-m${hide ? ' masked' : ''}">${esc(w.meaning)}</div>
+        <small class="hint">${esc(w.pos)} · ${['未学習', '学習中', '定着'][lv]}</small></div>
         <div class="vl-marks">
-          <span class="vl-dot s${lv}" title="${['未学習', '学習中', '定着'][lv]}"></span>
           <button class="vl-flag" aria-label="わからない単語としてチェック" aria-pressed="${!!flags[w.id]}">⚑</button>
           <button class="vl-known" aria-pressed="${!!known[w.id]}">覚えた</button>
         </div>
       </div>
-      <small class="hint">${['未学習', '学習中', '定着'][lv]}</small>
-      <div class="vl-m${hide ? ' masked' : ''}">${esc(w.meaning)}</div>
       <div class="vl-ex" hidden><span class="tag">${priorityLabel(w)}</span><p>${esc(w.example)}</p><p class="hint">${esc(w.example_ja)}</p></div>
     </li>`;
   }

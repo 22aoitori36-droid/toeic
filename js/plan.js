@@ -146,26 +146,7 @@ export function renderHomePlan(container, onRefresh) {
   const targetScore = getTargetScore();
 
   if (!examDate && targetScore === null) {
-    container.innerHTML = `
-      <section class="exam-card exam-empty" aria-label="試験日と目標スコアの設定">
-        <div class="exam-empty-row">
-          <div>
-            <b>試験日・目標スコア（任意）</b>
-            <p class="hint">設定すると、残り日数と目標スコアをいつでも確認できます。</p>
-          </div>
-          <button type="button" class="btn sm" id="openExamInput">設定</button>
-        </div>
-        <div id="homeGoalEditor" hidden>
-          ${goalFormHTML('homeGoal', { examDate: '', targetScore: null, today, showDelete: false })}
-        </div>
-      </section>`;
-    const toggle = container.querySelector('#openExamInput');
-    const editor = container.querySelector('#homeGoalEditor');
-    toggle.onclick = () => {
-      editor.hidden = !editor.hidden;
-      if (!editor.hidden) container.querySelector('#homeGoalDate').focus();
-    };
-    bindGoalForm(container, 'homeGoal', { examDate: '', today, onSaved: onRefresh });
+    container.replaceChildren();
     return;
   }
 
@@ -213,7 +194,8 @@ export function renderHomePlan(container, onRefresh) {
 export function statsCountdownHTML(today = dateStr()) {
   const examDate = getExamDate();
   const targetScore = getTargetScore();
-  if (!examDate && targetScore === null) return '';
+  if (!examDate && targetScore === null) return `<div class="exam-banner"><b>試験日・目標スコア（任意）</b>
+    <button class="btn sm" id="openExamSettings" aria-controls="statsSettings" aria-expanded="false">設定する</button></div>`;
   const days = examDate ? diffDays(today, examDate) : null;
   return `
     <div class="exam-banner">

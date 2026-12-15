@@ -65,7 +65,7 @@ function makeRender(part, opts) {
           return `<button class="chip" data-t="${esc(t)}" aria-pressed="${t === topic}">${esc(t)}<span class="cn">${c}</span></button>`;
         }).join('')}</div>
         <p class="hint" style="margin-top:12px">${part === 3 ? '2人の会話を聞いて、設問に答えます。男女で声が変わります（端末の声の種類によって聞こえ方は変わります）。' : '1人の話（案内・留守番電話など）を聞いて、設問に答えます。'}</p>
-        <button class="cta primary" id="startBtn"><b>始める</b><span>${esc(topic)} から <b data-size></b> 問</span><i>→</i></button>`;
+        <button class="cta primary" id="startBtn"><b><span data-size></span>問を始める</b><span data-condition>${esc(topic)}</span><i>→</i></button>`;
       el.querySelectorAll('.chip').forEach(c => c.onclick = () => { topic = c.dataset.t; home(); });
       addSetPractice(el, pool(), opts, home, qTotal);
     }

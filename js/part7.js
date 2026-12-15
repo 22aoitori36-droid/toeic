@@ -51,7 +51,7 @@ export function renderPart7(el, data) {
         return `<button class="chip" data-f="${esc(f)}" aria-pressed="${f === fmt}">${esc(label(f))}<span class="cn">${c}</span></button>`;
       }).join('')}</div>
       <p class="hint" style="margin-top:12px">文書を読んで設問に答えます。文書は見出しを押すと閉じられます。</p>
-      <button class="cta primary" id="p7Start"><b>始める</b><span>${esc(label(fmt))} から <b data-size></b> 問</span><i>→</i></button>`;
+      <button class="cta primary" id="p7Start"><b><span data-size></span>問を始める</b><span data-condition>${esc(label(fmt))}</span><i>→</i></button>`;
     el.querySelectorAll('.chip').forEach(c => c.onclick = () => { fmt = c.dataset.f; home(); });
     addSetPractice(el, pool(), p7Options, home, qTotal);
   }

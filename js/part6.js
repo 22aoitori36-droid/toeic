@@ -52,7 +52,7 @@ export function renderPart6(el, data) {
         return `<button class="chip" data-t="${esc(t)}" aria-pressed="${t === docType}">${esc(t)}<span class="cn">${c}</span></button>`;
       }).join('')}</div>
       <p class="hint" style="margin-top:12px">文書の空所に入る語句・文を選びます。1文書に空所が4つあります。</p>
-      <button class="cta primary" id="p6Start"><b>始める</b><span>${esc(docType)} から <b data-size></b> 問</span><i>→</i></button>`;
+      <button class="cta primary" id="p6Start"><b><span data-size></span>問を始める</b><span data-condition>${esc(docType)}</span><i>→</i></button>`;
     el.querySelectorAll('.chip').forEach(c => c.onclick = () => { docType = c.dataset.t; home(); });
     addSetPractice(el, pool(), p6Options, home, qTotal);
   }
