@@ -86,7 +86,7 @@ function validateGoalInputs(dateRaw, scoreRaw, today, allowExistingPast = '') {
 
 function goalFormHTML(prefix, { examDate, targetScore, today, showDelete }) {
   return `
-    <form class="exam-inline-form" id="${prefix}Form">
+    <form class="exam-inline-form" id="${prefix}Form" novalidate>
       <div class="exam-fields">
         <div class="exam-field">
           <label for="${prefix}Date">試験日（任意）</label>
