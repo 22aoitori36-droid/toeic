@@ -1,6 +1,6 @@
 // アプリ本体(js/css/html)を変更して公開したら、VERSION を上げること。
 // data/*.json だけ変えた場合は上げなくてよい（開くたびに裏で更新される）。
-const VERSION = 'v27';
+const VERSION = 'v28';
 const SHELL = `toeic-shell-${VERSION}`;
 const DATA = 'toeic-data';
 const IMG = 'toeic-img';
@@ -17,6 +17,39 @@ const materials = ['vocab', 'part1', 'listening', 'part34', 'part5', 'part6', 'p
   .map(name => new URL(`data/${name}.json`, self.registration.scope).href);
 const requests = new Map();
 
+const photoMaterial = new URL('data/part1.json', self.registration.scope).href;
+
+async function cachePhotos(items) {
+  const cache = await caches.open(IMG);
+  const urls = [...new Set(items.map(q => new URL(q.image, self.registration.scope).href))];
+  let next = 0;
+  async function worker() {
+    while (next < urls.length) {
+      const url = urls[next++];
+      if (!await cache.match(url)) await refreshPhoto(cache, url);
+    }
+  }
+  await Promise.all(Array.from({ length: 3 }, worker));
+}
+
+async function refreshPhoto(cache, url) {
+  const response = await fetch(url, { cache: 'no-cache' });
+  if (!response.ok || !response.headers.get('Content-Type')?.startsWith('image/')) {
+    throw Error('写真を読み込めませんでした');
+  }
+  await cache.put(url, response.clone());
+  return response;
+}
+
+async function prepareOffline() {
+  const cache = await caches.open(DATA);
+  await Promise.all(materials.map(async url => {
+    const response = await cache.match(url) || await revalidate(url);
+    if (url === photoMaterial) await cachePhotos(await response.clone().json());
+  }));
+}
+
+let preparing;
 async function refresh(url) {
   const cache = await caches.open(DATA);
   const old = await cache.match(url);
@@ -28,6 +61,7 @@ async function refresh(url) {
   if (old && !etag && body === await old.clone().text()) return old;
   const items = JSON.parse(body);
   if (!Array.isArray(items) || !items.length) throw Error('Empty material');
+  if (old && url === photoMaterial) await cachePhotos(items);
   await cache.put(url, response.clone());
   if (old) {
     const clients = await self.clients.matchAll();
@@ -44,15 +78,17 @@ function revalidate(url) {
 }
 
 self.addEventListener('install', event => {
-  event.waitUntil(Promise.all([
-    caches.open(SHELL).then(cache => cache.addAll(FILES.map(file => new Request(file, { cache: 'reload' })))),
-    caches.open(DATA).then(cache => Promise.all(materials.map(async url => {
-      if (!await cache.match(url)) await revalidate(url);
-    })))
-  ]));
+  // 本体が保存できたら起動可能にする。教材の保存は中断後も続きから再試行する。
+  event.waitUntil(caches.open(SHELL).then(cache =>
+    cache.addAll(FILES.map(file => new Request(file, { cache: 'reload' })))));
 });
 
 self.addEventListener('message', event => {
+  if (event.data?.type === 'prepare-offline') {
+    preparing ??= prepareOffline().finally(() => { preparing = null; });
+    const reply = ready => event.source?.postMessage({ type: 'offline-status', ready });
+    event.waitUntil(preparing.then(() => reply(true), () => reply(false)));
+  }
   if (event.data?.type === 'apply-update') event.waitUntil(self.skipWaiting());
   if (event.data?.type === 'check-materials') {
     event.waitUntil(Promise.allSettled(materials.map(revalidate)).then(results => {
@@ -95,14 +131,10 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (new URL(req.url).pathname.includes('/img/')) {
-    // 写真: 保存済み優先。なければ取得して保存（バージョンが変わっても残す）
-    e.respondWith(caches.open(IMG).then(async cache => {
-      const hit = await cache.match(req);
-      if (hit) return hit;
-      const res = await fetch(req);
-      if (res.ok) cache.put(req, res.clone());
-      return res;
-    }));
+    const cache = caches.open(IMG);
+    const fresh = cache.then(store => refreshPhoto(store, req.url));
+    e.waitUntil(fresh.catch(() => {}));
+    e.respondWith(cache.then(async store => (await store.match(req)) || await fresh));
     return;
   }
   // 本体: 保存済み優先

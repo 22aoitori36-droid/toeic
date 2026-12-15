@@ -26,6 +26,15 @@ export function initUpdates() {
   let applying = false;
   let applyTimeout;
 
+  const offlineStatus = document.getElementById('offlineStatus');
+  function prepare() {
+    if (!sw.controller) return;
+    offlineStatus.textContent = 'オフライン教材を確認しています…';
+    sw.controller.postMessage({ type: 'prepare-offline' });
+  }
+  window.addEventListener('online', prepare);
+  prepare();
+
   const offer = () => { notice.hidden = false; };
   function observeInstall() {
     const worker = registration.installing;
@@ -45,7 +54,12 @@ export function initUpdates() {
   }
 
   sw.addEventListener('message', event => {
+    if (event.source !== sw.controller) return;
     if (event.data?.type === 'material-updated') offer();
+    if (event.data?.type === 'offline-status') {
+      offlineStatus.textContent = event.data.ready ? 'オフライン教材の準備ができました。'
+        : 'オフライン教材の保存が完了していません。通信と空き容量を確認して、もう一度開いてください。';
+    }
   });
   sw.addEventListener('controllerchange', () => {
     if (applying && sw.controller) {
@@ -55,6 +69,7 @@ export function initUpdates() {
       offer();
     }
     previous = sw.controller;
+    prepare();
   });
 
   apply.onclick = () => {
