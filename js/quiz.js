@@ -489,7 +489,7 @@ export function showResults(el, results, opts, leave, timer) {
       <div id="qFb"><div class="fb">
         <div class="verdict ${ok ? 'ok' : 'ng'}"><b>${ok ? '正解' : '不正解'}</b>
           <div>あなたの解答　${LETTERS[chosen]}<br>正解　${LETTERS[q.answer]}</div></div>
-        ${answerReason(q.explanation_ja)}<div class="expl">${set && !showFull ? partialNotice : answerReason(q.explanation_ja, true)}
+        ${!set || showFull ? answerReason(q.explanation_ja) : ''}<div class="expl">${set && !showFull ? partialNotice : answerReason(q.explanation_ja, true)}
           ${extra?.(q, set, n, showFull) ?? ''}</div>
       </div></div>
       <div class="actionbar"><div class="in two">

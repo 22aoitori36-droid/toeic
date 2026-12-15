@@ -159,7 +159,7 @@ export function runSetQuiz(el, opts) {
     el.querySelector('#qFb').innerHTML = `<div class="fb">
       <div class="verdict ${ok ? 'ok' : 'ng'}"><span class="mark">${ok ? '○' : '×'}</span>
         <div><b>${ok ? '正解' : '不正解'}</b><span>正解は ${LETTERS[q.answer]}. ${esc(q.choices[q.answer])}</span></div></div>
-      ${answerReason(q.explanation_ja)}<div class="expl">${explanation}${supplement}</div></div>`;
+      ${showFull ? answerReason(q.explanation_ja) : ''}<div class="expl">${explanation}${supplement}</div></div>`;
     (el.querySelector('.answer-reason') ?? el.querySelector('.verdict')).after(answerTime(duration));
     addQuestionFlag(el, id);
     questionTools(el, kind, id, q.question || set.passage);

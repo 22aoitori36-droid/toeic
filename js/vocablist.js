@@ -191,6 +191,7 @@ export function renderVocabList(el, words, srs, onBack, initialStatus = 'all', r
   function onLeave() {
     remember();
     el.dataset.resumeList = JSON.stringify([initialStatus, initialRange, initialPriority]);
+    dispose();
   }
   el.addEventListener('view-leave', onLeave);
   let timer;
