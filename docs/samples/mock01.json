@@ -1,0 +1,42 @@
+{
+ "id": "mock01",
+ "version": 1,
+ "minutes": 60,
+ "groups": [
+  {
+   "part": 1,
+   "questions": [
+    {
+     "id": "m01-001",
+     "explanation": "窓とほぼ平行に机が置かれています。敷物は手前だけで、壁のフックは空です。",
+     "choices": [
+      {
+       "en": "One of the chairs has been turned upside down.",
+       "ja": "椅子の一つが逆さになっている。"
+      },
+      {
+       "en": "Coats are hanging from the hooks.",
+       "ja": "フックにコートが掛かっている。"
+      },
+      {
+       "en": "The table has been placed beside a row of windows.",
+       "ja": "テーブルが並んだ窓のそばに置かれている。"
+      },
+      {
+       "en": "A rug covers the floor beneath the table.",
+       "ja": "敷物がテーブルの下を覆っている。"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "image": "img/p1/ph008.jpg",
+   "credit": {
+    "title": "File:Chairs in a meeting room (Unsplash).jpg",
+    "artist": "Breather breather",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Chairs_in_a_meeting_room_(Unsplash).jpg"
+   }
+  }
+ ]
+}
