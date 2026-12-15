@@ -73,7 +73,12 @@ export async function renderMock(el) {
   el.querySelectorAll('[data-new]').forEach(b => b.onclick = () => open(entries[b.dataset.new], null, true));
   el.querySelectorAll('[data-history]').forEach(b => b.onclick = () => {
     const result = history[b.dataset.history];
-    open(entries.find(e => e.id === result.exam), result);
+    const entry = entries.find(e => e.id === result.exam);
+    if (!entry) {
+      alert('この模試は現在の一覧にないため、結果を開けません。受験履歴は保存されています。');
+      return;
+    }
+    open(entry, result);
   });
   function home() {
     stopSpeech();
@@ -380,7 +385,7 @@ function showScore(el, items, result, home) {
       <div class="mock-sections"><b>リスニング　${section(counts.slice(1, 5))}</b>
         <b>リーディング　${section(counts.slice(5))}</b></div>
       <ul class="rows">${counts.slice(1).map(({ ok, total }, k) =>
-        `<li>Part ${k + 1}　${names[k + 1]} <span>${ok} / ${total}　${Math.round(100 * ok / total)}%</span></li>`).join('')}</ul>
+        `<li>Part ${k + 1}　${names[k + 1]} <span>${ok} / ${total}　${total ? Math.round(100 * ok / total) + '%' : '—'}</span></li>`).join('')}</ul>
       <h2 class="sec">全問の見返し</h2>
       <ul class="reslist session-list">${items.map(({ part, n, q }, i) => `
         <li><button data-review="${i}"><span class="${correct(i) ? 'o' : 'x'}">${correct(i) ? '○' : '×'}</span>
@@ -415,9 +420,15 @@ function showScore(el, items, result, home) {
     find('#mockNext').onclick = () => i + 1 < items.length ? detail(i + 1) : list(i);
     if (part <= 4) {
       const status = find('#mockAudio');
-      find('#mockPlay').onclick = async () => {
+      const btn = find('#mockPlay');
+      btn.disabled = !speechSupported;
+      if (!speechSupported) btn.textContent = '音声を利用できません';
+      let generation = 0;
+      btn.onclick = async () => {
+        const current = ++generation;
         status.textContent = '';
-        if (!await play(item).catch(() => false)) status.textContent = '音声を再生できませんでした。';
+        const ok = await play(item).catch(() => false);
+        if (current === generation && !ok) status.textContent = '音声を再生できませんでした。';
       };
     }
     window.scrollTo(0, 0);

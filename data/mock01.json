@@ -1413,19 +1413,19 @@
               "ja": "さらに"
             },
             {
-              "en": "additional",
-              "ja": "追加の"
-            },
-            {
               "en": "add",
               "ja": "加える"
+            },
+            {
+              "en": "additional",
+              "ja": "追加の"
             },
             {
               "en": "addition",
               "ja": "追加"
             }
           ],
-          "answer": 1
+          "answer": 2
         },
         {
           "id": "m01-053",
@@ -1492,15 +1492,15 @@
               "ja": "明らかな"
             },
             {
-              "en": "clearing",
-              "ja": "除去"
-            },
-            {
               "en": "clearly",
               "ja": "明確に"
+            },
+            {
+              "en": "clearing",
+              "ja": "除去"
             }
           ],
-          "answer": 3
+          "answer": 2
         },
         {
           "id": "m01-056",
@@ -1638,19 +1638,19 @@
               "ja": "あなた"
             },
             {
-              "en": "your",
-              "ja": "あなたの"
-            },
-            {
               "en": "yours",
               "ja": "あなたのもの"
+            },
+            {
+              "en": "your",
+              "ja": "あなたの"
             },
             {
               "en": "yourself",
               "ja": "あなた自身"
             }
           ],
-          "answer": 1
+          "answer": 2
         },
         {
           "id": "m01-062",
@@ -1742,15 +1742,15 @@
               "ja": "登録する"
             },
             {
-              "en": "occupy",
-              "ja": "占有する"
-            },
-            {
               "en": "absorb",
               "ja": "負担する"
+            },
+            {
+              "en": "occupy",
+              "ja": "占有する"
             }
           ],
-          "answer": 3
+          "answer": 2
         }
       ]
     },
