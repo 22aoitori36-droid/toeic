@@ -1,0 +1,437 @@
+import { load, update } from './storage.js';
+import { esc } from './quiz.js';
+import { speakSequence, speakDialogue, speechSupported, stopSpeech } from './speech.js';
+
+const HISTORY = 'mock.history';
+const PROGRESS = 'mock.progress';
+const LETTERS = 'ABCD';
+const names = ['', '写真描写', '応答問題', '会話問題', '説明文問題', '短文穴埋め', '長文穴埋め', '読解問題'];
+const clock = ms => {
+  const seconds = Math.ceil(ms / 1000);
+  return [Math.floor(seconds / 60), seconds % 60].map(n => String(n).padStart(2, '0')).join(':');
+};
+const stamp = date => new Date(date).toLocaleString('ja-JP', { dateStyle: 'medium', timeStyle: 'short' });
+const button = (id, text, style = '') => `<button class="btn ${style}" id="${id}">${text}</button>`;
+const actions = (...buttons) => `<div class="actionbar"><div class="in ${buttons.length === 3 ? 'three' : buttons.length === 2 ? 'two' : ''}">${buttons.join('')}</div></div>`;
+
+async function fetchData(file) {
+  const res = await fetch('data/' + file);
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return res.json();
+}
+
+function unpack(exam, entry) {
+  if (exam.id !== entry.id || exam.minutes !== entry.minutes || !exam.version) throw new Error('模試情報の不一致');
+  const items = exam.groups.flatMap((group, key) =>
+    group.questions.map((q, i) => ({ group, key, q, part: group.part, n: i + 1 })));
+  if (items.length !== entry.questions || new Set(items.map(it => it.q.id)).size !== items.length ||
+      items.some(({ part, q }) => !names[part] || !q.choices[q.answer])) throw new Error('問題データの不一致');
+  return items;
+}
+
+export async function renderMock(el) {
+  const active = node => el.contains(node) && el.classList.contains('active');
+  const find = selector => el.querySelector(selector);
+  function loading() {
+    el.innerHTML = '<p role="status" class="load-status">読み込み中…</p>';
+    return el.firstElementChild;
+  }
+  function failed(node) {
+    if (!active(node)) return;
+    el.innerHTML = '<p role="alert">模試を読み込めませんでした。通信状況を確認してください。</p>' +
+      button('retryMock', '再読み込み');
+    find('#retryMock').onclick = () => renderMock(el);
+  }
+  const node = loading();
+  let entries;
+  try {
+    entries = await fetchData('mock-index.json');
+    if (!Array.isArray(entries) || !entries.length) throw new Error('一覧がありません');
+  } catch { return failed(node); }
+  if (!active(node)) return;
+  const history = load(HISTORY, []).filter(h => h && Number.isFinite(h.date));
+  const progress = load(PROGRESS, {});
+  el.innerHTML = entries.map((entry, index) => {
+    const saved = progress[entry.id];
+    return `<div class="qcard mock-intro">
+      <div class="qmeta"><span class="tag subj">Part 1〜7</span><span class="tag">${entry.questions}問・${entry.minutes}分</span></div>
+      <h2>${esc(entry.title)}</h2>
+      <p>リスニングから始め、全問終了後に採点します。通常の学習記録には影響しません。</p>
+      <p class="hint">音声は各問題・会話につき1回です。リーディングでは問題番号から移動できます。</p>
+      ${saved ? `<b>第${Number(saved.index) + 1}問から ・ 残り ${clock(saved.left)}</b>` : ''}
+      <button class="btn primary" data-open="${index}">${saved ? '続きから再開' : '受験前の確認へ'}</button>
+      ${saved ? `<button class="btn sm" data-new="${index}">最初からやり直す</button>` : ''}
+    </div>`;
+  }).join('') + '<h2 class="sec">受験履歴</h2>' + (history.length ? history.map((h, index) =>
+    `<button class="cta" data-history="${index}"><b>${esc(h.title)}　${Number(h.correct)} / ${Number(h.total)}</b>
+      <span>${esc(stamp(h.date))}　所要時間 ${clock(h.elapsed)}</span><i>›</i></button>`).join('')
+    : '<p class="hint">受験が終わると、ここから全問を見返せます。</p>');
+  el.querySelectorAll('[data-open]').forEach(b => b.onclick = () => {
+    const entry = entries[b.dataset.open];
+    open(entry, progress[entry.id]);
+  });
+  el.querySelectorAll('[data-new]').forEach(b => b.onclick = () => open(entries[b.dataset.new], null, true));
+  el.querySelectorAll('[data-history]').forEach(b => b.onclick = () => {
+    const result = history[b.dataset.history];
+    const entry = entries.find(e => e.id === result.exam);
+    if (!entry) {
+      alert('この模試は現在の一覧にないため、結果を開けません。受験履歴は保存されています。');
+      return;
+    }
+    open(entry, result);
+  });
+  function home() {
+    stopSpeech();
+    document.body.classList.remove('inquiz');
+    window.scrollTo(0, 0);
+    renderMock(el);
+  }
+  async function open(entry, saved, restart = false) {
+    const pending = loading();
+    let exam, items;
+    try {
+      exam = await fetchData(entry.file);
+      items = unpack(exam, entry);
+      await Promise.all(exam.groups.filter(g => g.image).map(g => {
+        const img = new Image();
+        img.src = g.image;
+        return img.decode();
+      }));
+    } catch { return failed(pending); }
+    if (!active(pending)) return;
+    if (saved && (saved.version !== exam.version || !Array.isArray(saved.answers) ||
+        saved.exam !== entry.id || saved.duration !== entry.minutes * 60000 ||
+        !Number.isInteger(saved.index) || !items[saved.index] || !Number.isFinite(saved.left) ||
+        saved.left < 0 || saved.left > saved.duration || saved.answers.length !== items.length ||
+        saved.answers.some((a, i) => a !== null && (!Number.isInteger(a) || !items[i].q.choices[a])) ||
+        (saved.date ? !Number.isInteger(saved.correct) : !saved.played || typeof saved.played !== 'object'))) {
+      alert('保存時と問題データが異なるため開けません。');
+      return home();
+    }
+    document.body.classList.add('inquiz');
+    window.scrollTo(0, 0);
+    if (saved?.date) return showScore(el, items, saved, home);
+    if (saved) return takeExam(el, items, saved, home);
+    el.innerHTML = `<div class="qcard mock-intro">
+      <h2>${esc(entry.title)}</h2>
+      <b>${entry.minutes}分 ／ 全${items.length}問</b>
+      <p>リスニング ${items.filter(i => i.part <= 4).length}問 → リーディング ${items.filter(i => i.part >= 5).length}問</p>
+      <p>時間切れで自動採点します。未解答は不正解です。画面を離れると中断し、残り時間を保存します。</p>
+      <p>リスニングでは前の問題に戻れません。再生中に中断すると、その音声は再生済みになります。音量を確認してから始めてください。</p>
+      ${button('soundCheck', '音声を確認する')}
+      <p class="hint" role="status">${speechSupported ? '' : 'この環境では音声が使えません。問題はスキップできます。'}</p>
+      ${button('mockStart', '模試を始める', 'primary')}${button('mockCancel', '模試一覧に戻る')}
+    </div>`;
+    find('#soundCheck').disabled = !speechSupported;
+    find('#soundCheck').onclick = async () => {
+      const notice = find('[role=status]');
+      notice.textContent = '音声を確認しています。';
+      const ok = await speakSequence(['This is a sound check.']).catch(() => false);
+      notice.textContent = ok ? '音声が聞こえたら始めてください。' : '再生できませんでした。端末の音声設定をご確認ください。';
+    };
+    find('#mockCancel').onclick = home;
+    find('#mockStart').onclick = () => {
+      if (restart && !confirm('中断した回答を消して最初から始めますか？')) return;
+      stopSpeech();
+      takeExam(el, items, {
+        attempt: crypto.randomUUID(), exam: exam.id, title: entry.title, version: exam.version,
+        index: 0, left: exam.minutes * 60000, duration: exam.minutes * 60000,
+        answers: Array(items.length).fill(null), played: {}
+      }, home);
+    };
+  }
+}
+
+function play({ group, q, part }) {
+  if (!speechSupported) return Promise.resolve(false);
+  if (part <= 2) {
+    const texts = q.choices.map((c, k) => LETTERS[k] + '. ' + c.en);
+    if (part === 2) texts.unshift(group.source);
+    return speakSequence(texts);
+  }
+  if (part === 3) {
+    const lines = group.source.split(' / ').map((text, i) => ({ text, s: i % 2 }));
+    return speakDialogue(lines, [{ gender: 'female' }, { gender: 'male' }]);
+  }
+  return speakSequence([group.source]);
+}
+
+function questionHTML(item, chosen, review = false) {
+  const { part, group: g, q, n } = item;
+  let media = '';
+  if (part === 1) media = `<figure class="photo"><img src="${esc(g.image)}" alt="出題写真"></figure>
+    <p class="credit"><a href="${esc(g.credit.url)}" target="_blank" rel="noopener">写真提供元</a>　${esc(g.credit.artist)} / ${esc(g.credit.license)}</p>`;
+  if (part <= 4) media += `${button('mockPlay', '▶ 音声を再生', 'wide')}<p class="hint" id="mockAudio" role="status"></p>`;
+  if (part >= 6) {
+    let doc = esc(g.source);
+    if (part === 6) doc = doc.replace(/\[(\d+)\]/g, (_, k) => {
+      const blank = g.questions[Number(k) - 1];
+      return review ? `<mark class="fill">${esc(blank.choices[blank.answer].en)}</mark>`
+        : `<span class="gap ${Number(k) === n ? 'cur' : ''}">${k}</span>`;
+    });
+    media = `<details class="stim" open><summary>本文　設問 ${n} / ${g.questions.length}</summary>
+      <div class="doc mock-text">${doc}</div></details>`;
+  }
+  const prompt = part === 1 ? '写真を最もよく表す文を選んでください。'
+    : part === 2 ? '最も適切な応答を選んでください。'
+    : part === 6 ? `空所 [${n}] に入るものを選んでください。` : review && part === 5
+      ? q.prompt.replace('-----', q.choices[q.answer].en) : q.prompt;
+  return `<div class="qcard"><div class="qmeta"><span class="tag subj">Part ${part}</span>${names[part]}</div>
+    ${media}<p class="qtext">${esc(prompt)}</p></div>
+    <ul class="choices">${q.choices.map((c, k) => {
+      const cls = review ? k === q.answer ? 'is-correct' : chosen === k ? 'is-wrong' : '' : '';
+      return `<li><button class="choice ${cls}" data-k="${k}" ${review ? 'disabled' : `aria-pressed="${chosen === k}"`}>
+        <span class="key">${LETTERS[k]}</span><span class="ctext">${part <= 2 && !review ? '—' : esc(c.en)}
+        ${review ? `<small>${esc(c.ja)}</small>` : ''}</span></button></li>`;
+    }).join('')}</ul>`;
+}
+
+function takeExam(el, items, state, home) {
+  const find = selector => el.querySelector(selector);
+  const reading = items.findIndex(item => item.part >= 5);
+  let running = false, started, tick, activeAudio, lastSaved, saved = true;
+  const remaining = () => Math.max(0, state.left - (running ? Date.now() - started : 0));
+  function persist() {
+    lastSaved = Date.now();
+    const snapshot = { ...state, left: remaining() };
+    saved = update(PROGRESS, {}, all => ({ ...all, [state.exam]: snapshot }));
+    const warning = find('#mockWarning');
+    if (warning) warning.hidden = saved;
+    return saved;
+  }
+  function stopAudio() {
+    activeAudio = null;
+    stopSpeech();
+  }
+  function freeze() {
+    state.left = remaining();
+    running = false;
+    clearInterval(tick);
+    stopAudio();
+    document.removeEventListener('visibilitychange', background);
+    window.removeEventListener('pagehide', pause);
+  }
+  function background() { if (document.hidden) pause(); }
+  function pause() {
+    if (!running) return;
+    if (!remaining()) return finish();
+    freeze();
+    persist();
+    el.innerHTML = `<div class="qcard mock-intro"><h2>一時停止中</h2><b>残り ${clock(state.left)}</b>
+      <p class="hint" role="status">${saved ? '回答を保存しました。' : '保存できません。空き容量を確認してください。'}</p>
+      ${button('resumeMock', '再開する', 'primary')}${button('leaveMock', '中断して保存する')}</div>`;
+    find('#resumeMock').onclick = resume;
+    find('#leaveMock').onclick = () => {
+      if (persist()) home();
+      else alert('保存できませんでした。画面を閉じずに再試行してください。');
+    };
+    window.scrollTo(0, 0);
+  }
+  function resume() {
+    if (running) return;
+    started = Date.now();
+    running = true;
+    document.addEventListener('visibilitychange', background);
+    window.addEventListener('pagehide', pause);
+    tick = setInterval(refresh, 250);
+    draw();
+  }
+  function refresh() {
+    if (!running) return;
+    const ms = remaining();
+    if (!ms) return finish();
+    const time = find('#mockTime');
+    const dialogTime = find('#mockDialogTime');
+    if (dialogTime) dialogTime.textContent = '残り ' + clock(ms);
+    time.textContent = clock(ms);
+    time.classList.toggle('urgent', ms <= 300000);
+    if (Date.now() - lastSaved >= 5000) persist();
+  }
+  function finish() {
+    if (!running) return;
+    freeze();
+    const result = {
+      ...state, date: Date.now(), elapsed: state.duration - state.left, total: items.length,
+      correct: items.filter(({ q }, i) => state.answers[i] === q.answer).length
+    };
+    delete result.played;
+    function archive() {
+      if (!update(HISTORY, [], all => [result, ...all.filter(h => h?.attempt !== result.attempt)])) return false;
+      return update(PROGRESS, {}, all => {
+        if (all[state.exam]?.attempt === state.attempt) delete all[state.exam];
+        return all;
+      });
+    }
+    if (!archive()) {
+      persist();
+      alert('結果を保存できませんでした。空き容量をご確認ください。');
+    }
+    showScore(el, items, result, home);
+  }
+  function submit() {
+    const unanswered = state.answers.filter(x => x === null).length;
+    if (confirm(`未解答は${unanswered}問です。終了して採点しますか？`)) finish();
+    else refresh();
+  }
+  function navigate(next) {
+    if (!running || !remaining()) return finish();
+    if (items[state.index].group !== items[next].group) stopAudio();
+    state.index = next;
+    draw();
+  }
+  function numbers() {
+    const dialog = find('#mockNumbers');
+    dialog.innerHTML = `<h3>リーディング　<small id="mockDialogTime"></small></h3><p class="hint">✓ は解答済みです。</p>
+      <div class="mock-grid">${items.slice(reading).map((_, k) => {
+        const i = reading + k;
+        return `<button class="btn sm" data-jump="${i}" ${i === state.index ? 'aria-current="step"' : ''}>${i + 1}${state.answers[i] !== null ? '✓' : ''}</button>`;
+      }).join('')}</div>
+      ${button('mockSubmit', '終了して採点する', 'primary wide')}${button('closeNumbers', '問題に戻る', 'wide')}`;
+    dialog.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => {
+      dialog.close();
+      navigate(Number(b.dataset.jump));
+    });
+    find('#mockSubmit').onclick = submit;
+    find('#closeNumbers').onclick = () => dialog.close();
+    dialog.showModal();
+    refresh();
+  }
+  function audioControls(item, failed = false) {
+    const btn = find('#mockPlay');
+    const used = state.played[item.key];
+    btn.disabled = !speechSupported || !!used || !!activeAudio;
+    btn.textContent = !speechSupported ? '音声を利用できません' : activeAudio ? '再生中…'
+      : used ? '再生済み' : failed ? '再試行する' : '▶ 音声を再生';
+    find('#mockAudio').textContent = !speechSupported || failed
+      ? '音声を確認できません。「次へ」でスキップできます。'
+      : item.part >= 3 ? `音声は1回です。設問 ${item.n} / ${item.group.questions.length}` : '音声は1回です。';
+    btn.onclick = async () => {
+      if (btn.disabled || !running) return;
+      const request = { key: item.key };
+      activeAudio = request;
+      state.played[item.key] = true;
+      persist();
+      audioControls(item);
+      let ok = false;
+      try { ok = await play(item); } catch { /* 再試行を案内 */ }
+      if (activeAudio !== request) return;
+      activeAudio = null;
+      if (!ok) delete state.played[item.key];
+      persist();
+      audioControls(items[state.index], !ok);
+    };
+  }
+  function draw() {
+    const i = state.index, item = items[i], listening = i < reading;
+    el.innerHTML = `<div class="qbar mock-bar">
+      ${button('pauseMock', '一時停止', 'sm')}
+      <b id="mockTime" role="timer" aria-label="残り時間"></b>
+      <span class="cnt">${i + 1} / ${items.length}</span></div>
+      <p id="mockWarning" role="alert" hidden>保存できません。空き容量をご確認ください。</p>
+      ${questionHTML(item, state.answers[i])}
+      ${listening ? actions(button('mockNext', '次へ', 'primary wide'))
+        : actions(button('mockPrev', '前へ'), button('mockJump', '一覧'),
+          button('mockNext', i === items.length - 1 ? '採点へ' : '次へ', 'primary'))}
+      <dialog class="mock-dialog" id="mockNumbers"></dialog>`;
+    find('#pauseMock').onclick = pause;
+    if (listening) audioControls(item);
+    else {
+      find('#mockPrev').disabled = i === reading;
+      find('#mockPrev').onclick = () => navigate(i - 1);
+      find('#mockJump').onclick = numbers;
+    }
+    el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
+      if (!remaining()) return finish();
+      state.answers[i] = Number(b.dataset.k);
+      el.querySelectorAll('[data-k]').forEach(c => c.setAttribute('aria-pressed', String(c === b)));
+      persist();
+    });
+    find('#mockNext').onclick = () => {
+      if (i === items.length - 1) return numbers();
+      if (listening && state.answers[i] === null && !confirm('この問題をスキップしますか？ 前の問題には戻れません。')) return;
+      navigate(i + 1);
+    };
+    persist();
+    refresh();
+    window.scrollTo(0, 0);
+  }
+  resume();
+}
+
+function showScore(el, items, result, home) {
+  const find = selector => el.querySelector(selector);
+  const correct = i => result.answers[i] === items[i].q.answer;
+  const counts = names.map(() => ({ ok: 0, total: 0 }));
+  items.forEach(({ part }, i) => {
+    counts[part].total++;
+    if (correct(i)) counts[part].ok++;
+  });
+  const section = parts => {
+    const ok = parts.reduce((s, x) => s + x.ok, 0);
+    return ok + ' / ' + parts.reduce((s, x) => s + x.total, 0);
+  };
+  // 学習用の単純な比例換算。公式の換算表や難易度補正は使用しない。
+  const center = 10 + 980 * result.correct / items.length;
+  const band = Math.max(10, Math.floor((center - 50) / 5) * 5) + '〜' +
+    Math.min(990, Math.ceil((center + 50) / 5) * 5);
+  function list(index) {
+    stopSpeech();
+    el.innerHTML = `${button('mockHome', '模試一覧に戻る', 'wide')}
+      <div class="score session-score"><b>${esc(result.title)}</b>
+        <div class="big">${result.correct}<small> / ${items.length}</small></div>
+        <span>${result.left === 0 ? '時間切れ ・ ' : ''}所要時間 ${clock(result.elapsed)}</span>
+        <p>参考スコア帯　${band}点</p>
+        <small class="hint">目安であり、公式スコアではありません。正答率を10〜990点に比例換算した値の前後約50点です。</small></div>
+      <div class="mock-sections"><b>リスニング　${section(counts.slice(1, 5))}</b>
+        <b>リーディング　${section(counts.slice(5))}</b></div>
+      <ul class="rows">${counts.slice(1).map(({ ok, total }, k) =>
+        `<li>Part ${k + 1}　${names[k + 1]} <span>${ok} / ${total}　${total ? Math.round(100 * ok / total) + '%' : '—'}</span></li>`).join('')}</ul>
+      <h2 class="sec">全問の見返し</h2>
+      <ul class="reslist session-list">${items.map(({ part, n, q }, i) => `
+        <li><button data-review="${i}"><span class="${correct(i) ? 'o' : 'x'}">${correct(i) ? '○' : '×'}</span>
+        <span class="t"><small>第${i + 1}問　Part ${part}　${result.answers[i] == null ? '未解答' : ''}</small>
+        ${esc(part === 6 ? '空所 ' + n : q.prompt ?? names[part])}</span>›</button></li>`).join('')}</ul>`;
+    find('#mockHome').onclick = home;
+    const rows = el.querySelectorAll('[data-review]');
+    rows.forEach((row, i) => row.onclick = () => detail(i));
+    if (index == null) window.scrollTo(0, 0);
+    else rows[index].scrollIntoView({ block: 'center' });
+  }
+  function detail(i) {
+    stopSpeech();
+    const item = items[i], { part, q, group } = item;
+    const chosen = result.answers[i];
+    el.innerHTML = `<div class="qbar">
+      ${button('mockList', '結果一覧', 'sm')}<span class="cnt">${i + 1} / ${items.length}</span>
+      ${button('mockHome', '模試に戻る', 'sm')}</div>
+      ${questionHTML(item, chosen, true)}
+      <div class="fb"><div class="verdict ${correct(i) ? 'ok' : 'ng'}">
+        <b>${correct(i) ? '正解' : '不正解'}</b><div>あなたの解答　${LETTERS[chosen] ?? '未解答'}<br>正解　${LETTERS[q.answer]}</div></div>
+      <div class="expl"><h3>解説</h3><p>${esc(q.explanation)}</p>
+        ${q.translation ? `<div class="point"><b>${part === 5 ? '文の訳' : '設問の訳'}</b><p>${esc(q.translation)}</p></div>` : ''}
+        ${part >= 2 && part <= 4 ? `<div class="point"><b>スクリプト</b><p class="mock-text">${esc(group.source.split(' / ').join('\n'))}</p></div>` : ''}
+        ${group.translation ? `<div class="point"><b>全文の訳</b><p class="mock-text">${esc(group.translation)}</p></div>` : ''}
+      </div></div>
+      ${actions(button('mockPrev', '前の問題'), button('mockNext', i === items.length - 1 ? '結果一覧' : '次の問題', 'primary'))}`;
+    find('#mockHome').onclick = home;
+    find('#mockList').onclick = () => list(i);
+    find('#mockPrev').disabled = !i;
+    find('#mockPrev').onclick = () => detail(i - 1);
+    find('#mockNext').onclick = () => i + 1 < items.length ? detail(i + 1) : list(i);
+    if (part <= 4) {
+      const status = find('#mockAudio');
+      const btn = find('#mockPlay');
+      btn.disabled = !speechSupported;
+      if (!speechSupported) btn.textContent = '音声を利用できません';
+      let generation = 0;
+      btn.onclick = async () => {
+        const current = ++generation;
+        status.textContent = '';
+        const ok = await play(item).catch(() => false);
+        if (current === generation && !ok) status.textContent = '音声を再生できませんでした。';
+      };
+    }
+    window.scrollTo(0, 0);
+  }
+  list();
+}

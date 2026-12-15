@@ -2,9 +2,10 @@ import { getSettings, setSettings, getInstallGuide, setInstallGuideDismissed } f
 import { renderVocab } from './vocab.js';
 import { renderReading } from './reading.js';
 import { renderListeningTab } from './listeningtab.js';
+import { renderMock } from './mock.js';
 import { renderStats } from './stats.js';
 
-const TITLES = { vocab: '単語', part5: 'リーディング', listening: 'リスニング', stats: '記録' };
+const TITLES = { vocab: '単語', part5: 'リーディング', listening: 'リスニング', mock: '模試', stats: '記録' };
 
 export const data = { vocab: [], part5: [], part6: [], part7: [], part34: [], part1: [], listening: [] };
 
@@ -57,7 +58,7 @@ function showView(name) {
   render(name);
 }
 
-const renderers = { vocab: renderVocab, part5: renderReading, listening: renderListeningTab, stats: renderStats };
+const renderers = { vocab: renderVocab, part5: renderReading, listening: renderListeningTab, mock: renderMock, stats: renderStats };
 
 function render(name) {
   renderers[name](document.getElementById(`view-${name}`), data);
