@@ -9,18 +9,28 @@ const TITLES = { vocab: '単語', part5: 'リーディング', listening: 'リ�
 
 export const data = { vocab: [], part5: [], part6: [], part7: [], part34: [], part1: [], listening: [] };
 
-async function loadData() {
-  const entries = await Promise.all(Object.keys(data).map(async name => {
-    const res = await fetch(`data/${name}.json`);
+const reading = ['part5', 'part6', 'part7'];
+const listening = ['part1', 'listening', 'part34'];
+const sources = { vocab: ['vocab'], part5: reading, listening, stats: [...listening, ...reading], mock: [] };
+const pending = new Map();
+
+async function loadData(name) {
+  if (data[name].length) return;
+  if (pending.has(name)) return pending.get(name);
+  const request = (async () => {
+    const url = `data/${name}.json`;
+    const firstVisit = !navigator.serviceWorker?.controller;
+    const res = await fetch(url);
     if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
+    const copy = firstVisit && 'caches' in window ? res.clone() : null;
     const items = await res.json();
-    // オフラインでキャッシュがない場合、Service Worker は空配列を返す。
-    if (!Array.isArray(items) || items.length === 0) throw new Error(`${name}: データがありません`);
-    return [name, items];
-  }));
-  Object.assign(data, Object.fromEntries(entries));
-  // Part 1 の写真を先に取得しておく（Service Worker が保存し、オフラインでも表示できる）
-  for (const q of data.part1) fetch(q.image).catch(() => {});
+    if (!Array.isArray(items) || !items.length) throw new Error(`${name}: データがありません`);
+    data[name] = items;
+    // 初回はまだ Service Worker が制御していないため、取得済みの分だけ保存。
+    if (copy) caches.open('toeic-data').then(cache => cache.put(url, copy)).catch(console.warn);
+  })();
+  pending.set(name, request);
+  try { await request; } finally { pending.delete(name); }
 }
 
 function applyTheme() {
@@ -47,7 +57,12 @@ function cycleTheme() {
   applyTheme();
 }
 
-function showView(name) {
+let navigation = 0;
+async function showView(name) {
+  const current = ++navigation;
+  const status = document.getElementById('loadStatus');
+  const reload = document.getElementById('reloadApp');
+  const el = document.getElementById(`view-${name}`);
   document.body.classList.remove('inquiz');
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === `view-${name}`));
   document.querySelectorAll('.tab').forEach(b =>
@@ -55,14 +70,27 @@ function showView(name) {
   document.getElementById('title').textContent = TITLES[name];
   history.replaceState(null, '', `#${name}`);
   window.scrollTo(0, 0);
-  render(name);
+  el.replaceChildren();
+  status.hidden = reload.hidden = true;
+  if (sources[name].some(key => !data[key].length)) {
+    status.hidden = false;
+    status.textContent = '読み込み中…';
+    try {
+      await Promise.all(sources[name].map(loadData));
+    } catch (error) {
+      if (current !== navigation) return;
+      console.warn('failed to load study data', error);
+      status.textContent = '学習データを読み込めませんでした。通信状況を確認して、再読み込みしてください。';
+      reload.hidden = false;
+      return;
+    }
+    if (current !== navigation) return;
+    status.hidden = true;
+  }
+  renderers[name](el, data);
 }
 
 const renderers = { vocab: renderVocab, part5: renderReading, listening: renderListeningTab, mock: renderMock, stats: renderStats };
-
-function render(name) {
-  renderers[name](document.getElementById(`view-${name}`), data);
-}
 
 function initInstallGuide() {
   const ua = navigator.userAgent;
@@ -108,27 +136,16 @@ function initInstallGuide() {
   renderGuide();
 }
 
-async function init() {
+function init() {
   applyTheme();
   initInstallGuide();
   document.getElementById('themeBtn').addEventListener('click', cycleTheme);
-  const status = document.getElementById('loadStatus');
-  const reload = document.getElementById('reloadApp');
-  reload.onclick = () => location.reload();
-  try {
-    await loadData();
-  } catch (error) {
-    console.warn('failed to load study data', error);
-    status.textContent = '学習データを読み込めませんでした。通信状況を確認して、再読み込みしてください。';
-    reload.hidden = false;
-    return;
-  }
-  status.hidden = true;
+  document.getElementById('reloadApp').onclick = () => location.reload();
   document.querySelector('.tabbar').removeAttribute('inert');
   document.querySelectorAll('.tab').forEach(b =>
     b.addEventListener('click', () => showView(b.dataset.view)));
   const start = location.hash.slice(1);
-  showView(TITLES[start] ? start : 'vocab');
+  showView(Object.hasOwn(TITLES, start) ? start : 'vocab');
 }
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(console.warn);

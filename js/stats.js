@@ -144,6 +144,7 @@ export function renderStats(el, data) {
     <div class="panel">
       <label>読み上げ速度 <b id="rateV">${s.rate}</b><input id="setRate" type="range" min="0.6" max="1.2" step="0.1" value="${s.rate}"></label>
       <label class="chk"><input id="setAuto" type="checkbox" ${s.autoSpeak !== false ? 'checked' : ''}> 単語カードが出たら自動で発音する</label>
+      <p class="hint" id="bkStatus" role="status"></p>
       <button class="btn" id="bkExport">バックアップを書き出す</button>
       <button class="btn" id="bkImport">バックアップを読み込む</button>
       <button class="btn" id="resetLearning">学習記録をリセット</button>
@@ -168,12 +169,23 @@ export function renderStats(el, data) {
   };
   el.querySelector('#setAuto').onchange = e => setSettings({ autoSpeak: e.target.checked });
 
+  function showBackupDate() {
+    const last = getSettings().lastBackupDate;
+    const date = typeof last === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(last) && addDays(last, 0) === last ? last : '';
+    const remind = !date || date <= addDays(dateStr(), -30);
+    el.querySelector('#bkStatus').textContent = '最終バックアップ日　' + (date || '未保存') +
+      (remind ? '　学習記録のバックアップをおすすめします。' : '');
+  }
+  showBackupDate();
   el.querySelector('#bkExport').onclick = () => {
+    const date = dateStr();
     try {
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(exportBackup())], { type: 'application/json' }));
-      a.download = `toeic-backup-${today}.json`;
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(exportBackup(date))], { type: 'application/json' }));
+      a.download = `toeic-backup-${date}.json`;
       a.click();
+      if (setSettings({ lastBackupDate: date })) showBackupDate();
+      else alert('最終バックアップ日を保存できませんでした。');
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     } catch { alert('バックアップを書き出せませんでした。'); }
   };

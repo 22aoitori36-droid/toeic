@@ -1,7 +1,7 @@
 import { recordResult, getSolved, getSettings } from './storage.js';
 import { dateStr } from './srs.js';
 import { stopSpeech } from './speech.js';
-import { createPracticeTimer, esc, shuffle, showResults, partialNotice, addQuestionFlag, addPracticeGroups } from './quiz.js';
+import { passageLayout, bindQuizExit, createPracticeTimer, esc, shuffle, showResults, partialNotice, addQuestionFlag, addPracticeGroups } from './quiz.js';
 
 const LETTERS = 'ABCD';
 
@@ -67,6 +67,7 @@ export function runSetQuiz(el, opts) {
   const items = setQuestions(sets)
     .filter(it => !onlyIds || onlyIds.has(it.id));
   let i = 0, stimOpen = true;
+  const layoutPassage = passageLayout(kind);
   // 今回出さない既習の空所だけ事前に補う。再出題する設問の答えは伏せる。
   const solved = getSolved();
   const filled = {};
@@ -96,8 +97,8 @@ export function runSetQuiz(el, opts) {
     el.innerHTML = `
       <div class="qbar">
         <button class="iconbtn" id="qExit" aria-label="終了">✕</button>
-        <div class="prog"><span style="width:${i / items.length * 100}%"></span></div>
         <span class="cnt">${i + 1}/${items.length}</span>
+        <div class="prog"><span style="width:${i / items.length * 100}%"></span></div>
       </div>
       <details class="stim" ${stimOpen ? 'open' : ''}>
         <summary><span>${esc(title(set))}</span><small>今回の設問 ${position}/${group.length}</small></summary>
@@ -109,15 +110,17 @@ export function runSetQuiz(el, opts) {
       <div id="qFb"></div>
       <div class="actionbar"><div class="in"><button class="btn primary wide" id="qNext" disabled>選択肢を選んでください</button></div></div>`;
     el.querySelector('.stim').addEventListener('toggle', e => { stimOpen = e.target.open; });
+    layoutPassage(el);
     timer?.start(el);
     if (position === 1) playback = once ? {} : null;
     bind?.(el, set, playback);
-    el.querySelector('#qExit').onclick = leave;
+    bindQuizExit(el, results, timer, leave);
     el.querySelectorAll('.choice').forEach(b => b.onclick = () => answer(it, +b.dataset.k, hidden));
   }
 
   function answer(it, k, hidden) {
     timer?.stop();
+    el.querySelector('.prog span').style.width = ((i + 1) / items.length * 100) + '%';
     const { set, q, n, id } = it;
     // 同じ資料の設問は連続する。絞り込み・復習では今回出題する最後の設問で判定する。
     const lastInSet = items[i + 1]?.set !== set;

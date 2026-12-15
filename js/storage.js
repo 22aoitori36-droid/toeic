@@ -90,9 +90,11 @@ function snapshot() {
   return dump;
 }
 
-export function exportBackup() {
+export function exportBackup(date) {
   if (!migrate()) throw new Error('Unable to save storage schema');
-  return snapshot();
+  const dump = snapshot();
+  if (date) dump[PREFIX + 'settings'] = JSON.stringify({ ...getSettings(), lastBackupDate: date });
+  return dump;
 }
 
 export function parseBackup(json) {
@@ -137,7 +139,50 @@ export function getSettings() {
 }
 
 export function setSettings(patch) {
-  update('settings', {}, current => ({ ...defaultSettings, ...current, ...patch }));
+  return update('settings', {}, current => ({ ...defaultSettings, ...current, ...patch }));
+}
+
+// 直前のカードに関係する項目だけを更新。他の設問や別タブの更新を巻き戻さない。
+export function applyCard(id, date, rating, nextEntry) {
+  const changes = [];
+  function change(key, field, value) {
+    const data = load(key, {});
+    const old = data[field];
+    if (old !== value) changes.push({ key, field, old, value });
+  }
+  if (rating === 'exclude') {
+    change('flag', id, undefined);
+    change('known', id, 1);
+  } else {
+    change('srs', id, nextEntry);
+    const day = load('log', {})[date] ?? {};
+    change('log', date, { ...day, vocab: (day.vocab ?? 0) + 1 });
+    if (rating === 'unknown') {
+      change('known', id, undefined);
+      change('flag', id, 1);
+    }
+  }
+
+  function write({ key, field }, value) {
+    return update(key, {}, data => {
+      if (value === undefined) delete data[field];
+      else data[field] = value;
+      return data;
+    });
+  }
+  function commit(from, to) {
+    if (changes.some(c => JSON.stringify(load(c.key, {})[c.field]) !== JSON.stringify(c[from]))) return false;
+    const written = [];
+    for (const c of changes) {
+      if (!write(c, c[to])) {
+        for (const prev of written.reverse()) write(prev, prev[from]);
+        return false;
+      }
+      written.push(c);
+    }
+    return true;
+  }
+  return commit('old', 'value') ? () => commit('value', 'old') : null;
 }
 
 // 学習ログ: { 'YYYY-MM-DD': { vocab: 件数, p5: [正解,解答], ls: [正解,解答] } }
