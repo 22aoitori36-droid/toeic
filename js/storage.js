@@ -1,6 +1,6 @@
 const PREFIX = 'toeic.';
 const SCHEMA = 2;
-const LEARNING_KEYS = ['srs', 'flag', 'log', 'wrong', 'genre', 'solved', 'qflag', 'known', 'mock.history', 'mock.progress'];
+const LEARNING_KEYS = ['srs', 'flag', 'log', 'wrong', 'genre', 'solved', 'qflag', 'known', 'mock.history', 'mock.progress', 'plan'];
 const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 
 export function load(key, fallback) {
@@ -200,6 +200,7 @@ export function recordResult(date, kind, id, ok, review = false, genre = null) {
   const day = log[date] ?? (log[date] = {});
   const [c, n] = day[kind] ?? [0, 0];
   day[kind] = [c + (ok ? 1 : 0), n + 1];
+  if (review) day.review = (day.review ?? 0) + 1;
   save('log', log);
   const wrong = load('wrong', {});
   if (!ok) wrong[id] = (wrong[id] ?? 0) + 1;

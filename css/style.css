@@ -574,3 +574,97 @@ html:has(body.inquiz) { scroll-padding-bottom: calc(90px + env(safe-area-inset-b
   border-radius: 12px;
   background: var(--surface);
 }
+
+/* 試験日カウントダウン・今日のプラン */
+.exam-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 10px;
+}
+.exam-empty { padding: 12px 14px; }
+.exam-empty-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.exam-empty-row .btn { flex: none; white-space: nowrap; }
+.exam-empty-row b { display: block; font-size: 14px; }
+.exam-empty-row .hint { margin-top: 2px; font-size: 12px; }
+.exam-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.exam-date { font-size: 12px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.exam-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.exam-count { font-size: 20px; font-weight: 800; line-height: 1.3; margin: 0; font-variant-numeric: tabular-nums; }
+.exam-note { font-size: 14px; line-height: 1.7; margin: 0; }
+.exam-inline-form, .exam-setting { display: grid; gap: 6px; }
+.exam-inline-form label, .exam-setting label { font-size: 13px; font-weight: 700; }
+.exam-form-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.exam-form-row input[type="date"] {
+  flex: 1 1 150px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.exam-form-row .btn.sm { flex: none; padding-inline: 14px; }
+.plan-prog-row { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--ink-soft); }
+.plan-prog-row b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.plan-prog { height: 6px; }
+.plan-items { list-style: none; margin: 2px 0 0; padding: 0; display: grid; gap: 6px; }
+.plan-item {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-2);
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  color: var(--ink);
+}
+.plan-item .plan-mark {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+}
+.plan-item.is-done { background: var(--ok-soft); border-color: var(--ok); }
+.plan-item.is-done .plan-mark { background: var(--ok); border-color: var(--ok); color: var(--surface); }
+.plan-body { min-width: 0; display: grid; gap: 2px; }
+.plan-body b { font-size: 14px; line-height: 1.35; }
+.plan-body small { font-size: 12px; color: var(--ink-soft); }
+.plan-item i { font-style: normal; color: var(--ink-soft); }
+.plan-sub { font-size: 14px; font-weight: 700; margin: 4px 0 0; }
+.plan-checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.plan-checklist label.chk { display: flex; align-items: center; gap: 10px; min-height: 36px; font-size: 14px; cursor: pointer; }
+.exam-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+}
+.exam-banner > div { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.exam-banner b { font-size: 16px; font-variant-numeric: tabular-nums; }
+.exam-banner small { font-size: 12px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.exam-setting { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.plan-review-cta { margin-bottom: 12px; }

@@ -9,6 +9,7 @@ import { lsOptions } from './listening.js';
 import { p3Options, p4Options } from './part34.js';
 import { p1Options } from './part1.js';
 import { speechSupported } from './speech.js';
+import { getPlanState, statsCountdownHTML, examSettingsHTML, bindExamSettings } from './plan.js';
 
 // 学習の種類（ログのキー）。単語以外は [正解数, 解答数]
 const KINDS = [['p1', 'Part 1'], ['ls', 'Part 2'], ['p3', 'Part 3'], ['p4', 'Part 4'], ['p5', 'Part 5'], ['p6', 'Part 6'], ['p7', 'Part 7']];
@@ -17,10 +18,17 @@ const activity = d => d ? (d.vocab ?? 0) + sumKinds(d)[1] : 0;
 const pct = ([c, n]) => n ? `${Math.round(c / n * 100)}%` : '—';
 const accClass = (c, n) => !n ? '' : c / n >= 0.8 ? 'good' : c / n >= 0.6 ? 'mid' : 'bad';
 
-export function streak(log, today) {
-  let day = activity(log[today]) ? today : addDays(today, -1); // 今日まだなら昨日から数える
+export function streak(log, today, restDays = getPlanState().restDays) {
+  const active = d => activity(log[d]) > 0;
+  const keep = d => active(d) || restDays[d] === 1;
+  let day = keep(today) ? today : addDays(today, -1); // 今日まだなら昨日から数える
   let n = 0;
-  while (activity(log[day])) { n++; day = addDays(day, -1); }
+  let steps = 0;
+  while (steps < 4000 && keep(day)) {
+    if (active(day)) n++;
+    day = addDays(day, -1);
+    steps++;
+  }
   return n;
 }
 
@@ -71,7 +79,7 @@ function showFlagged(el, data) {
   window.scrollTo(0, 0);
 }
 
-export function renderStats(el, data) {
+export function renderStats(el, data, options = {}) {
   document.body.classList.remove('inquiz');
   const log = load('log', {});
   const wrong = load('wrong', {});
@@ -116,8 +124,22 @@ export function renderStats(el, data) {
   const w6 = setWrong(data.part6), w7 = setWrong(data.part7);
   const w3 = setWrong((data.part34 ?? []).filter(s => s.part === 3)), w4 = setWrong((data.part34 ?? []).filter(s => s.part === 4));
   const s = getSettings();
+  const wrongCap = Number.isSafeInteger(options?.wrongCap) && options.wrongCap > 0 ? options.wrongCap : 0;
+  const reviewSources = [
+    { name: 'Part 5', items: wrongP5, opts: p5Options, audio: false },
+    { name: 'Part 6', sets: w6, opts: p6Options, audio: false },
+    { name: 'Part 7', sets: w7, opts: p7Options, audio: false },
+    { name: 'Part 2', items: wrongLs, opts: lsOptions, audio: true },
+    { name: 'Part 1', items: wrongP1, opts: p1Options, audio: true },
+    { name: 'Part 3', sets: w3, opts: p3Options, audio: true },
+    { name: 'Part 4', sets: w4, opts: p4Options, audio: true },
+  ].filter(src => (!src.audio || speechSupported) && (src.items ? src.items.length > 0 : src.sets.ids.size > 0));
+  const presetReview = wrongCap && reviewSources.length ? reviewSources[0] : null;
+  const presetCount = presetReview
+    ? Math.min(wrongCap, presetReview.items ? presetReview.items.length : presetReview.sets.ids.size) : 0;
 
   el.innerHTML = `
+    ${statsCountdownHTML(today)}
     <div class="summary">
       <div class="stat"><div class="num">${streak(log, today)}<small> 日</small></div><div class="lbl">連続学習</div></div>
       <div class="stat"><div class="num">${t.vocab ?? 0}<small> 枚</small></div><div class="lbl">今日の単語</div></div>
@@ -130,7 +152,8 @@ export function renderStats(el, data) {
     ${partRows ? `<h2 class="sec">パート別の正答率</h2><ul class="rows">${partRows}</ul>` : ''}
     ${genreRows ? `<h2 class="sec">ジャンル・種類別の正答率（低い順）</h2><ul class="rows">${genreRows}</ul>` : ''}
 
-    <h2 class="sec">問題の復習</h2>
+    <h2 class="sec" id="reviewSection">問題の復習</h2>
+    ${presetReview ? `<button class="cta primary plan-review-cta" id="rvPreset"><b>今日のおすすめ：間違い復習</b><span>${esc(presetReview.name)} から ${presetCount} 問</span><i>→</i></button>` : ''}
     <div class="list-card review-list">
     <button class="cta" id="flagList"><b>要注意の問題一覧</b><span>${flaggedQuestions(data).length} 問</span><i>→</i></button>
       <h3>間違えた問題の復習</h3>
@@ -142,6 +165,7 @@ export function renderStats(el, data) {
 
     <h2 class="sec">設定</h2>
     <div class="panel">
+      ${examSettingsHTML(today)}
       <label>読み上げ速度 <b id="rateV">${s.rate}</b><input id="setRate" type="range" min="0.6" max="1.2" step="0.1" value="${s.rate}"></label>
       <label class="chk"><input id="setAuto" type="checkbox" ${s.autoSpeak !== false ? 'checked' : ''}> 単語カードが出たら自動で発音する</label>
       <button class="btn" id="checkUpdate" type="button">更新を確認</button>
@@ -164,6 +188,33 @@ export function renderStats(el, data) {
   el.querySelector('#rvP7').onclick = () => reviewSets(w7, p7Options);
   el.querySelector('#rvP3').onclick = () => reviewSets(w3, p3Options);
   el.querySelector('#rvP4').onclick = () => reviewSets(w4, p4Options);
+  if (presetReview) {
+    el.querySelector('#rvPreset').onclick = () => {
+      if (presetReview.items) {
+        runQuiz(el, { items: shuffle(presetReview.items).slice(0, wrongCap), ...presetReview.opts, review: true, onExit: () => renderStats(el, data) });
+      } else {
+        const pickedSets = [];
+        const pickedIds = new Set();
+        for (const set of shuffle(presetReview.sets.sets)) {
+          let added = false;
+          set.questions.forEach((_, k) => {
+            const id = `${set.id}-${k + 1}`;
+            if (presetReview.sets.ids.has(id) && pickedIds.size < wrongCap) {
+              pickedIds.add(id);
+              added = true;
+            }
+          });
+          if (added) pickedSets.push(set);
+          if (pickedIds.size >= wrongCap) break;
+        }
+        runSetQuiz(el, { sets: pickedSets, onlyIds: pickedIds, ...presetReview.opts, review: true, onExit: () => renderStats(el, data) });
+      }
+    };
+  }
+  bindExamSettings(el, () => renderStats(el, data));
+  if (options?.focusReview) {
+    el.querySelector('#reviewSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
   el.querySelector('#setRate').oninput = e => {
     setSettings({ rate: +e.target.value });
