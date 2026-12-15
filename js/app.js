@@ -1,4 +1,5 @@
 import { initUpdates } from './pwa.js';
+import { presetQuestionCount } from './quiz.js';
 import { save, getSettings, setSettings, getInstallGuide, setInstallGuideDismissed } from './storage.js';
 import { renderVocab } from './vocab.js';
 import { renderReading } from './reading.js';
@@ -148,8 +149,7 @@ function init() {
       save(detail.view === 'part5' ? 'ui.reading' : 'ui.listening', detail.part);
     }
     if (detail.kind && Number.isSafeInteger(detail.count) && detail.count > 0) {
-      const counts = getSettings().questionCounts ?? {};
-      setSettings({ questionCounts: { ...counts, [detail.kind]: detail.count } });
+      presetQuestionCount(detail.kind, detail.count);
     }
     showView(detail.view, detail);
   });

@@ -129,13 +129,15 @@ export function buildDailyPlan(examDate, today = dateStr()) {
   const even = dayNumber(today) % 2 === 0;
 
   const items = [];
-  const addVocab = target => items.push({
+  const newPerDay = getSettings().newPerDay;
+  const vocabLimit = Number.isInteger(newPerDay) && newPerDay >= 1 && newPerDay <= 100 ? newPerDay : 10;
+  const addVocab = fixed => { const target = Math.min(fixed, vocabLimit); items.push({
     id: 'vocab',
     title: `単語 ${target} 語`,
     meta: `${Math.min(vocabDone, target)} / ${target} 枚`,
     done: vocabDone >= target,
     action: { view: 'vocab', startVocab: true },
-  });
+  }); };
   const addPart = (kind, label, target, unit = '問') => {
     const done = partDone(kind);
     const reading = kind === 'p5' || kind === 'p6' || kind === 'p7';
