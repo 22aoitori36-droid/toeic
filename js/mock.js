@@ -347,7 +347,7 @@ function takeExam(el, items, state, home) {
         : actions(button('mockPrev', '前へ'), button('mockJump', '一覧'),
           button('mockNext', i === items.length - 1 ? '採点へ' : '次へ', 'primary'))}
       <dialog class="mock-dialog" id="mockNumbers"></dialog>`;
-    questionTools(el, 'p' + item.part, item.q.id, item.group.questions.length);
+    questionTools(el, 'p' + item.part, item.q.id, item.q.prompt || item.group.source, item.group.questions.length);
     find('#pauseMock').onclick = pause;
     if (listening) audioControls(item);
     else {
@@ -434,7 +434,7 @@ function showScore(el, items, result, home) {
     find('#mockList').onclick = () => list(i);
     find('#mockPrev').disabled = !i;
     find('#mockPrev').onclick = () => detail(i - 1);
-    questionTools(el, 'p' + part, q.id, group.questions.length);
+    questionTools(el, 'p' + part, q.id, q.prompt || group.source, group.questions.length);
     if (Number.isFinite(result.questionTimes?.[i])) el.querySelector('.verdict').after(answerTime(result.questionTimes[i]));
     find('#mockNext').onclick = () => i + 1 < items.length ? detail(i + 1) : list(i);
     if (part <= 4) {

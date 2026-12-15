@@ -1,14 +1,14 @@
 // Googleフォームの「事前入力したリンク」から URL と entry 番号を設定する。
 // 共用フォームの場合はカテゴリを選択済みの URL をそれぞれ指定する。
 // フォーム側のメールアドレス収集はオフにし、個人情報を必須にしない。
-const sharedUrl = 'https://forms.gle/TxrScdxpLBu187WNA';
+const sharedUrl = 'https://forms.gle/ZWwfu6bY3B8VF6rY7';
 
 export const forms = {
-  report: { url: sharedUrl, questionField: '', partField: '' },
-  feedback: { url: sharedUrl },
+  report: { url: sharedUrl, questionField: '', categoryField: '', category: '問題の誤り' },
+  feedback: { url: sharedUrl, categoryField: '', category: '改善案・やってほしいこと' },
 };
 
-export function formLink(type, id, part) {
+export function formLink(type, id, part, prompt = '') {
   const config = forms[type];
   const link = document.createElement('a');
   link.className = 'btn sm';
@@ -21,8 +21,12 @@ export function formLink(type, id, part) {
     note.textContent = link.textContent + '（準備中）';
     return note;
   }
-  if (config.questionField) url.searchParams.set(config.questionField, id);
-  if (config.partField) url.searchParams.set(config.partField, 'Part ' + part);
+  if (config.categoryField) url.searchParams.set(config.categoryField, config.category);
+  if (type === 'report' && config.questionField) {
+    const chars = Array.from(prompt.replace(/\s+/gu, ' ').trim());
+    const excerpt = chars.length > 50 ? chars.slice(0, 49).join('') + '…' : chars.join('');
+    url.searchParams.set(config.questionField, [`Part ${part}`, id, excerpt].filter(Boolean).join(' / '));
+  }
   link.href = url.href;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';

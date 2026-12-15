@@ -16,7 +16,7 @@ export function answerTime(ms) {
   return label;
 }
 
-export function questionTools(el, kind, id, count = 1) {
+export function questionTools(el, kind, id, prompt, count = 1) {
   const tools = document.createElement('div');
   tools.className = 'question-tools';
   if (kind === 'p7') {
@@ -24,7 +24,8 @@ export function questionTools(el, kind, id, count = 1) {
     pace.textContent = '目安 ' + PACE.p7 + '秒／問' + (count > 1 ? '（この資料は約' + count + '分）' : '');
     tools.append(pace);
   }
-  tools.append(formLink('report', id, kind === 'ls' ? 2 : kind.slice(1)));
+  tools.append(formLink('report', id, kind === 'ls' ? 2 : kind.slice(1),
+    prompt || el.querySelector('.qtext')?.textContent || ''));
   el.querySelector('.choices').after(tools);
 }
 
@@ -319,7 +320,7 @@ export function runQuiz(el, opts) {
         <span class="key">${LETTERS[k]}</span><span class="ctext">${hidden ? '—' : esc(c)}</span></button></li>`).join('')}</ul>
       <div id="qFb"></div>
       <div class="actionbar"><div class="in"><button class="btn primary wide" id="qNext" disabled>選択肢を選んでください</button></div></div>`;
-    questionTools(el, kind, q.id);
+    questionTools(el, kind, q.id, q.sentence || q.script || q.question);
     timer.start(el);
     playback = once ? {} : null;
     bind?.(el, q, playback);
@@ -426,7 +427,7 @@ export function showResults(el, results, opts, leave, timer) {
         <button class="btn primary" id="qNext">${index + 1 < results.length ? '次の問題' : '結果一覧'}</button>
       </div></div>`;
     bind?.(el, set ?? q);
-    questionTools(el, opts.kind, id);
+    questionTools(el, opts.kind, id, q.sentence || q.script || q.question || set?.passage);
     el.querySelector('.verdict').after(answerTime(results[index].duration));
     addQuestionFlag(el, id);
     if (set) layoutPassage(el);

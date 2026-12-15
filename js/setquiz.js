@@ -111,7 +111,7 @@ export function runSetQuiz(el, opts) {
       <div class="actionbar"><div class="in"><button class="btn primary wide" id="qNext" disabled>選択肢を選んでください</button></div></div>`;
     el.querySelector('.stim').addEventListener('toggle', e => { stimOpen = e.target.open; });
     layoutPassage(el);
-    questionTools(el, kind, it.id, group.length);
+    questionTools(el, kind, it.id, q.question || set.passage, group.length);
     timer.start(el);
     if (position === 1) playback = once ? {} : null;
     bind?.(el, set, playback);
