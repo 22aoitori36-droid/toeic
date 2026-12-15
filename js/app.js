@@ -1,3 +1,4 @@
+import { initUpdates } from './pwa.js';
 import { getSettings, setSettings, getInstallGuide, setInstallGuideDismissed } from './storage.js';
 import { renderVocab } from './vocab.js';
 import { renderReading } from './reading.js';
@@ -19,15 +20,11 @@ async function loadData(name) {
   if (pending.has(name)) return pending.get(name);
   const request = (async () => {
     const url = `data/${name}.json`;
-    const firstVisit = !navigator.serviceWorker?.controller;
-    const res = await fetch(url);
+    const res = await fetch(url, { cache: 'no-cache' });
     if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
-    const copy = firstVisit && 'caches' in window ? res.clone() : null;
     const items = await res.json();
     if (!Array.isArray(items) || !items.length) throw new Error(`${name}: データがありません`);
     data[name] = items;
-    // 初回はまだ Service Worker が制御していないため、取得済みの分だけ保存。
-    if (copy) caches.open('toeic-data').then(cache => cache.put(url, copy)).catch(console.warn);
   })();
   pending.set(name, request);
   try { await request; } finally { pending.delete(name); }
@@ -148,6 +145,6 @@ function init() {
   showView(Object.hasOwn(TITLES, start) ? start : 'vocab');
 }
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(console.warn);
+if ('serviceWorker' in navigator) initUpdates();
 
 init();
