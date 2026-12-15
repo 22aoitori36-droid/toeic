@@ -1,6 +1,5 @@
 import { initUpdates } from './pwa.js';
-import { presetQuestionCount } from './quiz.js';
-import { save, getSettings, setSettings, getInstallGuide, setInstallGuideDismissed } from './storage.js';
+import { getSettings, setSettings, getInstallGuide, setInstallGuideDismissed } from './storage.js';
 import { renderVocab } from './vocab.js';
 import { renderReading } from './reading.js';
 import { renderListeningTab } from './listeningtab.js';
@@ -56,7 +55,7 @@ function cycleTheme() {
 }
 
 let navigation = 0;
-async function showView(name, options) {
+async function showView(name) {
   const current = ++navigation;
   const status = document.getElementById('loadStatus');
   const reload = document.getElementById('reloadApp');
@@ -85,7 +84,7 @@ async function showView(name, options) {
     if (current !== navigation) return;
     status.hidden = true;
   }
-  renderers[name](el, data, options);
+  renderers[name](el, data);
 }
 
 const renderers = { vocab: renderVocab, part5: renderReading, listening: renderListeningTab, mock: renderMock, stats: renderStats };
@@ -142,17 +141,6 @@ function init() {
   document.querySelector('.tabbar').removeAttribute('inert');
   document.querySelectorAll('.tab').forEach(b =>
     b.addEventListener('click', () => showView(b.dataset.view)));
-  window.addEventListener('qloop:open', event => {
-    const detail = event.detail;
-    if (!detail?.view || !Object.hasOwn(TITLES, detail.view)) return;
-    if (detail.part) {
-      save(detail.view === 'part5' ? 'ui.reading' : 'ui.listening', detail.part);
-    }
-    if (detail.kind && Number.isSafeInteger(detail.count) && detail.count > 0) {
-      presetQuestionCount(detail.kind, detail.count);
-    }
-    showView(detail.view, detail);
-  });
   const start = location.hash.slice(1);
   showView(Object.hasOwn(TITLES, start) ? start : 'vocab');
 }

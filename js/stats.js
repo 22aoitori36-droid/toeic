@@ -79,7 +79,7 @@ function showFlagged(el, data) {
   window.scrollTo(0, 0);
 }
 
-export function renderStats(el, data, options = {}) {
+export function renderStats(el, data) {
   document.body.classList.remove('inquiz');
   const log = load('log', {});
   const wrong = load('wrong', {});
@@ -124,19 +124,6 @@ export function renderStats(el, data, options = {}) {
   const w6 = setWrong(data.part6), w7 = setWrong(data.part7);
   const w3 = setWrong((data.part34 ?? []).filter(s => s.part === 3)), w4 = setWrong((data.part34 ?? []).filter(s => s.part === 4));
   const s = getSettings();
-  const wrongCap = Number.isSafeInteger(options?.wrongCap) && options.wrongCap > 0 ? options.wrongCap : 0;
-  const reviewSources = [
-    { name: 'Part 5', items: wrongP5, opts: p5Options, audio: false },
-    { name: 'Part 6', sets: w6, opts: p6Options, audio: false },
-    { name: 'Part 7', sets: w7, opts: p7Options, audio: false },
-    { name: 'Part 2', items: wrongLs, opts: lsOptions, audio: true },
-    { name: 'Part 1', items: wrongP1, opts: p1Options, audio: true },
-    { name: 'Part 3', sets: w3, opts: p3Options, audio: true },
-    { name: 'Part 4', sets: w4, opts: p4Options, audio: true },
-  ].filter(src => (!src.audio || speechSupported) && (src.items ? src.items.length > 0 : src.sets.ids.size > 0));
-  const presetReview = wrongCap && reviewSources.length ? reviewSources[0] : null;
-  const presetCount = presetReview
-    ? Math.min(wrongCap, presetReview.items ? presetReview.items.length : presetReview.sets.ids.size) : 0;
 
   el.innerHTML = `
     ${statsCountdownHTML(today)}
@@ -152,8 +139,7 @@ export function renderStats(el, data, options = {}) {
     ${partRows ? `<h2 class="sec">パート別の正答率</h2><ul class="rows">${partRows}</ul>` : ''}
     ${genreRows ? `<h2 class="sec">ジャンル・種類別の正答率（低い順）</h2><ul class="rows">${genreRows}</ul>` : ''}
 
-    <h2 class="sec" id="reviewSection">問題の復習</h2>
-    ${presetReview ? `<button class="cta primary plan-review-cta" id="rvPreset"><b>今日のおすすめ：間違い復習</b><span>${esc(presetReview.name)} から ${presetCount} 問</span><i>→</i></button>` : ''}
+    <h2 class="sec">問題の復習</h2>
     <div class="list-card review-list">
     <button class="cta" id="flagList"><b>要注意の問題一覧</b><span>${flaggedQuestions(data).length} 問</span><i>→</i></button>
       <h3>間違えた問題の復習</h3>
@@ -188,33 +174,7 @@ export function renderStats(el, data, options = {}) {
   el.querySelector('#rvP7').onclick = () => reviewSets(w7, p7Options);
   el.querySelector('#rvP3').onclick = () => reviewSets(w3, p3Options);
   el.querySelector('#rvP4').onclick = () => reviewSets(w4, p4Options);
-  if (presetReview) {
-    el.querySelector('#rvPreset').onclick = () => {
-      if (presetReview.items) {
-        runQuiz(el, { items: shuffle(presetReview.items).slice(0, wrongCap), ...presetReview.opts, review: true, onExit: () => renderStats(el, data) });
-      } else {
-        const pickedSets = [];
-        const pickedIds = new Set();
-        for (const set of shuffle(presetReview.sets.sets)) {
-          let added = false;
-          set.questions.forEach((_, k) => {
-            const id = `${set.id}-${k + 1}`;
-            if (presetReview.sets.ids.has(id) && pickedIds.size < wrongCap) {
-              pickedIds.add(id);
-              added = true;
-            }
-          });
-          if (added) pickedSets.push(set);
-          if (pickedIds.size >= wrongCap) break;
-        }
-        runSetQuiz(el, { sets: pickedSets, onlyIds: pickedIds, ...presetReview.opts, review: true, onExit: () => renderStats(el, data) });
-      }
-    };
-  }
   bindExamSettings(el, () => renderStats(el, data));
-  if (options?.focusReview) {
-    el.querySelector('#reviewSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
 
   el.querySelector('#setRate').oninput = e => {
     setSettings({ rate: +e.target.value });
