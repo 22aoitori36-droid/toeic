@@ -17,8 +17,9 @@ if (synth) {
 
 function pickVoice(lang) {
   // 日本語は日本語の声だけを使う。なければ端末の既定の声に任せる。
-  if (lang.startsWith('ja')) return jaVoices[0] || null;
-  return voices.find(v => v.lang.replace('_', '-') === lang) || voices[0] || null;
+  const candidates = lang.startsWith('ja') ? jaVoices : voices;
+  const available = navigator.onLine ? candidates : candidates.filter(v => v.localService);
+  return available.find(v => v.lang.replace('_', '-') === lang) || available[0] || null;
 }
 
 export const speechSupported = !!synth;
@@ -31,7 +32,7 @@ export function speak(text, { rate, lang = 'en-US', voice, pitch } = {}) {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = lang;
     u.rate = rate ?? getSettings().rate;
-    const v = voice || pickVoice(lang);
+    const v = voice && (navigator.onLine || voice.localService) ? voice : pickVoice(lang);
     if (v) u.voice = v;
     if (pitch) u.pitch = pitch;
     u.onend = () => resolve(true);

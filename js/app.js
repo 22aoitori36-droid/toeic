@@ -78,6 +78,7 @@ async function showView(name) {
       if (current !== navigation) return;
       console.warn('failed to load study data', error);
       status.textContent = '学習データを読み込めませんでした。通信状況を確認して、再読み込みしてください。';
+      if (!navigator.onLine) status.textContent = 'この教材はまだ端末に保存されていません。オンラインに戻ってから再読み込みしてください。';
       reload.hidden = false;
       return;
     }
@@ -137,7 +138,10 @@ function init() {
   applyTheme();
   initInstallGuide();
   document.getElementById('themeBtn').addEventListener('click', cycleTheme);
-  document.getElementById('reloadApp').onclick = () => location.reload();
+  document.getElementById('reloadApp').onclick = () => {
+    const view = location.hash.slice(1);
+    showView(Object.hasOwn(TITLES, view) ? view : 'vocab');
+  };
   document.querySelector('.tabbar').removeAttribute('inert');
   document.querySelectorAll('.tab').forEach(b =>
     b.addEventListener('click', () => showView(b.dataset.view)));
@@ -146,5 +150,6 @@ function init() {
 }
 
 if ('serviceWorker' in navigator) initUpdates();
+else document.getElementById('offlineStatus').textContent = 'このブラウザではオフライン教材を保存できません。';
 
 init();
