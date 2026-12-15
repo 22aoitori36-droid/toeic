@@ -1,9 +1,11 @@
 // Googleフォームの「事前入力したリンク」から URL と entry 番号を設定する。
 // 共用フォームの場合はカテゴリを選択済みの URL をそれぞれ指定する。
 // フォーム側のメールアドレス収集はオフにし、個人情報を必須にしない。
+const sharedUrl = 'https://forms.gle/TxrScdxpLBu187WNA';
+
 export const forms = {
-  report: { url: '', questionField: '', partField: '' },
-  feedback: { url: '' },
+  report: { url: sharedUrl, questionField: '', partField: '' },
+  feedback: { url: sharedUrl },
 };
 
 export function formLink(type, id, part) {
