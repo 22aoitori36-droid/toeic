@@ -105,7 +105,7 @@ export function renderVocabList(el, words, srs, onBack, initialStatus = 'all', r
   }
 
   function matches() {
-    const k = q.trim().toLowerCase();
+    const k = q.normalize('NFKC').trim().toLowerCase();
     return words.filter((w, i) => inSelection(w, i) &&
       (!tag || (w.tags ?? []).includes(tag)) &&
       matchesStatus(w) &&
@@ -122,6 +122,7 @@ export function renderVocabList(el, words, srs, onBack, initialStatus = 'all', r
           <button class="vl-known" aria-pressed="${!!known[w.id]}">覚えた</button>
         </div>
       </div>
+      <small class="hint">${['未学習', '学習中', '定着'][lv]}</small>
       <div class="vl-m${hide ? ' masked' : ''}">${esc(w.meaning)}</div>
       <div class="vl-ex" hidden><span class="tag">${priorityLabel(w)}</span><p>${esc(w.example)}</p><p class="hint">${esc(w.example_ja)}</p></div>
     </li>`;

@@ -1,5 +1,5 @@
 import { load, update } from './storage.js';
-import { esc } from './quiz.js';
+import { answerTime, questionTools, esc } from './quiz.js';
 import { speakSequence, speakDialogue, speechSupported, stopSpeech } from './speech.js';
 
 const HISTORY = 'mock.history';
@@ -190,9 +190,19 @@ function takeExam(el, items, state, home) {
   const find = selector => el.querySelector(selector);
   const reading = items.findIndex(item => item.part >= 5);
   let running = false, started, tick, activeAudio, lastSaved, saved = true;
+  state.questionTimes ??= {};
+  let questionSince = null;
+  function checkpoint() {
+    if (questionSince === null) return;
+    const now = performance.now();
+    const i = state.index;
+    state.questionTimes[i] = (state.questionTimes[i] ?? 0) + now - questionSince;
+    questionSince = now;
+  }
   const remaining = () => Math.max(0, state.left - (running ? Date.now() - started : 0));
   function persist() {
     lastSaved = Date.now();
+    checkpoint();
     const snapshot = { ...state, left: remaining() };
     saved = update(PROGRESS, {}, all => ({ ...all, [state.exam]: snapshot }));
     const warning = find('#mockWarning');
@@ -204,6 +214,8 @@ function takeExam(el, items, state, home) {
     stopSpeech();
   }
   function freeze() {
+    checkpoint();
+    questionSince = null;
     state.left = remaining();
     running = false;
     clearInterval(tick);
@@ -276,6 +288,7 @@ function takeExam(el, items, state, home) {
   function navigate(next) {
     if (!running || !remaining()) return finish();
     if (items[state.index].group !== items[next].group) stopAudio();
+    checkpoint();
     state.index = next;
     draw();
   }
@@ -323,6 +336,7 @@ function takeExam(el, items, state, home) {
   }
   function draw() {
     const i = state.index, item = items[i], listening = i < reading;
+    questionSince = performance.now();
     el.innerHTML = `<div class="qbar mock-bar">
       ${button('pauseMock', '一時停止', 'sm')}
       <b id="mockTime" role="timer" aria-label="残り時間"></b>
@@ -333,6 +347,7 @@ function takeExam(el, items, state, home) {
         : actions(button('mockPrev', '前へ'), button('mockJump', '一覧'),
           button('mockNext', i === items.length - 1 ? '採点へ' : '次へ', 'primary'))}
       <dialog class="mock-dialog" id="mockNumbers"></dialog>`;
+    questionTools(el, 'p' + item.part, item.q.id, item.group.questions.length);
     find('#pauseMock').onclick = pause;
     if (listening) audioControls(item);
     else {
@@ -342,6 +357,8 @@ function takeExam(el, items, state, home) {
     }
     el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
       if (!remaining()) return finish();
+      checkpoint();
+      questionSince = null;
       state.answers[i] = Number(b.dataset.k);
       el.querySelectorAll('[data-k]').forEach(c => c.setAttribute('aria-pressed', String(c === b)));
       persist();
@@ -417,6 +434,8 @@ function showScore(el, items, result, home) {
     find('#mockList').onclick = () => list(i);
     find('#mockPrev').disabled = !i;
     find('#mockPrev').onclick = () => detail(i - 1);
+    questionTools(el, 'p' + part, q.id, group.questions.length);
+    if (Number.isFinite(result.questionTimes?.[i])) el.querySelector('.verdict').after(answerTime(result.questionTimes[i]));
     find('#mockNext').onclick = () => i + 1 < items.length ? detail(i + 1) : list(i);
     if (part <= 4) {
       const status = find('#mockAudio');

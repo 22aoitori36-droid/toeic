@@ -5,7 +5,28 @@ import { stopSpeech } from './speech.js';
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
+import { formLink } from './forms.js';
+
 const LETTERS = 'ABCD';
+
+export function answerTime(ms) {
+  const label = document.createElement('p');
+  label.className = 'hint';
+  label.textContent = '解答時間 ' + (ms / 1000).toFixed(1) + '秒';
+  return label;
+}
+
+export function questionTools(el, kind, id, count = 1) {
+  const tools = document.createElement('div');
+  tools.className = 'question-tools';
+  if (kind === 'p7') {
+    const pace = document.createElement('small');
+    pace.textContent = '目安 ' + PACE.p7 + '秒／問' + (count > 1 ? '（この資料は約' + count + '分）' : '');
+    tools.append(pace);
+  }
+  tools.append(formLink('report', id, kind === 'ls' ? 2 : kind.slice(1)));
+  el.querySelector('.choices').after(tools);
+}
 
 export function addQuestionFlag(el, id) {
   const button = document.createElement('button');
@@ -55,13 +76,14 @@ function clockText(ms) {
 }
 
 // 画面の更新回数ではなく、解答中だけの経過時間を合算する。
-export function createPracticeTimer(kind) {
-  if (!PACE[kind] || getSettings().practiceTimer !== true) return null;
+export function createPracticeTimer(kind, practice) {
+  const visible = practice && PACE[kind] && getSettings().practiceTimer === true;
+  let active = false, questionStart = 0;
   let confirming = false, elapsed = 0, since = null, interval, display, dialog;
   function paint() {
     const total = elapsed + (since === null ? 0 : performance.now() - since);
     const text = clockText(total);
-    if (display.textContent !== text) display.textContent = text;
+    if (display && display.textContent !== text) display.textContent = text;
   }
   function pause() {
     if (since === null) return;
@@ -71,12 +93,16 @@ export function createPracticeTimer(kind) {
     paint();
   }
   function sync() {
-    if (!dialog || confirming || document.hidden || dialog.open) return pause();
+    if (!active || confirming || document.hidden || dialog?.open) return pause();
     if (since !== null) return;
     since = performance.now();
-    interval = setInterval(paint, 250);
+    if (visible) interval = setInterval(paint, 250);
   }
   function start(el) {
+    questionStart = elapsed;
+    active = true;
+    document.addEventListener('visibilitychange', sync);
+    if (!visible) return sync();
     const bar = el.querySelector('.qbar');
     bar.insertAdjacentHTML('beforeend', `
       <button class="timer-pause" type="button" aria-label="一時停止">
@@ -91,11 +117,11 @@ export function createPracticeTimer(kind) {
     bar.querySelector('.timer-pause').onclick = () => { pause(); dialog.showModal(); };
     dialog.querySelector('button').onclick = () => dialog.close();
     dialog.onclose = sync;
-    document.addEventListener('visibilitychange', sync);
     paint();
     sync();
   }
   function stop() {
+    active = false;
     pause();
     document.removeEventListener('visibilitychange', sync);
     if (dialog) {
@@ -103,8 +129,10 @@ export function createPracticeTimer(kind) {
       dialog.closest('.qbar').querySelector('.timer-pause').disabled = true;
       dialog = null;
     }
+    return elapsed - questionStart;
   }
   function summary(count) {
+    if (!visible) return '';
     return `<div class="timer-result">
       <b>合計 ${clockText(elapsed)}</b><span>平均 ${(elapsed / 1000 / count).toFixed(1)}秒／問</span>
       <small>Part ${kind.slice(1)} の目安　約${PACE[kind]}秒／問</small>
@@ -268,7 +296,7 @@ export function runQuiz(el, opts) {
   const { items, kind, question, bind, hideChoices, extra, review = false, onExit } = opts;
   let i = 0;
   const results = [];
-  const timer = opts.practice ? createPracticeTimer(kind) : null;
+  const timer = createPracticeTimer(kind, opts.practice);
   const once = opts.practice && bind && getSettings().listeningExamMode === true;
   let playback;
   document.body.classList.add('inquiz');
@@ -291,7 +319,8 @@ export function runQuiz(el, opts) {
         <span class="key">${LETTERS[k]}</span><span class="ctext">${hidden ? '—' : esc(c)}</span></button></li>`).join('')}</ul>
       <div id="qFb"></div>
       <div class="actionbar"><div class="in"><button class="btn primary wide" id="qNext" disabled>選択肢を選んでください</button></div></div>`;
-    timer?.start(el);
+    questionTools(el, kind, q.id);
+    timer.start(el);
     playback = once ? {} : null;
     bind?.(el, q, playback);
     bindQuizExit(el, results, timer, leave);
@@ -299,7 +328,7 @@ export function runQuiz(el, opts) {
   }
 
   function answer(q, k, hidden) {
-    timer?.stop();
+    const duration = timer.stop();
     el.querySelector('.prog span').style.width = ((i + 1) / items.length * 100) + '%';
     stopSpeech();
     if (playback) {
@@ -307,7 +336,7 @@ export function runQuiz(el, opts) {
       bind(el, q);
     }
     const ok = k === q.answer;
-    results.push({ q, ok, chosen: k, id: q.id });
+    results.push({ q, ok, duration, chosen: k, id: q.id });
     recordResult(dateStr(), kind, q.id, ok, review, q.genre);
     el.querySelectorAll('.choice').forEach((b, idx) => {
       b.disabled = true;
@@ -321,6 +350,7 @@ export function runQuiz(el, opts) {
       <div class="verdict ${ok ? 'ok' : 'ng'}"><span class="mark">${ok ? '○' : '×'}</span>
         <div><b>${ok ? '正解' : '不正解'}</b><span>正解は ${LETTERS[q.answer]}. ${esc(q.choices[q.answer])}</span></div></div>
       <div class="expl"><h3>解説</h3><p>${esc(q.explanation_ja)}</p>${extra?.(q) ?? ''}</div></div>`;
+    fb.querySelector('.verdict').after(answerTime(duration));
     addQuestionFlag(el, q.id);
     const next = el.querySelector('#qNext');
     next.disabled = false;
@@ -396,6 +426,8 @@ export function showResults(el, results, opts, leave, timer) {
         <button class="btn primary" id="qNext">${index + 1 < results.length ? '次の問題' : '結果一覧'}</button>
       </div></div>`;
     bind?.(el, set ?? q);
+    questionTools(el, opts.kind, id);
+    el.querySelector('.verdict').after(answerTime(results[index].duration));
     addQuestionFlag(el, id);
     if (set) layoutPassage(el);
     el.querySelector('#qResults').onclick = () => list(index);

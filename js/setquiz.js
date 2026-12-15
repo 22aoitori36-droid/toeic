@@ -1,7 +1,7 @@
 import { recordResult, getSolved, getSettings } from './storage.js';
 import { dateStr } from './srs.js';
 import { stopSpeech } from './speech.js';
-import { passageLayout, bindQuizExit, createPracticeTimer, esc, shuffle, showResults, partialNotice, addQuestionFlag, addPracticeGroups } from './quiz.js';
+import { answerTime, questionTools, passageLayout, bindQuizExit, createPracticeTimer, esc, shuffle, showResults, partialNotice, addQuestionFlag, addPracticeGroups } from './quiz.js';
 
 const LETTERS = 'ABCD';
 
@@ -79,7 +79,7 @@ export function runSetQuiz(el, opts) {
     });
   }
   const results = [];
-  const timer = opts.practice ? createPracticeTimer(kind) : null;
+  const timer = createPracticeTimer(kind, opts.practice);
   const once = opts.practice && bind && getSettings().listeningExamMode === true;
   let playback;
   document.body.classList.add('inquiz');
@@ -111,7 +111,8 @@ export function runSetQuiz(el, opts) {
       <div class="actionbar"><div class="in"><button class="btn primary wide" id="qNext" disabled>選択肢を選んでください</button></div></div>`;
     el.querySelector('.stim').addEventListener('toggle', e => { stimOpen = e.target.open; });
     layoutPassage(el);
-    timer?.start(el);
+    questionTools(el, kind, it.id, group.length);
+    timer.start(el);
     if (position === 1) playback = once ? {} : null;
     bind?.(el, set, playback);
     bindQuizExit(el, results, timer, leave);
@@ -119,7 +120,7 @@ export function runSetQuiz(el, opts) {
   }
 
   function answer(it, k, hidden) {
-    timer?.stop();
+    const duration = timer.stop();
     el.querySelector('.prog span').style.width = ((i + 1) / items.length * 100) + '%';
     const { set, q, n, id } = it;
     // 同じ資料の設問は連続する。絞り込み・復習では今回出題する最後の設問で判定する。
@@ -129,7 +130,7 @@ export function runSetQuiz(el, opts) {
     const ok = k === q.answer;
     const answers = filled[set.id];
     answers[n] = q.choices[q.answer];
-    results.push({ ...it, ok, chosen: k, filled: answers });
+    results.push({ ...it, ok, duration, chosen: k, filled: answers });
     recordResult(dateStr(), kind, id, ok, review, genre?.(q, set));
     const showFull = lastInSet && Object.keys(answers).length === set.questions.length;
     const supplement = extra?.(q, set, n, showFull) ?? '';
@@ -158,6 +159,7 @@ export function runSetQuiz(el, opts) {
       <div class="verdict ${ok ? 'ok' : 'ng'}"><span class="mark">${ok ? '○' : '×'}</span>
         <div><b>${ok ? '正解' : '不正解'}</b><span>正解は ${LETTERS[q.answer]}. ${esc(q.choices[q.answer])}</span></div></div>
       <div class="expl">${explanation}${supplement}</div></div>`;
+    el.querySelector('.verdict').after(answerTime(duration));
     addQuestionFlag(el, id);
     const next = el.querySelector('#qNext');
     next.disabled = false;

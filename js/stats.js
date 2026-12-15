@@ -1,3 +1,4 @@
+import { formLink } from './forms.js';
 import { load, getSettings, setSettings, exportBackup, parseBackup, restoreBackup, resetLearning, getQuestionFlags } from './storage.js';
 import { dateStr, addDays } from './srs.js';
 import { runQuiz, esc, shuffle } from './quiz.js';
@@ -32,8 +33,7 @@ export function streak(log, today, restDays = getPlanState().restDays) {
   return n;
 }
 
-function flaggedQuestions(data) {
-  const flags = getQuestionFlags();
+function questionsMatching(data, matches) {
   const parts = [
     [p1Options, data.part1 ?? []], [lsOptions, data.listening],
     [p3Options, (data.part34 ?? []).filter(s => s.part === 3)],
@@ -42,17 +42,33 @@ function flaggedQuestions(data) {
   ];
   return parts.flatMap(([options, source]) => {
     const questions = options.title ? setQuestions(source) : source.map(q => ({ id: q.id, q }));
-    return questions.filter(item => flags[item.id]).map(item => ({ ...item, options }));
+    return questions.filter(item => matches(item, options)).map(item => ({ ...item, options }));
   });
 }
 
-function showFlagged(el, data) {
-  const items = flaggedQuestions(data);
+function flaggedQuestions(data) {
+  const flags = getQuestionFlags();
+  return questionsMatching(data, item => flags[item.id]);
+}
+
+const normalize = text => String(text ?? '').normalize('NFKC').toLowerCase().trim();
+
+function showQuestions(el, data, query = null, limit = 50) {
+  const searching = query !== null;
+  const keyword = normalize(query);
+  const items = !searching ? flaggedQuestions(data) : !keyword ? [] : questionsMatching(data, ({ q, set, n, id }, options) => {
+    const preview = set ? options.summaryText(set, q, n) : options.summaryText(q);
+    return [id, preview, q.question_ja, q.explanation_ja, ...q.choices].some(value => normalize(value).includes(keyword));
+  });
   el.innerHTML = `
     <button class="btn sm" id="flagBack">← 記録に戻る</button>
-    <h2 class="sec">要注意の問題（${items.length} 問）</h2>
-    ${items.length ? '' : '<p class="empty">要注意の問題はありません。</p>'}
-    ${items.map(({ options, set, q, n, id }, index) => {
+    <h2 class="sec">${searching ? '問題検索' : '要注意の問題'}</h2>
+    ${searching ? `<form class="question-search">
+      <input class="vl-search" type="search" aria-label="問題のキーワード" placeholder="キーワード・問題ID" value="${esc(query)}">
+      <button class="btn" type="submit">検索</button></form>` : ''}
+    ${!searching || keyword ? `<p class="hint" role="status">${items.length} 問</p>` : ''}
+    ${!items.length && (!searching || keyword) ? '<p class="empty">該当する問題はありません。</p>' : ''}
+    ${(searching ? items.slice(0, limit) : items).map(({ options, set, q, n, id }, index) => {
       const part = options.kind === 'ls' ? 2 : Number(options.kind.slice(1));
       const label = set ? options.title(set) : options.summaryTag?.(q);
       // 写真描写の結果用テキストには正解が含まれるため、一覧には写真を使う。
@@ -63,16 +79,30 @@ function showFlagged(el, data) {
       return `<button class="cta flagged-item" data-index="${index}" ${disabled ? 'disabled' : ''}>
         <b>Part ${part} · ${esc(label)} ${set ? '設問 ' + n : esc(id)}</b>
         <span>${preview}</span><i>→</i></button>`;
-    }).join('')}`;
+    }).join('')}
+    ${searching && items.length > limit ? '<button class="btn wide" id="moreQuestions">さらに表示</button>' : ''}`;
+  if (searching) {
+    const form = el.querySelector('.question-search');
+    form.onsubmit = event => {
+      event.preventDefault();
+      showQuestions(el, data, form.querySelector('input').value.trim());
+    };
+    const more = el.querySelector('#moreQuestions');
+    if (more) more.onclick = () => {
+      showQuestions(el, data, query, limit + 50);
+      el.querySelectorAll('.flagged-item')[limit]?.scrollIntoView({ block: 'center' });
+    };
+  }
   el.querySelector('#flagBack').onclick = () => renderStats(el, data);
   el.querySelectorAll('.flagged-item').forEach(button => {
     button.onclick = () => {
       const { options, set, q, id } = items[button.dataset.index];
-      const onExit = () => showFlagged(el, data);
-      if (set) runSetQuiz(el, { ...options, homeLabel: '要注意一覧に戻る', sets: [set], onlyIds: new Set([id]), onExit });
+      const onExit = () => showQuestions(el, data, query, limit);
+      const homeLabel = searching ? '検索結果に戻る' : '要注意一覧に戻る';
+      if (set) runSetQuiz(el, { ...options, homeLabel, sets: [set], onlyIds: new Set([id]), onExit });
       else {
         const item = options.kind === 'p1' ? { ...q, genre: 'Part 1' } : q;
-        runQuiz(el, { ...options, homeLabel: '要注意一覧に戻る', items: [item], onExit });
+        runQuiz(el, { ...options, homeLabel, items: [item], onExit });
       }
     };
   });
@@ -141,6 +171,7 @@ export function renderStats(el, data) {
 
     <h2 class="sec">問題の復習</h2>
     <div class="list-card review-list">
+    <button class="cta" id="findQuestions"><b>問題検索</b><span>キーワード・問題ID</span><i>→</i></button>
     <button class="cta" id="flagList"><b>要注意の問題一覧</b><span>${flaggedQuestions(data).length} 問</span><i>→</i></button>
       <h3>間違えた問題の復習</h3>
     ${[['rvP1', 'リスニング Part 1', wrongP1.length, true], ['rvLs', 'リスニング Part 2', wrongLs.length, true], ['rvP3', 'リスニング Part 3', w3.ids.size, true], ['rvP4', 'リスニング Part 4', w4.ids.size, true],
@@ -165,7 +196,9 @@ export function renderStats(el, data) {
       <input type="file" id="bkFile" accept="application/json,.json" hidden>
     </div>`;
 
-  el.querySelector('#flagList').onclick = () => showFlagged(el, data);
+  el.append(formLink('feedback'));
+  el.querySelector('#findQuestions').onclick = () => showQuestions(el, data, '');
+  el.querySelector('#flagList').onclick = () => showQuestions(el, data);
   const review = (items, opts) => runQuiz(el, { items: shuffle(items), ...opts, review: true, onExit: () => renderStats(el, data) });
   el.querySelector('#rvP5').onclick = () => review(wrongP5, p5Options);
   el.querySelector('#rvP1').onclick = () => review(wrongP1, p1Options);
