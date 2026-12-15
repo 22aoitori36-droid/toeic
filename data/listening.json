@@ -4295,5 +4295,1005 @@
    "スタッフの勤務時間を短縮するため"
   ],
   "question_ja": "時間制限の目的は何ですか。"
+ },
+ {
+  "id": "l201",
+  "type": "response",
+  "script": "When are the auditors arriving from headquarters?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "In the main conference room.",
+   "Their flight was canceled this morning.",
+   "Yes, the audio sounds clear."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "When に対し、便の欠航を伝えて予定どおり到着しないことを示す間接応答。場所の回答や、auditors と音が似た audio に加え Yes で答える選択肢は不適切。",
+  "script_ja": "本社からの監査担当者はいつ到着しますか。",
+  "choices_ja": [
+   "大会議室でです。",
+   "今朝、彼らの便が欠航になりました。",
+   "はい、音声ははっきり聞こえます。"
+  ]
+ },
+ {
+  "id": "l202",
+  "type": "response",
+  "script": "Where should we store the extra promotional brochures?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "The store closes at eight.",
+   "About five hundred copies.",
+   "Ask Ms. Patel in the marketing department."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "保管場所を直接答えず、担当者に尋ねるよう促す間接応答。store（保管する／店）の別義や、部数を答える選択肢はひっかけ。",
+  "script_ja": "余った販促用パンフレットはどこに保管しましょうか。",
+  "choices_ja": [
+   "その店は8時に閉まります。",
+   "約500部です。",
+   "マーケティング部のパテルさんに聞いてください。"
+  ]
+ },
+ {
+  "id": "l203",
+  "type": "response",
+  "script": "Who was chosen to lead the product launch in Singapore?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "The committee hasn't announced it yet.",
+   "We launched it last spring.",
+   "Right after lunch is fine."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "Who に対し、まだ発表されていないと返す定番の間接応答。過去時制のズレや、launch と音が似た lunch のひっかけに注意。",
+  "script_ja": "シンガポールでの新製品立ち上げの責任者には誰が選ばれましたか。",
+  "choices_ja": [
+   "委員会はまだ発表していません。",
+   "昨年の春に発売しました。",
+   "昼食の直後で大丈夫です。"
+  ]
+ },
+ {
+  "id": "l204",
+  "type": "response",
+  "script": "Why did the assembly line stop running twenty minutes ago?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "No, I didn't stand in line.",
+   "A sensor on the conveyor belt needed resetting.",
+   "For another twenty minutes."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "Because を使わずに停止の原因を具体的に述べる応答。Why に No で答えつつ line（製造ライン／列）の別義を使った選択肢や、twenty minutes の繰り返しは不自然。",
+  "script_ja": "なぜ20分前に組み立てラインが停止したのですか。",
+  "choices_ja": [
+   "いいえ、列には並びませんでした。",
+   "ベルトコンベヤーのセンサーをリセットする必要がありました。",
+   "あと20分間です。"
+  ]
+ },
+ {
+  "id": "l205",
+  "type": "response",
+  "script": "How did you manage to get seats for the sold-out keynote?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Around three hundred attendees.",
+   "The key is in the top drawer.",
+   "One of the organizers gave me a guest pass."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "完売した基調講演の席をどうやって確保したかに対し、入手経緯を具体的に説明している。人数の回答や keynote から連想した key はひっかけ。",
+  "script_ja": "完売した基調講演の席をどうやって確保できたのですか。",
+  "choices_ja": [
+   "出席者は300人ほどです。",
+   "鍵は一番上の引き出しにあります。",
+   "主催者の1人がゲスト用のパスをくれました。"
+  ]
+ },
+ {
+  "id": "l206",
+  "type": "response",
+  "script": "What changes did the client request on the floor plan?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "All of their comments are in the shared folder.",
+   "On the fourth floor.",
+   "I changed trains at Central Station."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "変更内容をその場で列挙せず、確認先（共有フォルダ）を案内する実務的な間接応答。floor plan（間取り図）からの floor や、change trains は語句のひっかけ。",
+  "script_ja": "クライアントは間取り図にどのような変更を求めましたか。",
+  "choices_ja": [
+   "先方のコメントはすべて共有フォルダに入っています。",
+   "4階にあります。",
+   "中央駅で電車を乗り換えました。"
+  ]
+ },
+ {
+  "id": "l207",
+  "type": "response",
+  "script": "Which supplier offered us the fastest delivery schedule?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Office supplies and toner cartridges.",
+   "It was delivered yesterday morning.",
+   "I'm still comparing the three quotes."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "Which で取引先を尋ねられ、まだ比較中だと答える間接応答。supplier の派生語 supplies や、delivery から連想した過去の配達報告は不適切。",
+  "script_ja": "どの取引先が一番早い納品スケジュールを提示してきましたか。",
+  "choices_ja": [
+   "事務用品とトナーカートリッジです。",
+   "昨日の朝に配達されました。",
+   "まだ3社の見積もりを比較しているところです。"
+  ]
+ },
+ {
+  "id": "l208",
+  "type": "response",
+  "script": "How long will the server maintenance take tonight?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "About two meters long.",
+   "Everything should be back online by midnight.",
+   "The server brought our menus."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "所要時間（〜時間）ではなく終了見込み時刻で答える間接応答。long（長さ）や server（サーバー／接客係）の多義語ひっかけに注意。",
+  "script_ja": "今夜のサーバー保守にはどのくらい時間がかかりますか。",
+  "choices_ja": [
+   "長さは約2メートルです。",
+   "深夜0時までにはすべて復旧するはずです。",
+   "店員がメニューを持ってきました。"
+  ]
+ },
+ {
+  "id": "l209",
+  "type": "response",
+  "script": "Whose signature is required on an expense claim over five hundred dollars?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Check the reimbursement guidelines on the intranet.",
+   "Yes, I signed up yesterday.",
+   "It's a very expensive hotel."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "誰の署名が必要かに対し、社内規定を見るよう案内する間接応答。疑問詞への Yes や signature／signed up、expense／expensive の音のひっかけは誤り。",
+  "script_ja": "500ドルを超える経費精算には誰の署名が必要ですか。",
+  "choices_ja": [
+   "社内サイトの精算ガイドラインを確認してください。",
+   "はい、昨日申し込みました。",
+   "とても高価なホテルです。"
+  ]
+ },
+ {
+  "id": "l210",
+  "type": "response",
+  "script": "Why are there so many delivery trucks parked behind the warehouse?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Next to the loading dock.",
+   "She always wears a safety vest.",
+   "We're preparing for tomorrow's seasonal sale."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "トラックが多い理由を、明日のセール準備という背景で答えている。場所の回答や、warehouse と音が似た wears のひっかけは不適切。",
+  "script_ja": "なぜ倉庫の裏にあんなにたくさんの配送トラックが止まっているのですか。",
+  "choices_ja": [
+   "搬入口の隣です。",
+   "彼女はいつも安全ベストを着ています。",
+   "明日の季節セールに向けて準備しているからです。"
+  ]
+ },
+ {
+  "id": "l211",
+  "type": "response",
+  "script": "When is the final draft of the annual report going to the printer?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "The color printer near the break room.",
+   "We're still waiting for the figures from accounting.",
+   "Once a year in April."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "入稿時期を尋ねられ、経理のデータ待ちでまだ出せない状況を伝える間接応答。ここでの printer は印刷業者を指すため、社内プリンターの場所や年1回という回答はズレている。",
+  "script_ja": "年次報告書の最終稿はいつ印刷所に回りますか。",
+  "choices_ja": [
+   "休憩室の近くにあるカラープリンターです。",
+   "まだ経理部からの数値を待っているところです。",
+   "毎年4月に1回です。"
+  ]
+ },
+ {
+  "id": "l212",
+  "type": "response",
+  "script": "Where did they relocate the customer support team?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Actually, they're all working remotely now.",
+   "They supported the new proposal.",
+   "At two o'clock this afternoon."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "移転先を尋ねる質問の前提を覆し、全員リモート勤務になったと伝える応答。support の別用法や時刻の回答は噛み合わない。",
+  "script_ja": "カスタマーサポートのチームはどこへ移転したのですか。",
+  "choices_ja": [
+   "実は、今は全員リモート勤務になっています。",
+   "彼らは新しい提案を支持しました。",
+   "今日の午後2時です。"
+  ]
+ },
+ {
+  "id": "l213",
+  "type": "response",
+  "script": "How much are we charging for express shipping overseas?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "My phone is fully charged.",
+   "By air freight last Tuesday.",
+   "It depends on the weight of the package."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "金額を即答せず、重量次第だと条件を述べる間接応答。charge（料金を請求する／充電する）の多義語ひっかけや過去の発送手段は不適切。",
+  "script_ja": "海外への速達便にはいくらの料金を設定していますか。",
+  "choices_ja": [
+   "私のスマートフォンは充電満タンです。",
+   "先週の火曜日に航空便でです。",
+   "荷物の重さによって変わります。"
+  ]
+ },
+ {
+  "id": "l214",
+  "type": "response",
+  "script": "Who can authorize overtime hours for the weekend shift?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "He's a well-known author.",
+   "Only department heads have access to that system.",
+   "Almost forty hours a week."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "残業を承認できる人を、システムの権限を持つ役職（部門長のみ）で間接的に示している。authorize と音が似た author や hours の繰り返しはひっかけ。",
+  "script_ja": "週末シフトの残業時間は誰が承認できますか。",
+  "choices_ja": [
+   "彼は有名な作家です。",
+   "部門長だけがそのシステムにアクセスできます。",
+   "週にほぼ40時間です。"
+  ]
+ },
+ {
+  "id": "l215",
+  "type": "response",
+  "script": "What time is the catering order supposed to arrive?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Let me call the restaurant and check.",
+   "Sandwiches and fresh fruit.",
+   "Yes, everything was in order."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "到着予定時刻が分からないため、店に確認すると返す定番の間接応答。注文の中身（What）や、order の別義（整頓）＋ Yes は不適切。",
+  "script_ja": "ケータリングの注文は何時に届く予定ですか。",
+  "choices_ja": [
+   "レストランに電話して確認してみます。",
+   "サンドイッチと新鮮な果物です。",
+   "はい、すべて整っていました。"
+  ]
+ },
+ {
+  "id": "l216",
+  "type": "response",
+  "script": "The air conditioning in Training Room B feels way too cold.",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Yes, the train was on time.",
+   "The thermostat is right beside the whiteboard.",
+   "I caught a cold last winter."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "「部屋が寒すぎる」という訴えの裏にある意図を汲み取り、温度調節器の場所を教える応答。Training／train の音や cold（寒い／風邪）のひっかけに注意。",
+  "script_ja": "研修室Bのエアコンはいくら何でも寒すぎます。",
+  "choices_ja": [
+   "はい、電車は定刻どおりでした。",
+   "温度調節器ならホワイトボードのすぐ横にありますよ。",
+   "昨年の冬に風邪をひきました。"
+  ]
+ },
+ {
+  "id": "l217",
+  "type": "response",
+  "script": "I can't seem to log in to the employee portal with my password.",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Put the logs by the fireplace.",
+   "The main entrance is locked.",
+   "Everyone had to reset theirs after yesterday's update."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "ログインできないという困りごとに対し、仕様変更（全員再設定が必要）を教えて解決へ導く応答。log（丸太）の別義や玄関の施錠は的外れ。",
+  "script_ja": "自分のパスワードで社員用ポータルにログインできないようです。",
+  "choices_ja": [
+   "丸太を暖炉のそばに置いてください。",
+   "正面玄関は施錠されています。",
+   "昨日の更新の後、全員パスワードの再設定が必要になりましたよ。"
+  ]
+ },
+ {
+  "id": "l218",
+  "type": "response",
+  "script": "We only received twelve boxes of tiles instead of twenty.",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "The rest are coming in a separate shipment tomorrow.",
+   "Twelve inches wide.",
+   "I already tiled the bathroom."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "納品数の不足を指摘され、残りが別便で届くと状況を説明する応答。twelve の数字リピートや過去作業の話は噛み合わない。",
+  "script_ja": "タイルが20箱ではなく12箱しか届いていません。",
+  "choices_ja": [
+   "残りは明日、別便で届くことになっています。",
+   "幅12インチです。",
+   "浴室のタイル貼りはもう終えました。"
+  ]
+ },
+ {
+  "id": "l219",
+  "type": "response",
+  "script": "Mr. Alvarez just called to say his flight out of Denver is grounded.",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "On the ground floor.",
+   "No, I haven't called him yet.",
+   "Then we'd better reschedule tomorrow morning's tour."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "飛行機が離陸見合わせ（grounded）になったという報告を受け、翌朝の予定変更を提案する自然な切り返し。ground floor は語句のひっかけ。",
+  "script_ja": "たった今アルバレスさんから電話があり、デンバー発の便が離陸見合わせになったそうです。",
+  "choices_ja": [
+   "1階にあります。",
+   "いいえ、まだ彼には電話していません。",
+   "それなら明日の午前の見学は日程を変更したほうがいいですね。"
+  ]
+ },
+ {
+  "id": "l220",
+  "type": "response",
+  "script": "This microphone keeps cutting out whenever I move away from the podium.",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "We cut costs by five percent.",
+   "Here, try using this wireless lapel mic instead.",
+   "She moved to Toronto in June."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "マイクの音声が途切れる（cut out）というトラブルに代替マイクを差し出す応答。cut costs や move（引っ越す）は同じ動詞の別用法を使ったひっかけ。",
+  "script_ja": "演台から離れるたびに、このマイクの音が途切れてしまいます。",
+  "choices_ja": [
+   "経費を5パーセント削減しました。",
+   "ほら、代わりにこのワイヤレスのピンマイクを使ってみてください。",
+   "彼女は6月にトロントへ引っ越しました。"
+  ]
+ },
+ {
+  "id": "l221",
+  "type": "response",
+  "script": "I haven't received reimbursement for my conference hotel yet.",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Payroll processes travel claims at the end of the month.",
+   "A single room with breakfast.",
+   "The conference was very informative."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "立替金がまだ振り込まれないという発言に、月末処理であるという社内ルールを教える応答。ホテルや会議の連想語だけの選択肢は問題に答えていない。",
+  "script_ja": "学会で泊まったホテル代の精算がまだ振り込まれていません。",
+  "choices_ja": [
+   "給与課は出張費の申請を月末に処理しますよ。",
+   "朝食付きのシングルルームです。",
+   "その会議はとても有益でした。"
+  ]
+ },
+ {
+  "id": "l222",
+  "type": "response",
+  "script": "Traffic on the Harbor Bridge is completely backed up this evening.",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "I backed up all my files.",
+   "Thanks, I'll take the tunnel home instead.",
+   "Across the river from here."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "橋が大渋滞している（backed up）という情報に対し、お礼を言って迂回路を選ぶ応答。データのバックアップは多義語の典型的なひっかけ。",
+  "script_ja": "今夜はハーバーブリッジの交通が完全に渋滞していますよ。",
+  "choices_ja": [
+   "ファイルはすべてバックアップしました。",
+   "ありがとう、代わりにトンネルを通って帰ります。",
+   "ここから川の向こう側です。"
+  ]
+ },
+ {
+  "id": "l223",
+  "type": "response",
+  "script": "Dr. Kim's retirement reception drew a much bigger crowd than expected.",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "She drew a detailed sketch.",
+   "He expects to retire in three years.",
+   "Good thing we reserved the grand ballroom."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "想定以上の大人数が集まった（drew a crowd）という感想に、広い会場を取っておいてよかったと同調する応答。drew（描いた）の別義や時制ズレに注意。",
+  "script_ja": "キム博士の退職記念レセプションには、予想よりはるかに多くの人が集まりましたね。",
+  "choices_ja": [
+   "彼女は詳細なスケッチを描きました。",
+   "彼は3年後に退職する予定です。",
+   "大宴会場を予約しておいてよかったですね。"
+  ]
+ },
+ {
+  "id": "l224",
+  "type": "response",
+  "script": "There isn't enough room on this slide for another chart.",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Why not split the data across two pages?",
+   "Room 304 is down the hall.",
+   "The park has a new slide."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "スライドに余白（room）が足りないという相談に対し、2ページへの分割を提案している。room（部屋）と slide（滑り台）はどちらも多義語のひっかけ。",
+  "script_ja": "このスライドには、もう1つグラフを入れる余白がありません。",
+  "choices_ja": [
+   "データを2ページに分けたらどうですか。",
+   "304号室は廊下の先にあります。",
+   "公園に新しい滑り台があります。"
+  ]
+ },
+ {
+  "id": "l225",
+  "type": "response",
+  "script": "It looks like the courier left this parcel at the wrong suite.",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "The hotel suite has a great view.",
+   "I'll walk it over to Suite 410 right now.",
+   "No, turn left at the corner."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "宅配便が誤ったオフィス区画（suite）に荷物を置いていったという指摘に、本来の部屋へ持っていくと対応している。ホテルのスイートや left（左）はひっかけ。",
+  "script_ja": "宅配業者がこの小包を別のオフィスに置いていってしまったようです。",
+  "choices_ja": [
+   "そのホテルのスイートルームは眺めが素晴らしいです。",
+   "今すぐ410号室へ届けてきます。",
+   "いいえ、角を左に曲がってください。"
+  ]
+ },
+ {
+  "id": "l226",
+  "type": "response",
+  "script": "Didn't the landlord promise to repaint the lobby this week?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Yes, it's an oil painting.",
+   "At the reception desk.",
+   "They postponed it because of the humid weather."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "「今週ロビーを塗り直す約束ではなかったか」という否定疑問に対し、Yes/No を省いて延期された事情を説明している。painting やロビーからの連想語は誤り。",
+  "script_ja": "ビルのオーナーは今週ロビーを塗り直すと約束していませんでしたか。",
+  "choices_ja": [
+   "はい、油絵です。",
+   "受付デスクでです。",
+   "湿気が多いため延期になりました。"
+  ]
+ },
+ {
+  "id": "l227",
+  "type": "response",
+  "script": "Isn't there a direct shuttle from the convention center to the airport?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Only during peak morning and evening hours.",
+   "Please shut the window tightly.",
+   "Yes, she directed the project."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "直行シャトルがあるかを尋ねる否定疑問に対し、特定の時間帯のみ運行していると条件を添えて答えている。shuttle／shut の音や direct の別義はひっかけ。",
+  "script_ja": "国際会議場から空港への直行シャトルバスはありませんでしたか。",
+  "choices_ja": [
+   "朝と夕方の混雑する時間帯だけです。",
+   "窓をしっかり閉めてください。",
+   "はい、彼女がそのプロジェクトを指揮しました。"
+  ]
+ },
+ {
+  "id": "l228",
+  "type": "response",
+  "script": "Haven't the safety inspectors signed off on the new laboratory?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Turn the sign around.",
+   "They're coming back for one final check on Thursday.",
+   "No, I haven't met her."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "sign off on（承認する）が済んでいないのかという質問に、木曜に最終確認がある＝まだ完了していないことを間接的に伝えている。sign（看板）や代名詞 her の不一致に注意。",
+  "script_ja": "安全検査官は新しい研究室の承認をまだ出していないのですか。",
+  "choices_ja": [
+   "看板の向きを変えてください。",
+   "木曜日に最後の確認でもう一度来ることになっています。",
+   "いいえ、彼女には会ったことがありません。"
+  ]
+ },
+ {
+  "id": "l229",
+  "type": "response",
+  "script": "Shouldn't we order vegetarian dishes for Friday's client luncheon?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Put the clean dishes on the rack.",
+   "It was a delicious lunch.",
+   "Good catch. At least two guests requested them."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "「〜すべきでは？」という提案型の否定疑問に、見落としへの感謝と根拠を添えて賛成している。dishes（料理／皿）の別義や過去時制の感想は不適切。",
+  "script_ja": "金曜日の取引先との昼食会には、ベジタリアン用の料理も頼んでおくべきではありませんか。",
+  "choices_ja": [
+   "きれいなお皿をラックに置いてください。",
+   "おいしい昼食でした。",
+   "よく気づきましたね。少なくとも2人の招待客が希望していました。"
+  ]
+ },
+ {
+  "id": "l230",
+  "type": "response",
+  "script": "The warranty on these tablet computers covers battery replacement, doesn't it?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Only within the first twelve months of purchase.",
+   "Let's cover the furniture first.",
+   "Two tablets after each meal."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "保証対象かを確かめる付加疑問に対し、Yes/No を使わず適用期間（購入後1年以内のみ）で正確に答えている。cover と tablet（錠剤）の多義語ひっかけに注意。",
+  "script_ja": "これらのタブレット端末の保証はバッテリー交換も対象ですよね。",
+  "choices_ja": [
+   "購入から最初の12か月以内だけです。",
+   "先に家具にカバーをかけましょう。",
+   "食後に2錠ずつです。"
+  ]
+ },
+ {
+  "id": "l231",
+  "type": "response",
+  "script": "Ms. Lindstrom used to manage the logistics division in Stockholm, didn't she?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Yes, I'm used to cold winters.",
+   "Actually, she was in procurement before coming here.",
+   "Divide it into equal parts."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "相手の思い込み（物流部門にいた）を Actually でやんわり訂正する上級定番パターン。be used to（慣れている）の構文ひっかけや division／divide の派生語に注意。",
+  "script_ja": "リンドストロームさんは以前、ストックホルムで物流部門を統括していましたよね。",
+  "choices_ja": [
+   "はい、寒い冬には慣れています。",
+   "いえ、実はここへ来る前は調達部門にいました。",
+   "均等に分けてください。"
+  ]
+ },
+ {
+  "id": "l232",
+  "type": "response",
+  "script": "You haven't submitted the purchase order for the ergonomic chairs, have you?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Please have a seat anywhere.",
+   "In alphabetical order.",
+   "I sent it to finance right before lunch."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "「まだ提出していないですよね」という否定の付加疑問に対し、Yes/No を使わずすでに送付済みだと事実だけを伝えて誤解を解いている。chairs からの連想や order の別義は誤り。",
+  "script_ja": "人間工学チェアの発注書はまだ提出していませんよね。",
+  "choices_ja": [
+   "どこでもお好きな席にお座りください。",
+   "アルファベット順です。",
+   "昼食の直前に経理部へ送りましたよ。"
+  ]
+ },
+ {
+  "id": "l233",
+  "type": "response",
+  "script": "We can still modify the catering headcount until Wednesday, can't we?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Let me double-check the terms in our contract.",
+   "Count the boxes one more time.",
+   "No, last Wednesday was a holiday."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "水曜まで人数変更が可能かという確認に、契約条件を調べてみると慎重に返す間接応答。headcount／count の語句リピートや先週の時制ズレはひっかけ。",
+  "script_ja": "水曜日までならケータリングの人数をまだ変更できますよね。",
+  "choices_ja": [
+   "契約書の条件を念のため確認してみます。",
+   "箱をもう1回数えてください。",
+   "いいえ、先週の水曜日は祝日でした。"
+  ]
+ },
+ {
+  "id": "l234",
+  "type": "response",
+  "script": "Do you happen to know why the west parking garage is cordoned off?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Yes, I know him very well.",
+   "A film crew rented it out for the afternoon.",
+   "For ten dollars a day."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "Do you happen to know で始まるが、核心は why（なぜ立ち入り禁止なのか）。貸し切り撮影という理由を述べた文が正解。know に釣られた人物への回答や駐車料金は誤り。",
+  "script_ja": "なぜ西側の立体駐車場が立ち入り禁止になっているか、ひょっとしてご存じですか。",
+  "choices_ja": [
+   "ええ、彼のことはよく知っています。",
+   "撮影隊が午後の間、貸し切りにしているんです。",
+   "1日10ドルです。"
+  ]
+ },
+ {
+  "id": "l235",
+  "type": "response",
+  "script": "Did anyone mention whether the keynote speaker needs a projector adapter?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Don't mention it.",
+   "He spoke for forty minutes.",
+   "Her assistant emailed us a list of equipment."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "機材が必要か誰か言っていたかという長めの質問に、アシスタントから機材一覧が届いていると情報源を示す間接応答。Don't mention it は慣用句を使ったひっかけ。",
+  "script_ja": "基調講演の登壇者にプロジェクター用の変換アダプターが必要か、誰か言っていましたか。",
+  "choices_ja": [
+   "どういたしまして。",
+   "彼は40分間話しました。",
+   "彼女のアシスタントが必要な機材のリストをメールで送ってきました。"
+  ]
+ },
+ {
+  "id": "l236",
+  "type": "response",
+  "script": "Could you find out how many interns are joining the engineering group?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "HR is sending the final roster this afternoon.",
+   "I found my keys in my coat.",
+   "Yes, four years of engineering school."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "インターンの人数を調べてほしいという依頼に、午後に人事部から名簿が届くことを伝えて応じている。find out／found の動詞ひっかけや Yes での無関係な回答は誤り。",
+  "script_ja": "技術部門にインターンが何人入るのか調べてもらえますか。",
+  "choices_ja": [
+   "今日の午後、人事部から最終名簿が送られてきます。",
+   "コートの中で鍵を見つけました。",
+   "はい、工学部に4年間通いました。"
+  ]
+ },
+ {
+  "id": "l237",
+  "type": "response",
+  "script": "Have you heard who's taking over Mr. Sato's accounts while he's on leave?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "I could barely hear from the back row.",
+   "Elena and Marcus are splitting them.",
+   "He left at five thirty."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "休暇（on leave）中の担当引き継ぎが誰か聞いたかという間接疑問に、2人で分担すると具体的に答えている。heard／hear や on leave／left（退社した）は典型的なひっかけ。",
+  "script_ja": "佐藤さんの休暇中、誰が担当顧客を引き継ぐか聞いていますか。",
+  "choices_ja": [
+   "後ろの列からはほとんど聞こえませんでした。",
+   "エレナとマーカスが分担して引き継ぎます。",
+   "彼は5時半に退社しました。"
+  ]
+ },
+ {
+  "id": "l238",
+  "type": "response",
+  "script": "Has the legal department finished reviewing the nondisclosure agreement?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "The store closes at nine.",
+   "Yes, we agreed on a restaurant.",
+   "They asked for one minor revision to clause four."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "法務部の確認が終わったかに対し、修正依頼が1点あったと進捗で答える間接応答。nondisclosure／closes の音の類似や agreement／agreed のすり替えに注意。",
+  "script_ja": "法務部は秘密保持契約書の確認を終えましたか。",
+  "choices_ja": [
+   "店が閉まるのは9時です。",
+   "はい、レストランをどこにするか合意しました。",
+   "第4条に1か所だけ軽微な修正を求められました。"
+  ]
+ },
+ {
+  "id": "l239",
+  "type": "response",
+  "script": "Are we eligible for a bulk discount if we order fifty standing desks?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "We need at least seventy-five to qualify for the lower rate.",
+   "She stood near the reception desk.",
+   "Don't count on it."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "50台の注文で大口割引が受けられるかに対し、No と言わずに「最低75台必要」と条件を示して否定する応答。stood／desk や discount／count の音のひっかけは誤り。",
+  "script_ja": "昇降デスクを50台注文すれば、大口割引の対象になりますか。",
+  "choices_ja": [
+   "割引価格の適用には少なくとも75台は必要です。",
+   "彼女は受付デスクの近くに立っていました。",
+   "当てにしないでください。"
+  ]
+ },
+ {
+  "id": "l240",
+  "type": "response",
+  "script": "Do you remember which folder contains last year's tax receipts?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Fold the brochures in thirds.",
+   "Try searching the archive drive by year.",
+   "Yes, I received your text."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "どのフォルダか覚えているかに対し、覚えていない代わりに探し方を助言する間接応答。folder／fold に加え、tax receipts と音が近い text／received の二重ひっかけに注意。",
+  "script_ja": "去年の税務関係の領収書がどのフォルダに入っているか覚えていますか。",
+  "choices_ja": [
+   "パンフレットを三つ折りにしましょう。",
+   "アーカイブ用のドライブを年別で検索してみてください。",
+   "はい、あなたのメッセージを受け取りました。"
+  ]
+ },
+ {
+  "id": "l241",
+  "type": "response",
+  "script": "Should we hold the product demo via video call or fly out to Detroit?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Yes, that's a great demonstration.",
+   "A round-trip ticket to Boston.",
+   "The client actually offered to visit our headquarters next week."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "ビデオ通話かデトロイト出張かの二択に対し、先方が本社に来るという「第3の展開」で返す上級パターン。選択疑問に Yes で答える選択肢や別都市の航空券は不適切。",
+  "script_ja": "製品のデモはビデオ通話で行いますか、それともデトロイトへ出張しますか。",
+  "choices_ja": [
+   "はい、素晴らしい実演ですね。",
+   "ボストンへの往復チケットです。",
+   "実は先方から、来週こちらの本社へ伺うと申し出がありました。"
+  ]
+ },
+ {
+  "id": "l242",
+  "type": "response",
+  "script": "Would you prefer to review the applicants' portfolios today or tomorrow morning?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Either works for me. My schedule is wide open.",
+   "At the port terminal.",
+   "About fifteen applicants."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "A or B に対し Either works for me（どちらでも大丈夫）と返す定番の変化球。portfolios／port の音のひっかけや応募者数の回答は質問と噛み合わない。",
+  "script_ja": "応募者の作品集を確認するのは、今日と明日の朝ではどちらがよろしいですか。",
+  "choices_ja": [
+   "どちらでも構いませんよ。予定はすっかり空いていますから。",
+   "港のターミナルでです。",
+   "応募者は15人ほどです。"
+  ]
+ },
+ {
+  "id": "l243",
+  "type": "response",
+  "script": "Are the new safety goggles stored in Cabinet A or Cabinet B?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Yes, remember to wear them.",
+   "Neither. We moved all protective gear to the locker room.",
+   "A cabinet meeting at ten."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "AかBかを尋ねられ、Neither（どちらでもない）で否定しつつ実際の保管場所を教える応答。選択疑問への Yes や cabinet（戸棚／内閣）の多義語ひっかけに注意。",
+  "script_ja": "新しい保護ゴーグルは戸棚Aと戸棚Bのどちらに保管されていますか。",
+  "choices_ja": [
+   "はい、忘れずに着用してください。",
+   "どちらでもありません。保護具はすべてロッカールームへ移しました。",
+   "10時から閣議があります。"
+  ]
+ },
+ {
+  "id": "l244",
+  "type": "response",
+  "script": "Will you be presenting the quarterly forecast yourself, or is Hannah joining you?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Sunny skies all weekend.",
+   "A quarter past two.",
+   "We're handling the first and second halves together."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "1人で発表するかハンナも加わるかに対し、前半・後半を一緒に担当すると答えている。forecast（業績予測／天気予報）や quarterly／quarter のひっかけは誤り。",
+  "script_ja": "四半期の業績予測はご自身で発表されますか、それともハンナさんも加わりますか。",
+  "choices_ja": [
+   "週末はずっと晴天でしょう。",
+   "2時15分です。",
+   "前半と後半を2人で分担して一緒に進めます。"
+  ]
+ },
+ {
+  "id": "l245",
+  "type": "response",
+  "script": "Did you book the corner booth or the patio table for tonight's dinner?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "It started raining, so everyone's seated indoors tonight.",
+   "I read that book last month.",
+   "Dinner was wonderful, thanks."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "店内ボックス席かテラス席かの二択に対し、雨で全員室内になったと状況を述べて間接的に答える変化球。book（予約する／本）の別義や過去時制の感想は不自然。",
+  "script_ja": "今夜の夕食は角のボックス席とテラス席のどちらを予約しましたか。",
+  "choices_ja": [
+   "雨が降り始めたので、今夜は全員室内の席になります。",
+   "その本なら先月読みました。",
+   "夕食は素晴らしかったです、ありがとう。"
+  ]
+ },
+ {
+  "id": "l246",
+  "type": "response",
+  "script": "Why don't we push back the software rollout by a couple of days?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Because the door pulls outward.",
+   "Let's see how this afternoon's stress test goes first.",
+   "A couple of new developers."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "Why don't we ~?（〜しませんか）は理由の質問ではなく提案。延期するかは午後のテスト結果を見て決めようと保留する応答。Because で答えつつ push／pull を対比させた選択肢はひっかけ。",
+  "script_ja": "ソフトウェアの展開を2、3日延期しませんか。",
+  "choices_ja": [
+   "ドアが手前に開くからです。",
+   "まずは今日の午後の負荷テストの結果を見てみましょう。",
+   "新しい開発者が2、3人です。"
+  ]
+ },
+ {
+  "id": "l247",
+  "type": "response",
+  "script": "Would you mind if I plugged my laptop into that outlet behind you?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Not at all. Let me move my bag out of the way.",
+   "The factory outlet mall on Route 9.",
+   "I already backed up my laptop."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "Would you mind if ~?（〜しても構いませんか）には「気にしない＝どうぞ」の意味で Not at all と返すのが自然。outlet（コンセント／直販店）の別義や無関係な話題に注意。",
+  "script_ja": "あなたの後ろにあるコンセントにノートパソコンをつないでも構いませんか。",
+  "choices_ja": [
+   "どうぞ構いませんよ。バッグをどかしますね。",
+   "国道9号線沿いのアウトレットモールです。",
+   "ノートパソコンのバックアップはもう取りました。"
+  ]
+ },
+ {
+  "id": "l248",
+  "type": "response",
+  "script": "Could someone cover the reception desk while I sign for the freight delivery?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "The magazine cover looks great.",
+   "Sign at the bottom of page three.",
+   "I have a client call in five minutes, sorry."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "受付を代わってほしいという依頼に、5分後に電話があるという理由を添えて婉曲に断る応答。cover（代行する／表紙）や sign の文脈ズレはひっかけ。",
+  "script_ja": "貨物便の受け取りサインをしてくる間、誰か受付デスクを代わってもらえませんか。",
+  "choices_ja": [
+   "雑誌の表紙がとても素敵ですね。",
+   "3ページ目の下に署名してください。",
+   "すみません、5分後に取引先との電話があるんです。"
+  ]
+ },
+ {
+  "id": "l249",
+  "type": "response",
+  "script": "How about inviting a guest speaker from the renewable energy sector?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "About forty-five minutes.",
+   "Actually, Dr. Rao already agreed to give a talk.",
+   "Please turn off the lights to save energy."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "講演者を招いてはどうかという提案に、すでに手配済みであることを伝える応答。How about に釣られた About ~ minutes の時間回答や節電の呼びかけは不適切。",
+  "script_ja": "再生可能エネルギー分野からゲスト講演者を招くのはどうでしょうか。",
+  "choices_ja": [
+   "約45分間です。",
+   "実は、すでにラオ博士が講演を引き受けてくれています。",
+   "節電のため照明を消してください。"
+  ]
+ },
+ {
+  "id": "l250",
+  "type": "response",
+  "script": "Would you like me to proofread the press release before it goes live?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Press the green button twice.",
+   "No, it wasn't broadcast live.",
+   "If you can spare ten minutes, I'd really appreciate it."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "公開（go live）前に校正しようかという申し出に、相手を気遣いつつ感謝してお願いする丁寧な応答。press（報道発表／押す）や live（公開される／生放送）のひっかけに注意。",
+  "script_ja": "プレスリリースが公開される前に、私が校正しましょうか。",
+  "choices_ja": [
+   "緑のボタンを2回押してください。",
+   "いいえ、生放送ではありませんでした。",
+   "10分ほどお時間をいただけるなら、本当に助かります。"
+  ]
  }
 ]
