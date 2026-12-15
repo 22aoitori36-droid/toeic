@@ -299,6 +299,8 @@ export function addPracticeGroups(el, questions, kind, total, start, onExam) {
   const pool = () => groups[state.value] ?? questions;
   const begin = addQuestionCount(el, kind, pool, total, onExam);
   const settings = el.querySelector('.practice-settings');
+  settings.open = el.dataset.practiceSettingsOpen === 'true';
+  settings.addEventListener('toggle', () => { el.dataset.practiceSettingsOpen = String(settings.open); });
   const summary = settings.querySelector('summary');
   const chips = el.querySelector('.chips');
   // Part 2 は応答と短い会話練習の入口を常に表示する。
@@ -316,7 +318,7 @@ export function addPracticeGroups(el, questions, kind, total, start, onExam) {
   };
   state.onchange = () => { el.dataset.practiceGroup = state.value; update(); };
   update();
-  button.onclick = () => begin(pool(), start);
+  button.onclick = () => { delete el.dataset.practiceSettingsOpen; begin(pool(), start); };
 }
 
 // 4択の共通部品（Part 5・リスニングで共用）
