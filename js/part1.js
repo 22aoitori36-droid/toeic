@@ -40,7 +40,26 @@ export const p1Options = {
 // runQuiz は項目ごとの genre を q.genre から読む
 const withGenre = list => list.map(q => ({ ...q, genre: 'Part 1' }));
 
+// 写真は Part 1 を開いてから、少数ずつオフライン用に取得する。
+let warming;
+async function cachePhotos(questions) {
+  let next = 0;
+  async function worker() {
+    while (next < questions.length) {
+      const q = questions[next++];
+      try {
+        const res = await fetch(q.image);
+        if (!res.ok) return;
+      } catch { return; }
+    }
+  }
+  await Promise.all(Array.from({ length: 3 }, worker));
+}
+
 export function renderPart1(el, data) {
+  if (!warming && 'serviceWorker' in navigator) {
+    warming = navigator.serviceWorker.ready.then(() => cachePhotos(data.part1));
+  }
   const all = withGenre(data.part1 ?? []);
   let kindLabel = 'すべて';
 

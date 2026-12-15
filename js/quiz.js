@@ -33,7 +33,7 @@ function addPracticeMode(el, kind) {
   const hint = reading ? '解答中の時間を計ります。'
     : kind === 'p3' || kind === 'p4' ? '1つの音声につき、最終設問の解答まで1回だけ再生できます。'
       : '解答前に1回だけ再生できます。';
-  el.querySelector('.cta.primary').insertAdjacentHTML('beforebegin', `
+  el.querySelector('.practice-settings').insertAdjacentHTML('beforeend', `
     <label class="practice-mode">
       <span><b>${label}</b><small>${hint}</small></span>
       <input type="checkbox" role="switch" aria-label="${label}" ${getSettings()[key] === true ? 'checked' : ''}>
@@ -46,6 +46,7 @@ function addPracticeMode(el, kind) {
       alert('設定を保存できませんでした。');
     }
   };
+  return toggle;
 }
 
 function clockText(ms) {
@@ -56,7 +57,7 @@ function clockText(ms) {
 // 画面の更新回数ではなく、解答中だけの経過時間を合算する。
 export function createPracticeTimer(kind) {
   if (!PACE[kind] || getSettings().practiceTimer !== true) return null;
-  let elapsed = 0, since = null, interval, display, dialog;
+  let confirming = false, elapsed = 0, since = null, interval, display, dialog;
   function paint() {
     const total = elapsed + (since === null ? 0 : performance.now() - since);
     const text = clockText(total);
@@ -70,7 +71,7 @@ export function createPracticeTimer(kind) {
     paint();
   }
   function sync() {
-    if (document.hidden || dialog.open) return pause();
+    if (!dialog || confirming || document.hidden || dialog.open) return pause();
     if (since !== null) return;
     since = performance.now();
     interval = setInterval(paint, 250);
@@ -109,7 +110,53 @@ export function createPracticeTimer(kind) {
       <small>Part ${kind.slice(1)} の目安　約${PACE[kind]}秒／問</small>
     </div>`;
   }
-  return { start, stop, summary };
+  return { start, stop, summary, confirmExit(open) { confirming = open; sync(); } };
+}
+
+// 固定／全文の選択は、演習や見返しの間だけ保持する。
+export function passageLayout(kind) {
+  let fixed = true;
+  return el => {
+    if (kind !== 'p6' && kind !== 'p7') return;
+    const body = el.querySelector('.stimbody');
+    const toggle = document.createElement('button');
+    toggle.className = 'btn sm passage-toggle';
+    body.before(toggle);
+    body.tabIndex = 0;
+    function layout() {
+      body.classList.toggle('fixed-passage', fixed);
+      toggle.textContent = fixed ? '全文表示' : '固定表示';
+      const gap = body.querySelector('.gap.cur');
+      if (fixed && gap) {
+        const top = gap.getBoundingClientRect().top - body.getBoundingClientRect().top;
+        body.scrollTop += top - body.clientHeight / 2;
+      }
+    }
+    toggle.onclick = () => { fixed = !fixed; layout(); };
+    layout();
+  };
+}
+
+export function bindQuizExit(el, results, timer, leave) {
+  el.querySelector('#qExit').onclick = () => {
+    if (!results.length) return leave();
+    const dialog = document.createElement('dialog');
+    dialog.className = 'timer-dialog exit-dialog';
+    dialog.setAttribute('aria-labelledby', 'exitMessage');
+    dialog.innerHTML = `<p id="exitMessage">演習を終了して戻りますか？ ここまでの解答は記録されています。</p>
+      <form method="dialog">
+        <button class="btn primary" autofocus value="continue">続ける</button>
+        <button class="btn" value="exit">終了する</button>
+      </form>`;
+    el.append(dialog);
+    timer?.confirmExit(true);
+    dialog.onclose = () => {
+      dialog.remove();
+      if (dialog.returnValue === 'exit') leave();
+      else timer?.confirmExit(false);
+    };
+    dialog.showModal();
+  };
 }
 
 function addQuestionCount(el, kind, available, total, onExam) {
@@ -117,17 +164,29 @@ function addQuestionCount(el, kind, available, total, onExam) {
   const saved = getSettings().questionCounts?.[kind];
   const count = Number.isSafeInteger(saved) && saved > 0 && saved <= total ? saved : DEFAULT_COUNT[kind];
   const start = el.querySelector('.cta.primary');
+  el.querySelector('.summary').after(start);
   const part = kind === 'ls' ? 2 : kind.slice(1);
   start.insertAdjacentHTML('beforebegin', `
+    <details class="practice-settings">
+    <summary>出題設定　<span></span></summary>
     <div class="question-count">
       <label for="count-${kind}">1回の問題数</label>
       <div><input id="count-${kind}" type="number" min="1" max="${total}" aria-describedby="countNote-${kind}" required inputmode="numeric" value="${count}"> 問</div>
       <button class="btn sm" type="button" aria-label="本番と同じ${exam}問に設定">本番の${exam}問にする</button>
     </div>
     <p class="hint">本番の目安　Part ${part} は ${exam}問${kind === 'ls' ? '（応答問題）' : ''} ／ ${part <= 4 ? 'リスニング' : 'リーディング'}全体で100問</p>
-    <p id="countNote-${kind}" class="hint count-note" role="status"></p>`);
+    <p id="countNote-${kind}" class="hint count-note" role="status"></p></details>`);
   const input = el.querySelector('.question-count input');
   const note = el.querySelector('.count-note');
+  const settings = el.querySelector('.practice-settings');
+  const toggle = addPracticeMode(el, kind);
+  function describe() {
+    const label = PACE[kind] ? 'タイマー' : '本番モード';
+    settings.querySelector('summary span').textContent =
+      `${valid() ? input.valueAsNumber + '問' : '要確認'}・${label}${toggle.checked ? 'ON' : 'OFF'}`;
+  }
+  toggle.addEventListener('change', describe);
+  describe();
   function preview(value) {
     start.querySelector('[data-size]').textContent = Math.min(value, available);
     note.textContent = value > available ? `現在の条件に合う${available}問を出題します。` : '';
@@ -136,6 +195,7 @@ function addQuestionCount(el, kind, available, total, onExam) {
     return input.validity.valid && Number.isSafeInteger(input.valueAsNumber);
   }
   function validate() {
+    describe();
     const ok = valid();
     input.setAttribute('aria-invalid', String(!ok));
     if (ok) preview(input.valueAsNumber);
@@ -165,7 +225,7 @@ function addQuestionCount(el, kind, available, total, onExam) {
   };
   preview(count);
   return (pool, start) => {
-    if (!commit()) { input.focus(); return; }
+    if (!commit()) { settings.open = true; input.focus(); return; }
     start(pool, input.valueAsNumber);
   };
 }
@@ -179,7 +239,6 @@ export function addSinglePractice(el, questions, options, onExit, total, onExam)
 // 分類は既存のジャンル・場面などで絞り込んだ後の設問に適用する。
 export function addPracticeGroups(el, questions, kind, total, start, onExam) {
   const begin = addQuestionCount(el, kind, questions.length, total, onExam);
-  addPracticeMode(el, kind);
   el.querySelector('.cta.primary').onclick = () => begin(questions, start);
   const solved = getSolved();
   const flags = getQuestionFlags();
@@ -224,8 +283,8 @@ export function runQuiz(el, opts) {
     el.innerHTML = `
       <div class="qbar">
         <button class="iconbtn" id="qExit" aria-label="終了">✕</button>
-        <div class="prog"><span style="width:${i / items.length * 100}%"></span></div>
         <span class="cnt">${i + 1}/${items.length}</span>
+        <div class="prog"><span style="width:${i / items.length * 100}%"></span></div>
       </div>
       <div class="qcard">${question(q)}</div>
       <ul class="choices">${q.choices.map((c, k) => `<li><button class="choice" data-k="${k}">
@@ -235,12 +294,13 @@ export function runQuiz(el, opts) {
     timer?.start(el);
     playback = once ? {} : null;
     bind?.(el, q, playback);
-    el.querySelector('#qExit').onclick = leave;
+    bindQuizExit(el, results, timer, leave);
     el.querySelectorAll('.choice').forEach(b => b.onclick = () => answer(q, +b.dataset.k, hidden));
   }
 
   function answer(q, k, hidden) {
     timer?.stop();
+    el.querySelector('.prog span').style.width = ((i + 1) / items.length * 100) + '%';
     stopSpeech();
     if (playback) {
       playback.render = null;
@@ -276,6 +336,7 @@ export const partialNotice = '<p class="hint">この資料には未解答の設�
 
 // 終了した回だけをメモリで見返す。解答処理・成績の記録は呼ばない。
 export function showResults(el, results, opts, leave, timer) {
+  const layoutPassage = passageLayout(opts.kind);
   const { summaryText, summaryTag, title, question, stimulus, bind, extra } = opts;
   const correct = results.filter(r => r.ok).length;
   const pct = results.length ? Math.round(correct / results.length * 100) : 0;
@@ -336,6 +397,7 @@ export function showResults(el, results, opts, leave, timer) {
       </div></div>`;
     bind?.(el, set ?? q);
     addQuestionFlag(el, id);
+    if (set) layoutPassage(el);
     el.querySelector('#qResults').onclick = () => list(index);
     el.querySelector('#qHome').onclick = leave;
     el.querySelector('#qPrev').onclick = () => detail(index - 1);
