@@ -2,6 +2,7 @@ import { load, applyCard, getSettings, setSettings, getKnownWords, setWordMark }
 import { rate, buildQueue, dateStr, requeueIndex, INTERVALS, addDays } from './srs.js';
 import { speak, stopSpeech, speechSupported } from './speech.js';
 import { streak } from './stats.js';
+import { renderHomePlan } from './plan.js';
 import { renderVocabList, rangeOptions, inRange, priorityLabel, rangeLabel, BLOCK, priorityOptions } from './vocablist.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -71,6 +72,7 @@ export function renderVocab(el, data) {
     }).length;
     const days = streak(load('log', {}), today);
     el.innerHTML = `
+      <div id="examPlan"></div>
       <div id="vPlan" aria-live="polite"></div>
       <button class="btn primary daily-start" id="vStart">
         ${completed ? '今日の学習を続ける' : '今日の学習を始める'}${icon('M4 12h16m-7-7 7 7-7 7')}</button>
@@ -153,6 +155,7 @@ export function renderVocab(el, data) {
     });
     syncButtons();
     refreshPlan();
+    renderHomePlan(el.querySelector('#examPlan'), () => start(expanded));
     for (const [id, key] of [['vPriority', 'vocabPriority'], ['vRange', 'vocabStart']]) {
       el.querySelector('#' + id).onchange = event => {
         saveSetting(key, Number(event.target.value));

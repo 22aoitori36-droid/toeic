@@ -159,10 +159,23 @@ export function bindQuizExit(el, results, timer, leave) {
   };
 }
 
+// 今日のプランなどから開いたときの「今回だけの」問題数。保存済みの設定は書き換えない。
+let presetCount = null;
+export function presetQuestionCount(kind, count) {
+  presetCount = Number.isSafeInteger(count) && count > 0 ? { kind, count, at: Date.now() } : null;
+}
+function takePreset(kind, total) {
+  const preset = presetCount;
+  presetCount = null;
+  return preset && preset.kind === kind && Date.now() - preset.at < 15000 && preset.count <= total ? preset.count : 0;
+}
+
 function addQuestionCount(el, kind, available, total, onExam) {
   const exam = EXAM[kind];
   const saved = getSettings().questionCounts?.[kind];
-  const count = Number.isSafeInteger(saved) && saved > 0 && saved <= total ? saved : DEFAULT_COUNT[kind];
+  const preset = takePreset(kind, total);
+  let temporary = preset > 0;
+  const count = preset || (Number.isSafeInteger(saved) && saved > 0 && saved <= total ? saved : DEFAULT_COUNT[kind]);
   const start = el.querySelector('.cta.primary');
   el.querySelector('.summary').after(start);
   const part = kind === 'ls' ? 2 : kind.slice(1);
@@ -206,7 +219,7 @@ function addQuestionCount(el, kind, available, total, onExam) {
     if (!validate()) return false;
     const value = input.valueAsNumber;
     const counts = getSettings().questionCounts;
-    if (value !== counts?.[kind]) {
+    if (!temporary && value !== counts?.[kind]) {
       setSettings({ questionCounts: { ...counts, [kind]: value } });
       if (getSettings().questionCounts?.[kind] !== value) {
         note.textContent = '問題数を保存できませんでした。';
@@ -215,12 +228,13 @@ function addQuestionCount(el, kind, available, total, onExam) {
     }
     return true;
   }
-  input.oninput = validate;
+  input.oninput = () => { temporary = false; validate(); };
   // 先に blur しても不正な入力を残し、直後の開始操作でも必ず検査する。
   input.onblur = commit;
   input.onkeydown = event => { if (event.key === 'Enter' && commit()) input.blur(); };
   el.querySelector('.question-count button').onclick = () => {
     input.value = exam;
+    temporary = false;
     if (commit()) onExam?.();
   };
   preview(count);
