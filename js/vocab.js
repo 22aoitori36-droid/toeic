@@ -4,6 +4,7 @@ import { speak, stopSpeech, speechSupported } from './speech.js';
 import { streak } from './stats.js';
 import { renderHomePlan } from './plan.js';
 import { renderVocabList, rangeOptions, inRange, priorityLabel, rangeLabel, BLOCK, priorityOptions } from './vocablist.js';
+import { renderVocabListen } from './vocabaudio.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -82,6 +83,7 @@ export function renderVocab(el, data) {
         ${wordRow('vList', '単語一覧', selected.length, icon('M4 5h16v14H4zM8 9h8M8 13h5'))}
         ${wordRow('vKnown', '覚えた', knownCount, check)}
         ${wordRow('vChecked', 'チェック', flagged, icon('M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0'))}
+        ${speechSupported ? `<button class="word-row" id="vListen">${icon('M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z')}<b>聞き流し</b><span>英語 → 日本語</span>${chevron}</button>` : ''}
       </div>
       <details class="study-settings list-card" ${expanded ? 'open' : ''}>
         <summary>学習設定 <span>${rangeLabel(words.length, range)} · ${priority ? priorityLabel({ priority }) : '全優先度'}</span></summary>
@@ -166,6 +168,7 @@ export function renderVocab(el, data) {
     el.querySelector('#vChecked').onclick = () => renderVocabList(el, words, srs, start, 'flag');
     el.querySelector('#vList').onclick = () => renderVocabList(el, words, srs, start, 'all', range, priority);
     el.querySelector('#vKnown').onclick = () => renderVocabList(el, words, srs, start, 'known');
+    el.querySelector('#vListen')?.addEventListener('click', () => renderVocabListen(el, words, start));
     launch.addEventListener('click', () => { queue = q; done = 0; total = q.length; showCard(); });
   }
 

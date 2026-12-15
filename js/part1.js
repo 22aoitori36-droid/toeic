@@ -1,5 +1,5 @@
 import { esc, addSinglePractice } from './quiz.js';
-import { speakSequence, speechSupported, bindPlayback } from './speech.js';
+import { speechSupported, bindPlayback, playRow, sequenceSegments } from './speech.js';
 import { load } from './storage.js';
 import { choicesTr } from './trhtml.js';
 import { dateStr } from './srs.js';
@@ -20,14 +20,11 @@ export const p1Options = {
   hideChoices: () => true,
   question: q => `<div class="qmeta"><span class="tag subj">写真描写</span><span class="tag">${KIND_NAME[q.kind] ?? ''}</span></div>
     <figure class="photo"><img src="${esc(q.image)}" alt="" decoding="async"></figure>
-    <div class="playrow">
-      <button class="btn primary" id="p1Play">▶ 再生</button>
-      <button class="btn" id="p1Slow">🐢 遅め</button>
-    </div>
+    ${playRow()}
     <p class="qtext">写真を見て、最も適切な文を選びましょう。</p>`,
   bind: (root, q, state) => {
-    const play = rate => speakSequence(q.choices.map((c, k) => `${LETTERS[k]}. ${c}`), { rate });
-    bindPlayback(root, play, state);
+    const segments = () => sequenceSegments(q.choices.map((c, k) => `${LETTERS[k]}. ${c}`), [...LETTERS].map(l => `(${l})`));
+    bindPlayback(root, segments, state);
   },
   extra: q => {
     const words = (q.words ?? []).map(w => `<li><b>${esc(w.en)}</b> ${esc(w.ja)}</li>`).join('');
