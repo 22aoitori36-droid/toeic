@@ -21,7 +21,7 @@ export function questionTools(el, kind, id, prompt, count = 1) {
   tools.className = 'question-tools';
   if (kind === 'p7') {
     const pace = document.createElement('small');
-    pace.textContent = '目安 ' + PACE.p7 + '秒／問' + (count > 1 ? '（この資料は約' + count + '分）' : '');
+    pace.textContent = '目安 ' + PACE.p7 + '秒／問' + (count > 1 ? '（この資料は約' + Math.round(PACE.p7 * count / 60) + '分）' : '');
     tools.append(pace);
   }
   tools.append(formLink('report', id, kind === 'ls' ? 2 : kind.slice(1),
