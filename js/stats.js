@@ -65,7 +65,7 @@ function showQuestions(el, data, query = null, limit = 50) {
     <h2 class="sec">${searching ? '問題検索' : '要注意の問題'}</h2>
     ${searching ? `<form class="question-search">
       <input class="vl-search" type="search" aria-label="問題のキーワード" placeholder="キーワード・問題ID" value="${esc(query)}">
-      <button class="btn" type="submit">検索</button></form>` : ''}
+      <button class="btn" type="submit">検索</button>${keyword && !items.length ? '<button class="btn sm" type="button" id="clearQuery">条件を解除</button>' : ''}</form>` : ''}
     ${!searching || keyword ? `<p class="hint" role="status">${items.length} 問</p>` : ''}
     ${!items.length && (!searching || keyword) ? '<p class="empty">該当する問題はありません。</p>' : ''}
     ${(searching ? items.slice(0, limit) : items).map(({ options, set, q, n, id }, index) => {
@@ -83,6 +83,10 @@ function showQuestions(el, data, query = null, limit = 50) {
     ${searching && items.length > limit ? '<button class="btn wide" id="moreQuestions">さらに表示</button>' : ''}`;
   if (searching) {
     const form = el.querySelector('.question-search');
+    form.querySelector('#clearQuery')?.addEventListener('click', () => {
+      showQuestions(el, data, '');
+      el.querySelector('.question-search input').focus();
+    });
     form.onsubmit = event => {
       event.preventDefault();
       showQuestions(el, data, form.querySelector('input').value.trim());
@@ -155,13 +159,17 @@ export function renderStats(el, data) {
   const w6 = setWrong(data.part6), w7 = setWrong(data.part7);
   const w3 = setWrong((data.part34 ?? []).filter(s => s.part === 3)), w4 = setWrong((data.part34 ?? []).filter(s => s.part === 4));
   const s = getSettings();
+  const hasActivity = Object.values(log).some(day => activity(day) > 0)
+    || Object.keys(wrong).length > 0 || Object.keys(getQuestionFlags()).length > 0;
 
   el.innerHTML = `
     <h2 class="sec">今日の学習</h2>
-    <div class="summary">
+    ${!hasActivity ? `<div class="panel"><p>1問解くと、ここに学習記録が表示されます。</p>
+      <button class="btn primary" id="firstPractice">リーディングを練習する</button>
+      <button class="btn" id="findQuestions">問題を探す</button></div>` : `<div class="summary">
       <div class="stat"><div class="num">${streak(log, today)}<small> 日</small></div><div class="lbl">連続学習</div></div>
       <div class="stat"><div class="num">${t.vocab ?? 0}<small> 枚</small></div><div class="lbl">今日の単語</div></div>
-      <div class="stat"><div class="num">${pct([tc, tn])}</div><div class="lbl">今日の正答率</div></div>
+      <div class="stat"><div class="num">${pct([tc, tn])}</div><div class="lbl">今日の正答率${tn ? `（${tn}問）` : ''}</div></div>
     </div>
 
     <h2 class="sec">問題の復習</h2>
@@ -181,6 +189,7 @@ export function renderStats(el, data) {
       <div class="bars">${bars}</div></div><small class="hint">単位は問です。単語カード1枚を1問として数えます。</small></div>
     ${partRows ? `<h2 class="sec">パート別の正答率</h2><ul class="rows">${partRows}</ul>` : ''}
     ${genreRows ? `<details class="stats-group"><summary>ジャンル別の正答率</summary><ul class="rows">${genreRows}</ul></details>` : ''}
+    `}
     ${statsCountdownHTML(today)}
     <details class="stats-group" id="statsSettings"><summary><b class="closed-label">設定</b><b class="open-label">設定を閉じる</b></summary>
     <div class="panel">
@@ -190,13 +199,17 @@ export function renderStats(el, data) {
       <label class="chk"><input id="setAuto" type="checkbox" role="switch" ${s.autoSpeak !== false ? 'checked' : ''}> 単語カードが出たら自動で発音する</label>
       <button class="btn" id="checkUpdate" type="button">アプリの新しい版を確認</button>
       <p class="hint" id="updateStatus" role="status"></p>
-      <p class="hint" id="bkStatus" role="status"></p>
-      <button class="btn" id="bkExport">バックアップを書き出す</button>
-      <button class="btn" id="bkImport">バックアップを読み込む</button>
       <button class="btn install-guide-restore" id="restoreInstallGuide" type="button">ホーム画面への追加案内を再表示</button>
       <div id="feedbackLink"></div>
       <div class="reset-setting"><button class="btn danger" id="resetLearning">学習記録をリセット</button></div>
       <input type="file" id="bkFile" accept="application/json,.json" hidden>
+    </div></details>
+    <details class="stats-group"><summary>記録・バックアップ</summary><div class="panel">
+      <p>学習記録はこのブラウザに保存されます。端末の変更やブラウザのデータ削除の前に、ファイルに書き出してください。</p>
+      <p class="hint">iPhoneではSafariとホーム画面のアプリで記録が分かれることがあります。使い続ける方でバックアップを読み込めます。</p>
+      <p class="hint" id="bkStatus" role="status"></p>
+      <button class="btn" id="bkExport">バックアップを書き出す</button>
+      <button class="btn" id="bkImport">バックアップを読み込む</button>
     </div></details>`;
 
   el.querySelector('#feedbackLink').append(formLink('feedback'));
@@ -212,17 +225,18 @@ export function renderStats(el, data) {
       if (settings.open) el.querySelector('#statsGoalDate').focus();
     };
   }
+  el.querySelector('#firstPractice')?.addEventListener('click', () => document.querySelector('.tab[data-view=part5]').click());
   el.querySelector('#findQuestions').onclick = () => showQuestions(el, data, '');
-  el.querySelector('#flagList').onclick = () => showQuestions(el, data);
+  el.querySelector('#flagList')?.addEventListener('click', () => showQuestions(el, data));
   const review = (items, opts) => runQuiz(el, { items: shuffle(items), ...opts, review: true, onExit: () => renderStats(el, data) });
-  el.querySelector('#rvP5').onclick = () => review(wrongP5, p5Options);
-  el.querySelector('#rvP1').onclick = () => review(wrongP1, p1Options);
-  el.querySelector('#rvLs').onclick = () => review(wrongLs, lsOptions);
+  el.querySelector('#rvP5')?.addEventListener('click', () => review(wrongP5, p5Options));
+  el.querySelector('#rvP1')?.addEventListener('click', () => review(wrongP1, p1Options));
+  el.querySelector('#rvLs')?.addEventListener('click', () => review(wrongLs, lsOptions));
   const reviewSets = (w, opts) => runSetQuiz(el, { sets: shuffle(w.sets), onlyIds: w.ids, ...opts, review: true, onExit: () => renderStats(el, data) });
-  el.querySelector('#rvP6').onclick = () => reviewSets(w6, p6Options);
-  el.querySelector('#rvP7').onclick = () => reviewSets(w7, p7Options);
-  el.querySelector('#rvP3').onclick = () => reviewSets(w3, p3Options);
-  el.querySelector('#rvP4').onclick = () => reviewSets(w4, p4Options);
+  el.querySelector('#rvP6')?.addEventListener('click', () => reviewSets(w6, p6Options));
+  el.querySelector('#rvP7')?.addEventListener('click', () => reviewSets(w7, p7Options));
+  el.querySelector('#rvP3')?.addEventListener('click', () => reviewSets(w3, p3Options));
+  el.querySelector('#rvP4')?.addEventListener('click', () => reviewSets(w4, p4Options));
   bindExamSettings(el, () => {
     renderStats(el, data);
     el.querySelector('#statsSettings').open = true;

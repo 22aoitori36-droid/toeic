@@ -7,7 +7,7 @@ import { BLOCK, rangeLabel, priorityOptions, priorityLabel } from './vocablist.j
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 const TARGETS = [
-  ['all', 'すべて'], ['flag', 'チェック'], ['learning', '学習中'], ['done', '定着'], ['new', '未学習'], ['known', '覚えた'],
+  ['all', 'すべて'], ['flag', 'チェック'], ['learning', '学習中'], ['done', '定着'], ['new', '未学習'], ['known', '出題から外した単語'],
 ];
 const GAPS = [1, 2, 3];
 const DEFAULTS = { target: 'all', priority: 0, range: -1, order: 'seq', gap: 2, speed: 1, example: false };

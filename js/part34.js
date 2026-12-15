@@ -56,7 +56,7 @@ function makeRender(part, opts) {
       el.innerHTML = `
         <div class="summary">
           <div class="stat"><div class="num">${qTotal}</div><div class="lbl">収録設問</div></div>
-          <div class="stat"><div class="num">${today[1]}</div><div class="lbl">今日の解答</div></div>
+          <div class="stat"><div class="num">${today[1]}</div><div class="lbl">このPartの今日の解答</div></div>
           <div class="stat"><div class="num">${wrongCount}</div><div class="lbl">復習待ち</div></div>
         </div>
         <h2 class="sec">場面</h2>

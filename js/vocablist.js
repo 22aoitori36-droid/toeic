@@ -3,7 +3,7 @@ import { load, getKnownWords, setWordMark } from './storage.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const PAGE = 48;
-const STATUS = [['all', 'すべて'], ['flag', '⚑ チェック'], ['known', '覚えた'], ['new', '未学習'], ['learning', '学習中'], ['done', '定着']];
+const STATUS = [['all', 'すべて'], ['flag', '⚑ チェック'], ['known', '出題から外した単語'], ['new', '未学習'], ['learning', '学習中'], ['done', '定着']];
 
 export const BLOCK = 1000;
 const PRIORITY = ['すべて', '最優先', '標準', '発展'];
@@ -33,10 +33,17 @@ export function inRange(index, start) {
 // 習熟度: 0=未学習 1=学習中 2=定着（箱4以上）
 const level = e => (!e ? 0 : e.box >= 4 ? 2 : 1);
 
+const listSessions = new Map();
+
 export function renderVocabList(el, words, srs, onBack, initialStatus = 'all', range = -1, priority = 0) {
   let flags = load('flag', {});
   let known = getKnownWords();
-  let q = '', tag = '', status = initialStatus, hide = false;
+  const initialRange = range, initialPriority = priority;
+  const key = [initialStatus, range, priority].join('/');
+  const saved = listSessions.get(key);
+  let q = saved?.q ?? '', tag = saved?.tag ?? '', status = saved?.status ?? initialStatus, hide = saved?.hide ?? false;
+  range = saved?.range ?? range;
+  priority = saved?.priority ?? priority;
   let filtered = [], shown = 0;
   const tagCount = new Map();
   for (const w of words) for (const t of w.tags ?? []) tagCount.set(t, (tagCount.get(t) ?? 0) + 1);
@@ -49,15 +56,16 @@ export function renderVocabList(el, words, srs, onBack, initialStatus = 'all', r
       <span class="cnt" id="vlCount"></span>
     </div>
     <div class="vl-tools">
-      <input class="vl-search" id="vlQ" type="search" placeholder="単語・意味で検索" autocomplete="off" autocapitalize="off" enterkeyhint="search">
+      <input class="vl-search" id="vlQ" value="${esc(q)}" type="search" placeholder="単語・意味で検索" autocomplete="off" autocapitalize="off" enterkeyhint="search">
+      <button type="button" class="btn sm" id="vlClear" hidden>条件を解除</button>
       <div class="chips vl-chips" id="vlStatus">${STATUS.map(([k, l]) => `<button class="chip" data-s="${k}" aria-pressed="${k === status}">${l}${k === 'flag' || k === 'known' ? `<span class="cn"></span>` : ''}</button>`).join('')}</div>
-      <details class="vl-filter">
+      <details class="vl-filter" ${saved?.open ? 'open' : ''}>
       <summary>詳細な絞り込み <span id="vlSummary"></span></summary>
-      <div class="chips vl-chips" id="vlTags"><button class="chip" data-t="" aria-pressed="true">全分野</button>${tags.map(([t, n]) => `<button class="chip" data-t="${esc(t)}" aria-pressed="false">${esc(t)}<span class="cn">${n}</span></button>`).join('')}</div>
+      <div class="chips vl-chips" id="vlTags"><button class="chip" data-t="" aria-pressed="${!tag}">全分野</button>${tags.map(([t, n]) => `<button class="chip" data-t="${esc(t)}" aria-pressed="${tag === t}">${esc(t)}<span class="cn">${n}</span></button>`).join('')}</div>
       <label class="word-range">表示範囲<select id="vlRange"></select></label>
       <label class="word-range">優先度<select id="vlPriority">${priorityOptions(priority)}</select></label>
-      <label class="vl-hide"><input type="checkbox" role="switch" id="vlHide"> 意味を隠す（タップで表示）</label>
-    <p class="hint vl-known-note">自分で『覚えた』と判断した単語。間隔反復の『定着』（復習を重ねて到達）とは別です</p>
+      <label class="vl-hide"><input type="checkbox" role="switch" id="vlHide" ${hide ? 'checked' : ''}> 意味を隠す（タップで表示）</label>
+    <p class="hint vl-known-note">定着は復習の結果です。出題から外した単語は「出題に戻す」で再び練習できます。</p>
       </details>
     </div>
     <ul class="vl-list" id="vlList"></ul>
@@ -121,7 +129,7 @@ export function renderVocabList(el, words, srs, onBack, initialStatus = 'all', r
         <small class="hint">${esc(w.pos)} · ${['未学習', '学習中', '定着'][lv]}</small></div>
         <div class="vl-marks">
           <button class="vl-flag" aria-label="わからない単語としてチェック" aria-pressed="${!!flags[w.id]}">⚑</button>
-          <button class="vl-known" aria-pressed="${!!known[w.id]}">覚えた</button>
+          <button class="vl-known" aria-pressed="${!!known[w.id]}">${known[w.id] ? '出題に戻す' : '出題から外す'}</button>
         </div>
       </div>
       <div class="vl-ex" hidden><span class="tag">${priorityLabel(w)}</span><p>${esc(w.example)}</p><p class="hint">${esc(w.example_ja)}</p></div>
@@ -143,7 +151,7 @@ export function renderVocabList(el, words, srs, onBack, initialStatus = 'all', r
     el.querySelector('#vlSummary').textContent = [rangeLabel(words.length, range), PRIORITY[priority], tag, hide ? '意味を隠す' : ''].filter(Boolean).join(' · ');
   }
 
-  function reset() {
+  function reset(restore = false) {
     observer.disconnect();
     observer.takeRecords();
     updateSummary();
@@ -151,18 +159,44 @@ export function renderVocabList(el, words, srs, onBack, initialStatus = 'all', r
     shown = 0;
     list.replaceChildren();
     el.querySelector('#vlCount').textContent = `${filtered.length} 語`;
-    el.querySelector('.vl-title').textContent = status === 'known' ? '覚えた' : status === 'flag' ? 'チェック' : '単語一覧';
+    el.querySelector('.vl-title').textContent = status === 'known' ? '出題から外した単語' : status === 'flag' ? 'チェック' : '単語一覧';
+    el.querySelector('#vlClear').hidden = !!filtered.length;
     if (filtered.length) {
       appendPage();
+      while (restore && shown < Math.min(filtered.length, saved.shown)) appendPage();
       if (shown < filtered.length) observer.observe(sentinel);
     } else {
       list.innerHTML = '<li class="empty">条件に合う単語がありません。</li>';
     }
-    window.scrollTo(0, 0);
+    window.scrollTo(0, restore ? saved.scroll : 0);
   }
-
+  el.querySelector('#vlClear').onclick = () => {
+    clearTimeout(timer);
+    q = tag = '';
+    status = 'all';
+    range = -1;
+    priority = 0;
+    el.querySelector('#vlQ').value = '';
+    el.querySelector('#vlPriority').value = '0';
+    el.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.s === status)));
+    el.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === tag)));
+    updateCounts();
+    reset();
+    el.querySelector('#vlQ').focus();
+  };
+  function remember() {
+    listSessions.set(key, { q: el.querySelector('#vlQ').value, tag, status, hide, range, priority, shown,
+      scroll: window.scrollY, open: el.querySelector('.vl-filter').open });
+  }
+  function onLeave() {
+    remember();
+    el.dataset.resumeList = JSON.stringify([initialStatus, initialRange, initialPriority]);
+    dispose();
+  }
+  el.addEventListener('view-leave', onLeave);
   let timer;
   function dispose() {
+    el.removeEventListener('view-leave', onLeave);
     clearTimeout(timer);
     observer.disconnect();
     observer.takeRecords();
@@ -199,6 +233,7 @@ export function renderVocabList(el, words, srs, onBack, initialStatus = 'all', r
     list.querySelectorAll('.vl-m').forEach(n => n.classList.toggle('masked', hide));
   };
   el.querySelector('#vlBack').onclick = () => {
+    remember();
     dispose();
     onBack();
     window.scrollTo(0, 0);
@@ -218,6 +253,7 @@ export function renderVocabList(el, words, srs, onBack, initialStatus = 'all', r
       known = getKnownWords();
       r.querySelector('.vl-flag').setAttribute('aria-pressed', String(!!flags[w.id]));
       r.querySelector('.vl-known').setAttribute('aria-pressed', String(!!known[w.id]));
+      r.querySelector('.vl-known').textContent = known[w.id] ? '出題に戻す' : '出題から外す';
       updateCounts();
       return;
     }
@@ -227,5 +263,5 @@ export function renderVocabList(el, words, srs, onBack, initialStatus = 'all', r
     if (speechSupported) speak(w.word);
   };
   updateCounts();
-  reset();
+  reset(!!saved);
 }

@@ -43,10 +43,21 @@ export function questionTools(el, kind, id, prompt, count = 1) {
     prompt || el.querySelector('.qtext')?.textContent || ''));
 }
 
+// 教材の最初の一文を理由として先に示し、残りの説明・訳はその後で読めるようにする。
+export function answerReason(text, details = false) {
+  const explanation = String(text ?? '').trim();
+  const first = explanation.match(/^[^。！？\n]+[。！？]?/)?.[0] ?? explanation;
+  if (details) {
+    const rest = explanation.slice(first.length).trim();
+    return rest ? `<h3>詳しい解説</h3><p>${esc(rest)}</p>` : '';
+  }
+  return first ? `<p class="answer-reason">${esc(first)}</p>` : '';
+}
+
 export function addQuestionFlag(el, id) {
   const button = document.createElement('button');
   button.className = 'btn sm question-flag';
-  button.textContent = '⚑ わからなかった';
+  button.textContent = '⚑ 要注意にチェック（正解でも可）';
   button.setAttribute('aria-pressed', String(!!getQuestionFlags()[id]));
   button.onclick = () => {
     const marked = button.getAttribute('aria-pressed') !== 'true';
@@ -67,8 +78,8 @@ function addPracticeMode(el, kind) {
   const key = reading ? 'practiceTimer' : 'listeningExamMode';
   const label = reading ? '練習タイマー' : '本番モード';
   const hint = reading ? '解答中の時間を計ります。'
-    : kind === 'p3' || kind === 'p4' ? '1つの音声につき、最終設問の解答まで1回だけ再生できます。'
-      : '解答前に1回だけ再生できます。';
+    : kind === 'p3' || kind === 'p4' ? 'オンは音声ごとに1回、オフは何度でも聞けます。'
+      : 'オンは解答前に1回、オフは何度でも聞けます。';
   el.querySelector('.practice-settings').insertAdjacentHTML('beforeend', `
     <label class="practice-mode">
       <span><b>${label}</b><small>${hint}</small></span>
@@ -165,17 +176,28 @@ export function passageLayout(kind) {
     const toggle = document.createElement('button');
     toggle.className = 'btn sm passage-toggle';
     body.before(toggle);
+    if (kind === 'p7') toggle.classList.add('reading-toggle');
     body.tabIndex = 0;
     function layout() {
       body.classList.toggle('fixed-passage', fixed);
-      toggle.textContent = fixed ? '全文表示' : '固定表示';
+      toggle.textContent = fixed ? '本文を広げる' : '本文を固定';
       const gap = body.querySelector('.gap.cur');
       if (fixed && gap) {
         const top = gap.getBoundingClientRect().top - body.getBoundingClientRect().top;
         body.scrollTop += top - body.clientHeight / 2;
       }
     }
-    toggle.onclick = () => { fixed = !fixed; layout(); };
+    toggle.onclick = () => {
+      const readingTop = el.querySelector('.qbar').getBoundingClientRect().bottom + toggle.offsetHeight;
+      const offset = fixed ? body.scrollTop : Math.max(0, readingTop - body.getBoundingClientRect().top);
+      fixed = !fixed;
+      layout();
+      if (kind === 'p7') {
+        if (fixed) body.scrollTop = offset;
+        const top = body.getBoundingClientRect().top + (fixed ? 0 : offset);
+        window.scrollBy(0, top - readingTop);
+      }
+    };
     layout();
   };
 }
@@ -186,7 +208,7 @@ export function bindQuizExit(el, results, timer, leave) {
     const dialog = document.createElement('dialog');
     dialog.className = 'timer-dialog exit-dialog';
     dialog.setAttribute('aria-labelledby', 'exitMessage');
-    dialog.innerHTML = `<p id="exitMessage">演習を終了して戻りますか？ ここまでの解答は記録されています。</p>
+    dialog.innerHTML = `<p id="exitMessage">演習を終了しますか？<br><span class="exit-note">解答した分は保存済みです。</span></p>
       <form method="dialog">
         <button class="btn primary" autofocus value="continue">続ける</button>
         <button class="btn" value="exit">終了する</button>
@@ -284,10 +306,10 @@ export function addPracticeGroups(el, questions, kind, total, start, onExam) {
 
   const solved = getSolved();
   const flags = getQuestionFlags();
-  const groups = { 新規: [], 学習済み: [], 要注意: [] };
+  const groups = { 未記録: [], 学習済み: [], 要注意: [] };
   for (const question of questions) {
     const id = question.id;
-    const group = flags[id] ? '要注意' : solved[id] ? '学習済み' : '新規';
+    const group = flags[id] ? '要注意' : solved[id] ? '学習済み' : '未記録';
     groups[group].push(question);
   }
   const button = el.querySelector('.cta.primary');
@@ -310,10 +332,22 @@ export function addPracticeGroups(el, questions, kind, total, start, onExam) {
   label.className = 'word-range';
   label.append('学習状態', state);
   settings.querySelector('.question-count').before(label);
+  label.insertAdjacentHTML('afterend', '<p class="hint">未記録は解答履歴のない問題です。以前の版で解いた問題も含みます。チェックした問題は「要注意」、その他の解答済みの問題は「学習済み」に入ります。</p>');
+  const clear = document.createElement('button');
+  clear.type = 'button';
+  clear.className = 'btn sm';
+  clear.textContent = '条件を解除';
+  clear.onclick = () => {
+    state.value = '';
+    delete el.dataset.practiceGroup;
+    chips.querySelector('button')?.click();
+  };
+  button.after(clear);
   const update = () => {
     button.querySelector('[data-condition]').textContent = [condition, state.value].filter(Boolean).join('・');
     el.querySelector('.question-count input').dispatchEvent(new Event('input'));
     button.disabled = !pool().length;
+    clear.hidden = !button.disabled;
     if (button.disabled) el.querySelector('.count-note').textContent = 'この条件に合う問題がありません。';
   };
   state.onchange = () => { el.dataset.practiceGroup = state.value; update(); };
@@ -382,8 +416,8 @@ export function runQuiz(el, opts) {
     fb.innerHTML = `<div class="fb">
       <div class="verdict ${ok ? 'ok' : 'ng'}"><span class="mark">${ok ? '○' : '×'}</span>
         <div><b>${ok ? '正解' : '不正解'}</b><span>正解は ${LETTERS[q.answer]}. ${esc(q.choices[q.answer])}</span></div></div>
-      <div class="expl"><h3>解説</h3><p>${esc(q.explanation_ja)}</p>${extra?.(q) ?? ''}</div></div>`;
-    fb.querySelector('.verdict').after(answerTime(duration));
+      ${answerReason(q.explanation_ja)}<div class="expl">${answerReason(q.explanation_ja, true)}${extra?.(q) ?? ''}</div></div>`;
+    (fb.querySelector('.answer-reason') ?? fb.querySelector('.verdict')).after(answerTime(duration));
     addQuestionFlag(el, q.id);
     questionTools(el, kind, q.id, q.sentence || q.script || q.question);
     const next = el.querySelector('#qNext');
@@ -405,7 +439,7 @@ export function showResults(el, results, opts, leave, timer) {
   const { summaryText, summaryTag, title, question, stimulus, bind, extra } = opts;
   const correct = results.filter(r => r.ok).length;
   const pct = results.length ? Math.round(correct / results.length * 100) : 0;
-  const homeLabel = opts.homeLabel ?? (el.id === 'view-stats' ? '記録に戻る' : 'ホームに戻る');
+  const homeLabel = opts.homeLabel ?? (el.id === 'view-stats' ? '記録に戻る' : '演習の設定に戻る');
   function list(index) {
     stopSpeech();
     el.innerHTML = `
@@ -455,7 +489,7 @@ export function showResults(el, results, opts, leave, timer) {
       <div id="qFb"><div class="fb">
         <div class="verdict ${ok ? 'ok' : 'ng'}"><b>${ok ? '正解' : '不正解'}</b>
           <div>あなたの解答　${LETTERS[chosen]}<br>正解　${LETTERS[q.answer]}</div></div>
-        <div class="expl">${set && !showFull ? partialNotice : `<h3>解説</h3><p>${esc(q.explanation_ja)}</p>`}
+        ${!set || showFull ? answerReason(q.explanation_ja) : ''}<div class="expl">${set && !showFull ? partialNotice : answerReason(q.explanation_ja, true)}
           ${extra?.(q, set, n, showFull) ?? ''}</div>
       </div></div>
       <div class="actionbar"><div class="in two">
@@ -464,7 +498,7 @@ export function showResults(el, results, opts, leave, timer) {
       </div></div>`;
     bind?.(el, set ?? q);
     questionTools(el, opts.kind, id, q.sentence || q.script || q.question || set?.passage);
-    el.querySelector('.verdict').after(answerTime(results[index].duration));
+    (el.querySelector('.answer-reason') ?? el.querySelector('.verdict')).after(answerTime(results[index].duration));
     addQuestionFlag(el, id);
     if (set) layoutPassage(el);
     el.querySelector('#qResults').onclick = () => list(index);

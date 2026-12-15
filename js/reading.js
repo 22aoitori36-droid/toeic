@@ -5,7 +5,7 @@ import { renderPart7 } from './part7.js';
 
 export function renderReading(el, data) {
   renderSegmented(el, data, {
-    key: 'ui.reading',
+    key: 'ui.reading', initial: 'p5',
     parts: [
       { id: 'p5', label: 'Part 5', render: renderPart5 },
       { id: 'p6', label: 'Part 6', render: renderPart6 },

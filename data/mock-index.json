@@ -4,6 +4,15 @@
     "title": "第1回 ハーフ模試",
     "file": "mock01.json",
     "questions": 100,
-    "minutes": 60
+    "minutes": 60,
+    "partCounts": [
+      3,
+      14,
+      18,
+      15,
+      15,
+      8,
+      27
+    ]
   }
 ]

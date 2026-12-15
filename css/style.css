@@ -588,13 +588,21 @@ input[type="checkbox"] { accent-color: var(--accent); }
 #qExit, #vExit { justify-self: start; }
 .qbar .timer-pause { justify-self: end; }
 .qbar .prog { position: absolute; inset: auto 0 0; height: 3px; border-radius: 0; }
+.reading-toggle { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--quiz-header-height, 60px)); z-index: 2; }
 .passage-toggle { display: block; min-height: 44px; margin: 0 12px 8px auto; }
 .stimbody.fixed-passage { max-height: 45vh; max-height: 45dvh; overflow-y: auto; grid-auto-rows: max-content; }
 #vUndo, #vExclude { min-height: 44px; }
 #vUndo { justify-self: end; }
 .expl .point, .expl .point > * { min-width: 0; overflow-wrap: anywhere; }
 .expl .point .en { display: block; white-space: pre-wrap; line-height: 1.7; }
-html:has(body.inquiz) { scroll-padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+html:has(body.inquiz) { scroll-padding-bottom: var(--bar-clearance, 110px); }
+body.inquiz .app { padding-bottom: var(--bar-clearance, 110px); }
+body:not(.inquiz) .app { padding-bottom: var(--tab-clearance, 112px); }
+.answer-reason { margin-block: 8px; line-height: 1.65; }
+.exit-dialog p { word-break: auto-phrase; }
+.exit-note { display: inline-block; max-width: 100%; }
+body.inquiz :is(.offline-info,.trademark-note), .app:not(:has(#view-stats.active)) .trademark-note { display: none; }
+@media (max-height: 700px) { .vl-tools { position: static; } }
 
 /* 更新案内は開始画面・結果・設定にだけ表示する。 */
 .update-notice { display: none; }

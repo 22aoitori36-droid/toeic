@@ -80,10 +80,10 @@ export function renderVocab(el, data) {
       </section>
       <div id="examPlan"></div>
       <div class="word-heading"><h2>単語帳</h2><span>定着 ${mastered} / ${words.length.toLocaleString('ja-JP')} 語</span></div>
-      <p class="hint">「わかった」を復習も含めて4回連続で選ぶと定着します。「覚えた」は自分で出題から外した単語です。</p>
+      <p class="hint">復習を重ねると自動で「定着」になります。自分で出題から外した単語は、一覧から戻せます。</p>
       <div class="list-card">
         ${wordRow('vList', '単語一覧', selected.length, icon('M4 5h16v14H4zM8 9h8M8 13h5'))}
-        ${wordRow('vKnown', '覚えた', knownCount, check)}
+        ${wordRow('vKnown', '出題から外した単語', knownCount, check)}
         ${wordRow('vChecked', 'チェック', flagged, icon('M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0'))}
         ${speechSupported ? `<button class="word-row" id="vListen">${icon('M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z')}<b>聞き流し</b><span>英語 → 日本語</span>${chevron}</button>` : ''}
       </div>
@@ -182,7 +182,7 @@ export function renderVocab(el, data) {
     el.innerHTML = `
       <div class="qbar">
         <button class="btn sm exit-button" id="vExit">終了</button>
-        <span class="cnt">${done}/${total}</span>
+        <span class="cnt">完了 ${done}/${total}</span>
         ${undoButton()}
         <div class="prog"><span style="width:${done / total * 100}%"></span></div>
       </div>
@@ -195,14 +195,14 @@ export function renderVocab(el, data) {
           <p class="vex">${esc(w.example)}</p>
           <p class="hint">${esc(w.example_ja)}</p>
           ${speechSupported ? '<button class="btn sm" id="vSpeakEx">🔊 例文</button>' : ''}
-          <button class="btn sm vflag" id="vFlag" aria-pressed="${!!load('flag', {})[w.id]}">⚑ わからない単語としてチェック</button>
-          <button class="btn sm" id="vExclude">今後出題しない（覚えたに入れる）</button>
+          <button class="btn sm vflag" id="vFlag" aria-pressed="${!!load('flag', {})[w.id]}">⚑ 後で見返す</button>
+          <button class="btn sm" id="vExclude">今後の出題から外す</button>
         </div>
       </div>
       <div class="actionbar">
         <div class="in" id="vShowRow"><button class="btn primary wide" id="vShow">答えを見る</button></div>
         <div class="in two" id="vRate" hidden>
-          <button class="btn r-unknown" data-r="unknown">わからない</button>
+          <button class="btn r-unknown" data-r="unknown">もう一度練習</button>
           <button class="btn r-know" data-r="know">わかった</button>
         </div>
       </div>`;
@@ -265,5 +265,9 @@ export function renderVocab(el, data) {
     el.querySelector('#vDone').onclick = leave;
   }
 
-  start();
+  if (el.dataset.resumeList) {
+    const args = JSON.parse(el.dataset.resumeList);
+    delete el.dataset.resumeList;
+    renderVocabList(el, words, load('srs', {}), start, ...args);
+  } else start();
 }
