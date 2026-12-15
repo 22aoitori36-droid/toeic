@@ -205,7 +205,7 @@ mark.fill{background:var(--ok-soft);color:var(--ink);border-radius:4px;padding:0
 
 /* Part 1 写真 */
 .qcard:has(.photo) + .choices:has(button.choice:enabled) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.qcard:has(.playrow) .photo img { height: clamp(85px, 22svh, 210px); object-fit: contain; }
+.qcard:has(.playrow, #mockPlay) .photo img { height: clamp(85px, 22svh, 210px); object-fit: contain; }
 .play-status:empty { display: none; }
 .hint.audio-error { color: var(--ng); font-weight: 700; }
 .photo { margin: 0 0 12px; border-radius: 14px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--line); }

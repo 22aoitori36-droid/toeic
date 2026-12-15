@@ -119,7 +119,7 @@ export async function renderMock(el) {
       <p>時間切れで自動採点します。未解答は不正解です。画面を離れると中断し、残り時間を保存します。</p>
       <p>リスニングでは前の問題に戻れません。再生中に中断すると、その音声は再生済みになります。ヘッドホンを使う場合は、接続と音量を確認してください。</p>
       ${button('soundCheck', '音声を確認する')}
-      <p class="hint" role="status">${speechSupported ? '' : 'この環境では音声が使えません。問題はスキップできます。'}</p>
+      <p class="hint" role="status"></p>
       ${button('mockStart', '模試を始める', 'primary')}${button('mockCancel', '模試一覧に戻る')}
     </div>`;
     const check = find('#soundCheck');
@@ -140,7 +140,7 @@ export async function renderMock(el) {
       notice.classList.toggle('audio-error', !ok);
       notice.textContent = ok ? '音声が聞こえたら模試を始めてください。' : '音声を再生できませんでした。端末の音声設定を確認して再度お試しください。';
     };
-    find('#mockCancel').onclick = home;
+    find('#mockCancel').onclick = () => { stopSpeech(); home(); };
     find('#mockStart').onclick = () => {
       if (restart && !confirm('中断した回答を消して最初から始めますか？')) return;
       stopSpeech();
