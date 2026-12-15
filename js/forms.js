@@ -1,11 +1,12 @@
 // Googleフォームの「事前入力したリンク」から URL と entry 番号を設定する。
-// 共用フォームの場合はカテゴリを選択済みの URL をそれぞれ指定する。
+// カテゴリの値はフォームの選択肢と同じ表記にする。
 // フォーム側のメールアドレス収集はオフにし、個人情報を必須にしない。
-const sharedUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSdYqcXCEFRxjru9noxOMyDx0L2_mugDTq3f3t_5PcUPRiWSUA/viewform';
+const sharedUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSdYqcXCEFRxjru9noxOMyDx0L2_mugDTq3f3t_5PcUPRiWSUA/viewform?usp=pp_url';
+const categoryField = 'entry.1177947703';
 
 export const forms = {
-  report: { url: sharedUrl, questionField: '', categoryField: '', category: '問題の誤り' },
-  feedback: { url: sharedUrl, categoryField: '', category: '改善案・やってほしいこと' },
+  report: { url: sharedUrl, questionField: 'entry.616382819', categoryField, category: '問題文や選択肢の誤り' },
+  feedback: { url: sharedUrl, categoryField, category: '改善案・やってほしいこと' },
 };
 
 export function formLink(type, id, part, prompt = '') {
