@@ -1,6 +1,6 @@
 const PREFIX = 'toeic.';
 const SCHEMA = 2;
-const LEARNING_KEYS = ['srs', 'flag', 'log', 'wrong', 'genre', 'solved', 'qflag', 'known'];
+const LEARNING_KEYS = ['srs', 'flag', 'log', 'wrong', 'genre', 'solved', 'qflag', 'known', 'mock.history', 'mock.progress'];
 const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 
 export function load(key, fallback) {
