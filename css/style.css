@@ -669,3 +669,13 @@ html:has(body.inquiz) { scroll-padding-bottom: calc(90px + env(safe-area-inset-b
 .exam-banner b { font-size: 16px; font-variant-numeric: tabular-nums; }
 .exam-banner small { font-size: 12px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 .exam-setting { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+
+.question-tools, .question-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-block: 12px;
+}
+.question-tools small { color: var(--ink-soft); }
+.question-search input { flex: 1 1 12rem; min-width: 0; }
