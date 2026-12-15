@@ -1,6 +1,6 @@
 import { choicesTr } from './trhtml.js';
 import { esc, addSinglePractice } from './quiz.js';
-import { speakSequence, speechSupported, bindPlayback } from './speech.js';
+import { speechSupported, bindPlayback, playRow, splitSentences } from './speech.js';
 import { load } from './storage.js';
 import { dateStr } from './srs.js';
 
@@ -13,18 +13,20 @@ export const lsOptions = {
   kind: 'ls',
   hideChoices: q => q.readChoices,
   question: q => `<div class="qmeta"><span class="tag subj">${TYPE_NAME[q.type]}</span></div>
-    <div class="playrow">
-      <button class="btn primary" id="lsPlay">▶ 再生</button>
-      <button class="btn" id="lsSlow">🐢 遅め</button>
-    </div>
+    ${playRow()}
     <p class="qtext">${esc(q.question)}</p>`,
   bind: (root, q, state) => {
-    const play = rate => {
-      const texts = [q.script];
-      if (q.readChoices) q.choices.forEach((c, k) => texts.push(`${LETTERS[k]}. ${c}`));
-      return speakSequence(texts, { rate });
+    const segments = () => {
+      // 会話・アナウンスは文ごとに区切って、区間リピートで選べるようにする。
+      const parts = q.type === 'talk' ? splitSentences(q.script) : [q.script];
+      const list = parts.map((text, k) => ({
+        text, gap: k === parts.length - 1 ? 500 : 250,
+        label: q.type === 'talk' ? `${k + 1}文目` : '問いかけ',
+      }));
+      if (q.readChoices) q.choices.forEach((c, k) => list.push({ text: `${LETTERS[k]}. ${c}`, label: `(${LETTERS[k]})`, gap: 500 }));
+      return list;
     };
-    bindPlayback(root, play, state);
+    bindPlayback(root, segments, state);
   },
   extra: q => `<div class="point"><div class="pt">スクリプト</div><p class="en">${esc(q.script)}</p>${q.script_ja ? `<p class="tr">${esc(q.script_ja)}</p>` : ''}</div>${choicesTr(q, { question: q.type === 'talk' ? q.question_ja : '' })}`,
   summaryText: q => q.script,

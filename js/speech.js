@@ -1,10 +1,14 @@
-import { getSettings } from './storage.js';
+import { getSettings, setSettings } from './storage.js';
 
 const synth = window.speechSynthesis;
 let voices = [];
+let jaVoices = [];
 
 function loadVoices() {
-  if (synth) voices = synth.getVoices().filter(v => v.lang.toLowerCase().startsWith('en'));
+  if (!synth) return;
+  const all = synth.getVoices();
+  voices = all.filter(v => v.lang.toLowerCase().startsWith('en'));
+  jaVoices = all.filter(v => v.lang.toLowerCase().startsWith('ja'));
 }
 if (synth) {
   loadVoices();
@@ -12,6 +16,8 @@ if (synth) {
 }
 
 function pickVoice(lang) {
+  // 日本語は日本語の声だけを使う。なければ端末の既定の声に任せる。
+  if (lang.startsWith('ja')) return jaVoices[0] || null;
   return voices.find(v => v.lang.replace('_', '-') === lang) || voices[0] || null;
 }
 
@@ -36,21 +42,63 @@ export function speak(text, { rate, lang = 'en-US', voice, pitch } = {}) {
 
 // 中断時は発話間の待ち時間にある読み上げも打ち切る。
 let sequence = 0;
+let playing = 0;
+let onPlayingChange = null;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+export const isPlaying = () => playing !== 0 && playing === sequence;
+
 export function stopSpeech() {
   sequence++;
   synth?.cancel();
+  onPlayingChange?.();
 }
 
-// 選択肢などを順に読む（間に少し間を置く）
-export async function speakSequence(texts, opts = {}) {
+// ---- 速度 ----
+// 段階切替は「設定の読み上げ速度」を1.0倍として掛ける。0.75倍は従来の遅め（0.65）とほぼ同じ速さ。
+export const SPEEDS = [0.75, 1, 1.25];
+export const speedLabel = f => `${f === 1 ? '1.0' : f}倍`;
+export const normalizeSpeed = f => (SPEEDS.includes(f) ? f : 1);
+export function scaledRate(factor) {
+  const r = getSettings().rate * normalizeSpeed(factor);
+  return Math.min(2, Math.max(0.5, Math.round(r * 100) / 100));
+}
+
+// segments: [{ text, lang?, voice?, pitch?, gap? }]
+// rate は数値か関数（関数なら文ごとに読み直すので、再生中の速度変更が次の文から効く）。
+// from〜to を読み、loop なら止めるまで繰り返す。
+// 戻り値: true=最後まで再生、false=再生できなかった、null=途中で止めた
+export async function playSegments(segments, { rate, from = 0, to = segments.length - 1, loop = false, onStart, alive } = {}) {
   const token = ++sequence;
-  for (const t of texts) {
-    if (token !== sequence) return false;
-    const ok = await speak(t, opts);
-    if (!ok) return false;
-    await new Promise(r => setTimeout(r, 500));
+  if (!segments.length || from > to) return false;
+  playing = token;
+  onPlayingChange?.();
+  try {
+    do {
+      for (let k = from; k <= to; k++) {
+        if (token !== sequence) return null;
+        if (alive && !alive()) { if (token === sequence) stopSpeech(); return null; }
+        const s = segments[k];
+        onStart?.(k);
+        const ok = await speak(s.text, { rate: typeof rate === 'function' ? rate() : rate, lang: s.lang, voice: s.voice, pitch: s.pitch });
+        if (token !== sequence) return null;
+        if (!ok) return false;
+        await wait(s.gap ?? 500);
+      }
+      if (loop) await wait(700);
+    } while (loop && token === sequence);
+    return token === sequence ? true : null;
+  } finally {
+    if (playing === token) playing = 0;
+    onPlayingChange?.();
   }
-  return true;
+}
+
+export const sequenceSegments = (texts, labels = []) =>
+  texts.map((text, k) => ({ text, label: labels[k] ?? `${k + 1}`, gap: 500 }));
+
+// 選択肢などを順に読む（間に少し間を置く）
+export function speakSequence(texts, opts = {}) {
+  return playSegments(sequenceSegments(texts), opts);
 }
 
 // ---- 会話の読み上げ（話者ごとに声を変える） ----
@@ -73,50 +121,127 @@ export function assignVoices(speakers) {
 }
 
 // lines: [{ s: 話者の番号, text }]
-export async function speakDialogue(lines, speakers, { rate } = {}) {
+const WHO = { female: '女性', male: '男性' };
+export function dialogueSegments(lines, speakers) {
   const vs = assignVoices(speakers);
-  const token = ++sequence;
-  for (const ln of lines) {
-    if (token !== sequence) return false;
-    const { voice, pitch } = vs[ln.s] ?? vs[0];
-    const ok = await speak(ln.text, { rate, voice, pitch });
-    if (!ok) return false;
-    await new Promise(r => setTimeout(r, 350));
-  }
-  return true;
+  const several = speakers.length > 1;
+  return lines.map((ln, k) => {
+    const who = several ? WHO[speakers[ln.s]?.gender] : '';
+    return { text: ln.text, ...(vs[ln.s] ?? vs[0]), gap: 350, label: `${k + 1}文目${who ? `（${who}）` : ''}` };
+  });
 }
 
-// state は問題または会話ごとに共有する。復習・見返しでは渡さない。
-export function bindPlayback(root, play, state) {
+export function speakDialogue(lines, speakers, { rate } = {}) {
+  return playSegments(dialogueSegments(lines, speakers), { rate });
+}
+
+// 英文を文ごとに分ける（区間リピート用）
+export const splitSentences = text => String(text ?? '').replace(/([.?!]["')]?)\s+(?=[A-Z0-9"'(])/g, '$1\n').split('\n').map(s => s.trim()).filter(Boolean);
+
+const speedButtons = selected => SPEEDS.map(f =>
+  `<button type="button" class="speed-btn" data-speed="${f}" aria-pressed="${f === selected}">${speedLabel(f)}</button>`).join('');
+
+// 速度の段階切替（0.75／1.0／1.25倍）。onChange(倍率) で保存先を決める。
+export function speedControl(selected, label = '速度') {
+  return `<div class="speed" role="group" aria-label="${label}"><span>${label}</span>${speedButtons(normalizeSpeed(selected))}</div>`;
+}
+export function bindSpeedControl(root, onChange) {
+  root.querySelectorAll('.speed-btn').forEach(b => b.onclick = () => {
+    const f = Number(b.dataset.speed);
+    root.querySelectorAll('.speed-btn').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    onChange(f);
+  });
+}
+
+// リスニング問題の再生欄。中身は bindPlayback が作る。
+export const playRow = () => '<div class="playrow"></div>';
+
+const listeningSpeed = () => normalizeSpeed(getSettings().listeningSpeed);
+
+// getSegments() は [{ text, label, voice?, pitch?, gap? }] を返す。
+// state は問題または会話ごとに共有する（本番モードの1回再生）。復習・見返しでは渡さない。
+export function bindPlayback(root, getSegments, state) {
   const row = root.querySelector('.playrow');
-  const [normal, slow] = row.querySelectorAll('button');
-  const status = row.querySelector('.play-status') ?? document.createElement('span');
-  status.className = 'hint play-status';
-  status.setAttribute('role', 'status');
-  row.append(status);
+  const segments = getSegments();
+  const options = segments.map((s, k) => `<option value="${k}">${s.label ?? k + 1}</option>`).join('');
+  row.innerHTML = `
+    <div class="play-main">
+      <button type="button" class="btn primary" data-act="play">▶ 再生</button>
+      <button type="button" class="btn" data-act="repeat" aria-expanded="false">🔁 区間リピート</button>
+    </div>
+    ${speedControl(listeningSpeed())}
+    <div class="repeat-panel" hidden>
+      <label>開始<select data-from>${options}</select></label>
+      <label>終了<select data-to>${options}</select></label>
+      <button type="button" class="btn sm" data-act="loop">🔁 くり返し再生</button>
+      <p class="hint">選んだ区間を、止めるまでくり返します。</p>
+    </div>
+    <span class="hint play-status" role="status"></span>`;
+  const playBtn = row.querySelector('[data-act="play"]');
+  const repeatBtn = row.querySelector('[data-act="repeat"]');
+  const loopBtn = row.querySelector('[data-act="loop"]');
+  const panel = row.querySelector('.repeat-panel');
+  const from = row.querySelector('[data-from]');
+  const to = row.querySelector('[data-to]');
+  const status = row.querySelector('.play-status');
+  to.value = String(segments.length - 1);
+  let mode = '';
+  const rate = () => scaledRate(listeningSpeed());
+  // 別のタブへ移ったら止める（区間リピートが裏で鳴り続けないように）。
+  const view = root.closest?.('.view') ?? root;
+  const viewActive = () => view.isConnected && (!view.classList.contains('view') || view.classList.contains('active'));
+
   function render() {
-    normal.disabled = slow.disabled = !!state?.used;
-    if (!state) status.textContent = '';
+    if (!row.isConnected) return;
+    const active = isPlaying() && mode;
+    if (!active) mode = '';
+    playBtn.textContent = mode === 'play' ? '■ 停止' : '▶ 再生';
+    loopBtn.textContent = mode === 'loop' ? '■ 停止' : '🔁 くり返し再生';
+    playBtn.disabled = !!state?.used || mode === 'loop';
+    // 本番モードは1回だけなので区間リピートは使わない。
+    repeatBtn.hidden = !!state;
+    if (state) panel.hidden = true;
+    if (!state) status.textContent = mode === 'loop' ? `区間リピート中（${from.selectedOptions[0]?.textContent}〜${to.selectedOptions[0]?.textContent}）` : '';
     else if (state.failed) status.textContent = '再生できませんでした。もう一度お試しください。';
-    else status.textContent = state.used ? '本番モード：再生済み' : '本番モード：通常・遅めのいずれか1回です。';
+    else status.textContent = state.used ? '本番モード：再生済み' : '本番モード：選んだ速度で1回だけ再生できます。';
   }
-  async function start(rate) {
-    if (!state) return play(rate);
+  onPlayingChange = render;
+
+  async function run(nextMode, opts) {
+    mode = nextMode;
+    const result = await playSegments(segments, { rate, alive: () => viewActive() && (nextMode !== 'loop' || row.isConnected), ...opts });
+    return result;
+  }
+  async function start() {
+    if (mode === 'play') return stopSpeech();
+    if (!state) return run('play', {});
     if (state.used) return;
     state.used = true;
     state.failed = false;
     render();
-    let success = false;
-    try { success = await play(rate); }
+    let result = false;
+    try { result = await run('play', {}); }
     catch (error) { console.warn('音声を再生できませんでした', error); }
-    if (!success) {
+    if (result === false) {
       state.used = false;
       state.failed = true;
       state.render?.();
     }
   }
+  function loop() {
+    if (mode === 'loop') return stopSpeech();
+    let a = Number(from.value), b = Number(to.value);
+    if (a > b) { [a, b] = [b, a]; from.value = String(a); to.value = String(b); }
+    run('loop', { from: a, to: b, loop: true });
+  }
   if (state) state.render = render;
-  normal.onclick = () => start();
-  slow.onclick = () => start(0.65);
+  playBtn.onclick = start;
+  loopBtn.onclick = loop;
+  repeatBtn.onclick = () => {
+    panel.hidden = !panel.hidden;
+    repeatBtn.setAttribute('aria-expanded', String(!panel.hidden));
+    if (panel.hidden && mode === 'loop') stopSpeech();
+  };
+  bindSpeedControl(row, f => setSettings({ listeningSpeed: f }));
   render();
 }

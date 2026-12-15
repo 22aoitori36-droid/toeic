@@ -509,6 +509,38 @@ input[type="checkbox"] { accent-color: var(--accent); }
 .play-status { grid-column: 1 / -1; text-align: center; }
 .playrow button:disabled { opacity: .55; cursor: default; }
 
+/* 速度の段階切替・区間リピート・単語の聞き流し */
+.playrow { grid-template-columns: minmax(0, 1fr); }
+.play-main { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 8px; }
+.play-main .btn { padding: 0 10px; white-space: nowrap; }
+.play-main .btn[hidden] { display: none; }
+.play-main:has(.btn[hidden]) { grid-template-columns: minmax(0, 1fr); }
+.speed { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-soft); }
+.speed > span { flex: none; margin-right: 2px; }
+.speed-btn { flex: 1 1 0; min-width: 0; min-height: 40px; padding: 0 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.speed-btn[aria-pressed="true"] { background: var(--accent-cta); border-color: var(--accent-cta); color: var(--accent-ink); }
+.repeat-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+.repeat-panel[hidden] { display: none; }
+.repeat-panel label { display: grid; gap: 4px; font-size: 13px; color: var(--ink-soft); min-width: 0; }
+.repeat-panel select { width: 100%; min-width: 0; min-height: 40px; padding: 0 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font-size: 15px; }
+.repeat-panel .btn, .repeat-panel .hint { grid-column: 1 / -1; }
+.repeat-panel .hint { margin: 0; }
+.listen-card { text-align: center; justify-items: center; min-height: 220px; align-content: center; }
+.listen-card .qmeta { justify-content: center; }
+.listen-card .vword { font-size: clamp(30px, 10vw, 42px); }
+.listen-card .vex { margin: 0; }
+.listen-now { min-height: 1.7em; margin: 0; }
+.listen-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: 8px; margin: 14px 0 10px; }
+.listen-controls .btn { padding: 0 8px; white-space: nowrap; font-size: 15px; }
+.listen-controls .btn:disabled { opacity: .5; cursor: default; }
+.listen-settings { margin: 14px 0 10px; }
+.listen-settings .chk { display: flex; align-items: center; gap: 8px; font-size: 14px; margin: 10px 0 14px; }
+.listen-settings .chk input { width: 20px; height: 20px; accent-color: var(--accent); }
+@media (max-width: 370px) {
+  .listen-controls .btn, .play-main .btn { font-size: 14px; padding: 0 6px; }
+  .speed-btn { font-size: 13px; padding: 0 4px; }
+}
+
 /* 模試 */
 .tabbar .in { grid-template-columns: 1fr 1.35fr 1.2fr 1fr 1fr; }
 .tabbar .tab { white-space: nowrap; }
