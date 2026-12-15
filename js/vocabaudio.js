@@ -91,7 +91,7 @@ export function renderVocabListen(el, words, onBack) {
     window.scrollTo(0, 0);
     el.innerHTML = `
       <div class="qbar">
-        <button class="iconbtn" id="laExit" aria-label="終了">✕</button>
+        <button class="btn sm exit-button" id="laExit">終了</button>
         <span class="cnt" id="laCount"></span>
         <span></span>
         <div class="prog"><span id="laProg" style="width:0%"></span></div>
@@ -118,7 +118,7 @@ export function renderVocabListen(el, words, onBack) {
           <option value="seq" ${prefs.order === 'seq' ? 'selected' : ''}>番号順</option>
           <option value="shuffle" ${prefs.order === 'shuffle' ? 'selected' : ''}>シャッフル</option></select></label>
         <label class="word-range">英語と日本語の間<select id="laGap">${GAPS.map(g => `<option value="${g}" ${prefs.gap === g ? 'selected' : ''}>${g}秒</option>`).join('')}</select></label>
-        <label class="chk"><input type="checkbox" id="laExample" ${prefs.example ? 'checked' : ''}> 例文も読む（英語のみ）</label>
+        <label class="chk"><input type="checkbox" role="switch" id="laExample" ${prefs.example ? 'checked' : ''}> 例文も読む（英語のみ）</label>
       </details>
       <p class="hint">画面を見なくても、英語 → 間 → 日本語の順に続けて読み上げます。聞き流しは学習記録に含めません。端末によっては、画面を消したりほかのアプリに切り替えたりすると止まります。</p>`;
 

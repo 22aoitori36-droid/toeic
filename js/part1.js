@@ -61,7 +61,7 @@ export function renderPart1(el, data) {
         return `<button class="chip" data-t="${esc(t)}" aria-pressed="${t === kindLabel}">${esc(t)}<span class="cn">${c}</span></button>`;
       }).join('')}</div>
       <p class="hint" style="margin-top:12px">写真を見て、読み上げられる4つの文から正しいものを選びます。文は解答後に表示されます。</p>
-      <button class="cta primary" id="p1Start"><b>始める</b><span>${esc(kindLabel)} から <b data-size></b> 問</span><i>→</i></button>`;
+      <button class="cta primary" id="p1Start"><b><span data-size></span>問を始める</b><span data-condition>${esc(kindLabel)}</span><i>→</i></button>`;
     el.querySelectorAll('.chip').forEach(c => c.onclick = () => { kindLabel = c.dataset.t; home(); });
     addSinglePractice(el, pool(), p1Options, home, all.length);
   }

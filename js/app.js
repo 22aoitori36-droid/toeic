@@ -36,6 +36,7 @@ function applyTheme() {
   else document.documentElement.dataset.theme = t;
   const button = document.getElementById('themeBtn');
   const labels = { auto: '端末に合わせる', light: 'ライト', dark: 'ダーク' };
+  document.getElementById('themeLabel').textContent = t === 'auto' ? '端末設定' : labels[t];
   button.title = `テーマ切替（現在：${labels[t] ?? labels.auto}）`;
   button.setAttribute('aria-label', button.title);
   button.querySelectorAll('[data-theme-icon]').forEach(icon => {
@@ -102,7 +103,7 @@ function initInstallGuide() {
   const title = document.getElementById('installGuideTitle');
   const standalone = window.matchMedia('(display-mode: standalone)');
   const canShow = () => !standalone.matches && navigator.standalone !== true;
-  title.textContent = apple ? 'iPhone・iPad の方へ' : 'Android（Chrome）の方へ';
+  title.textContent = 'ホーム画面への追加方法';
   document.getElementById(apple ? 'installGuideApple' : 'installGuideAndroid').hidden = false;
 
   function renderGuide() {
@@ -127,8 +128,9 @@ function initInstallGuide() {
       return;
     }
     renderGuide();
-    title.focus({ preventScroll: true });
-    window.scrollTo(0, 0);
+    guide.open = true;
+    title.focus();
+    title.scrollIntoView({ block: 'center' });
   });
   standalone.addEventListener('change', renderGuide);
   renderGuide();

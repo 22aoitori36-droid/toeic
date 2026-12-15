@@ -73,10 +73,12 @@ export function renderVocab(el, data) {
     }).length;
     const days = streak(load('log', {}), today);
     el.innerHTML = `
-      <div id="examPlan"></div>
+      <section aria-label="今日の学習"><h2 class="sec">今日の学習</h2>
       <div id="vPlan" aria-live="polite"></div>
       <button class="btn primary daily-start" id="vStart">
         ${completed ? '今日の学習を続ける' : '今日の学習を始める'}${icon('M4 12h16m-7-7 7 7-7 7')}</button>
+      </section>
+      <div id="examPlan"></div>
       <div class="word-heading"><h2>単語帳</h2><span>定着 ${mastered} / ${words.length.toLocaleString('ja-JP')} 語</span></div>
       <p class="hint">「わかった」を復習も含めて4回連続で選ぶと定着します。「覚えた」は自分で出題から外した単語です。</p>
       <div class="list-card">
@@ -86,7 +88,7 @@ export function renderVocab(el, data) {
         ${speechSupported ? `<button class="word-row" id="vListen">${icon('M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z')}<b>聞き流し</b><span>英語 → 日本語</span>${chevron}</button>` : ''}
       </div>
       <details class="study-settings list-card" ${expanded ? 'open' : ''}>
-        <summary>学習設定 <span>${rangeLabel(words.length, range)} · ${priority ? priorityLabel({ priority }) : '全優先度'}</span></summary>
+        <summary><b class="closed-label">学習設定</b><b class="open-label">学習設定を閉じる</b> <span>${rangeLabel(words.length, range)} · ${priority ? priorityLabel({ priority }) : '全優先度'}</span></summary>
         <label class="word-range">新規の範囲<select id="vRange">${rangeOptions(words, range, srs, known, priority)}</select></label>
         <label class="word-range">優先度<select id="vPriority">${priorityOptions(priority)}</select></label>
         <p class="hint">優先度は仕事や出張で使う場面を想定した目安です。復習は全範囲から出題し、新規の上限は共通です。</p>
@@ -179,7 +181,7 @@ export function renderVocab(el, data) {
     window.scrollTo(0, 0);
     el.innerHTML = `
       <div class="qbar">
-        <button class="iconbtn" id="vExit" aria-label="終了">✕</button>
+        <button class="btn sm exit-button" id="vExit">終了</button>
         <span class="cnt">${done}/${total}</span>
         ${undoButton()}
         <div class="prog"><span style="width:${done / total * 100}%"></span></div>

@@ -12,7 +12,7 @@ export const forms = {
 export function formLink(type, id, part, prompt = '') {
   const config = forms[type];
   const link = document.createElement('a');
-  link.className = 'btn sm';
+  link.className = 'form-link';
   link.textContent = type === 'report' ? '問題の誤りを報告' : 'ご意見・改善案を送る';
   let url;
   try { url = new URL(config.url); } catch { /* 設定前 */ }

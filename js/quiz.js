@@ -37,9 +37,10 @@ export function questionTools(el, kind, id, prompt, count = 1) {
     pace.textContent = '目安 ' + PACE.p7 + '秒／問' + (count > 1 ? '（この資料は約' + Math.round(PACE.p7 * count / 60) + '分）' : '');
     tools.append(pace);
   }
-  tools.append(formLink('report', id, kind === 'ls' ? 2 : kind.slice(1),
+  if (tools.childElementCount && !el.querySelector('.question-tools')) el.querySelector('.choices').after(tools);
+  const explanation = el.querySelector('.expl');
+  if (explanation) explanation.append(formLink('report', id, kind === 'ls' ? 2 : kind.slice(1),
     prompt || el.querySelector('.qtext')?.textContent || ''));
-  el.querySelector('.choices').after(tools);
 }
 
 export function addQuestionFlag(el, id) {
@@ -201,12 +202,12 @@ export function bindQuizExit(el, results, timer, leave) {
   };
 }
 
-function addQuestionCount(el, kind, available, total, onExam) {
+function addQuestionCount(el, kind, pool, total, onExam) {
   const exam = EXAM[kind];
   const saved = getSettings().questionCounts?.[kind];
   const count = Number.isSafeInteger(saved) && saved > 0 && saved <= total ? saved : DEFAULT_COUNT[kind];
   const start = el.querySelector('.cta.primary');
-  el.querySelector('.summary').after(start);
+  el.prepend(start);
   const part = kind === 'ls' ? 2 : kind.slice(1);
   start.insertAdjacentHTML('beforebegin', `
     <details class="practice-settings">
@@ -230,8 +231,8 @@ function addQuestionCount(el, kind, available, total, onExam) {
   toggle.addEventListener('change', describe);
   describe();
   function preview(value) {
-    start.querySelector('[data-size]').textContent = Math.min(value, available);
-    note.textContent = value > available ? `現在の条件に合う${available}問を出題します。` : '';
+    start.querySelector('[data-size]').textContent = Math.min(value, pool().length);
+    note.textContent = value > pool().length ? `現在の条件に合う${pool().length}問を出題します。` : '';
   }
   function valid() {
     return input.validity.valid && Number.isSafeInteger(input.valueAsNumber);
@@ -280,8 +281,7 @@ export function addSinglePractice(el, questions, options, onExit, total, onExam)
 
 // 分類は既存のジャンル・場面などで絞り込んだ後の設問に適用する。
 export function addPracticeGroups(el, questions, kind, total, start, onExam) {
-  const begin = addQuestionCount(el, kind, questions.length, total, onExam);
-  el.querySelector('.cta.primary').onclick = () => begin(questions, start);
+
   const solved = getSolved();
   const flags = getQuestionFlags();
   const groups = { 新規: [], 学習済み: [], 要注意: [] };
@@ -290,17 +290,33 @@ export function addPracticeGroups(el, questions, kind, total, start, onExam) {
     const group = flags[id] ? '要注意' : solved[id] ? '学習済み' : '新規';
     groups[group].push(question);
   }
-  el.insertAdjacentHTML('beforeend', `
-    <h2 class="sec">分類から始める</h2>
-    <div class="practice-groups">${Object.entries(groups).map(([name, items]) => `
-      <button class="btn" data-group="${name}" ${items.length ? '' : 'disabled'}>
-        ${name}<span>${items.length} 問</span>
-      </button>`).join('')}
-    </div>
-    <p class="hint practice-note">1回以上解いた問題は、要注意にチェックしたものを除き「学習済み」に入ります。これまでに正解した問題は「新規」と表示されることがあります。</p>`);
-  el.querySelectorAll('[data-group]').forEach(button => {
-    button.onclick = () => begin(groups[button.dataset.group], start);
-  });
+  const button = el.querySelector('.cta.primary');
+  const condition = button.querySelector('[data-condition]').textContent;
+  const state = document.createElement('select');
+  state.innerHTML = '<option value="">すべて</option>' + Object.entries(groups).map(([name, items]) =>
+    `<option value="${name}" ${items.length ? '' : 'disabled'}>${name}（${items.length}問）</option>`).join('');
+  if (Object.hasOwn(groups, el.dataset.practiceGroup)) state.value = el.dataset.practiceGroup;
+  const pool = () => groups[state.value] ?? questions;
+  const begin = addQuestionCount(el, kind, pool, total, onExam);
+  const settings = el.querySelector('.practice-settings');
+  const summary = settings.querySelector('summary');
+  const chips = el.querySelector('.chips');
+  // Part 2 は応答と短い会話練習の入口を常に表示する。
+  if (kind === 'ls') settings.before(chips.previousElementSibling, chips);
+  else summary.after(chips.previousElementSibling, chips);
+  const label = document.createElement('label');
+  label.className = 'word-range';
+  label.append('学習状態', state);
+  settings.querySelector('.question-count').before(label);
+  const update = () => {
+    button.querySelector('[data-condition]').textContent = [condition, state.value].filter(Boolean).join('・');
+    el.querySelector('.question-count input').dispatchEvent(new Event('input'));
+    button.disabled = !pool().length;
+    if (button.disabled) el.querySelector('.count-note').textContent = 'この条件に合う問題がありません。';
+  };
+  state.onchange = () => { el.dataset.practiceGroup = state.value; update(); };
+  update();
+  button.onclick = () => begin(pool(), start);
 }
 
 // 4択の共通部品（Part 5・リスニングで共用）
@@ -325,7 +341,7 @@ export function runQuiz(el, opts) {
     const hidden = hideChoices?.(q);
     el.innerHTML = `
       <div class="qbar">
-        <button class="iconbtn" id="qExit" aria-label="終了">✕</button>
+        <button class="btn sm exit-button" id="qExit">終了</button>
         <span class="cnt">${i + 1}/${items.length}</span>
         <div class="prog"><span style="width:${i / items.length * 100}%"></span></div>
       </div>
@@ -367,6 +383,7 @@ export function runQuiz(el, opts) {
       <div class="expl"><h3>解説</h3><p>${esc(q.explanation_ja)}</p>${extra?.(q) ?? ''}</div></div>`;
     fb.querySelector('.verdict').after(answerTime(duration));
     addQuestionFlag(el, q.id);
+    questionTools(el, kind, q.id, q.sentence || q.script || q.question);
     const next = el.querySelector('#qNext');
     el.querySelector('#answerHint').hidden = true;
     next.hidden = false;

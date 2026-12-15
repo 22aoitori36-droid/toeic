@@ -40,7 +40,7 @@ export function renderPart5(el, data) {
         const c = g === 'すべて' ? all.length : all.filter(q => q.genre === g).length;
         return `<button class="chip" data-g="${esc(g)}" aria-pressed="${g === genre}">${esc(g)}<span class="cn">${c}</span></button>`;
       }).join('')}</div>
-      <button class="cta primary" id="p5Start"><b>始める</b><span>${esc(genre)} から <b data-size></b> 問</span><i>→</i></button>`;
+      <button class="cta primary" id="p5Start"><b><span data-size></span>問を始める</b><span data-condition>${esc(genre)}</span><i>→</i></button>`;
     el.querySelectorAll('.chip').forEach(c => c.onclick = () => { genre = c.dataset.g; home(); });
     addSinglePractice(el, pool(), p5Options, home, all.length);
   }

@@ -97,7 +97,7 @@ export function runSetQuiz(el, opts) {
     const position = group.indexOf(it) + 1;
     el.innerHTML = `
       <div class="qbar">
-        <button class="iconbtn" id="qExit" aria-label="終了">✕</button>
+        <button class="btn sm exit-button" id="qExit">終了</button>
         <span class="cnt">${i + 1}/${items.length}</span>
         <div class="prog"><span style="width:${i / items.length * 100}%"></span></div>
       </div>
@@ -162,6 +162,7 @@ export function runSetQuiz(el, opts) {
       <div class="expl">${explanation}${supplement}</div></div>`;
     el.querySelector('.verdict').after(answerTime(duration));
     addQuestionFlag(el, id);
+    questionTools(el, kind, id, q.question || set.passage);
     const next = el.querySelector('#qNext');
     el.querySelector('#answerHint').hidden = true;
     next.hidden = false;
