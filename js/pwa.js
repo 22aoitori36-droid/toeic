@@ -90,7 +90,7 @@ export function initUpdates() {
         return '更新を確認できませんでした。通信状況を確認してください。';
       }
       if (reg.installing) return '新版を準備しています。';
-      return notice.hidden ? '最新です。' : '更新の準備ができました。';
+      return notice.hidden ? '最新です。' : '更新の準備ができました。画面上部の「更新する」から反映できます。';
     })().finally(() => { checking = null; });
     return checking;
   }
@@ -100,7 +100,10 @@ export function initUpdates() {
     button.disabled = true;
     const status = document.getElementById('updateStatus');
     status.textContent = '更新を確認しています…';
-    try { status.textContent = await check(true); }
+    try {
+      status.textContent = await check(true);
+      if (!notice.hidden) window.scrollTo(0, 0);
+    }
     catch { status.textContent = '更新を確認できませんでした。'; }
     finally { button.disabled = false; }
   });
