@@ -135,8 +135,14 @@ export function speakDialogue(lines, speakers, { rate } = {}) {
   return playSegments(dialogueSegments(lines, speakers), { rate });
 }
 
-// 英文を文ごとに分ける（区間リピート用）
-export const splitSentences = text => String(text ?? '').replace(/([.?!]["')]?)\s+(?=[A-Z0-9"'(])/g, '$1\n').split('\n').map(s => s.trim()).filter(Boolean);
+// 英文を文ごとに分ける（区間リピート用）。敬称や略語の直後では分けない。
+const ABBR = /\b(?:Mr|Mrs|Ms|Dr|St|Prof|a\.m|p\.m)\.$/i;
+export const splitSentences = text => {
+  const s = String(text ?? '');
+  return s.replace(/([.?!]["')]?)\s+(?=[A-Z0-9"'(])/g, (match, punct, offset) =>
+    ABBR.test(s.slice(0, offset + punct.length)) ? match : `${punct}\n`
+  ).split('\n').map(x => x.trim()).filter(Boolean);
+};
 
 const speedButtons = selected => SPEEDS.map(f =>
   `<button type="button" class="speed-btn" data-speed="${f}" aria-pressed="${f === selected}">${speedLabel(f)}</button>`).join('');
