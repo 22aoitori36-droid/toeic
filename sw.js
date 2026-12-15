@@ -1,20 +1,64 @@
 // アプリ本体(js/css/html)を変更して公開したら、VERSION を上げること。
 // data/*.json だけ変えた場合は上げなくてよい（開くたびに裏で更新される）。
-const VERSION = 'v18';
+const VERSION = 'v19';
 const SHELL = `toeic-shell-${VERSION}`;
 const DATA = 'toeic-data';
 const IMG = 'toeic-img';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'css/style.css',
-  'js/app.js', 'js/mock.js', 'js/storage.js', 'js/speech.js', 'js/srs.js', 'js/quiz.js',
+  'js/app.js', 'js/pwa.js', 'js/mock.js', 'js/storage.js', 'js/speech.js', 'js/srs.js', 'js/quiz.js',
   'js/segview.js', 'js/setquiz.js', 'js/part6.js', 'js/part7.js', 'js/part34.js', 'js/part1.js', 'js/vocablist.js', 'js/trhtml.js', 'js/reading.js', 'js/listeningtab.js',
   'js/vocab.js', 'js/part5.js', 'js/listening.js', 'js/stats.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/q-loop.svg',
 ];
 
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+const materials = ['vocab', 'part1', 'listening', 'part34', 'part5', 'part6', 'part7']
+  .map(name => new URL(`data/${name}.json`, self.registration.scope).href);
+const requests = new Map();
+
+async function refresh(url) {
+  const cache = await caches.open(DATA);
+  const old = await cache.match(url);
+  const response = await fetch(url, { cache: 'no-cache' });
+  if (!response.ok) throw Error(`HTTP ${response.status}`);
+  const etag = response.headers.get('ETag');
+  if (old && etag && etag === old.headers.get('ETag')) return old;
+  const body = await response.clone().text();
+  if (old && !etag && body === await old.clone().text()) return old;
+  const items = JSON.parse(body);
+  if (!Array.isArray(items) || !items.length) throw Error('Empty material');
+  await cache.put(url, response.clone());
+  if (old) {
+    const clients = await self.clients.matchAll();
+    clients.forEach(client => client.postMessage({ type: 'material-updated' }));
+  }
+  return response;
+}
+
+function revalidate(url) {
+  if (!requests.has(url)) {
+    requests.set(url, refresh(url).finally(() => requests.delete(url)));
+  }
+  return requests.get(url);
+}
+
+self.addEventListener('install', event => {
+  event.waitUntil(Promise.all([
+    caches.open(SHELL).then(cache => cache.addAll(FILES.map(file => new Request(file, { cache: 'reload' })))),
+    caches.open(DATA).then(cache => Promise.all(materials.map(async url => {
+      if (!await cache.match(url)) await revalidate(url);
+    })))
+  ]));
+});
+
+self.addEventListener('message', event => {
+  if (event.data?.type === 'apply-update') event.waitUntil(self.skipWaiting());
+  if (event.data?.type === 'check-materials') {
+    event.waitUntil(Promise.allSettled(materials.map(revalidate)).then(results => {
+      event.ports[0]?.postMessage({ ok: results.every(result => result.status === 'fulfilled') });
+    }));
+  }
 });
 
 self.addEventListener('activate', e => {
@@ -44,13 +88,10 @@ self.addEventListener('fetch', e => {
     })());
     return;
   }
-  if (new URL(req.url).pathname.includes('/data/')) {
-    // データ: 保存済みを即表示しつつ、裏で最新版を取得（stale-while-revalidate）
-    e.respondWith(caches.open(DATA).then(async cache => {
-      const hit = await cache.match(req);
-      const fresh = fetch(req).then(res => { if (res.ok) cache.put(req, res.clone()); return res; }).catch(() => null);
-      return hit || (await fresh) || new Response('[]', { headers: { 'Content-Type': 'application/json' } });
-    }));
+  if (materials.includes(req.url)) {
+    const fresh = revalidate(req.url);
+    e.waitUntil(fresh.then(() => {}, () => {}));
+    e.respondWith(caches.open(DATA).then(async cache => (await cache.match(req)) || (await fresh).clone()));
     return;
   }
   if (new URL(req.url).pathname.includes('/img/')) {
@@ -65,5 +106,5 @@ self.addEventListener('fetch', e => {
     return;
   }
   // 本体: 保存済み優先
-  e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req)));
+  e.respondWith(caches.open(SHELL).then(cache => cache.match(req, { ignoreSearch: true })).then(hit => hit || fetch(req)));
 });

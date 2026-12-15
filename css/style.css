@@ -560,3 +560,17 @@ input[type="checkbox"] { accent-color: var(--accent); }
 .expl .point, .expl .point > * { min-width: 0; overflow-wrap: anywhere; }
 .expl .point .en { display: block; white-space: pre-wrap; line-height: 1.7; }
 html:has(body.inquiz) { scroll-padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+
+/* 更新案内は開始画面・結果・設定にだけ表示する。 */
+.update-notice { display: none; }
+.app:has(.view.active :is(#vStart, .practice-settings, [data-open], .session-score, #vDone, #checkUpdate)):not(:has(.view.active details[open])) .update-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}

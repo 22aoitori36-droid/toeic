@@ -144,6 +144,8 @@ export function renderStats(el, data) {
     <div class="panel">
       <label>読み上げ速度 <b id="rateV">${s.rate}</b><input id="setRate" type="range" min="0.6" max="1.2" step="0.1" value="${s.rate}"></label>
       <label class="chk"><input id="setAuto" type="checkbox" ${s.autoSpeak !== false ? 'checked' : ''}> 単語カードが出たら自動で発音する</label>
+      <button class="btn" id="checkUpdate" type="button">更新を確認</button>
+      <p class="hint" id="updateStatus" role="status"></p>
       <p class="hint" id="bkStatus" role="status"></p>
       <button class="btn" id="bkExport">バックアップを書き出す</button>
       <button class="btn" id="bkImport">バックアップを読み込む</button>
