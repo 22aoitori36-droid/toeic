@@ -9,6 +9,19 @@ import { formLink } from './forms.js';
 
 const LETTERS = 'ABCD';
 
+export function positionAnswer(el) {
+  const card = el.querySelector('.qcard');
+  const top = el.querySelector('.qbar').getBoundingClientRect().bottom;
+  const bottom = el.querySelector('.actionbar').getBoundingClientRect().top;
+  const answer = el.querySelector('.is-correct').getBoundingClientRect();
+  const start = card.getBoundingClientRect().top;
+  // 問題と正解が収まるときは両方を残す。長い問題では正解を固定バーの内側に置く。
+  const offset = Math.min(start - top - 6, answer.top - top - 6);
+  if (offset < 0 || answer.bottom > bottom - 6) {
+    window.scrollBy(0, Math.max(Math.min(0, offset), answer.bottom - bottom + 6));
+  }
+}
+
 export function answerTime(ms) {
   const label = document.createElement('p');
   label.className = 'hint';
@@ -306,6 +319,7 @@ export function runQuiz(el, opts) {
   const leave = () => { timer?.stop(); stopSpeech(); document.body.classList.remove('inquiz'); onExit(); window.scrollTo(0, 0); };
 
   function show() {
+    window.scrollTo(0, 0);
     if (i >= items.length) return showResults(el, results, opts, leave, timer);
     const q = items[i];
     const hidden = hideChoices?.(q);
@@ -319,7 +333,7 @@ export function runQuiz(el, opts) {
       <ul class="choices">${q.choices.map((c, k) => `<li><button class="choice" data-k="${k}">
         <span class="key">${LETTERS[k]}</span><span class="ctext">${hidden ? '—' : esc(c)}</span></button></li>`).join('')}</ul>
       <div id="qFb"></div>
-      <div class="actionbar"><div class="in"><button class="btn primary wide" id="qNext" disabled>選択肢を選んでください</button></div></div>`;
+      <div class="actionbar"><div class="in"><span class="hint" id="answerHint">選択肢を押すと採点します。</span><button class="btn primary wide" id="qNext" hidden></button></div></div>`;
     questionTools(el, kind, q.id, q.sentence || q.script || q.question);
     timer.start(el);
     playback = once ? {} : null;
@@ -354,10 +368,11 @@ export function runQuiz(el, opts) {
     fb.querySelector('.verdict').after(answerTime(duration));
     addQuestionFlag(el, q.id);
     const next = el.querySelector('#qNext');
-    next.disabled = false;
+    el.querySelector('#answerHint').hidden = true;
+    next.hidden = false;
     next.textContent = i + 1 >= items.length ? '結果を見る' : '次へ';
     next.onclick = () => { stopSpeech(); i++; show(); };
-    fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    positionAnswer(el);
   }
 
   show();
@@ -378,6 +393,8 @@ export function showResults(el, results, opts, leave, timer) {
       <button class="btn wide" id="qHome">${homeLabel}</button>
       <div class="score session-score"><div class="big">${correct}<small> / ${results.length}</small></div>
         <p class="hint">正答率 ${pct}%</p>
+        <p><b>今回の講評</b>　${correct === results.length ? '全問正解です。次は別の問題で確かめましょう。'
+          : `第${results.findIndex(r => !r.ok) + 1}問を見返して、自分の選択肢と正解の違いを解説で確認しましょう。`}</p>
         ${timer?.summary(results.length) ?? ''}</div>
       <h2 class="sec">解いた問題を見返す</h2>
       <ul class="reslist session-list">${results.map(({ q, set, n, ok }, j) => {
@@ -410,7 +427,7 @@ export function showResults(el, results, opts, leave, timer) {
         <button class="btn sm" id="qHome">${homeLabel}</button>
       </div>
       ${set ? `<details class="stim" open><summary>${esc(title(set))}</summary>
-        <div class="stimbody">${stimulus(set, { n, filled, answered: true })}</div></details>` : ''}
+        <div class="stimbody">${stimulus(set, { n, filled, answered: true, showFull })}</div></details>` : ''}
       <div class="qcard">${question(q, set, n)}</div>
       <ul class="choices">${q.choices.map((choice, k) => `
         <li class="choice ${k === q.answer ? 'is-correct' : k === chosen ? 'is-wrong' : 'is-dim'}">

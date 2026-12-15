@@ -13,8 +13,8 @@ function makeOptions(part) {
   return {
     kind,
     title: set => `${noun}：${set.topic ?? ''}`,
-    stimulus: () => `${playRow()}
-        <p class="hint">スクリプトと全文訳は、この音声の全問に答えた後に表示されます。</p>`,
+    stimulus: (set, { showFull }) => `${playRow()}
+        ${showFull ? '' : '<p class="hint">スクリプトと全文訳は、この音声の全問に答えた後に表示されます。</p>'}`,
     bind: (root, set, state) => {
       bindPlayback(root, () => dialogueSegments(set.lines, set.speakers), state);
     },

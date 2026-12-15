@@ -90,16 +90,16 @@ export function renderVocab(el, data) {
         <label class="word-range">新規の範囲<select id="vRange">${rangeOptions(words, range, srs, known, priority)}</select></label>
         <label class="word-range">優先度<select id="vPriority">${priorityOptions(priority)}</select></label>
         <p class="hint">優先度は仕事や出張で使う場面を想定した目安です。復習は全範囲から出題し、新規の上限は共通です。</p>
-      </details>
-      <div class="daily-setting">
-        <label for="vLimit">1日の新しい単語数</label>
-        <div class="stepper">
-          <button type="button" data-step="-1" aria-label="1日の新しい単語数を減らす">${icon('M5 12h14')}</button>
-          <input id="vLimit" type="number" inputmode="numeric" min="1" max="100" required value="${limit}" aria-describedby="limitHint">
-          <button type="button" data-step="1" aria-label="1日の新しい単語数を増やす">${icon('M5 12h14M12 5v14')}</button>
+        <div class="daily-setting">
+          <label for="vLimit">1日の新しい単語数</label>
+          <div class="stepper">
+            <button type="button" data-step="-1" aria-label="1日の新しい単語数を減らす">${icon('M5 12h14')}</button>
+            <input id="vLimit" type="number" inputmode="numeric" min="1" max="100" required value="${limit}" aria-describedby="limitHint">
+            <button type="button" data-step="1" aria-label="1日の新しい単語数を増やす">${icon('M5 12h14M12 5v14')}</button>
+          </div>
         </div>
-      </div>
-      <p class="hint" id="limitHint" role="status"></p>`;
+        <p class="hint" id="limitHint" role="status"></p>
+      </details>`;
 
     const input = el.querySelector('#vLimit');
     const hint = el.querySelector('#limitHint');

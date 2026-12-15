@@ -117,19 +117,30 @@ export async function renderMock(el) {
       <b>${entry.minutes}分 ／ 全${items.length}問</b>
       <p>リスニング ${items.filter(i => i.part <= 4).length}問 → リーディング ${items.filter(i => i.part >= 5).length}問</p>
       <p>時間切れで自動採点します。未解答は不正解です。画面を離れると中断し、残り時間を保存します。</p>
-      <p>リスニングでは前の問題に戻れません。再生中に中断すると、その音声は再生済みになります。音量を確認してから始めてください。</p>
+      <p>リスニングでは前の問題に戻れません。再生中に中断すると、その音声は再生済みになります。ヘッドホンを使う場合は、接続と音量を確認してください。</p>
       ${button('soundCheck', '音声を確認する')}
-      <p class="hint" role="status">${speechSupported ? '' : 'この環境では音声が使えません。問題はスキップできます。'}</p>
+      <p class="hint" role="status"></p>
       ${button('mockStart', '模試を始める', 'primary')}${button('mockCancel', '模試一覧に戻る')}
     </div>`;
-    find('#soundCheck').disabled = !speechSupported;
-    find('#soundCheck').onclick = async () => {
-      const notice = find('[role=status]');
-      notice.textContent = '音声を確認しています。';
+    const check = find('#soundCheck');
+    const start = find('#mockStart');
+    const notice = find('[role=status]');
+    start.disabled = true;
+    check.disabled = !speechSupported;
+    notice.classList.toggle('audio-error', !speechSupported);
+    notice.textContent = speechSupported ? '音声を確認してから開始してください。' : 'この環境では音声を使えません。音声対応のブラウザで開いてください。';
+    check.onclick = async () => {
+      check.disabled = start.disabled = true;
+      notice.classList.remove('audio-error');
+      notice.textContent = '確認用の音声を再生しています。';
       const ok = await speakSequence(['This is a sound check.']).catch(() => false);
-      notice.textContent = ok ? '音声が聞こえたら始めてください。' : '再生できませんでした。端末の音声設定をご確認ください。';
+      check.disabled = false;
+      start.disabled = !ok;
+      check.textContent = ok ? '✓ 音声確認済み（再確認）' : '音声を再確認する';
+      notice.classList.toggle('audio-error', !ok);
+      notice.textContent = ok ? '音声が聞こえたら模試を始めてください。' : '音声を再生できませんでした。端末の音声設定を確認して再度お試しください。';
     };
-    find('#mockCancel').onclick = home;
+    find('#mockCancel').onclick = () => { stopSpeech(); home(); };
     find('#mockStart').onclick = () => {
       if (restart && !confirm('中断した回答を消して最初から始めますか？')) return;
       stopSpeech();
@@ -383,6 +394,11 @@ function showScore(el, items, result, home) {
     counts[part].total++;
     if (correct(i)) counts[part].ok++;
   });
+  const missedPart = counts.reduce((best, part, i) =>
+    part.total - part.ok > counts[best].total - counts[best].ok ? i : best, 0);
+  const commentary = missedPart
+    ? `Part ${missedPart}（${names[missedPart]}）には不正解・未解答が${counts[missedPart].total - counts[missedPart].ok}問あります。全問の見返しで正解の根拠を確認しましょう。`
+    : '全問正解です。次の演習でも同じペースで解けるか確かめましょう。';
   const section = parts => {
     const ok = parts.reduce((s, x) => s + x.ok, 0);
     return ok + ' / ' + parts.reduce((s, x) => s + x.total, 0);
@@ -403,6 +419,7 @@ function showScore(el, items, result, home) {
         <b>リーディング　${section(counts.slice(5))}</b></div>
       <ul class="rows">${counts.slice(1).map(({ ok, total }, k) =>
         `<li>Part ${k + 1}　${names[k + 1]} <span>${ok} / ${total}　${total ? Math.round(100 * ok / total) + '%' : '—'}</span></li>`).join('')}</ul>
+      <h2 class="sec">今回の講評</h2><p>${commentary}</p>
       <h2 class="sec">全問の見返し</h2>
       <ul class="reslist session-list">${items.map(({ part, n, q }, i) => `
         <li><button data-review="${i}"><span class="${correct(i) ? 'o' : 'x'}">${correct(i) ? '○' : '×'}</span>
