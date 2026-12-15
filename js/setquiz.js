@@ -1,7 +1,7 @@
 import { recordResult, getSolved, getSettings } from './storage.js';
 import { dateStr } from './srs.js';
 import { stopSpeech } from './speech.js';
-import { positionAnswer, answerTime, questionTools, passageLayout, bindQuizExit, createPracticeTimer, esc, shuffle, showResults, partialNotice, addQuestionFlag, addPracticeGroups } from './quiz.js';
+import { answerReason, positionAnswer, answerTime, questionTools, passageLayout, bindQuizExit, createPracticeTimer, esc, shuffle, showResults, partialNotice, addQuestionFlag, addPracticeGroups } from './quiz.js';
 
 const LETTERS = 'ABCD';
 
@@ -143,7 +143,7 @@ export function runSetQuiz(el, opts) {
         const item = group.find(result => result.n === index + 1);
         const mark = item ? (item.ok ? '○' : '×') : '解答済み';
         return `<div class="set-explanation"><h3>設問 ${index + 1}　${mark}　正解 ${LETTERS[question.answer]}</h3>
-          <p>${esc(question.explanation_ja)}</p></div>`;
+          ${question === q ? answerReason(q.explanation_ja, true) : `<p>${esc(question.explanation_ja)}</p>`}</div>`;
       }).join('') : partialNotice;
     }
     el.querySelectorAll('.choice').forEach((b, idx) => {
@@ -159,8 +159,8 @@ export function runSetQuiz(el, opts) {
     el.querySelector('#qFb').innerHTML = `<div class="fb">
       <div class="verdict ${ok ? 'ok' : 'ng'}"><span class="mark">${ok ? '○' : '×'}</span>
         <div><b>${ok ? '正解' : '不正解'}</b><span>正解は ${LETTERS[q.answer]}. ${esc(q.choices[q.answer])}</span></div></div>
-      <div class="expl">${explanation}${supplement}</div></div>`;
-    el.querySelector('.verdict').after(answerTime(duration));
+      ${answerReason(q.explanation_ja)}<div class="expl">${explanation}${supplement}</div></div>`;
+    (el.querySelector('.answer-reason') ?? el.querySelector('.verdict')).after(answerTime(duration));
     addQuestionFlag(el, id);
     questionTools(el, kind, id, q.question || set.passage);
     const next = el.querySelector('#qNext');

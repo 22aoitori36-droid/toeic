@@ -52,7 +52,7 @@ export function renderPart1(el, data) {
     el.innerHTML = `
       <div class="summary">
         <div class="stat"><div class="num">${all.length}</div><div class="lbl">収録問題</div></div>
-        <div class="stat"><div class="num">${today[1]}</div><div class="lbl">今日の解答</div></div>
+        <div class="stat"><div class="num">${today[1]}</div><div class="lbl">このPartの今日の解答</div></div>
         <div class="stat"><div class="num">${wrongCount}</div><div class="lbl">復習待ち</div></div>
       </div>
       <h2 class="sec">写真の種類</h2>

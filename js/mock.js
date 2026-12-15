@@ -1,5 +1,5 @@
 import { load, update } from './storage.js';
-import { answerTime, questionTools, esc } from './quiz.js';
+import { answerReason, answerTime, questionTools, esc } from './quiz.js';
 import { speakSequence, speakDialogue, speechSupported, stopSpeech } from './speech.js';
 
 const HISTORY = 'mock.history';
@@ -56,6 +56,8 @@ export async function renderMock(el) {
     return `<div class="qcard mock-intro">
       <div class="qmeta"><span class="tag subj">Part 1〜7</span><span class="tag">${entry.questions}問・${entry.minutes}分</span></div>
       <h2>${esc(entry.title)}</h2>
+      ${Array.isArray(entry.partCounts) ? `<p>リスニング（Part 1〜4）${entry.partCounts.slice(0, 4).reduce((a,b) => a+b, 0)}問 ／ リーディング（Part 5〜7）${entry.partCounts.slice(4).reduce((a,b) => a+b, 0)}問</p>
+      <details><summary>Part別の問題数</summary>${entry.partCounts.map((n,i) => `<p>Part ${i+1}　${n}問</p>`).join('')}</details>` : ''}
       <p>リスニングから始め、全問終了後に採点します。通常の学習記録には影響しません。</p>
       <p class="hint">音声は各問題・会話につき1回です。リーディングでは問題番号から移動できます。</p>
       ${saved ? `<b>第${Number(saved.index) + 1}問から ・ 残り ${clock(saved.left)}</b>` : ''}
@@ -65,7 +67,7 @@ export async function renderMock(el) {
   }).join('') + '<h2 class="sec">受験履歴</h2>' + (history.length ? history.map((h, index) =>
     `<button class="cta" data-history="${index}"><b>${esc(h.title)}　${Number(h.correct)} / ${Number(h.total)}</b>
       <span>${esc(stamp(h.date))}　所要時間 ${clock(h.elapsed)}</span><i>›</i></button>`).join('')
-    : '<p class="hint">受験が終わると、ここから全問を見返せます。</p>');
+    : '<p class="hint">上の模試を選んで開始・再開しましょう。終了後はここで結果を見返せます。</p>');
   el.querySelectorAll('[data-open]').forEach(b => b.onclick = () => {
     const entry = entries[b.dataset.open];
     open(entry, progress[entry.id]);
@@ -441,7 +443,7 @@ function showScore(el, items, result, home) {
       ${questionHTML(item, chosen, true)}
       <div class="fb"><div class="verdict ${correct(i) ? 'ok' : 'ng'}">
         <b>${correct(i) ? '正解' : '不正解'}</b><div>あなたの解答　${LETTERS[chosen] ?? '未解答'}<br>正解　${LETTERS[q.answer]}</div></div>
-      <div class="expl"><h3>解説</h3><p>${esc(q.explanation)}</p>
+      ${answerReason(q.explanation)}<div class="expl">${answerReason(q.explanation, true)}
         ${q.translation ? `<div class="point"><b>${part === 5 ? '文の訳' : '設問の訳'}</b><p>${esc(q.translation)}</p></div>` : ''}
         ${part >= 2 && part <= 4 ? `<div class="point"><b>スクリプト</b><p class="mock-text">${esc(group.source.split(' / ').join('\n'))}</p></div>` : ''}
         ${group.translation ? `<div class="point"><b>全文の訳</b><p class="mock-text">${esc(group.translation)}</p></div>` : ''}
@@ -452,7 +454,7 @@ function showScore(el, items, result, home) {
     find('#mockPrev').disabled = !i;
     find('#mockPrev').onclick = () => detail(i - 1);
     questionTools(el, 'p' + part, q.id, q.prompt || group.source, group.questions.length);
-    if (Number.isFinite(result.questionTimes?.[i])) el.querySelector('.verdict').after(answerTime(result.questionTimes[i]));
+    if (Number.isFinite(result.questionTimes?.[i])) (el.querySelector('.answer-reason') ?? el.querySelector('.verdict')).after(answerTime(result.questionTimes[i]));
     find('#mockNext').onclick = () => i + 1 < items.length ? detail(i + 1) : list(i);
     if (part <= 4) {
       const status = find('#mockAudio');

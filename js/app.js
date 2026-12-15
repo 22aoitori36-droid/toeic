@@ -57,6 +57,7 @@ function cycleTheme() {
 
 let navigation = 0;
 async function showView(name) {
+  document.querySelector('.view.active')?.dispatchEvent(new Event('view-leave'));
   const current = ++navigation;
   const status = document.getElementById('loadStatus');
   const reload = document.getElementById('reloadApp');
@@ -72,7 +73,7 @@ async function showView(name) {
   status.hidden = reload.hidden = true;
   if (sources[name].some(key => !data[key].length)) {
     status.hidden = false;
-    status.textContent = '読み込み中…';
+    status.textContent = '練習に使う教材を読み込んでいます…';
     try {
       await Promise.all(sources[name].map(loadData));
     } catch (error) {
@@ -139,6 +140,33 @@ function initInstallGuide() {
 function init() {
   applyTheme();
   initInstallGuide();
+  const main = document.querySelector('main');
+  let observedBar, observedHeader;
+  const tabbar = document.querySelector('.tabbar');
+  const resize = new ResizeObserver(entries => {
+    for (const { target } of entries) {
+      if (target === observedHeader) {
+        document.documentElement.style.setProperty('--quiz-header-height', target.offsetHeight + 'px');
+        continue;
+      }
+      const property = target === tabbar ? '--tab-clearance' : '--bar-clearance';
+      if (target.offsetHeight) document.documentElement.style.setProperty(property, (target.offsetHeight + 20) + 'px');
+    }
+  });
+  resize.observe(tabbar);
+  new MutationObserver(() => {
+    const header = main.querySelector('.active .qbar');
+    if (header !== observedHeader) {
+      if (observedHeader) resize.unobserve(observedHeader);
+      observedHeader = header;
+      if (header) resize.observe(header);
+    }
+    const bar = main.querySelector('.active .actionbar');
+    if (bar === observedBar) return;
+    if (observedBar) resize.unobserve(observedBar);
+    observedBar = bar;
+    if (bar) resize.observe(bar);
+  }).observe(main, { childList: true, subtree: true });
   document.getElementById('themeBtn').addEventListener('click', cycleTheme);
   document.getElementById('reloadApp').onclick = () => {
     const view = location.hash.slice(1);

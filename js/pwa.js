@@ -20,6 +20,7 @@ export function initUpdates() {
   const notice = document.getElementById('updateNotice');
   const apply = document.getElementById('applyUpdate');
   let registration;
+  let registering;
   let previous = sw.controller;
   let lastCheck = 0;
   let checking;
@@ -27,38 +28,71 @@ export function initUpdates() {
   let applyTimeout;
 
   const offlineStatus = document.getElementById('offlineStatus');
+  const retry = document.getElementById('retryOffline');
+  let slow;
+  function failed() {
+    clearTimeout(slow);
+    offlineStatus.hidden = false;
+    offlineStatus.textContent = 'オフライン用の教材を保存できませんでした。通信と端末の空き容量を確認してください。';
+    retry.hidden = false;
+  }
   function prepare() {
-    if (!sw.controller) return;
+    clearTimeout(slow);
+    retry.hidden = true;
+    offlineStatus.hidden = false;
+    slow = setTimeout(() => {
+      offlineStatus.textContent = 'オフライン用の教材を準備中です。オンラインでの学習は続けられます。';
+      retry.hidden = false;
+    }, 12000);
     offlineStatus.textContent = 'オフライン教材を確認しています…';
+    if (!sw.controller) {
+      getRegistration().then(reg => {
+        if (!reg.installing && !reg.waiting && !reg.active) {
+          registration = null;
+          return getRegistration();
+        }
+      }).catch(failed);
+      return;
+    }
     sw.controller.postMessage({ type: 'prepare-offline' });
   }
+  retry.onclick = prepare;
   window.addEventListener('online', prepare);
-  prepare();
 
   const offer = () => { notice.hidden = false; };
   function observeInstall() {
+    if (!registration) return;
     const worker = registration.installing;
     if (registration.waiting && sw.controller) offer();
     worker?.addEventListener('statechange', () => {
+      if (worker.state === 'redundant' && !sw.controller) { registration = null; failed(); }
       if (worker.state === 'installed' && sw.controller) offer();
     });
   }
 
   async function getRegistration() {
     if (registration) return registration;
-    const reg = await sw.register('sw.js', { updateViaCache: 'none' });
-    registration = reg;
-    reg.addEventListener('updatefound', observeInstall);
-    observeInstall();
-    return reg;
+    registering ??= sw.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+      registration = reg;
+      reg.addEventListener('updatefound', observeInstall);
+      observeInstall();
+      return reg;
+    }).finally(() => { registering = null; });
+    return registering;
   }
 
   sw.addEventListener('message', event => {
     if (event.source !== sw.controller) return;
     if (event.data?.type === 'material-updated') offer();
+    if (event.data?.type === 'offline-progress' && !offlineStatus.hidden) {
+      offlineStatus.textContent = `オフライン用の写真を確認しています（${event.data.done} / ${event.data.total}枚）。`;
+    }
     if (event.data?.type === 'offline-status') {
-      offlineStatus.textContent = event.data.ready ? 'オフライン教材の準備ができました。'
-        : 'オフライン教材の保存が完了していません。通信と空き容量を確認して、もう一度開いてください。';
+      clearTimeout(slow);
+      if (event.data.ready) {
+        offlineStatus.hidden = retry.hidden = true;
+        offlineStatus.textContent = '';
+      } else failed();
     }
   });
   sw.addEventListener('controllerchange', () => {
@@ -128,5 +162,6 @@ export function initUpdates() {
   document.addEventListener('visibilitychange', onResume);
   window.addEventListener('pageshow', onResume);
   window.addEventListener('online', () => check(true).catch(console.warn));
+  prepare();
   onResume();
 }

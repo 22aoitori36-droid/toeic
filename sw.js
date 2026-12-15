@@ -1,6 +1,6 @@
 // アプリ本体(js/css/html)を変更して公開したら、VERSION を上げること。
 // data/*.json だけ変えた場合は上げなくてよい（開くたびに裏で更新される）。
-const VERSION = 'v30';
+const VERSION = 'v31';
 const SHELL = `toeic-shell-${VERSION}`;
 const DATA = 'toeic-data';
 const IMG = 'toeic-img';
@@ -19,14 +19,16 @@ const requests = new Map();
 
 const photoMaterial = new URL('data/part1.json', self.registration.scope).href;
 
-async function cachePhotos(items) {
+async function cachePhotos(items, progress) {
   const cache = await caches.open(IMG);
   const urls = [...new Set(items.map(q => new URL(q.image, self.registration.scope).href))];
-  let next = 0;
+  let next = 0, done = 0;
   async function worker() {
     while (next < urls.length) {
       const url = urls[next++];
       if (!await cache.match(url)) await refreshPhoto(cache, url);
+      done++;
+      if (progress && (done % 10 === 0 || done === urls.length)) await progress(done, urls.length);
     }
   }
   await Promise.all(Array.from({ length: 3 }, worker));
@@ -45,7 +47,9 @@ async function prepareOffline() {
   const cache = await caches.open(DATA);
   await Promise.all(materials.map(async url => {
     const response = await cache.match(url) || await revalidate(url);
-    if (url === photoMaterial) await cachePhotos(await response.clone().json());
+    if (url === photoMaterial) await cachePhotos(await response.clone().json(), async (done, total) => {
+      for (const client of await self.clients.matchAll()) client.postMessage({ type: 'offline-progress', done, total });
+    });
   }));
 }
 
