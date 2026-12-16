@@ -147,7 +147,7 @@ export const lsOptions = {
     box.querySelector('[data-p2play="prompt"]')?.addEventListener('click', () => say(q.script, q.type === 'response' ? 0 : null));
     box.querySelector('[data-p2play="answer"]')?.addEventListener('click', () => say(q.choices[q.answer], q.type === 'response' ? q.answer + 1 : null));
     box.querySelectorAll('.script-line').forEach(btn => {
-      btn.onclick = () => say(lines[Number(btn.dataset.line)], q.type === 'response' ? 0 : null);
+      btn.onclick = () => say(lines[Number(btn.dataset.line)], Number(btn.dataset.line));
     });
     box.querySelectorAll('[data-p2toggle]').forEach(btn => {
       btn.onclick = () => {
@@ -198,16 +198,8 @@ export function renderListening(el, data) {
       ${typeLabel === TALK_LABEL ? '<p class="hint">会話・説明文を聞き、1問ずつ答えます。</p>' : ''}
       <p class="hint" style="margin-top:12px">音声を聞いて答えます。画面に英文は出ません。</p>
       <part2-sound-check></part2-sound-check>
-      <button class="btn sm" id="lsPilot" type="button" style="margin-top:8px">固定音声の3問を試す（l001〜l003）</button>
       <button class="cta primary" id="lsStart"><b><span data-size></span>問を始める</b><span data-condition>${esc(typeLabel)}</span><i>→</i></button>`;
     el.querySelectorAll('.chip').forEach(c => c.onclick = () => { typeLabel = c.dataset.t; home(); });
-    el.querySelector('#lsPilot').onclick = async () => {
-      const map = await loadAudioMap();
-      const pilotItems = all.filter(q => map[q.id]);
-      if (!pilotItems.length) return alert('固定音声の試験データを読み込めませんでした。');
-      const { runQuiz } = await import('./quiz.js');
-      runQuiz(el, { ...lsOptions, practice: true, items: pilotItems, onExit: home });
-    };
     addSinglePractice(el, pool(), lsOptions, home, all.length, () => { typeLabel = '応答'; home(); });
   }
 

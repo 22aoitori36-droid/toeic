@@ -1,17 +1,19 @@
-"""Generate per-segment MP3 clips for Part 2 response questions.
+"""Generate per-segment MP3 clips for Part 2 (response & talk) questions.
 
 Uses Piper TTS (open-source, MIT license; voice model: en_US-lessac-medium)
 and ffmpeg (via imageio-ffmpeg or system PATH) to produce 64 kbps mono MP3s
-(one clip per segment: prompt, A, B, C) so Web Audio API can play each clip
-from start to end with zero cutoff or boundary bleed.
+(one clip per segment) so Web Audio API can play each clip from start to end
+with zero cutoff or boundary bleed.
 
 Usage:
+    python scripts/generate_part2_mp3.py all
     python scripts/generate_part2_mp3.py l001 l002 l003
 """
 
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -31,6 +33,16 @@ MODEL_URL = f"https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/
 CONFIG_URL = f"{MODEL_URL}.json"
 
 LETTERS = "ABCD"
+ABBR = re.compile(r"\b(?:Mr|Mrs|Ms|Dr|St|Prof|a\.m|p\.m)\.$", re.IGNORECASE)
+SENT_SPLIT = re.compile(r'([.?!]["\')]?)\s+(?=[A-Z0-9"\'(])')
+
+
+def split_sentences(text: str) -> list[str]:
+    s = str(text or "")
+    def repl(m: re.Match[str]) -> str:
+        prefix = s[: m.start() + len(m.group(1))]
+        return m.group(0) if ABBR.search(prefix) else f"{m.group(1)}\n"
+    return [line.strip() for line in SENT_SPLIT.sub(repl, s).split("\n") if line.strip()]
 
 
 def find_ffmpeg() -> str:
@@ -60,15 +72,22 @@ def synth_clip(voice, text: str, wav_path: Path) -> None:
         voice.synthesize_wav(text, wf)
 
 
-def main(ids: list[str]) -> None:
+def main(args: list[str]) -> None:
     from piper.voice import PiperVoice  # type: ignore
+
+    force = "--force" in args
+    rest = [a for a in args if a != "--force"]
 
     ffmpeg = find_ffmpeg()
     onnx, cfg = ensure_model()
     voice = PiperVoice.load(str(onnx), config_path=str(cfg))
 
     all_items = json.loads(LISTENING_JSON.read_text(encoding="utf-8"))
-    by_id = {item["id"]: item for item in all_items}
+    if not rest or rest == ["all"]:
+        targets = all_items
+    else:
+        wanted = set(rest)
+        targets = [q for q in all_items if q["id"] in wanted]
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     audio_map = json.loads(AUDIO_MAP_JSON.read_text(encoding="utf-8")) if AUDIO_MAP_JSON.exists() else {}
@@ -76,11 +95,16 @@ def main(ids: list[str]) -> None:
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
         total_kb = 0.0
-        for qid in ids:
-            q = by_id.get(qid)
-            if not q:
-                raise SystemExit(f"Question ID not found: {qid}")
-            texts = [q["script"]] + [f"{LETTERS[k]}. {c}" for k, c in enumerate(q["choices"])]
+        generated = 0
+        for q in targets:
+            qid = q["id"]
+            parts = split_sentences(q["script"]) if q.get("type") == "talk" else [q["script"]]
+            texts = list(parts)
+            if q.get("readChoices"):
+                texts += [f"{LETTERS[k]}. {c}" for k, c in enumerate(q["choices"])]
+            existing = audio_map.get(qid, {}).get("files", [])
+            if not force and len(existing) == len(texts) and all((ROOT / f).exists() for f in existing):
+                continue
             files = []
             q_kb = 0.0
             for idx, text in enumerate(texts):
@@ -101,17 +125,18 @@ def main(ids: list[str]) -> None:
                     check=True,
                     capture_output=True,
                 )
-                kb = mp3.stat().st_size / 1024
-                q_kb += kb
+                q_kb += mp3.stat().st_size / 1024
                 files.append(f"audio/p2/{qid}_{idx}.mp3")
             total_kb += q_kb
-            print(f"Generated {qid} (4 clips, {q_kb:.1f} KB total)")
+            generated += 1
             audio_map[qid] = {"voice": VOICE_NAME, "files": files}
+            if generated % 25 == 0 or generated <= 5:
+                print(f"[{generated}] {qid} ({len(files)} clips, {q_kb:.1f} KB)")
+                AUDIO_MAP_JSON.write_text(json.dumps(audio_map, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     AUDIO_MAP_JSON.write_text(json.dumps(audio_map, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote {AUDIO_MAP_JSON.relative_to(ROOT)} (total {total_kb:.1f} KB)")
+    print(f"Done: {generated} questions, {total_kb:.1f} KB total.")
 
 
 if __name__ == "__main__":
-    target_ids = sys.argv[1:] or ["l001", "l002", "l003"]
-    main(target_ids)
+    main(sys.argv[1:])
