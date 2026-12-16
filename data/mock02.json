@@ -5,33 +5,33 @@
   "groups": [
     {
       "part": 1,
-      "image": "img/p1/ph004.jpg",
+      "image": "img/mock/m02_p1_01.jpg",
       "credit": {
-        "title": "File:Barista pouring milk (Unsplash).jpg",
-        "artist": "Tim Wright timdwright",
+        "title": "File:Desks in an open office space (Unsplash).jpg",
+        "artist": "Crew crew",
         "license": "CC0",
-        "url": "https://commons.wikimedia.org/wiki/File:Barista_pouring_milk_(Unsplash).jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Desks_in_an_open_office_space_(Unsplash).jpg"
       },
       "questions": [
         {
           "id": "m02-001",
-          "explanation": "金属製のピッチャーを傾けて紙コップに注いでいます。ふたを閉める動作や並んだマグは写っていません。",
+          "explanation": "男性が木製デスクに座ってノートパソコンに向かって作業しています。ホワイトボードの周囲や鉢植えの水やりは写っていません。",
           "choices": [
             {
-              "en": "A lid is being snapped onto a travel mug.",
-              "ja": "持ち運び用マグにふたがはめられているところだ。"
+              "en": "Several colleagues are gathering around a whiteboard.",
+              "ja": "数人の同僚がホワイトボードの周りに集まっている。"
             },
             {
-              "en": "Someone is tilting a metal pitcher over a cup.",
-              "ja": "誰かがカップの上で金属製ピッチャーを傾けている。"
+              "en": "A man is seated at a wooden desk using a laptop.",
+              "ja": "男性が木製の机に座ってノートパソコンを使っている。"
             },
             {
-              "en": "Several mugs are lined up along a counter.",
-              "ja": "数個のマグがカウンターに沿って並んでいる。"
+              "en": "Someone is watering a potted plant beside a window.",
+              "ja": "誰かが窓際の鉢植えに水をやっている。"
             },
             {
-              "en": "A customer is wiping a spill off a table.",
-              "ja": "客がテーブルのこぼれた液体を拭いている。"
+              "en": "Chairs have been stacked on top of a table.",
+              "ja": "椅子がテーブルの上に積み上げられている。"
             }
           ],
           "answer": 1
@@ -40,33 +40,33 @@
     },
     {
       "part": 1,
-      "image": "img/p1/ph006.jpg",
+      "image": "img/mock/m02_p1_02.jpg",
       "credit": {
-        "title": "File:Warehouse interior showcasing organized shelving and packages.jpg",
-        "artist": "Shixart1985",
-        "license": "CC BY 2.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Warehouse_interior_showcasing_organized_shelving_and_packages.jpg"
+        "title": "File:Library Books Bookshelves (Unsplash).jpg",
+        "artist": "Davide Cantelli cant89",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Library_Books_Bookshelves_(Unsplash).jpg"
       },
       "questions": [
         {
           "id": "m02-002",
-          "explanation": "天井に沿って細長い蛍光灯が一列に取り付けられています。フォークリフトや作業員は写っていません。",
+          "explanation": "右側の背の高い木製本棚に多くの本が何列にも並んでいます。カートを押す司書や貸出カウンターの列は写っていません。",
           "choices": [
             {
-              "en": "A forklift is parked beneath a skylight.",
-              "ja": "フォークリフトが天窓の下に停められている。"
+              "en": "A librarian is pushing a cart of books down the hall.",
+              "ja": "司書が本の載ったカートを通路で押している。"
             },
             {
-              "en": "Empty crates have been piled on the floor.",
-              "ja": "空の木箱が床に積み上げられている。"
+              "en": "Readers are standing in line at a checkout counter.",
+              "ja": "利用者が貸出カウンターに列を作っている。"
             },
             {
-              "en": "Technicians are replacing a broken window.",
-              "ja": "技術者が割れた窓を交換している。"
+              "en": "Some wooden chairs are being repaired near the entrance.",
+              "ja": "木製の椅子が入口近くで修理されているところだ。"
             },
             {
-              "en": "Long lights are mounted in a row along the ceiling.",
-              "ja": "長い照明が天井に沿って一列に取り付けられている。"
+              "en": "Rows of books are arranged along a tall shelving unit.",
+              "ja": "何列もの本が背の高い本棚に沿って並べられている。"
             }
           ],
           "answer": 3
@@ -75,33 +75,33 @@
     },
     {
       "part": 1,
-      "image": "img/p1/ph010.jpg",
+      "image": "img/mock/m02_p1_03.jpg",
       "credit": {
-        "title": "File:Boats moored by the jetty - geograph.org.uk - 6424115.jpg",
-        "artist": "N Chadwick",
-        "license": "CC BY-SA 2.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Boats_moored_by_the_jetty_-_geograph.org.uk_-_6424115.jpg"
+        "title": "File:Fruits and Vegetables (Unsplash).jpg",
+        "artist": "Peter Feghali peterf",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Fruits_and_Vegetables_(Unsplash).jpg"
       },
       "questions": [
         {
           "id": "m02-003",
-          "explanation": "コンクリートの岸壁の横に3隻の小型船が並んで停泊しています。乗船客や木製の橋は写っていません。",
+          "explanation": "蓋の開いた箱の中にりんごがぎっしり詰められ、隣の編みかごには葉野菜が入っています。計量や洗浄の様子は写っていません。",
           "choices": [
             {
-              "en": "Small boats are docked side by side next to a concrete wall.",
-              "ja": "小型の船がコンクリートの壁の横に並んで停泊している。"
+              "en": "Apples are packed closely inside open crates.",
+              "ja": "りんごが蓋の開いた箱の中にぎっしり詰められている。"
             },
             {
-              "en": "Passengers are boarding a ferry at a ramp.",
-              "ja": "乗客がスロープでフェリーに乗り込んでいる。"
+              "en": "A vendor is weighing fresh herbs on a metal scale.",
+              "ja": "店員が金属製の量りで新鮮なハーブを量っている。"
             },
             {
-              "en": "A wooden bridge spans the narrow harbor.",
-              "ja": "木製の橋が狭い港に架かっている。"
+              "en": "Some fruit is being washed under running water.",
+              "ja": "果物が流水で洗われているところだ。"
             },
             {
-              "en": "Fishing nets are being lowered into the water.",
-              "ja": "漁網が水中に降ろされているところだ。"
+              "en": "Shoppers are filling paper bags with red apples.",
+              "ja": "買い物客が紙袋に赤いりんごを詰めている。"
             }
           ],
           "answer": 0

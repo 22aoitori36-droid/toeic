@@ -26,6 +26,15 @@ Wikimedia Commonsから採用した100枚。写真ごとの作品名、作者表
 
 ph098 は「Allentown Project 042」。原典の説明に英語版からの初回投稿者として Chrisking の名があり、権利者によるライセンス表示を伴う。帰属名として Chrisking を採用した。[Wikimedia Commons の原典](https://commons.wikimedia.org/wiki/File:Allentown_Project_042.jpg)
 
+### 模試専用 Part 1 写真（`img/mock/`）
+
+通常演習（`img/p1/`）とは重複しない Wikimedia Commons の CC0 写真を縮小（幅640px）して採用し、各模試 JSON の `credit` に記録している。
+
+- **第2回ハーフ模試（[mock02.json](../data/mock02.json)）**
+  - `img/mock/m02_p1_01.jpg`: `File:Desks in an open office space (Unsplash).jpg` / Crew crew / CC0 / [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Desks_in_an_open_office_space_(Unsplash).jpg)
+  - `img/mock/m02_p1_02.jpg`: `File:Library Books Bookshelves (Unsplash).jpg` / Davide Cantelli cant89 / CC0 / [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Library_Books_Bookshelves_(Unsplash).jpg)
+  - `img/mock/m02_p1_03.jpg`: `File:Fruits and Vegetables (Unsplash).jpg` / Peter Feghali peterf / CC0 / [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fruits_and_Vegetables_(Unsplash).jpg)
+
 ## 英語音声
 
 固定MP3はPiperで事前生成する。Part 1・2はlessac、Part 3・4は下記4話者、模試はlessacとryanを使用する設定。根拠は [Part 1](../scripts/generate_part1_mp3.py)、[Part 2](../scripts/generate_part2_mp3.py)、[Part 3・4](../scripts/generate_part34_mp3.py)、[模試](../scripts/generate_mock_mp3.py) の生成スクリプト。単語英語5,000件は `85ec333` の `generate_vocab_en_mp3.py` がlessacを指定し、`3a388d7` で追加完了。
