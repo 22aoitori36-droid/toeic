@@ -1,6 +1,6 @@
 import { load, update } from './storage.js';
 import { answerReason, answerTime, questionTools, esc } from './quiz.js';
-import { speakSequence, speakDialogue, speechSupported, stopSpeech } from './speech.js';
+import { playSegments, sequenceSegments, dialogueSegments, speechSupported, stopSpeech, unlockAudio } from './speech.js';
 
 const HISTORY = 'mock.history';
 const PROGRESS = 'mock.progress';
@@ -155,18 +155,38 @@ export async function renderMock(el) {
   }
 }
 
+let mockAudio = {};
+let mockAudioPromise = null;
+function loadMockAudio() {
+  if (!mockAudioPromise) {
+    mockAudioPromise = fetch('data/mock-audio.json', { cache: 'no-cache' })
+      .then(r => (r.ok ? r.json() : {}))
+      .then(m => { mockAudio = m && typeof m === 'object' ? m : {}; return mockAudio; })
+      .catch(() => mockAudio);
+  }
+  return mockAudioPromise;
+}
+loadMockAudio();
+
 function play({ group, q, part }) {
   if (!speechSupported) return Promise.resolve(false);
+  unlockAudio();
+  let segments;
   if (part <= 2) {
     const texts = q.choices.map((c, k) => LETTERS[k] + '. ' + c.en);
     if (part === 2) texts.unshift(group.source);
-    return speakSequence(texts);
-  }
-  if (part === 3) {
+    segments = sequenceSegments(texts);
+  } else if (part === 3) {
     const lines = group.source.split(' / ').map((text, i) => ({ text, s: i % 2 }));
-    return speakDialogue(lines, [{ gender: 'female' }, { gender: 'male' }]);
+    segments = dialogueSegments(lines, [{ gender: 'female' }, { gender: 'male' }]);
+  } else {
+    segments = sequenceSegments([group.source]);
   }
-  return speakSequence([group.source]);
+  const fixed = mockAudio[group.questions[0]?.id];
+  if (Array.isArray(fixed?.files) && fixed.files.length === segments.length) {
+    segments.forEach((seg, idx) => { seg.audio = { src: fixed.files[idx] }; });
+  }
+  return playSegments(segments);
 }
 
 function questionHTML(item, chosen, review = false) {
