@@ -1,7 +1,7 @@
 import { recordResult, getSolved, getSettings, saveLastChoice } from './storage.js';
 import { dateStr } from './srs.js';
 import { stopSpeech } from './speech.js';
-import { choiceBadgeHtml, answerReason, positionAnswer, answerTime, questionTools, passageLayout, bindQuizExit, createPracticeTimer, esc, shuffle, showResults, partialNotice, addQuestionFlag, addPracticeGroups } from './quiz.js';
+import { choiceBadgeHtml, answerReason, positionAnswer, answerTime, questionTools, passageLayout, bindQuizExit, createPracticeTimer, esc, shuffle, showResults, partialNotice, addQuestionFlag, addPracticeGroups, bindPart7Evidence } from './quiz.js';
 
 const LETTERS = 'ABCD';
 
@@ -88,27 +88,6 @@ export function runSetQuiz(el, opts) {
   const leave = () => { timer?.stop(); stopSpeech(); document.body.classList.remove('inquiz'); onExit(); window.scrollTo(0, 0); };
   const ctxOf = (it, answered) => ({ n: it.n, filled: filled[it.set.id] ?? {}, answered });
 
-  function findEvidenceParagraph(root, q) {
-    const paras = [...root.querySelectorAll('.stimbody .doc p:not(.dh)')];
-    if (!paras.length) return null;
-    const stop = new Set(['the', 'and', 'for', 'that', 'this', 'with', 'from', 'have', 'will', 'would', 'about', 'what', 'which', 'where', 'when', 'according', 'passage', 'article', 'email', 'notice', 'memo', 'letter', 'most', 'likely', 'true', 'not', 'are', 'was', 'were', 'been', 'into', 'your', 'their', 'they', 'there', 'than', 'then']);
-    const tokens = `${q.question ?? ''} ${q.choices[q.answer] ?? ''} ${q.explanation_ja ?? ''}`
-      .toLowerCase().match(/[a-z0-9]{3,}/g)?.filter(w => !stop.has(w)) ?? [];
-    let best = null, bestScore = 0;
-    for (const p of paras) {
-      const words = new Set(p.textContent.toLowerCase().match(/[a-z0-9]+/g));
-      let score = 0;
-      for (const t of tokens) if (words.has(t)) score += t.length >= 6 ? 2 : 1;
-      if (score > bestScore) {
-        bestScore = score;
-        best = p;
-      } else if (score === bestScore) {
-        best = null;
-      }
-    }
-    return best;
-  }
-
   function show() {
     if (i >= items.length) return showResults(el, results, opts, leave, timer, skipped);
     const it = items[i], { set, q, n } = it;
@@ -190,26 +169,24 @@ export function runSetQuiz(el, opts) {
     if (lastInSet) {
       const group = results.filter(item => item.set === set);
       for (const result of group) result.showFull = showFull;
-      if (showFull) {
-        const entries = set.questions.map((question, index) => ({
+      const entries = showFull
+        ? set.questions.map((question, index) => ({
           question, index, item: group.find(result => result.n === index + 1),
-        }));
-        // Part 7 は誤答を先に表示し、本文の根拠へ戻れるようにする。
-        if (kind === 'p7') {
-          entries.sort((a, b) => Number(a.item ? a.item.ok : true) - Number(b.item ? b.item.ok : true));
-        }
-        explanation = entries.map(({ question, index, item }) => {
-          const mark = item ? (item.ok ? '○' : '×') : '解答済み';
-          const mine = item ? `自分の答え ${LETTERS[item.chosen]} → ` : '';
-          const evidenceBtn = kind === 'p7'
-            ? `<button type="button" class="btn sm evidence-btn" data-qidx="${index}">本文の根拠へ</button>` : '';
-          return `<div class="set-explanation ${item && !item.ok ? 'is-wrong-item' : ''}">
-            <div class="set-exp-head"><h3>設問 ${index + 1}　${mark}</h3><span class="set-exp-ans">${mine}正解 ${LETTERS[question.answer]}</span>${evidenceBtn}</div>
-            <p>${esc(question.explanation_ja)}</p></div>`;
-        }).join('');
-      } else {
-        explanation = partialNotice;
+        }))
+        : group.map(item => ({ question: item.q, index: item.n - 1, item }));
+      // Part 7 は誤答を先に表示し、本文の根拠へ戻れるようにする。
+      if (kind === 'p7') {
+        entries.sort((a, b) => Number(a.item ? a.item.ok : true) - Number(b.item ? b.item.ok : true));
       }
+      explanation = entries.map(({ question, index, item }) => {
+        const mark = item ? (item.ok ? '○' : '×') : '解答済み';
+        const mine = item ? `自分の答え ${LETTERS[item.chosen]} → ` : '';
+        const evidenceBtn = kind === 'p7'
+          ? `<button type="button" class="btn sm evidence-btn" data-qidx="${index}">本文の根拠へ</button>` : '';
+        return `<div class="set-explanation ${item && !item.ok ? 'is-wrong-item' : ''}">
+          <div class="set-exp-head"><h3>設問 ${index + 1}　${mark}</h3><span class="set-exp-ans">${mine}正解 ${LETTERS[question.answer]}</span>${evidenceBtn}</div>
+          <p>${esc(question.explanation_ja)}</p></div>`;
+      }).join('') + (showFull ? '' : partialNotice);
     }
     el.querySelectorAll('.choice').forEach((b, idx) => {
       b.disabled = true;
@@ -234,21 +211,7 @@ export function runSetQuiz(el, opts) {
     addQuestionFlag(el, id);
     questionTools(el, kind, id, q.question || set.passage);
     if (kind === 'p7') {
-      el.querySelectorAll('.evidence-btn').forEach(btn => {
-        const target = findEvidenceParagraph(el, set.questions[+btn.dataset.qidx]);
-        if (!target) btn.textContent = '本文全体を見る';
-        btn.onclick = () => {
-          const stim = el.querySelector('.stim');
-          if (stim) stim.open = true;
-          el.querySelectorAll('.evidence-hit').forEach(node => node.classList.remove('evidence-hit'));
-          if (target) {
-            target.classList.add('evidence-hit');
-            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          } else {
-            stim?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        };
-      });
+      bindPart7Evidence(el, btn => set.questions[+btn.dataset.qidx]);
     }
     const next = el.querySelector('#qNext');
     el.querySelector('#answerHint').hidden = true;

@@ -20,6 +20,7 @@
      "To cancel a mandatory program"
     ],
     "answer": 1,
+    "evidence": "originally planned for Thursday, March 12, has been moved to Tuesday, March 17",
     "explanation_ja": "冒頭で、研修が3月12日から3月17日に変更されたと伝えている。"
    },
    {
@@ -31,6 +32,7 @@
      "Ask Delmar Staffing for a substitute"
     ],
     "answer": 2,
+    "evidence": "contact me by Friday, March 6",
     "explanation_ja": "3月6日までに Okoro 氏に連絡するよう求められている（第2段落最終文）。"
    },
    {
@@ -42,6 +44,7 @@
      "It will be closed for the entire day of the training."
     ],
     "answer": 1,
+    "evidence": "temporary staff from Delmar Staffing",
     "explanation_ja": "研修当日の朝の勤務は Delmar Staffing の臨時スタッフが担当すると書かれている。"
    }
   ]
@@ -67,6 +70,7 @@
      "To confirm a delivery date for an order"
     ],
     "answer": 2,
+    "evidence": "it arrived with a cracked side panel",
     "explanation_ja": "側板が割れて届いたという顧客の連絡への返信である。"
    },
    {
@@ -78,6 +82,7 @@
      "A signed refund form"
     ],
     "answer": 2,
+    "evidence": "please send us a photo of the damage",
     "explanation_ja": "破損した部品の返送は不要だが、破損の写真を送るよう求められている。"
    },
    {
@@ -125,6 +130,7 @@
      "$8"
     ],
     "answer": 2,
+    "evidence": "Round-trip tickets will cost $8, which is $2 less than the weekday fare",
     "explanation_ja": "週末は8ドルで、平日運賃より2ドル安いので平日は10ドル。"
    },
    {
@@ -136,6 +142,7 @@
      "Residents will be able to discuss their concerns with officials."
     ],
     "answer": 3,
+    "evidence": "hold a public meeting on June 24 to hear complaints",
     "explanation_ja": "6月24日に騒音などの苦情を聞く公開会議が開かれる。"
    },
    {
@@ -147,6 +154,7 @@
      "inspect"
     ],
     "answer": 2,
+    "evidence": "in order to attract families",
     "explanation_ja": "家族連れを呼び込むために安くする、という文脈なので draw in が近い。"
    }
   ]
@@ -172,6 +180,7 @@
      "Its Ashby plant is being closed."
     ],
     "answer": 2,
+    "evidence": "Our current plant is running at full capacity",
     "explanation_ja": "現工場はフル稼働で、受注が増えているため拡張が必要と述べている。"
    },
    {
@@ -183,6 +192,7 @@
      "rough"
     ],
     "answer": 2,
+    "evidence": "the firm expects robust demand to continue",
     "explanation_ja": "需要が引き続き旺盛（strong）であるという意味。"
    },
    {
@@ -194,6 +204,7 @@
      "It will rely mainly on solar energy."
     ],
     "answer": 3,
+    "evidence": "first to use solar panels for most of its power",
     "explanation_ja": "最終段落に、同社初の、電力の大部分を太陽光でまかなう工場とある。"
    }
   ]
@@ -219,6 +230,7 @@
      "A piece of equipment is missing from a delivery."
     ],
     "answer": 3,
+    "evidence": "the remote control is missing",
     "explanation_ja": "10:21 の発言で、画質は良いがリモコンが欠けていると報告している。"
    },
    {
@@ -230,6 +242,7 @@
      "The adapter must be returned immediately."
     ],
     "answer": 1,
+    "evidence": "have them send it there by courier",
     "explanation_ja": "リモコンの件で仕入先に連絡すべきかという質問への強い肯定である。"
    },
    {
@@ -241,6 +254,7 @@
      "It will take place at the Eastgate branch."
     ],
     "answer": 3,
+    "evidence": "The demo is at our Eastgate branch",
     "explanation_ja": "10:25 に、デモは Eastgate 支店で行われると書かれている。"
    }
   ]
@@ -266,6 +280,7 @@
      "To advertise discounted rooms"
     ],
     "answer": 0,
+    "evidence": "is looking for an energetic Guest Experience Coordinator",
     "explanation_ja": "ホテルの顧客対応コーディネーターを募集する求人広告。"
    },
    {
@@ -288,6 +303,7 @@
      "By visiting the hotel in person"
     ],
     "answer": 1,
+    "evidence": "submit your résumé and a short cover letter through the Careers page",
     "explanation_ja": "履歴書とカバーレターを Web サイトの採用ページから提出する。"
    },
    {
@@ -299,6 +315,7 @@
      "It is a temporary summer position."
     ],
     "answer": 1,
+    "evidence": "Availability to work some weekends and holidays",
     "explanation_ja": "週末や祝日に勤務できることが条件なので、そうした日に働く可能性が示唆される。"
    }
   ]
@@ -335,6 +352,7 @@
      "Use the east loading dock"
     ],
     "answer": 2,
+    "evidence": "contacting building manager Gina Watanabe at extension 210 by October 10",
     "explanation_ja": "階段が使いにくい人は10月10日までに Watanabe 氏に連絡して利用時間枠を予約できる。"
    },
    {
@@ -371,6 +389,7 @@
      "An online shopping Web site"
     ],
     "answer": 2,
+    "evidence": "every jacket, glove, and boot in our Dalton Street store is reduced by up to 40 percent",
     "explanation_ja": "冬物用品の店舗セールの広告。"
    },
    {
@@ -382,6 +401,7 @@
      "By showing a membership card"
     ],
     "answer": 3,
+    "evidence": "Show your card at checkout for an extra 10 percent off",
     "explanation_ja": "会員カードを会計時に見せると、セール品がさらに10％引きになる。"
    },
    {
@@ -393,6 +413,7 @@
      "reusable"
     ],
     "answer": 0,
+    "evidence": "new members get a complimentary thermal water bottle",
     "explanation_ja": "新規会員には無料のボトルが贈られるという意味。"
    }
   ]
@@ -429,6 +450,7 @@
      "Take a taxi from the station"
     ],
     "answer": 2,
+    "evidence": "leave their vehicles at the Westfield Mall lot for $6 per day",
     "explanation_ja": "Westfield Mall の駐車場に停めてシャトルに乗ることができる。"
    },
    {
@@ -465,6 +487,7 @@
      "To announce a price increase"
     ],
     "answer": 0,
+    "evidence": "Payment due: December 2",
     "explanation_ja": "請求書であり、10月分の清掃サービス代金の支払いを求めている。"
    },
    {
@@ -476,6 +499,7 @@
      "$945.00"
     ],
     "answer": 2,
+    "evidence": "Total due: $897.75",
     "explanation_ja": "小計945ドルから5％割引47.25ドルを引いた897.75ドル。"
    },
    {
@@ -487,6 +511,7 @@
      "It requested an additional service during October."
     ],
     "answer": 3,
+    "evidence": "Carpet cleaning was added at the client's request on October 12",
     "explanation_ja": "絨毯清掃は10月12日に顧客の依頼で追加されたと備考にある。"
    }
   ]
@@ -512,6 +537,7 @@
      "To ask her to pay an overdue bill"
     ],
     "answer": 0,
+    "evidence": "will move to a new location on March 3",
     "explanation_ja": "第1段落で3月3日に新しい場所へ移転すると知らせている。"
    },
    {
@@ -534,6 +560,7 @@
      "It cannot be used by patients right away"
     ],
     "answer": 3,
+    "evidence": "the pool is not yet certified for use",
     "explanation_ja": "第2段落に、プールはまだ使用認可がなく月末まで利用できないとある。"
    },
    {
@@ -545,6 +572,7 @@
      "Pay a rescheduling charge"
     ],
     "answer": 0,
+    "evidence": "please call our front desk at 555-0142 by February 24",
     "explanation_ja": "第3段落で、時間変更は2月24日までに受付へ電話するよう求めている。"
    }
   ]
@@ -570,6 +598,7 @@
      "To explain a change in bus routes"
     ],
     "answer": 1,
+    "evidence": "Join the Vesper Bay Heritage Society for a guided walk",
     "explanation_ja": "冒頭で歴史的な港地区のガイド付きウォークへの参加を呼びかけている。"
    },
    {
@@ -581,6 +610,7 @@
      "discount"
     ],
     "answer": 3,
+    "evidence": "Groups of ten or more receive a 15 percent reduction",
     "explanation_ja": "団体が1週間前までに予約すると15パーセントの割引になるという文脈。"
    },
    {
@@ -592,6 +622,7 @@
      "It may be fully booked if people wait too long"
     ],
     "answer": 3,
+    "evidence": "participation is limited to 20 people per departure, so early booking is advised",
     "explanation_ja": "1回の定員が20名なので、早めの予約が勧められている。"
    }
   ]
@@ -628,6 +659,7 @@
      "Visitors reported damaged plants"
     ],
     "answer": 0,
+    "evidence": "workers had to walk through each orchard and inspect trees by hand",
     "explanation_ja": "第2段落で、以前は作業員が歩いて手作業で点検していたとある。"
    },
    {
@@ -639,6 +671,7 @@
      "Finding enough farms to join"
     ],
     "answer": 0,
+    "evidence": "the biggest challenge has been training",
     "explanation_ja": "第3段落で最大の課題はトレーニング(操作経験がない会員への指導)だと述べている。"
    },
    {
@@ -650,6 +683,7 @@
      "It intends to sell the drones next year"
     ],
     "answer": 2,
+    "evidence": "hopes to extend the program next year to include nearby vineyards",
     "explanation_ja": "最終段落で、追加資金が確保できればブドウ園にも拡大したいとある。"
    }
   ]
@@ -675,6 +709,7 @@
      "To request volunteers for weekend work"
     ],
     "answer": 0,
+    "evidence": "the afternoon outbound shift will start at 1:00 p.m. instead of 2:00 p.m.",
     "explanation_ja": "午後シフトの開始時刻変更を知らせ、準備を依頼するメール。"
    },
    {
@@ -686,6 +721,7 @@
      "A new warehouse is opening"
     ],
     "answer": 0,
+    "evidence": "has asked us to deliver its shipments to regional stores before 6:00 a.m.",
     "explanation_ja": "第1段落で、最大の顧客が午前6時前の納品を求めたためと説明している。"
    },
    {
@@ -697,6 +733,7 @@
      "It serves only one client"
     ],
     "answer": 1,
+    "evidence": "I can arrange for temporary workers from the agency we used during the holiday season",
     "explanation_ja": "第3段落で、繁忙期に使った派遣会社の臨時要員を手配できると述べている。"
    }
   ]
@@ -722,6 +759,7 @@
      "A power failure at the office"
     ],
     "answer": 2,
+    "evidence": "the nightly backup files were not being deleted, so they filled it up",
     "explanation_ja": "10:07 の発言で、バックアップファイルが削除されず容量を埋めたと説明している。"
    },
    {
@@ -744,6 +782,7 @@
      "Inform the support staff about the brief delay"
     ],
     "answer": 3,
+    "evidence": "I'll let the help desk team know to expect a short delay",
     "explanation_ja": "10:13 でヘルプデスクチームに短い遅れを伝えると言っている。状況ページへの掲載は Bell。"
    }
   ]
@@ -769,6 +808,7 @@
      "Only newly hired employees"
     ],
     "answer": 1,
+    "evidence": "all employees who work on or near Assembly Line B must complete",
     "explanation_ja": "第1段落で、ラインB上またはその近くで働く全従業員が対象とある。"
    },
    {
@@ -780,6 +820,7 @@
      "Their supervisor will give them a time"
     ],
     "answer": 3,
+    "evidence": "Anyone who does not register will be assigned a time by their supervisor",
     "explanation_ja": "第2段落で、登録しない人は上司が時間を割り当てるとある。"
    },
    {
@@ -791,6 +832,7 @@
      "It is operated by temporary workers"
     ],
     "answer": 1,
+    "evidence": "move faster and across a wider area than the equipment they replaced",
     "explanation_ja": "第1段落で、新しい溶接アームは以前の機器より速く広範囲に動くとある。"
    }
   ]
@@ -816,6 +858,7 @@
      "The restaurant has very few seats"
     ],
     "answer": 3,
+    "evidence": "with only about twenty seats",
     "explanation_ja": "第1段落で、席が約20しかないので予約を勧めている。"
    },
    {
@@ -838,6 +881,7 @@
      "She owns several restaurants in the capital"
     ],
     "answer": 0,
+    "evidence": "had previously run a well-known kitchen in the capital",
     "explanation_ja": "シェフは首都で有名な厨房を率いていたと書かれている。"
    }
   ]
@@ -863,6 +907,7 @@
      "A subway extension project"
     ],
     "answer": 1,
+    "evidence": "Now leasing: modern one- and two-bedroom apartments",
     "explanation_ja": "賃貸中の1・2ベッドルームのアパートを宣伝している。"
    },
    {
@@ -885,6 +930,7 @@
      "Tenants who sign before the end of January"
     ],
     "answer": 3,
+    "evidence": "new tenants who sign before January 31 will receive their first month at half price",
     "explanation_ja": "第3段落で、1月31日までに契約した新規入居者は初月半額とある。"
    }
   ]
@@ -921,6 +967,7 @@
      "removed"
     ],
     "answer": 3,
+    "evidence": "the monthly maintenance fee of $4 will be eliminated",
     "explanation_ja": "直接入金を設定した会員は月額手数料が免除(なくなる)という意味。"
    },
    {
@@ -932,6 +979,7 @@
      "Call or visit a branch by March 15"
     ],
     "answer": 3,
+    "evidence": "please call 555-0123 or visit any branch before March 15",
     "explanation_ja": "最終段落に、紙の明細を続けたい場合は3月15日までに電話か支店訪問とある。"
    }
   ]
@@ -957,6 +1005,7 @@
      "To inform local people about upcoming courses"
     ],
     "answer": 3,
+    "evidence": "invites residents to register for our spring workshops",
     "explanation_ja": "冒頭で、住民に春の講座への登録を呼びかけている。"
    },
    {
@@ -968,6 +1017,7 @@
      "Students do not have to buy their own supplies"
     ],
     "answer": 3,
+    "evidence": "All materials are supplied",
     "explanation_ja": "水彩講座は『All materials are supplied』とあり、材料購入は不要。"
    },
    {
@@ -979,6 +1029,7 @@
      "The price will be doubled"
     ],
     "answer": 2,
+    "evidence": "Courses with fewer than eight registrants may be canceled",
     "explanation_ja": "最終段落で、8名未満だと中止の可能性があり全額返金されるとある。"
    }
   ]
@@ -1004,6 +1055,7 @@
      "A merger with an overseas firm was announced."
     ],
     "answer": 2,
+    "evidence": "rose 12 percent to $84 million",
     "explanation_ja": "第1文に年間売上が12%増で社史上最高とある。"
    },
    {
@@ -1015,6 +1067,7 @@
      "It will take the place of the Maplewood factory."
     ],
     "answer": 0,
+    "evidence": "postpone its planned opening of a distribution center in Rotterdam",
     "explanation_ja": "第2段落に「postpone ... until next year」とあり、開設は延期された。"
    },
    {
@@ -1051,6 +1104,7 @@
      "Ticket prices will be raised."
     ],
     "answer": 0,
+    "evidence": "the Dalton Transit Authority will introduce a redesigned bus network",
     "explanation_ja": "第1文に4月6日から再編されたバス網を導入するとある。運賃は据え置き、定期券販売も継続。"
    },
    {
@@ -1062,6 +1116,7 @@
      "It is too near the hospital district."
     ],
     "answer": 2,
+    "evidence": "the stop was used by fewer than 30 riders a day and is only two blocks from another stop",
     "explanation_ja": "第2段落に、1日の利用者が30人未満で、他の停留所が2ブロックしか離れていないとある。"
    },
    {
@@ -1073,6 +1128,7 @@
      "A report from hospital managers"
     ],
     "answer": 2,
+    "evidence": "the changes were drawn up after a survey of 4,000 residents",
     "explanation_ja": "最終文に、住民4,000人への調査を受けて計画されたとある。"
    }
   ]
@@ -1098,6 +1154,7 @@
      "To prepare employees for a change in a work tool"
     ],
     "answer": 3,
+    "evidence": "we will replace our current customer database with Clientline on May 18",
     "explanation_ja": "顧客データベースを5月18日にClientlineへ切り替えるという案内で、研修や手続きを説明している。"
    },
    {
@@ -1109,6 +1166,7 @@
      "Watch a recording of the session"
     ],
     "answer": 0,
+    "evidence": "contact Tomas Rivera in IT by May 8 to arrange a private lesson",
     "explanation_ja": "第3段落に、出席できない場合は5月8日までにTomas Riveraへ連絡して個別レッスンを手配するとある。"
    },
    {
@@ -1120,6 +1178,7 @@
      "brief"
     ],
     "answer": 0,
+    "evidence": "Attendance at one session is mandatory",
     "explanation_ja": "mandatory は「義務の」で、required が最も近い。"
    }
   ]
@@ -1145,6 +1204,7 @@
      "To ask Ms. Cho to lead a workshop"
     ],
     "answer": 1,
+    "evidence": "We would be delighted to host your group of 18 students on Thursday, June 11",
     "explanation_ja": "冒頭で、陶芸クラスの見学の問い合わせに対して日程を受け入れる返信である。"
    },
    {
@@ -1156,6 +1216,7 @@
      "It is allowed everywhere except one room."
     ],
     "answer": 3,
+    "evidence": "Photography is welcome everywhere except the glazing room",
     "explanation_ja": "第2段落に、釉薬室を除きどこでも撮影歓迎とある。"
    },
    {
@@ -1167,6 +1228,7 @@
      "She teaches a ceramics course."
     ],
     "answer": 3,
+    "evidence": "bringing your pottery class to Brightkiln Ceramics",
     "explanation_ja": "「your pottery class」「your group of 18 students」から、陶芸クラスを担当していると推測できる。"
    },
    {
@@ -1178,6 +1240,7 @@
      "$12"
     ],
     "answer": 3,
+    "evidence": "it qualifies for a 20 percent reduction from the regular fee of $15 per person",
     "explanation_ja": "15人超のグループは通常料金$15から20%割引で、$12になる。"
    }
   ]
@@ -1203,6 +1266,7 @@
      "To introduce a new finance manager"
     ],
     "answer": 0,
+    "evidence": "Calder Logistics will revise its policy on business travel expenses",
     "explanation_ja": "冒頭で出張経費に関する規定が改定されると述べ、変更点を列挙している。"
    },
    {
@@ -1214,6 +1278,7 @@
      "On the day they book the flight"
     ],
     "answer": 0,
+    "evidence": "must be uploaded within 10 days of returning",
     "explanation_ja": "3つ目の項目に、帰着後10日以内にアップロードするとある。"
    },
    {
@@ -1225,6 +1290,7 @@
      "admits"
     ],
     "answer": 2,
+    "evidence": "unless a manager grants prior approval",
     "explanation_ja": "grants prior approval は「事前承認を与える」で、provides が近い。"
    }
   ]
@@ -1250,6 +1316,7 @@
      "A free shuttle to the station"
     ],
     "answer": 1,
+    "evidence": "will be reserved for them at no charge",
     "explanation_ja": "閉鎖階の利用者には他階の臨時スペースか、Harlow Street駐車場の無料スペースが用意される。"
    },
    {
@@ -1261,6 +1328,7 @@
      "B1 and B3"
     ],
     "answer": 0,
+    "evidence": "Stage 2 (Sept. 7 - Oct. 9): Level B1 closed.",
     "explanation_ja": "第2段階(9月7日〜10月9日)にB1が閉鎖される。"
    },
    {
@@ -1272,6 +1340,7 @@
      "To wait for drainage parts to arrive"
     ],
     "answer": 1,
+    "evidence": "Work will be carried out in stages to keep as many parking spaces available as possible.",
     "explanation_ja": "第1段落に、できるだけ多くの駐車スペースを確保するため段階的に行うとある。"
    }
   ]
@@ -1297,6 +1366,7 @@
      "A client canceled a meeting."
     ],
     "answer": 2,
+    "evidence": "They can't deliver the lunches for tomorrow's client seminar until 12:30",
     "explanation_ja": "ケータリング業者が12時半まで配達できず、昼休憩(正午)に間に合わないことが問題。"
    },
    {
@@ -1308,6 +1378,7 @@
      "He has never ordered from the shop."
     ],
     "answer": 1,
+    "evidence": "Honestly, you can't go wrong.",
     "explanation_ja": "3月のワークショップで利用した経験から、その店を選べば間違いがない(信頼できる)という意味。"
    },
    {
@@ -1344,6 +1415,7 @@
      "A gardening class for beginners"
     ],
     "answer": 2,
+    "evidence": "take up to 40 percent off hundreds of items throughout our Elmsford store",
     "explanation_ja": "春の在庫一掃セールの広告である。"
    },
    {
@@ -1355,6 +1427,7 @@
      "Only plant buyers can enter it."
     ],
     "answer": 1,
+    "evidence": "membership is free",
     "explanation_ja": "会員は無料で、メールアドレスだけで登録できるとある。"
    },
    {
@@ -1366,6 +1439,7 @@
      "They are all delivered free of charge."
     ],
     "answer": 0,
+    "evidence": "sale items are limited to stock on hand, and no rain checks will be issued",
     "explanation_ja": "在庫限りでレインチェックは出さないとあり、売り切れる可能性が示唆される。"
    }
   ]
@@ -1402,6 +1476,7 @@
      "Some experience guiding other workers"
     ],
     "answer": 3,
+    "evidence": "including one year in a leadership role",
     "explanation_ja": "要件に、1年のリーダー経験を含む顧客対応経験3年以上とある。学位は不要、表計算の知識は歓迎要件にとどまる。"
    },
    {
@@ -1413,6 +1488,7 @@
      "From the first day of employment"
     ],
     "answer": 0,
+    "evidence": "Remote work is possible two days per week after the first six months",
     "explanation_ja": "最終段落に、最初の6か月後から週2日のリモート勤務が可能とある。"
    }
   ]
@@ -1438,6 +1514,7 @@
      "To announce a change in policy prices"
     ],
     "answer": 1,
+    "evidence": "Claim Receipt and Summary",
     "explanation_ja": "請求番号、見積額、承認額、ステータスなど、保険金請求の結果をまとめた書類である。"
    },
    {
@@ -1449,6 +1526,7 @@
      "$300"
     ],
     "answer": 1,
+    "evidence": "Deductible (to be borne by policyholder): $500",
     "explanation_ja": "Deductible(自己負担額)が$500とある。"
    },
    {
@@ -1460,6 +1538,7 @@
      "His current plan does not cover appliances."
     ],
     "answer": 3,
+    "evidence": "appliances are not covered under the Standard plan",
     "explanation_ja": "Notesに、Standardプランでは家電が対象外のため含まれなかったとある。"
    },
    {
@@ -1471,6 +1550,7 @@
      "It is cheaper than the Standard plan."
     ],
     "answer": 1,
+    "evidence": "Premium plan, which includes appliances",
     "explanation_ja": "Premiumは家電を含み、変更は翌月初めに有効になるとある。"
    }
   ]
@@ -1502,6 +1582,7 @@
      "A picnic lunch"
     ],
     "answer": 1,
+    "evidence": "Every rental comes with a life jacket, a waterproof phone bag, and a trail map",
     "explanation_ja": "広告に「life jacket, waterproof phone bag, trail map」が全レンタルに付くとある。"
    },
    {
@@ -1524,6 +1605,7 @@
      "Where to park"
     ],
     "answer": 3,
+    "evidence": "whether there is a place nearby to leave our cars for the afternoon",
     "explanation_ja": "メールで車を置ける場所を尋ねている。"
    },
    {
@@ -1566,6 +1648,7 @@
      "Its books are being counted."
     ],
     "answer": 0,
+    "evidence": "will be closed from January 5 to January 19 while the floors are being replaced",
     "explanation_ja": "お知らせ1文目に床の張り替え工事とある。"
    },
    {
@@ -1630,6 +1713,7 @@
      "Instruct new employees"
     ],
     "answer": 3,
+    "evidence": "helping train new kitchen staff",
     "explanation_ja": "求人広告に新しいスタッフの指導（train new kitchen staff）を手伝うとある。"
    },
    {
@@ -1641,6 +1725,7 @@
      "Living in Lakewood"
     ],
     "answer": 2,
+    "evidence": "I also hold a food-handling certificate",
     "explanation_ja": "メールで certificate を持つと述べ、広告の必須条件と一致。"
    },
    {
@@ -1694,6 +1779,7 @@
      "They must register at Central Station."
     ],
     "answer": 1,
+    "evidence": "Day Pass holders may purchase a lunch voucher for $12",
     "explanation_ja": "案内に、Day Pass保持者は$12の昼食券を買えるとある。"
    },
    {
@@ -1716,6 +1802,7 @@
      "In the Main Hall"
     ],
     "answer": 3,
+    "evidence": "Keynote: \"Data Without Borders\" (Main Hall)",
     "explanation_ja": "予定表に9:00の基調講演はMain Hallとある。"
    },
    {
@@ -1758,6 +1845,7 @@
      "The price"
     ],
     "answer": 1,
+    "evidence": "The breakfast buffet was the highlight of my stay.",
     "explanation_ja": "レビューにbreakfast buffet was the highlightとある。"
    },
    {
@@ -1791,6 +1879,7 @@
      "To advertise new rooms"
     ],
     "answer": 1,
+    "evidence": "I sincerely apologize for the shuttle delay",
     "explanation_ja": "レビューの不満に対し謝罪と対応を伝えている。"
    }
   ]
@@ -1844,6 +1933,7 @@
      "Whether the textbook is expensive"
     ],
     "answer": 0,
+    "evidence": "whether I could withdraw if my work schedule suddenly changes",
     "explanation_ja": "メールで開始後の受講取りやめについて尋ねている。"
    },
    {
@@ -1855,6 +1945,7 @@
      "She can cancel at any time."
     ],
     "answer": 0,
+    "evidence": "After that, no refunds will be given",
     "explanation_ja": "広告に初回授業後は返金なしとある。メールの問いへの答えとして推測できる。"
    }
   ]
@@ -1892,6 +1983,7 @@
      "She received more than she ordered."
     ],
     "answer": 3,
+    "evidence": "I ordered eight boxes of copy paper, not ten",
     "explanation_ja": "メールで8箱注文したのに10箱だったと述べる。"
    },
    {
@@ -1914,6 +2006,7 @@
      "Pay for eight boxes of paper"
     ],
     "answer": 1,
+    "evidence": "so you do not need to return it",
     "explanation_ja": "返信にはダメージ品は返送不要とある。他の3つは書かれている。"
    },
    {
@@ -1925,6 +2018,7 @@
      "May 16"
     ],
     "answer": 0,
+    "evidence": "Order date: May 12",
     "explanation_ja": "請求書のOrder dateがMay 12。"
    },
    {
@@ -1936,6 +2030,7 @@
      "Extended payment terms"
     ],
     "answer": 0,
+    "evidence": "Delivery will remain free of any additional charge on your next order",
     "explanation_ja": "返信の最終段落に次回の配送無料とある。"
    }
   ]
@@ -1973,6 +2068,7 @@
      "Hiring a manager"
     ],
     "answer": 1,
+    "evidence": "The money will pay for a new greenhouse and a tool shed",
     "explanation_ja": "記事で温室と道具小屋の建設費用とある。"
    },
    {
@@ -1984,6 +2080,7 @@
      "In June"
     ],
     "answer": 3,
+    "evidence": "should be finished in June",
     "explanation_ja": "記事にshould be finished in Juneとある。"
    },
    {
@@ -2017,6 +2114,7 @@
      "It was raised in April."
     ],
     "answer": 0,
+    "evidence": "annual membership fees will increase from $20 to $30 beginning in July",
     "explanation_ja": "手紙で7月から$20から$30に上がるとある。"
    }
   ]
@@ -2054,6 +2152,7 @@
      "At the Building C lobby"
     ],
     "answer": 1,
+    "evidence": "Parking permits are issued at the security desk in Building A.",
     "explanation_ja": "案内にA棟の警備デスクで駐車許可証が発行されるとある。"
    },
    {
@@ -2087,6 +2186,7 @@
      "A parking permit"
     ],
     "answer": 0,
+    "evidence": "Bring a photo ID and your completed bank form.",
     "explanation_ja": "案内にphoto IDと銀行書類を持参とある。"
    },
    {
@@ -2098,6 +2198,7 @@
      "To inform new staff about orientation"
     ],
     "answer": 3,
+    "evidence": "Orientation will be held the week of September 8 in Building C",
     "explanation_ja": "新入社員向けにオリエンテーションの案内をしている。"
    }
   ]
@@ -2157,6 +2258,7 @@
      "Pet care"
     ],
     "answer": 1,
+    "evidence": "Water and one parking space are included in the rent",
     "explanation_ja": "広告にWater and one parking spaceが含まれるとある。"
    },
    {
@@ -2168,6 +2270,7 @@
      "A deposit check"
     ],
     "answer": 2,
+    "evidence": "Please bring a photo ID and proof of income to the tour",
     "explanation_ja": "返信メールで写真付きIDと収入証明を持参するよう求めている。"
    },
    {
@@ -2204,6 +2307,7 @@
      "To explain how to request a refund"
     ],
     "answer": 2,
+    "evidence": "We have updated your registration for the Pacific Logistics Forum",
     "explanation_ja": "冒頭で「登録を更新した」「3日間パスから2日間パスに変更した」と述べており、登録変更の確認が目的。ワークショップは既に選択済みで、会場変更や返金手続きの説明が主眼ではない。"
    },
    {
@@ -2226,6 +2330,7 @@
      "As credit toward next year's forum"
     ],
     "answer": 2,
+    "evidence": "that amount will be returned to your original credit card within ten business days",
     "explanation_ja": "第1段落最後に「$120 will be returned to your original credit card within ten business days」とある。"
    }
   ]
@@ -2262,6 +2367,7 @@
      "$250,000"
     ],
     "answer": 1,
+    "evidence": "Three-quarters will go toward restoring the east wing",
     "explanation_ja": "4分の3が東棟の修復に使われ、残りが無料入場基金になる。$2,000,000 × (1 − 3/4) = $500,000。"
    },
    {
@@ -2273,6 +2379,7 @@
      "short-term"
     ],
     "answer": 3,
+    "evidence": "a temporary display of local photographs will be shown in the lobby",
     "explanation_ja": "temporary は「一時的な」で、工事期間中だけロビーで行う展示を指すため short-term が最も近い。"
    }
   ]
@@ -2298,6 +2405,7 @@
      "To report the results of a survey"
     ],
     "answer": 0,
+    "evidence": "the Building C cafeteria will change its hours and menu",
     "explanation_ja": "3月2日からの営業時間・メニュー変更と現金不可の支払い方法を知らせるお知らせ。調査結果は変更の理由として触れられるだけ。"
    },
    {
@@ -2309,6 +2417,7 @@
      "9:30 a.m."
     ],
     "answer": 2,
+    "evidence": "lunch will be served from 11:30 a.m. to 2:00 p.m.",
     "explanation_ja": "新しい時間割では昼食は11:30 a.m.から2:00 p.m.まで。2:30は現行の閉店時間、9:30は朝食終了、1:30は調査の回答。"
    },
    {
@@ -2320,6 +2429,7 @@
      "They will be able to use the lobby only"
     ],
     "answer": 0,
+    "evidence": "the cafeteria will no longer accept cash",
     "explanation_ja": "今後は現金不可で、ID バッジまたはクレジット/デビットカードで支払うとあるので、現金払いの人は方法を変える必要がある。"
    }
   ]
@@ -2345,6 +2455,7 @@
      "To recruit sales staff for a dealership"
     ],
     "answer": 1,
+    "evidence": "Ridgeway Motors Spring Used Car Event",
     "explanation_ja": "見出しと本文から、中古車販売イベントの宣伝であるとわかる。融資は特典の1つにすぎない。"
    },
    {
@@ -2378,6 +2489,7 @@
      "trained"
     ],
     "answer": 2,
+    "evidence": "Financing is available at rates as low as 3.9% for qualified buyers",
     "explanation_ja": "qualified buyers は融資の条件を満たす購入者のことで、eligible(資格のある)が最も近い。他は技能・経験を表す語で文脈に合わない。"
    }
   ]
@@ -2403,6 +2515,7 @@
      "To reschedule a software demo"
     ],
     "answer": 2,
+    "evidence": "I'm planning our visit to Calloway Dental next Thursday",
     "explanation_ja": "冒頭でCalloway Dentalへの訪問を計画していると述べ、その段取り(日程・移動・資料)を相談している。"
    },
    {
@@ -2414,6 +2527,7 @@
      "At a restaurant near the station"
     ],
     "answer": 2,
+    "evidence": "I'll meet you at the ticket gate at 11:15",
     "explanation_ja": "最後の発言で Sam が「I'll meet you at the ticket gate at 11:15」と言っている。"
    },
    {
@@ -2425,6 +2539,7 @@
      "The train will not be crowded at noon"
     ],
     "answer": 0,
+    "evidence": "We'll grab sandwiches on the train.",
     "explanation_ja": "昼食の店を予約しようかという問いに対し、電車でサンドイッチを買うので、予約は不要だという意味で答えている。"
    },
    {
@@ -2461,6 +2576,7 @@
      "To report a change in travel dates"
     ],
     "answer": 1,
+    "evidence": "EXPENSE REPORT",
     "explanation_ja": "Expense Report で、出張の費用(航空券・ホテル等)の払い戻しを求める書類。"
    },
    {
@@ -2483,6 +2599,7 @@
      "It will not be reimbursed"
     ],
     "answer": 0,
+    "evidence": "Receipts are required for any expense of $50.00 or more.",
     "explanation_ja": "領収書が必要なのは$50.00以上の費用。タクシー代は$38.00で領収書なしだが、ルール上必要ない。"
    },
    {
@@ -2494,6 +2611,7 @@
      "Her manager must sign the report"
     ],
     "answer": 3,
+    "evidence": "Payment will be made by direct deposit within seven days after the manager signs this report.",
     "explanation_ja": "支払いは manager signs this report の後7日以内に直接預金で行われるとある。"
    }
   ]
@@ -2519,6 +2637,7 @@
      "To find someone to manage a team of warehouse workers"
     ],
     "answer": 3,
+    "evidence": "is seeking a Warehouse Supervisor for its Tillbrook facility",
     "explanation_ja": "冒頭と第1段落で、Tillbrookの施設の倉庫主任(12名のチームを率いる)を募集している。"
    },
    {
@@ -2541,6 +2660,7 @@
      "Through the company's careers web page"
     ],
     "answer": 3,
+    "evidence": "submit a resume and a short cover letter through the careers page",
     "explanation_ja": "最終段落に through the careers page とあり、Applications sent by email will not be accepted とあるのでメールは不可。"
    }
   ]
@@ -2566,6 +2686,7 @@
      "To request payment for an earlier repair"
     ],
     "answer": 2,
+    "evidence": "We are writing to tell you about our Extended Care Plan",
     "explanation_ja": "第1段落で保証が来年切れると述べ、Extended Care Planを案内している。"
    },
    {
@@ -2588,6 +2709,7 @@
      "It pays for parts but not for labor."
     ],
     "answer": 1,
+    "evidence": "You do not need to bring your dishwasher in for an inspection",
     "explanation_ja": "第3段落末に You do not need to bring your dishwasher in for an inspection とある。登録は電話か同封の用紙で可能、修理は労務費込み。"
    }
   ]
@@ -2613,6 +2735,7 @@
      "The sale of the airport to a private company"
     ],
     "answer": 0,
+    "evidence": "will open its new Terminal C on June 2",
     "explanation_ja": "第1段落: 新ターミナルCの開業で混雑緩和が期待される、という内容。"
    },
    {
@@ -2624,6 +2747,7 @@
      "Long lines at security"
     ],
     "answer": 3,
+    "evidence": "Most people told us that long security lines were their biggest complaint",
     "explanation_ja": "第3段落で long security lines were their biggest complaint と述べている。"
    },
    {
@@ -2635,6 +2759,7 @@
      "protect"
     ],
     "answer": 2,
+    "evidence": "Terminal C will house 12 gates",
     "explanation_ja": "Terminal C will house 12 gates は「12のゲートを備える」の意味で contain が近い。"
    }
   ]
@@ -2671,6 +2796,7 @@
      "$8"
     ],
     "answer": 3,
+    "evidence": "Non-residents pay $8 per visit. Children under five swim free",
     "explanation_ja": "非居住者は1回$8、5歳未満の子どもは大人と一緒なら無料。合計$8。"
    },
    {
@@ -2682,6 +2808,7 @@
      "Sundays from 8:00 a.m. to 5:00 p.m."
     ],
     "answer": 1,
+    "evidence": "Only lap swimming is offered from 6:00 to 8:00 a.m. on weekdays",
     "explanation_ja": "Hoursに Only lap swimming is offered from 6:00 to 8:00 a.m. on weekdays とある。"
    },
    {
@@ -2693,6 +2820,7 @@
      "Spaces may run out soon after registration opens."
     ],
     "answer": 3,
+    "evidence": "Classes fill quickly, so early sign-up is advised",
     "explanation_ja": "Classes fill quickly, so early sign-up is advised から、定員が早く埋まる可能性が示唆される。"
    }
   ]
@@ -2718,6 +2846,7 @@
      "Its setup process takes too much time"
     ],
     "answer": 1,
+    "evidence": "Exporting a progress report takes several steps, and the charts cannot be customized",
     "explanation_ja": "第3段落 The main problem is reporting。サポートは2時間以内に返信、設定は1時間以内で、他の選択肢は本文と矛盾する。"
    },
    {
@@ -2740,6 +2869,7 @@
      "Its reporting tool will not be improved right away."
     ],
     "answer": 3,
+    "evidence": "a new reporting tool is not planned until next spring",
     "explanation_ja": "サポートの回答で、新しいレポート機能は来春まで予定されていない。小規模チーム向けと推薦している。"
    },
    {
@@ -2751,6 +2881,7 @@
      "Their old spreadsheet system was too hard to manage."
     ],
     "answer": 3,
+    "evidence": "after our spreadsheet-based system became impossible to manage",
     "explanation_ja": "第1段落: spreadsheet-based system became impossible to manage。"
    }
   ]
@@ -2776,6 +2907,7 @@
      "To ask for a larger order of lids"
     ],
     "answer": 0,
+    "evidence": "I am pleased to enclose a renewal proposal for the coming two years",
     "explanation_ja": "第1段落: 契約が12月31日に切れるため更新提案を同封している。"
    },
    {
@@ -2787,6 +2919,7 @@
      "All prices will fall by 4 percent."
     ],
     "answer": 2,
+    "evidence": "keeps your current prices for cups",
     "explanation_ja": "第2段落: keeps your current prices for cups。値上げは容器のみ。"
    },
    {
@@ -2798,6 +2931,7 @@
      "reduce"
     ],
     "answer": 0,
+    "evidence": "we may not be able to guarantee the present prices beyond December 31",
     "explanation_ja": "guarantee the present prices は「現行価格を約束する」の意味で promise が近い。"
    },
    {
@@ -2809,6 +2943,7 @@
      "It is the day the current agreement ends."
     ],
     "answer": 0,
+    "evidence": "as I will be visiting your region",
     "explanation_ja": "最終段落: as I will be visiting your region。"
    }
   ]
@@ -2840,6 +2975,7 @@
      "To complain about a late delivery"
     ],
     "answer": 2,
+    "evidence": "Could you confirm the total cost",
     "explanation_ja": "メールで、テーブルと本棚の注文について総額を確認したいと述べている（Could you confirm the total cost）。"
    },
    {
@@ -2851,6 +2987,7 @@
      "Bookshelves"
     ],
     "answer": 2,
+    "evidence": "Outdoor furniture is not included in the sale",
     "explanation_ja": "広告に Outdoor furniture is not included in the sale とある。ソファ・ダイニングテーブル・本棚は割引対象として挙げられている。"
    },
    {
@@ -2904,6 +3041,7 @@
      "To warn of a planned power outage"
     ],
     "answer": 0,
+    "evidence": "will inspect the fire alarm and sprinkler systems in all suites next week",
     "explanation_ja": "お知らせの冒頭で、全室の火災報知器とスプリンクラーの点検を行うと告知している。"
    },
    {
@@ -2937,6 +3075,7 @@
      "Send his travel plans to the inspectors"
     ],
     "answer": 2,
+    "evidence": "please leave a key with the building office by Friday, November 28",
     "explanation_ja": "メール：12月2〜5日は出張で不在。お知らせ：不在の場合は11月28日までに建物の事務所に鍵を預ける。したがって鍵を預けるのが正解。"
    }
   ]
@@ -2979,6 +3118,7 @@
      "She works at a plant nursery."
     ],
     "answer": 0,
+    "evidence": "I teach a gardening class on Saturdays",
     "explanation_ja": "メールに I teach a gardening class on Saturdays とある。"
    },
    {
@@ -2990,6 +3130,7 @@
      "Applying by the deadline"
     ],
     "answer": 0,
+    "evidence": "I do not have my driver's license yet",
     "explanation_ja": "広告の要件は2年の経験と有効な運転免許。メールでは経験3年、免許はまだ未取得（路上試験は1月20日）。経験・推薦者2名は満たし、1月12日の応募は締切1月15日前。"
    },
    {
@@ -3038,6 +3179,7 @@
      "To ask for a deposit refund"
     ],
     "answer": 1,
+    "evidence": "I believe our invoice is wrong",
     "explanation_ja": "メールで invoice is wrong と述べ、人数とスタッフ数の誤りを指摘して訂正請求書を求めている。"
    },
    {
@@ -3082,6 +3224,7 @@
      "The caterer had already ordered the food."
     ],
     "answer": 0,
+    "evidence": "it was never entered in our system",
     "explanation_ja": "返信に、10月9日のメッセージは期限（10月11日）前に届いたが、システムに入力されなかった（never entered in our system）とある。"
    }
   ]
@@ -3119,6 +3262,7 @@
      "To upgrade to a Full Pass"
     ],
     "answer": 1,
+    "evidence": "Could you switch my Friday lunch to a vegetarian option?",
     "explanation_ja": "チャットで、金曜の昼食をベジタリアン用に変更してほしいと依頼している。"
    },
    {
@@ -3141,6 +3285,7 @@
      "Lunch on both days"
     ],
     "answer": 3,
+    "evidence": "Your Full Pass ($240) includes lunch on both days",
     "explanation_ja": "登録確認メールに Your Full Pass ($240) includes lunch on both days とある。"
    },
    {
@@ -3152,6 +3297,7 @@
      "$240"
     ],
     "answer": 1,
+    "evidence": "Changes requested after that date cost $10 each",
     "explanation_ja": "確認メール：変更は5月8日まで無料、以降は1件$10。チャットは5月11日で期限後。変更は金曜の1件なので$10。"
    },
    {
