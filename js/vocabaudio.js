@@ -37,6 +37,19 @@ function shuffled(list) {
 // 日本語の読み上げ用に、記号や補足の括弧を整える。
 const forJapanese = text => String(text ?? '').replace(/[〜~]/g, '').replace(/[／/;；]/g, '、');
 
+let vocabAudio = {};
+let vocabAudioPromise = null;
+function loadVocabAudio() {
+  if (!vocabAudioPromise) {
+    vocabAudioPromise = fetch('data/vocab-audio.json')
+      .then(r => (r.ok ? r.json() : {}))
+      .then(m => { vocabAudio = m && typeof m === 'object' ? m : {}; return vocabAudio; })
+      .catch(() => vocabAudio);
+  }
+  return vocabAudioPromise;
+}
+loadVocabAudio();
+
 export function renderVocabListen(el, words, onBack) {
   let prefs = readPrefs(words);
   let list = [];
@@ -199,7 +212,7 @@ export function renderVocabListen(el, words, onBack) {
       el.querySelector('#laNow').textContent = '条件に合う単語がありません。設定を変更してください。';
       return;
     }
-    el.querySelector('#laMeta').innerHTML = `<span class="tag">${priorityLabel(w)}</span><span class="tag">${esc(w.pos)}</span>`;
+    el.querySelector('#laMeta').innerHTML = `<span class="tag">${priorityLabel(w)}</span><span class="tag">${esc(w.pos)}</span>${vocabAudio[w.id]?.ja ? '<span class="tag">日本語固定音声</span>' : ''}`;
     el.querySelector('#laWord').textContent = w.word;
     el.querySelector('#laMean').textContent = w.meaning;
     const ex = el.querySelector('#laEx');
@@ -214,12 +227,16 @@ export function renderVocabListen(el, words, onBack) {
     const token = ++session;
     keepAwake(true);
     show('');
+    await loadVocabAudio();
+    if (!playing || token !== session) return;
     while (playing && token === session && index < list.length) {
       const w = list[index];
-      const segments = [
-        { text: w.word, gap: prefs.gap * 1000, phase: '英語' },
-        { text: forJapanese(w.meaning), lang: 'ja-JP', gap: prefs.example && w.example ? 600 : 1200, phase: '日本語' },
-      ];
+      const fixed = vocabAudio[w.id];
+      const enSeg = { text: w.word, gap: prefs.gap * 1000, phase: '英語' };
+      const jaSeg = { text: forJapanese(w.meaning), lang: 'ja-JP', gap: prefs.example && w.example ? 600 : 1200, phase: '日本語' };
+      if (fixed?.en) enSeg.audio = { src: fixed.en };
+      if (fixed?.ja) jaSeg.audio = { src: fixed.ja };
+      const segments = [enSeg, jaSeg];
       if (prefs.example && w.example) segments.push({ text: w.example, gap: 1200, phase: '例文' });
       const result = await playSegments(segments, {
         rate: () => scaledRate(prefs.speed),
