@@ -1,7 +1,13 @@
-import { speak, stopSpeech, speechSupported } from './speech.js';
+import { speak, stopSpeech, speechSupported, playSegments, unlockAudio } from './speech.js';
 import { load, getKnownWords, setWordMark } from './storage.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+let vocabAudio = {};
+fetch('data/vocab-audio.json', { cache: 'no-cache' })
+  .then(r => (r.ok ? r.json() : {}))
+  .then(m => { if (m && typeof m === 'object') vocabAudio = m; })
+  .catch(() => {});
 const PAGE = 48;
 const STATUS = [['all', 'すべて'], ['flag', '⚑ チェック'], ['known', '出題から外した単語'], ['new', '未学習'], ['learning', '学習中'], ['done', '定着']];
 
@@ -269,7 +275,13 @@ export function renderVocabList(el, words, srs, onBack, initialStatus = 'all', r
     const meaning = r.querySelector('.vl-m');
     if (hide && meaning.classList.contains('masked')) { meaning.classList.remove('masked'); }
     else r.querySelector('.vl-ex').hidden = !r.querySelector('.vl-ex').hidden;
-    if (speechSupported) speak(w.word);
+    if (speechSupported) {
+      const enSrc = vocabAudio[w.id]?.en;
+      if (enSrc) {
+        unlockAudio();
+        playSegments([{ text: w.word, audio: { src: enSrc }, gap: 0 }]);
+      } else speak(w.word);
+    }
   };
   updateCounts();
   reset(!!saved);

@@ -1,12 +1,18 @@
 import { load, applyCard, getSettings, setSettings, getKnownWords, setWordMark } from './storage.js';
 import { rate, buildQueue, dateStr, requeueIndex, INTERVALS, addDays } from './srs.js';
-import { speak, stopSpeech, speechSupported } from './speech.js';
+import { speak, stopSpeech, speechSupported, playSegments, unlockAudio } from './speech.js';
 import { streak } from './stats.js';
 import { renderHomePlan } from './plan.js';
 import { renderVocabList, rangeOptions, inRange, priorityLabel, rangeLabel, BLOCK, priorityOptions } from './vocablist.js';
 import { renderVocabListen } from './vocabaudio.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+let vocabAudio = {};
+fetch('data/vocab-audio.json', { cache: 'no-cache' })
+  .then(r => (r.ok ? r.json() : {}))
+  .then(m => { if (m && typeof m === 'object') vocabAudio = m; })
+  .catch(() => {});
 
 const icon = path => `<svg class="word-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
 const check = icon('M5 12l4 4L19 6');
@@ -216,12 +222,18 @@ export function renderVocab(el, data) {
     el.querySelector('#vUndo').onclick = undo;
     const audioStatus = el.querySelector('#vAudioStatus');
     let audioGen = 0;
-    async function playVocab(text, btn, baseLabel) {
+    async function playVocab(text, btn, baseLabel, audioSrc = null) {
       const gen = ++audioGen;
       if (audioStatus) { audioStatus.textContent = ''; audioStatus.classList.remove('audio-error'); }
-      const ok = await speak(text);
+      let ok;
+      if (audioSrc) {
+        unlockAudio();
+        ok = await playSegments([{ text, audio: { src: audioSrc }, gap: 0 }]);
+      } else {
+        ok = await speak(text);
+      }
       if (gen !== audioGen || !el.isConnected) return;
-      if (!ok) {
+      if (ok === false) {
         if (audioStatus) {
           audioStatus.textContent = '音声を再生できませんでした。端末の音声設定を確認して再試行してください。';
           audioStatus.classList.add('audio-error');
@@ -233,8 +245,12 @@ export function renderVocab(el, data) {
     }
     const speakBtn = el.querySelector('#vSpeak');
     const speakExBtn = el.querySelector('#vSpeakEx');
-    speakBtn?.addEventListener('click', () => playVocab(w.word, speakBtn, '発音'));
-    if (speechSupported && getSettings().autoSpeak) speak(w.word);
+    const wordAudio = vocabAudio[w.id]?.en ?? null;
+    speakBtn?.addEventListener('click', () => playVocab(w.word, speakBtn, '発音', wordAudio));
+    if (speechSupported && getSettings().autoSpeak) {
+      if (wordAudio) playSegments([{ text: w.word, audio: { src: wordAudio }, gap: 0 }]);
+      else speak(w.word);
+    }
     speakExBtn?.addEventListener('click', () => playVocab(w.example, speakExBtn, '例文'));
     el.querySelector('#vFlag').onclick = e => {
       const marked = !load('flag', {})[w.id];
