@@ -123,9 +123,9 @@ export function renderVocabListen(el, words, onBack, initialOrder) {
         <p class="hint listen-now" id="laNow" role="status"></p>
       </div>
       <div class="listen-controls">
-        <button class="btn" id="laPrev" aria-label="前の単語">⏮ 前へ</button>
-        <button class="btn primary" id="laPlay">▶ 再生</button>
-        <button class="btn" id="laNext" aria-label="次の単語">次へ ⏭</button>
+        <button class="btn" id="laPrev" aria-label="前の単語">前へ</button>
+        <button class="btn primary" id="laPlay">再生</button>
+        <button class="btn" id="laNext" aria-label="次の単語">次へ</button>
       </div>
       ${speedControl(prefs.speed)}
       <details class="study-settings list-card listen-settings">
@@ -139,7 +139,7 @@ export function renderVocabListen(el, words, onBack, initialOrder) {
         <label class="word-range">英語と日本語の間<select id="laGap">${GAPS.map(g => `<option value="${g}" ${prefs.gap === g ? 'selected' : ''}>${g}秒</option>`).join('')}</select></label>
         <label class="chk"><input type="checkbox" role="switch" id="laExample" ${prefs.example ? 'checked' : ''}> 例文も読む（英語のみ）</label>
       </details>
-      <p class="hint">画面を見なくても、英語 → 間 → 日本語の順に続けて読み上げます。聞き流しは学習記録に含めません。端末によっては、画面を消したりほかのアプリに切り替えたりすると止まります。日本語固定音声：VOICEVOX:No.7</p>`;
+      <p class="hint">画面を見なくても、英語 → 間 → 日本語の順に続けて読み上げます。聞き流しは学習記録に含めません。端末によっては、画面を消したりほかのアプリに切り替えたりすると止まります。「日本語固定音声」タグの単語は収録済みの音声（VOICEVOX:No.7）で再生します。</p>`;
 
     el.querySelector('#laExit').onclick = leave;
     el.querySelector('#laPlay').onclick = () => (playing ? pause() : play());
@@ -189,7 +189,7 @@ export function renderVocabListen(el, words, onBack, initialOrder) {
     el.querySelector('#laPlay').disabled = !has;
     el.querySelector('#laPrev').disabled = !has || index === 0;
     el.querySelector('#laNext').disabled = !has || index >= list.length - 1;
-    el.querySelector('#laPlay').textContent = playing ? '⏸ 一時停止' : '▶ 再生';
+    el.querySelector('#laPlay').textContent = playing ? '一時停止' : '再生';
     if (!has) {
       el.querySelector('#laMeta').innerHTML = '';
       el.querySelector('#laWord').textContent = '';
@@ -198,13 +198,13 @@ export function renderVocabListen(el, words, onBack, initialOrder) {
       el.querySelector('#laNow').textContent = '条件に合う単語がありません。設定を変更してください。';
       return;
     }
-    el.querySelector('#laMeta').innerHTML = `<span class="tag">${priorityLabel(w)}</span><span class="tag">${esc(w.pos)}</span>${vocabAudio[w.id]?.ja ? '<span class="tag">日本語固定音声</span>' : ''}`;
+    el.querySelector('#laMeta').innerHTML = `<span class="tag">${priorityLabel(w)}</span><span class="tag">${esc(w.pos)}</span>${vocabAudio[w.id]?.ja ? '<span class="tag" title="VOICEVOX:No.7 の収録音声で再生します">日本語固定音声</span>' : ''}`;
     el.querySelector('#laWord').textContent = w.word;
     el.querySelector('#laMean').textContent = w.meaning;
     const ex = el.querySelector('#laEx');
     ex.textContent = w.example ?? '';
     ex.hidden = !prefs.example || !w.example;
-    el.querySelector('#laNow').textContent = playing ? phase : '一時停止中です。▶ 再生で続きから読み上げます。';
+    el.querySelector('#laNow').textContent = playing ? phase : '一時停止中です。「再生」で続きから読み上げます。';
   }
 
   async function play() {
@@ -235,7 +235,7 @@ export function renderVocabListen(el, words, onBack, initialOrder) {
         playing = false;
         keepAwake(false);
         show();
-        el.querySelector('#laNow').textContent = '読み上げできませんでした。▶ 再生でもう一度お試しください。';
+        el.querySelector('#laNow').textContent = '読み上げできませんでした。「再生」でもう一度お試しください。';
         return;
       }
       if (result === null) { pause(); return; }
@@ -246,8 +246,8 @@ export function renderVocabListen(el, words, onBack, initialOrder) {
         index = 0;
         show();
         el.querySelector('#laNow').textContent = prefs.order === 'shuffle'
-          ? '最後まで読み上げました。▶ 再生で新しい順番でくり返します。'
-          : '最後まで読み上げました。▶ 再生で最初からくり返します。';
+          ? '最後まで読み上げました。「再生」で新しい順番でくり返します。'
+          : '最後まで読み上げました。「再生」で最初からくり返します。';
         return;
       }
       index++;

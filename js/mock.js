@@ -59,7 +59,7 @@ export async function renderMock(el) {
       ${Array.isArray(entry.partCounts) ? `<p>リスニング（Part 1〜4）${entry.partCounts.slice(0, 4).reduce((a,b) => a+b, 0)}問 ／ リーディング（Part 5〜7）${entry.partCounts.slice(4).reduce((a,b) => a+b, 0)}問</p>
       <details><summary>Part別の問題数</summary>${entry.partCounts.map((n,i) => `<p>Part ${i+1}　${n}問</p>`).join('')}</details>` : ''}
       <p>リスニングから始め、全問終了後に採点します。通常の学習記録には影響しません。</p>
-      <p class="hint">音声は各問題・会話につき1回です。リーディングでは問題番号から移動できます。</p>
+      <p class="hint">音声は各問題・会話につき1回です。リーディングでは問題番号から移動できます。途中で離れても一時停止・再開できます。再受験は同じ問題が出題され、結果は正答数とパート別正答率で表示します（スコア換算は行いません）。</p>
       ${saved ? `<b>第${Number(saved.index) + 1}問から ・ 残り ${clock(saved.left)}</b>` : ''}
       <button class="btn primary" data-open="${index}">${saved ? '続きから再開' : '受験前の確認へ'}</button>
       ${saved ? `<button class="btn sm" data-new="${index}">最初からやり直す</button>` : ''}
@@ -67,7 +67,7 @@ export async function renderMock(el) {
   }).join('') + '<h2 class="sec">受験履歴</h2>' + (history.length ? history.map((h, index) =>
     `<button class="cta" data-history="${index}"><b>${esc(h.title)}　${Number(h.correct)} / ${Number(h.total)}</b>
       <span>${esc(stamp(h.date))}　所要時間 ${clock(h.elapsed)}</span><i>›</i></button>`).join('')
-    : '<p class="hint">上の模試を選んで開始・再開しましょう。終了後はここで結果を見返せます。</p>');
+    : '<p class="hint">上の模試の「受験前の確認へ」から始められます。終了後はここで結果を見返せます。</p>');
   el.querySelectorAll('[data-open]').forEach(b => b.onclick = () => {
     const entry = entries[b.dataset.open];
     open(entry, progress[entry.id]);

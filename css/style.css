@@ -723,6 +723,7 @@ details:not([open]) > summary .open-label, details[open] > summary .closed-label
 .activity-chart .bars { gap: 6px; }
 .activity-chart .bar-col span { white-space: nowrap; }
 .vl-entry { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.vl-chev { color: var(--ink-soft); font-size: 18px; line-height: 1; padding-left: 2px; flex: none; }
 #themeBtn { display: inline-flex; align-items: center; gap: 6px; padding-inline: 10px; width: auto; border-radius: 12px; }
 #themeLabel { font-size: 12px; white-space: nowrap; }
 .exit-button { min-width: 52px; }

@@ -137,6 +137,7 @@ export function renderVocabList(el, words, _srs, onBack, initialStatus = 'all', 
         <div class="vl-marks">
           <button class="vl-flag" aria-label="わからない単語としてチェック" aria-pressed="${!!flags[w.id]}">⚑</button>
           <button class="vl-known" aria-pressed="${!!known[w.id]}">${known[w.id] ? '出題に戻す' : '出題から外す'}</button>
+          <span class="vl-chev" aria-hidden="true">›</span>
         </div>
       </div>
       <div class="vl-ex" hidden><span class="tag">${priorityLabel(w)}</span><p>${esc(w.example)}</p><p class="hint">${esc(w.example_ja)}</p></div>
@@ -165,7 +166,7 @@ export function renderVocabList(el, words, _srs, onBack, initialStatus = 'all', 
     filtered = matches();
     shown = 0;
     list.replaceChildren();
-    el.querySelector('#vlCount').textContent = `${filtered.length} 語`;
+    el.querySelector('#vlCount').textContent = `${filtered.length.toLocaleString('ja-JP')} 語`;
     el.querySelector('.vl-title').textContent = status === 'known' ? '出題から外した単語' : status === 'flag' ? 'チェック' : '単語一覧';
     el.querySelector('#vlClear').hidden = !!filtered.length;
     if (filtered.length) {

@@ -39,7 +39,8 @@ function applyTheme() {
   else document.documentElement.dataset.theme = t;
   const button = document.getElementById('themeBtn');
   const labels = { auto: '端末に合わせる', light: 'ライト', dark: 'ダーク' };
-  document.getElementById('themeLabel').textContent = t === 'auto' ? '端末設定' : labels[t];
+  const shortLabels = { auto: '外観：自動', light: '外観：明', dark: '外観：暗' };
+  document.getElementById('themeLabel').textContent = shortLabels[t] ?? shortLabels.auto;
   button.title = `テーマ切替（現在：${labels[t] ?? labels.auto}）`;
   button.setAttribute('aria-label', button.title);
   button.querySelectorAll('[data-theme-icon]').forEach(icon => {
