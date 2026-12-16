@@ -1,6 +1,6 @@
 # Q Loop English の出典とクレジット
 
-2026年12月16日確認。対象はローカルの `origin/main`（`efd1550`）。公開サイトの配信内容との同一性は未確認。
+2026年12月16日確認。対象はローカルの `origin/main`（`22d5d05`）。公開サイトの配信内容との同一性は未確認。
 
 ## 単語と問題
 
@@ -28,7 +28,7 @@ ph098 は「Allentown Project 042」。原典の説明に英語版からの初�
 
 ## 英語音声
 
-固定MP3はPiperで事前生成する。Part 1・2はlessac、Part 3・4は下記4話者、模試はlessacとryanを使用する設定。根拠は [Part 1](../scripts/generate_part1_mp3.py)、[Part 2](../scripts/generate_part2_mp3.py)、[Part 3・4](../scripts/generate_part34_mp3.py)、[模試](../scripts/generate_mock_mp3.py) の生成スクリプト。単語英語5,000件の別ブランチでは `85ec333` の `generate_vocab_en_mp3.py` がlessacを指定し、`3a388d7` で追加完了。
+固定MP3はPiperで事前生成する。Part 1・2はlessac、Part 3・4は下記4話者、模試はlessacとryanを使用する設定。根拠は [Part 1](../scripts/generate_part1_mp3.py)、[Part 2](../scripts/generate_part2_mp3.py)、[Part 3・4](../scripts/generate_part34_mp3.py)、[模試](../scripts/generate_mock_mp3.py) の生成スクリプト。単語英語5,000件は `85ec333` の `generate_vocab_en_mp3.py` がlessacを指定し、`3a388d7` で追加完了。
 
 旧 [rhasspy/piper のライセンス](https://github.com/rhasspy/piper/blob/master/LICENSE.md) はMIT。確認時のローカルPythonの `piper-tts 1.9.2` のパッケージ表記はGPL-3.0-or-later。収録時のエンジンの正確な版・モデルファイルのハッシュは未確認。スクリプトの取得先はモデル配布元の可変の `main`。
 
