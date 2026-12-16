@@ -74,9 +74,11 @@ function makeRender(part, opts) {
       const wrongCount = all.reduce((s, x) => s + x.questions.filter((_, k) => wrong[`${x.id}-${k + 1}`]).length, 0);
       const topics = ['すべて', ...new Set(all.map(s => s.topic).filter(Boolean))];
       const pool = () => topic === 'すべて' ? all : all.filter(s => s.topic === topic);
+      const scoped = pool().reduce((s, x) => s + x.questions.length, 0);
+      const filtered = scoped !== qTotal;
       el.innerHTML = `
         <div class="summary">
-          <div class="stat"><div class="num">${qTotal}</div><div class="lbl">収録設問</div></div>
+          <div class="stat"><div class="num">${filtered ? `${scoped}<small> / ${qTotal}</small>` : qTotal}</div><div class="lbl">${filtered ? `${esc(topic)}｜全体` : '収録設問'}</div></div>
           <div class="stat"><div class="num">${today[1]}</div><div class="lbl">このPartの今日の解答</div></div>
           <div class="stat"><div class="num">${wrongCount}</div><div class="lbl">復習待ち</div></div>
         </div>

@@ -39,9 +39,11 @@ export function renderPart7(el, data) {
     const fmts = ['すべて', ...Object.keys(FORMAT).filter(f => all.some(s => s.format === f))];
     const label = f => f === 'すべて' ? f : FORMAT[f];
     const pool = () => fmt === 'すべて' ? all : all.filter(s => s.format === fmt);
+    const scoped = pool().reduce((s, x) => s + x.questions.length, 0);
+    const filtered = scoped !== qTotal;
     el.innerHTML = `
       <div class="summary">
-        <div class="stat"><div class="num">${qTotal}</div><div class="lbl">収録設問</div></div>
+        <div class="stat"><div class="num">${filtered ? `${scoped}<small> / ${qTotal}</small>` : qTotal}</div><div class="lbl">${filtered ? `${esc(label(fmt))}｜全体` : '収録設問'}</div></div>
         <div class="stat"><div class="num">${today[1]}</div><div class="lbl">このPartの今日の解答</div></div>
         <div class="stat"><div class="num">${wrongCount}</div><div class="lbl">復習待ち</div></div>
       </div>

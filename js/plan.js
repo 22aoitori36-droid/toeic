@@ -238,7 +238,7 @@ export function examSettingsHTML(today = dateStr()) {
     <div class="exam-setting">
       <h3>試験日・目標スコア</h3>
       ${goalFormHTML('statsGoal', { examDate, targetScore, today, showDelete: !!(examDate || targetScore !== null) })}
-      <p class="hint">${summary ? `設定中：${esc(summary)}` : '未設定です。設定すると単語タブと記録タブに表示されます。'}</p>
+      <p class="hint">${summary ? `設定中：${esc(summary)}（単語タブと記録タブ上部に表示されます）` : '未設定です。設定すると単語タブと記録タブ上部にカウントダウンが表示されます。'}</p>
       ${past ? '<p class="hint">試験日が過ぎています。次の予定が決まったら新しく設定してください。</p>' : ''}
     </div>`;
 }

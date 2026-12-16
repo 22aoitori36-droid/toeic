@@ -85,7 +85,7 @@ export function renderVocab(el, data) {
         ${completed ? '今日の学習を続ける' : '今日の学習を始める'}${icon('M4 12h16m-7-7 7 7-7 7')}</button>
       </section>
       <div id="examPlan"></div>
-      <div class="word-heading"><h2>単語帳</h2><span>定着 ${mastered} / ${words.length.toLocaleString('ja-JP')} 語</span></div>
+      <div class="word-heading"><h2>単語帳</h2><span>定着 ${mastered.toLocaleString('ja-JP')} / ${words.length.toLocaleString('ja-JP')} 語</span></div>
       <p class="hint">復習を重ねると自動で「定着」になります。自分で出題から外した単語は、一覧から戻せます。</p>
       <div class="list-card">
         ${wordRow('vList', '単語一覧', selected.length, icon('M4 5h16v14H4zM8 9h8M8 13h5'))}
@@ -122,8 +122,7 @@ export function renderVocab(el, data) {
         : '今日の新しい単語は上限に達しました。';
       el.querySelector('#vPlan').innerHTML = `
         ${progressRing(completed, q.length)}
-        <div class="daily-breakdown">復習 ${due} 語　·　今日の新しい単語 ${remaining} 語
-          ${days ? `<span>連続 ${days} 日</span>` : ''}
+        <div class="daily-breakdown">復習 ${due} 語　·　今日の新しい単語 ${remaining} 語${days ? `　·　<span>連続 ${days} 日</span>` : ''}
         </div>
         ${remaining ? '' : `<p class="hint">${reason}</p>`}`;
       launch.hidden = !q.length;
@@ -177,8 +176,14 @@ export function renderVocab(el, data) {
     el.querySelector('#vChecked').onclick = () => renderVocabList(el, words, srs, start, 'flag');
     el.querySelector('#vList').onclick = () => renderVocabList(el, words, srs, start, 'all', range, priority);
     el.querySelector('#vKnown').onclick = () => renderVocabList(el, words, srs, start, 'known');
-    el.querySelector('#vListenSeq')?.addEventListener('click', () => renderVocabListen(el, words, start, 'seq'));
-    el.querySelector('#vListenRandom')?.addEventListener('click', () => renderVocabListen(el, words, start, 'shuffle'));
+    el.querySelector('#vListenSeq')?.addEventListener('click', () => {
+      const open = !!el.querySelector('.study-settings')?.open;
+      renderVocabListen(el, words, () => start(open), 'seq');
+    });
+    el.querySelector('#vListenRandom')?.addEventListener('click', () => {
+      const open = !!el.querySelector('.study-settings')?.open;
+      renderVocabListen(el, words, () => start(open), 'shuffle');
+    });
     launch.addEventListener('click', () => { queue = q; done = 0; total = q.length; requeued = 0; showCard(); });
   }
 
@@ -208,6 +213,7 @@ export function renderVocab(el, data) {
           ${speechSupported ? '<button class="btn sm" id="vSpeakEx" type="button">▶ 例文</button>' : ''}
           <button class="btn sm vflag" id="vFlag" type="button" aria-pressed="${!!load('flag', {})[w.id]}">⚑ 後で見返す</button>
           <button class="btn sm" id="vExclude" type="button">今後の出題から外す</button>
+          <p class="hint">あやしい＝1日後に再確認／わかった＝復習間隔を延長（4回連続で「定着」）</p>
         </div>
         <p class="hint play-status" id="vAudioStatus" role="status"></p>
       </div>

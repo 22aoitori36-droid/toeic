@@ -1,6 +1,6 @@
 import { choicesTr } from './trhtml.js';
 import { esc, addSinglePractice } from './quiz.js';
-import { speechSupported, bindPlayback, playRow, splitSentences, speak, scaledRate, englishVoices, playSegments, stopSpeech } from './speech.js';
+import { speechSupported, bindPlayback, playRow, splitSentences, speak, scaledRate, englishVoices, playSegments, stopSpeech, unlockAudio } from './speech.js';
 import { load, getSettings, setSettings } from './storage.js';
 import { dateStr } from './srs.js';
 
@@ -33,9 +33,12 @@ loadAudioMap();
 class Part2SoundCheck extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `<details class="practice-settings"><summary>音声テスト</summary>
-      <label class="word-range">英語の声<select data-voice></select></label>
-      <button type="button" class="btn sm" data-sample>同じ短文を聞く（1.0倍）</button>
-      <p class="hint">選んだ英語の声は、他のPartや単語の読み上げにも使われます。</p>
+      <div class="chips" style="margin-top:8px">
+        <button type="button" class="btn sm" data-fixed>固定音声の例を聞く</button>
+        <button type="button" class="btn sm" data-sample>端末の読み上げを試す（1.0倍）</button>
+      </div>
+      <p class="hint">本番の練習は収録済みの固定音声を優先します（オフライン時など取得できない場合は端末の読み上げを使います）。</p>
+      <label class="word-range">端末の英語の声<select data-voice></select></label>
       <label class="word-range">A・B・Cの間隔<select data-gap></select></label>
       <div class="chips" style="margin-top:8px">
         <button type="button" class="btn sm" data-choices>選択肢の間隔を試す</button>
@@ -72,6 +75,26 @@ class Part2SoundCheck extends HTMLElement {
       }));
       const ok = await playSegments(segments, { rate: 1 });
       if (ok !== null) status.textContent = ok ? '再生しました。' : '再生できませんでした。端末の音声設定を確認してください。';
+    };
+    this.querySelector('[data-fixed]').onclick = async () => {
+      stop();
+      unlockAudio();
+      status.textContent = '固定音声を確認しています…';
+      const map = await loadAudioMap();
+      const first = Object.values(map).find(v => Array.isArray(v?.files) && v.files[0]);
+      if (!first) {
+        status.textContent = navigator.onLine
+          ? '固定音声を読み込めませんでした。端末の読み上げをお試しください。'
+          : 'オフライン環境では固定音声を再生できません。保存済み教材は端末の読み上げで練習できます。';
+        return;
+      }
+      status.textContent = '固定音声を再生中';
+      const ok = await playSegments([{ text: 'The meeting starts at nine.', audio: { src: first.files[0] }, gap: 0 }], { rate: 1 });
+      if (ok !== null) {
+        status.textContent = ok
+          ? '固定音声を再生しました。'
+          : (navigator.onLine ? '固定音声を再生できませんでした。端末の読み上げをお試しください。' : 'オフライン環境では固定音声を再生できません。端末の読み上げをお試しください。');
+      }
     };
     this.querySelector('[data-sample]').onclick = () => preview(['The meeting starts at nine.']);
     this.querySelector('[data-choices]').onclick = () => preview(['A. This morning.', 'B. In the office.', 'C. With my team.']);
@@ -184,9 +207,11 @@ export function renderListening(el, data) {
     const today = load('log', {})[dateStr()]?.ls ?? [0, 0];
     const wrongCount = all.filter(q => wrong[q.id]).length;
     const pool = () => TYPES[typeLabel] ? all.filter(q => q.type === TYPES[typeLabel]) : all;
+    const scoped = pool().length;
+    const filtered = scoped !== all.length;
     el.innerHTML = `
       <div class="summary">
-        <div class="stat"><div class="num">${all.length}</div><div class="lbl">収録問題</div></div>
+        <div class="stat"><div class="num">${filtered ? `${scoped}<small> / ${all.length}</small>` : all.length}</div><div class="lbl">${filtered ? `${esc(typeLabel)}｜全体` : '収録問題'}</div></div>
         <div class="stat"><div class="num">${today[1]}</div><div class="lbl">このPartの今日の解答</div></div>
         <div class="stat"><div class="num">${wrongCount}</div><div class="lbl">復習待ち</div></div>
       </div>

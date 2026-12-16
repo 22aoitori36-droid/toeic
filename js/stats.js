@@ -147,10 +147,11 @@ export function renderStats(el, data) {
     partTotals[k][0] += d[k]?.[0] ?? 0; partTotals[k][1] += d[k]?.[1] ?? 0;
   }
   const row = (name, c, n) => `<li class="row"><span class="name">${esc(name)}</span>
-      <span class="acc ${accClass(c, n)}">${pct([c, n])}</span>
+      <span class="acc ${n ? accClass(c, n) : ''}">${n ? pct([c, n]) : '未解答'}</span>
       <div class="bar"><span style="width:${n ? c / n * 100 : 0}%"></span></div>
-      <span class="meta">${c} / ${n} 問正解</span></li>`;
-  const partRows = KINDS.filter(([k]) => partTotals[k][1]).map(([k, name]) => row(name, ...partTotals[k])).join('');
+      <span class="meta">${n ? `${c} / ${n} 問正解` : '未解答'}</span></li>`;
+  const hasAnyPart = KINDS.some(([k]) => partTotals[k][1] > 0);
+  const partRows = hasAnyPart ? KINDS.map(([k, name]) => row(name, ...partTotals[k])).join('') : '';
 
   const days = Array.from({ length: 7 }, (_, i) => addDays(today, i - 6));
   const step = Math.max(1, Math.ceil(Math.max(...days.map(d => activity(log[d]))) / 2));
@@ -183,6 +184,12 @@ export function renderStats(el, data) {
   const hasActivity = Object.values(log).some(day => activity(day) > 0)
     || Object.keys(wrong).length > 0 || Object.keys(getQuestionFlags()).length > 0;
 
+  const flaggedCount = flaggedQuestions(data).length;
+  const reviewParts = [
+    ['rvP1', 'リスニング Part 1', wrongP1.length, true], ['rvLs', 'リスニング Part 2', wrongLs.length, true],
+    ['rvP3', 'リスニング Part 3', w3.ids.size, true], ['rvP4', 'リスニング Part 4', w4.ids.size, true],
+    ['rvP5', 'Part 5', wrongP5.length, false], ['rvP6', 'Part 6', w6.ids.size, false], ['rvP7', 'Part 7', w7.ids.size, false],
+  ].filter(([, , n]) => n > 0);
   el.innerHTML = `
     <h2 class="sec">今日の学習</h2>
     ${!hasActivity ? `<div class="panel"><p>1問解くと、ここに学習記録が表示されます。</p>
@@ -196,11 +203,11 @@ export function renderStats(el, data) {
     <h2 class="sec">問題の復習</h2>
     <div class="list-card review-list">
     <button class="cta" id="findQuestions"><b>問題を探す</b><span>キーワード・問題ID</span><i>→</i></button>
-    <button class="cta" id="flagList"><b>要注意の問題一覧</b><span>${flaggedQuestions(data).length} 問</span><i>→</i></button>
+    <button class="cta" id="flagList" ${flaggedCount ? '' : 'disabled'}><b>要注意の問題一覧</b><span>${flaggedCount} 問</span><i>→</i></button>
       <h3>間違えた問題の復習</h3>
-    ${[['rvP1', 'リスニング Part 1', wrongP1.length, true], ['rvLs', 'リスニング Part 2', wrongLs.length, true], ['rvP3', 'リスニング Part 3', w3.ids.size, true], ['rvP4', 'リスニング Part 4', w4.ids.size, true],
-       ['rvP5', 'Part 5', wrongP5.length, false], ['rvP6', 'Part 6', w6.ids.size, false], ['rvP7', 'Part 7', w7.ids.size, false]]
-      .map(([id, name, n, audio]) => `<button class="cta" id="${id}" ${n && (!audio || speechSupported) ? '' : 'disabled'}><b>${name}</b><span>${n} 問</span><i>→</i></button>`).join('')}
+    ${reviewParts.length
+      ? reviewParts.map(([id, name, n, audio]) => `<button class="cta" id="${id}" ${!audio || speechSupported ? '' : 'disabled'}><b>${name}</b><span>${n} 問</span><i>→</i></button>`).join('')
+      : '<p class="hint" style="padding:10px 14px">復習待ちの問題はありません。</p>'}
     </div>
     <p class="hint practice-note">復習で正解すると、間違いリストから消えます。要注意のチェックは解説で外せます。</p>
 
@@ -231,14 +238,7 @@ export function renderStats(el, data) {
       <p class="hint" id="bkStatus" role="status"></p>
       <button class="btn" id="bkExport">バックアップを書き出す</button>
       <button class="btn" id="bkImport">バックアップを読み込む</button>
-    </div></details>
-    <h2 class="sec">このアプリについて</h2>
-    <ul class="rows legal-links">
-      <li><a class="legal-link" href="privacy.html"><span>プライバシーポリシー</span><i aria-hidden="true">›</i></a></li>
-      <li><a class="legal-link" href="terms.html"><span>利用規約</span><i aria-hidden="true">›</i></a></li>
-      <li><a class="legal-link" href="https://www.instagram.com/qloop_english/" target="_blank" rel="noopener noreferrer"><span>Instagram（@qloop_english）</span><i aria-hidden="true">↗</i></a></li>
-      <li><a class="legal-link" href="https://x.com/qloop_english" target="_blank" rel="noopener noreferrer"><span>X（@qloop_english）</span><i aria-hidden="true">↗</i></a></li>
-    </ul>`;
+    </div></details>`;
 
   el.querySelector('#feedbackLink').append(formLink('feedback'));
   const settings = el.querySelector('#statsSettings');

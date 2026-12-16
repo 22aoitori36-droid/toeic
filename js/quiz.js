@@ -25,7 +25,7 @@ export function positionAnswer(el) {
 export function answerTime(ms) {
   const label = document.createElement('p');
   label.className = 'hint';
-  label.textContent = '解答時間 ' + (ms / 1000).toFixed(1) + '秒';
+  label.textContent = 'この設問の解答時間 ' + (ms / 1000).toFixed(1) + '秒';
   return label;
 }
 
@@ -197,7 +197,7 @@ export function passageLayout(kind) {
     function layout() {
       body.classList.toggle('fixed-passage', fixed);
       el.querySelector('.stim')?.classList.toggle('is-fixed', fixed && kind === 'p7');
-      toggle.textContent = fixed ? '本文を広げる' : '本文を固定する';
+      toggle.textContent = fixed ? '本文の固定を解除' : '本文を固定する';
       if (jumpBtn) jumpBtn.hidden = fixed;
       const gap = body.querySelector('.gap.cur');
       if (fixed && gap) {
