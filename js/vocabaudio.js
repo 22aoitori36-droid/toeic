@@ -177,6 +177,7 @@ export function renderVocabListen(el, words, onBack) {
       speak('会議は午前9時に始まります。', { lang: 'ja-JP', rate: scaledRate(prefs.speed) });
     };
     rebuild();
+    loadVocabAudio().then(() => { if (el.querySelector('#laWord')) show(); });
   }
 
   function summary() {
