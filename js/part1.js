@@ -25,7 +25,7 @@ loadAudioMap();
 function creditHtml(c) {
   if (!c) return '';
   const who = c.artist ? `${esc(c.artist)} / ` : '';
-  return `<p class="credit">写真: ${who}${esc(c.license)}${c.url ? ` ・ <a href="${esc(c.url)}" target="_blank" rel="noopener">出典</a>` : ''}</p>`;
+  return `<p class="credit">写真: ${who}${esc(c.license)}${c.license?.startsWith('CC BY-SA ') ? '（縮小して表示しています）' : ''}${c.url ? ` ・ <a href="${esc(c.url)}" target="_blank" rel="noopener">出典</a>` : ''}</p>`;
 }
 
 export const p1Options = {
