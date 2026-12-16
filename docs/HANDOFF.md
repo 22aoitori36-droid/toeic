@@ -1,4 +1,4 @@
 # 引き継ぎ
-- feature/fix-ios-interrupted で iOS Safari の speechSynthesis 後に AudioContext が 'interrupted' 状態になる問題に対応（state !== 'running' で再開）。sw.js は v47。
-- js/vocabaudio.js で vocab-audio.json 読込完了時に表示を更新し、「日本語固定音声」タグを即表示。
-- iPhone 実機で「単語 → 聞き流し」の先頭10語（VOICEVOX:No.7）の再生を確認予定。
+- feature/ja-no7-normal で単語聞き流し用の日本語固定 MP3 試作 10 語（v001〜v010、計 82.2 KB）を VOICEVOX:No.7（ノーマル・speaker=29）へ更新。sw.js は v48。
+- scripts/generate_vocab_ja_voicevox.py の既定 speaker も 29（No.7 ノーマル）へ変更済み。
+- iPhone 実機で確認後、全問展開（Task 5 模試追加・Task 6 短問追加と合わせたタイミング等）を判断予定。
