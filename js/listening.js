@@ -20,7 +20,7 @@ let audioMap = {};
 let audioMapPromise = null;
 function loadAudioMap() {
   if (!audioMapPromise) {
-    audioMapPromise = fetch('data/part2-audio.json')
+    audioMapPromise = fetch('data/part2-audio.json', { cache: 'no-cache' })
       .then(r => (r.ok ? r.json() : {}))
       .then(m => { audioMap = m && typeof m === 'object' ? m : {}; return audioMap; })
       .catch(() => audioMap);

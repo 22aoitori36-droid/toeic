@@ -55,6 +55,12 @@ const AudioCtx = window.AudioContext || window.webkitAudioContext;
 let audioCtx = null;
 const audioBufferCache = new Map();
 
+export function unlockAudio() {
+  if (!AudioCtx) return;
+  if (!audioCtx) audioCtx = new AudioCtx();
+  if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+}
+
 async function ensureAudioCtx() {
   if (!AudioCtx) return false;
   const fresh = !audioCtx || audioCtx.state === 'suspended';
@@ -67,7 +73,7 @@ async function ensureAudioCtx() {
 async function getDecodedAudio(fullUrl) {
   if (!await ensureAudioCtx()) return null;
   if (!audioBufferCache.has(fullUrl)) {
-    const promise = fetch(fullUrl)
+    const promise = fetch(fullUrl, { cache: 'no-cache' })
       .then(res => (res.ok ? res.arrayBuffer() : Promise.reject(new Error('fetch failed'))))
       .then(buf => audioCtx.decodeAudioData(buf))
       .catch(err => { audioBufferCache.delete(fullUrl); throw err; });

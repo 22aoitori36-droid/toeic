@@ -1,7 +1,7 @@
 // 単語の聞き流し：「英語 → 間 → 日本語」を読み上げで続けて再生する。
 // 学習記録（間隔反復・日別ログ）には書き込まない。設定だけを toeic.settings に保存する。
 import { load, getKnownWords, getSettings, setSettings } from './storage.js';
-import { playSegments, stopSpeech, speechSupported, scaledRate, normalizeSpeed, speedControl, bindSpeedControl, japaneseVoices, speak } from './speech.js';
+import { playSegments, stopSpeech, speechSupported, scaledRate, normalizeSpeed, speedControl, bindSpeedControl, japaneseVoices, speak, unlockAudio } from './speech.js';
 import { BLOCK, rangeLabel, priorityOptions, priorityLabel } from './vocablist.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -41,7 +41,7 @@ let vocabAudio = {};
 let vocabAudioPromise = null;
 function loadVocabAudio() {
   if (!vocabAudioPromise) {
-    vocabAudioPromise = fetch('data/vocab-audio.json')
+    vocabAudioPromise = fetch('data/vocab-audio.json', { cache: 'no-cache' })
       .then(r => (r.ok ? r.json() : {}))
       .then(m => { vocabAudio = m && typeof m === 'object' ? m : {}; return vocabAudio; })
       .catch(() => vocabAudio);
@@ -223,6 +223,7 @@ export function renderVocabListen(el, words, onBack) {
 
   async function play() {
     if (!list.length || !speechSupported) return;
+    unlockAudio();
     playing = true;
     const token = ++session;
     keepAwake(true);
