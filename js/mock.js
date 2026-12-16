@@ -132,15 +132,22 @@ export async function renderMock(el) {
     notice.classList.toggle('audio-error', !speechSupported);
     notice.textContent = speechSupported ? '音声を確認してから開始してください。' : 'この環境では音声を使えません。音声対応のブラウザで開いてください。';
     check.onclick = async () => {
+      unlockAudio();
       check.disabled = start.disabled = true;
       notice.classList.remove('audio-error');
       notice.textContent = '確認用の音声を再生しています。';
-      const ok = await speakSequence(['This is a sound check.']).catch(() => false);
+      const result = await playSegments(sequenceSegments(['This is a sound check.']), { alive: () => active(check) }).catch(() => false);
+      if (!active(check)) return;
+      const ok = result === true;
       check.disabled = false;
       start.disabled = !ok;
       check.textContent = ok ? '✓ 音声確認済み（再確認）' : '音声を再確認する';
       notice.classList.toggle('audio-error', !ok);
-      notice.textContent = ok ? '音声が聞こえたら模試を始めてください。' : '音声を再生できませんでした。端末の音声設定を確認して再度お試しください。';
+      notice.textContent = ok
+        ? '音声が聞こえたら模試を始めてください。'
+        : result === null
+          ? '音声の再生が中断されました。もう一度お試しください。'
+          : '音声を再生できませんでした。端末の音量・消音モード・音声設定を確認して再度お試しください。';
     };
     find('#mockCancel').onclick = () => { stopSpeech(); home(); };
     find('#mockStart').onclick = () => {
