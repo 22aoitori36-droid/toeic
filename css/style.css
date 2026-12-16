@@ -216,9 +216,9 @@ mark.fill{background:var(--ok-soft);color:var(--ink);border-radius:4px;padding:0
 .vlist li { padding: 2px 0; }
 
 /* 単語一覧 */
-.vl-top { display: flex; align-items: center; gap: 12px; padding-top: 4px; }
+.vl-top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 6; display: flex; align-items: center; gap: 12px; margin-inline: -16px; padding: 8px 16px; background: var(--paper); border-bottom: 1px solid var(--line); }
 .vl-title { margin: 0; flex: 1; font-family: var(--f-serif, inherit); font-size: 22px; }
-.vl-tools { position: sticky; top: 0; z-index: 5; margin: 10px -16px 0; padding: 10px 16px 8px; background: var(--paper); border-bottom: 1px solid var(--line); }
+.vl-tools { margin: 10px -16px 0; padding: 10px 16px 8px; background: var(--paper); border-bottom: 1px solid var(--line); }
 .vl-search { width: 100%; box-sizing: border-box; min-height: 46px; padding: 10px 14px; font-size: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); }
 .vl-chips { flex-wrap: wrap; margin-top: 8px; gap: 6px; }
 .vl-chips .chip { flex: none; min-height: 36px; padding: 6px 12px; font-size: 13px; }
@@ -608,7 +608,7 @@ body:not(.inquiz) .app { padding-bottom: var(--tab-clearance, 112px); }
 .exit-dialog p { word-break: auto-phrase; }
 .exit-note { display: inline-block; max-width: 100%; }
 body.inquiz :is(.offline-info,.trademark-note), .app:has(#view-stats):not(:has(#view-stats.active)) .trademark-note { display: none; }
-@media (max-height: 700px) { .vl-tools { position: static; } }
+.update-actions { display: flex; align-items: center; gap: 6px; flex: none; }
 
 /* 更新案内は開始画面・結果・設定にだけ表示する。 */
 .update-notice { display: none; }

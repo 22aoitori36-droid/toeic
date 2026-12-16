@@ -6,7 +6,7 @@ const categoryField = 'entry.1177947703';
 
 export const forms = {
   report: { url: sharedUrl, questionField: 'entry.616382819', categoryField, category: '問題文や選択肢の誤り' },
-  feedback: { url: sharedUrl, categoryField, category: '改善案・やってほしいこと' },
+  feedback: { url: sharedUrl, categoryField, category: '改善点・やってほしいこと' },
 };
 
 export function formLink(type, id, part, prompt = '') {
