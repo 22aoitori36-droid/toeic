@@ -22,6 +22,7 @@ class Part2SoundCheck extends HTMLElement {
     this.innerHTML = `<details class="practice-settings"><summary>音声テスト</summary>
       <label class="word-range">英語の声<select data-voice></select></label>
       <button type="button" class="btn sm" data-sample>同じ短文を聞く（1.0倍）</button>
+      <p class="hint">選んだ英語の声は、他のPartや単語の読み上げにも使われます。</p>
       <label class="word-range">A・B・Cの間隔<select data-gap></select></label>
       <div class="chips" style="margin-top:8px">
         <button type="button" class="btn sm" data-choices>選択肢の間隔を試す</button>
