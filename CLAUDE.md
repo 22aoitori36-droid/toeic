@@ -52,6 +52,18 @@ img/p1/                  Part 1 の写真（出典は data/part1.json に記載�
 - レビューは `git diff` だけを見て行う。実装と別のツールに頼む。
 - 終わるとき・ツールを切り替えるときは `docs/HANDOFF.md` を最新に上書きする（5〜10行、履歴は残さない）。
 
+## 固定 MP3 音声（問題・単語・模試を追加したとき）
+
+- 英語（Part 1〜4・模試・単語）は Piper TTS（MIT・無料・ローカル実行）、日本語（単語聞き流し）は VOICEVOX:No.7 ノーマル（`speaker=29`・要クレジット表記）で事前生成した MP3 を `audio/` と `data/*-audio.json` に配置している。
+- **未生成の ID があっても壊れない**：`data/*-audio.json` に未登録の ID は自動でブラウザの音声合成（Web Speech API）にフォールバックする。
+- 問題・模試・単語を追加したあと、以下をローカル実行すると **未生成の ID だけ自動で差分生成** される（`data/*.json` と `audio/` のみの追加なら `sw.js` の `VERSION` は上げなくてよい）：
+  - Part 1：`python scripts/generate_part1_mp3.py all`
+  - Part 2：`python scripts/generate_part2_mp3.py all`
+  - Part 3・4：`python scripts/generate_part34_mp3.py all`
+  - 模試：`python scripts/generate_mock_mp3.py all`
+  - 単語（英語）：`python scripts/generate_vocab_en_mp3.py all`
+  - 単語（日本語）：VOICEVOX 起動後に `python scripts/generate_vocab_ja_voicevox.py all`
+
 ## 動作確認
 
 ```
