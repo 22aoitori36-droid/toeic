@@ -134,6 +134,8 @@ export function initUpdates() {
       apply.disabled = false;
       document.querySelector('main').inert = false;
       document.querySelector('.tabbar').inert = false;
+      dismissed = false;
+      notice.hidden = false;
       notice.querySelector('[role=status]').textContent = '切り替えをもう一度お試しください。';
     }, 10000);
     registration.waiting.postMessage({ type: 'apply-update' });
