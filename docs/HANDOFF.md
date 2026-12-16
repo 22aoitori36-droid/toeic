@@ -1,4 +1,4 @@
 # 引き継ぎ
-- feature/ja-no7-normal で単語聞き流し用の日本語固定 MP3 試作 10 語（v001〜v010、計 82.2 KB）を VOICEVOX:No.7（ノーマル・speaker=29）へ更新。sw.js は v48。
-- scripts/generate_vocab_ja_voicevox.py の既定 speaker も 29（No.7 ノーマル）へ変更済み。
-- iPhone 実機で確認後、全問展開（Task 5 模試追加・Task 6 短問追加と合わせたタイミング等）を判断予定。
+- feature/vocab-ja-1-2000 で単語聞き流し用の日本語固定 MP3（v001〜v2000、VOICEVOX:No.7 ノーマル・speaker=29）を生成・反映（新規1,990語、約17.5 MB）。
+- scripts/generate_vocab_ja_voicevox.py に範囲指定（1-2000 等）を追加済み。
+- 次は 2001〜4000 語（feature/vocab-ja-2001-4000）、続いて 4001〜5000 語を同様に差分生成予定。
