@@ -34,6 +34,10 @@ ph098 は「Allentown Project 042」。原典の説明に英語版からの初�
   - `img/mock/m02_p1_01.jpg`: `File:Desks in an open office space (Unsplash).jpg` / Crew crew / CC0 / [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Desks_in_an_open_office_space_(Unsplash).jpg)
   - `img/mock/m02_p1_02.jpg`: `File:Library Books Bookshelves (Unsplash).jpg` / Davide Cantelli cant89 / CC0 / [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Library_Books_Bookshelves_(Unsplash).jpg)
   - `img/mock/m02_p1_03.jpg`: `File:Fruits and Vegetables (Unsplash).jpg` / Peter Feghali peterf / CC0 / [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fruits_and_Vegetables_(Unsplash).jpg)
+- **第3回ハーフ模試（[mock03.json](../data/mock03.json)）**
+  - `img/mock/m03_p1_01.jpg`: `File:Street Fruit Seller at work (Unsplash).jpg` / Igor Ovsyannykov igorovsyannykov / CC0 / [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Street_Fruit_Seller_at_work_(Unsplash).jpg)
+  - `img/mock/m03_p1_02.jpg`: `File:Conference room behind glass (Unsplash).jpg` / Crew crew / CC0 / [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Conference_room_behind_glass_(Unsplash).jpg)
+  - `img/mock/m03_p1_03.jpg`: `File:Reading room (Unsplash).jpg` / Samuel Zeller samuelzeller / CC0 / [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Reading_room_(Unsplash).jpg)
 
 ## 英語音声
 

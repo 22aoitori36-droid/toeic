@@ -30,5 +30,21 @@
       8,
       27
     ]
+  },
+  {
+    "id": "mock03",
+    "title": "第3回 ハーフ模試",
+    "file": "mock03.json",
+    "questions": 100,
+    "minutes": 60,
+    "partCounts": [
+      3,
+      14,
+      18,
+      15,
+      15,
+      8,
+      27
+    ]
   }
 ]
