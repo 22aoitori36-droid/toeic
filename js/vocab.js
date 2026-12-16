@@ -89,9 +89,9 @@ export function renderVocab(el, data) {
       </div>
       <details class="study-settings list-card" ${expanded ? 'open' : ''}>
         <summary><b class="closed-label">学習設定</b><b class="open-label">学習設定を閉じる</b> <span>${rangeLabel(words.length, range)} · ${priority ? priorityLabel({ priority }) : '全優先度'}</span></summary>
-        <label class="word-range">新規の範囲<select id="vRange">${rangeOptions(words, range, srs, known, priority)}</select></label>
+        <label class="word-range">新しい単語の範囲<select id="vRange">${rangeOptions(words, range, srs, known, priority)}</select></label>
         <label class="word-range">優先度<select id="vPriority">${priorityOptions(priority)}</select></label>
-        <p class="hint">優先度は仕事や出張で使う場面を想定した目安です。復習は全範囲から出題し、新規の上限は共通です。</p>
+        <p class="hint">優先度は仕事や出張で使う場面を想定した目安です。復習は全範囲から出題し、1日の新しい単語数の上限は共通です。</p>
         <div class="daily-setting">
           <label for="vLimit">1日の新しい単語数</label>
           <div class="stepper">
@@ -111,11 +111,11 @@ export function renderVocab(el, data) {
       q = buildQueue(candidates, srs, limit, today);
       const due = q.filter(w => srs[w.id]).length;
       const remaining = q.length - due;
-      const reason = !fresh.length ? 'この条件の新規はありません。学習設定を変更できます。'
-        : '今日の新規は上限に達しました。';
+      const reason = !fresh.length ? 'この条件の未記録の単語はありません。学習設定を変更できます。'
+        : '今日の新しい単語は上限に達しました。';
       el.querySelector('#vPlan').innerHTML = `
         ${progressRing(completed, q.length)}
-        <div class="daily-breakdown">復習 ${due} 語　·　新規 ${remaining} 語
+        <div class="daily-breakdown">復習 ${due} 語　·　今日の新しい単語 ${remaining} 語
           ${days ? `<span>連続 ${days} 日</span>` : ''}
         </div>
         ${remaining ? '' : `<p class="hint">${reason}</p>`}`;
@@ -191,13 +191,13 @@ export function renderVocab(el, data) {
       <div class="qcard vcard is-front" id="vCard">
         <div class="qmeta"><span class="tag">${priorityLabel(w)}</span>${(w.tags ?? []).map(t => `<span class="tag subj">${esc(t)}</span>`).join('')}</div>
         <div class="vword">${esc(w.word)}</div>
-        ${speechSupported ? '<button class="btn sm" id="vSpeak" type="button">🔊 発音</button>' : ''}
+        ${speechSupported ? '<button class="btn sm" id="vSpeak" type="button">▶ 発音</button>' : ''}
         <p class="hint vflip-hint" id="vFlipHint">カードをタップして答えを見る</p>
         <div class="vback" id="vBack" hidden>
           <p class="vmean"><span class="tag">${esc(w.pos)}</span>${esc(w.meaning)}</p>
           <p class="vex">${esc(w.example)}</p>
           <p class="vex-ja">${esc(w.example_ja)}</p>
-          ${speechSupported ? '<button class="btn sm" id="vSpeakEx" type="button">🔊 例文</button>' : ''}
+          ${speechSupported ? '<button class="btn sm" id="vSpeakEx" type="button">▶ 例文</button>' : ''}
           <button class="btn sm vflag" id="vFlag" type="button" aria-pressed="${!!load('flag', {})[w.id]}">⚑ 後で見返す</button>
           <button class="btn sm" id="vExclude" type="button">今後の出題から外す</button>
         </div>
@@ -228,7 +228,7 @@ export function renderVocab(el, data) {
         }
         if (btn) btn.textContent = `再試行（${baseLabel}）`;
       } else if (btn) {
-        btn.textContent = `🔊 ${baseLabel}`;
+        btn.textContent = `▶ ${baseLabel}`;
       }
     }
     const speakBtn = el.querySelector('#vSpeak');
@@ -295,7 +295,7 @@ export function renderVocab(el, data) {
   function finish() {
     el.innerHTML = `
       ${undoButton()}
-      <div class="score"><div class="big">${total}<small> 語</small></div><p class="hint">おつかれさま 🎉 今日の学習が終わりました</p></div>
+      <div class="score"><div class="big">${total}<small> 語</small></div><p class="hint">おつかれさまでした。今日の学習が終わりました。</p></div>
       <div class="actionbar"><div class="in"><button class="btn primary wide" id="vDone">戻る</button></div></div>`;
     el.querySelector('#vUndo').onclick = undo;
     el.querySelector('#vDone').onclick = leave;

@@ -705,9 +705,16 @@ details:not([open]) > summary .open-label, details[open] > summary .closed-label
 .stats-group { margin-block: 16px; border-top: 1px solid var(--line); }
 .stats-group summary, .install-guide summary { cursor: pointer; min-height: 44px; padding-block: 12px; font-weight: 700; }
 .install-guide:not([open]) { border: 0; background: transparent; padding: 0; box-shadow: none; color: var(--ink-soft); font-size: 14px; }
-.form-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--ink); text-decoration: none; font-size: 14px; }
-.form-link::after { content: '›'; }
-.form-link:hover { text-decoration: underline; }
+.form-link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  justify-self: start;
+  min-height: 44px; padding: 8px 14px;
+  border: 1px solid var(--line); border-radius: 10px;
+  background: transparent; color: var(--ink-soft);
+  text-decoration: none; font-size: 13px; font-weight: 500;
+}
+.form-link::after { content: '›'; font-size: 15px; line-height: 1; }
+.form-link:hover { background: var(--surface-2); color: var(--ink); text-decoration: none; }
 .reset-setting { border-top: 1px solid var(--line); padding-top: 16px; }
 .activity-chart { display: grid; grid-template-columns: max-content 1fr; gap: 8px; }
 .chart-axis { display: flex; flex-direction: column; justify-content: space-between; padding-bottom: 20px; font-size: 11px; color: var(--ink-soft); }

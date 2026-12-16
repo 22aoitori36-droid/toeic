@@ -201,13 +201,13 @@ export function bindPlayback(root, getSegments, state, { onSkip } = {}) {
     <div class="play-main">
       <button type="button" class="btn primary" data-act="play">▶ 再生</button>
       <button type="button" class="btn" data-act="skip" hidden>採点せずスキップ</button>
-      <button type="button" class="btn" data-act="repeat" aria-expanded="false">🔁 区間リピート</button>
+      <button type="button" class="btn" data-act="repeat" aria-expanded="false">区間リピート</button>
     </div>
     ${speedControl(listeningSpeed(), '速度', true)}
     <div class="repeat-panel" hidden>
       <label>開始<select data-from>${options}</select></label>
       <label>終了<select data-to>${options}</select></label>
-      <button type="button" class="btn sm" data-act="loop">🔁 くり返し再生</button>
+      <button type="button" class="btn sm" data-act="loop">くり返し再生</button>
       <p class="hint">選んだ区間を、止めるまでくり返します。</p>
     </div>
     <span class="hint play-status" role="status"></span>`;
@@ -233,7 +233,7 @@ export function bindPlayback(root, getSegments, state, { onSkip } = {}) {
     const active = mode || (state?.used && isPlaying() ? 'play' : '');
     playBtn.textContent = active === 'play' ? (state ? '再生中…' : '■ 停止')
       : progress.failed ? '▶ 再試行' : state?.used ? '再生済み' : progress.finished ? '▶ もう一度' : '▶ 再生';
-    loopBtn.textContent = active === 'loop' ? '■ 停止' : '🔁 くり返し再生';
+    loopBtn.textContent = active === 'loop' ? '■ 停止' : 'くり返し再生';
     playBtn.disabled = !!state?.used || active === 'loop';
     skipBtn.hidden = !progress.failed || !!state || !onSkip;
     repeatBtn.hidden = !!state;
