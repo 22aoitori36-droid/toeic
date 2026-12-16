@@ -14,5 +14,21 @@
       8,
       27
     ]
+  },
+  {
+    "id": "mock02",
+    "title": "第2回 ハーフ模試",
+    "file": "mock02.json",
+    "questions": 100,
+    "minutes": 60,
+    "partCounts": [
+      3,
+      14,
+      18,
+      15,
+      15,
+      8,
+      27
+    ]
   }
 ]

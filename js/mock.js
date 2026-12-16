@@ -443,7 +443,7 @@ function showScore(el, items, result, home) {
         <div class="big">${result.correct}<small> / ${items.length}</small></div>
         <span>${result.left === 0 ? '時間切れ ・ ' : ''}所要時間 ${clock(result.elapsed)}</span>
         <p>参考スコア帯　${band}点</p>
-        <small class="hint">目安であり、公式スコアではありません。正答率を10〜990点に比例換算した値の前後約50点です。</small></div>
+        <small class="hint">正答率から機械的に換算した目安（10〜990点の比例換算値の前後約50点）です。公式スコアではなく、本番の点数を保証するものではありません。</small></div>
       <div class="mock-sections"><b>リスニング　${section(counts.slice(1, 5))}</b>
         <b>リーディング　${section(counts.slice(5))}</b></div>
       <ul class="rows">${counts.slice(1).map(({ ok, total }, k) =>
