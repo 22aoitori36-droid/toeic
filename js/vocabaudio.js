@@ -57,7 +57,6 @@ export function renderVocabListen(el, words, onBack, initialOrder) {
   let prefs = readPrefs(words);
   if (initialOrder === 'seq' || initialOrder === 'shuffle') {
     prefs = { ...prefs, order: initialOrder };
-    setSettings({ vocabListen: prefs });
   }
   let list = [];
   let index = 0;
