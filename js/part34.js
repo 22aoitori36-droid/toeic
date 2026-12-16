@@ -7,6 +7,19 @@ import { choicesTr, lines } from './trhtml.js';
 
 const WHO = { female: '女性', male: '男性' };
 
+let audioMap = {};
+let audioMapPromise = null;
+function loadAudioMap() {
+  if (!audioMapPromise) {
+    audioMapPromise = fetch('data/part34-audio.json', { cache: 'no-cache' })
+      .then(r => (r.ok ? r.json() : {}))
+      .then(m => { audioMap = m && typeof m === 'object' ? m : {}; return audioMap; })
+      .catch(() => audioMap);
+  }
+  return audioMapPromise;
+}
+loadAudioMap();
+
 function makeOptions(part) {
   const kind = `p${part}`;
   const noun = part === 3 ? '会話' : '説明文';
@@ -16,10 +29,18 @@ function makeOptions(part) {
     stimulus: (set, { showFull }) => `${playRow()}
         ${showFull ? '' : '<p class="hint">スクリプトと全文訳は、この音声の全問に答えた後に表示されます。</p>'}`,
     bind: (root, set, state, opts) => {
-      bindPlayback(root, () => dialogueSegments(set.lines, set.speakers), state, opts);
+      const segments = () => {
+        const list = dialogueSegments(set.lines, set.speakers);
+        const fixed = audioMap[set.id];
+        if (Array.isArray(fixed?.files) && fixed.files.length === list.length) {
+          list.forEach((seg, idx) => { seg.audio = { src: fixed.files[idx] }; });
+        }
+        return list;
+      };
+      bindPlayback(root, segments, state, opts);
     },
     question: (q, set) => `<div class="qmeta"><span class="tag subj">Part ${part}</span>
-      ${set.topic ? `<span class="tag">${esc(set.topic)}</span>` : ''}</div><p class="qtext">${esc(q.question)}</p>`,
+      ${set.topic ? `<span class="tag">${esc(set.topic)}</span>` : ''}${audioMap[set.id] ? '<span class="tag">固定音声</span>' : ''}</div><p class="qtext">${esc(q.question)}</p>`,
     extra: (q, set, n, showFull) => choicesTr(q, { question: q.question_ja }) + (!showFull ? '' : `<div class="point"><div class="pt">スクリプト</div>${
       set.lines.map(l => `<p class="en" style="font-weight:400;margin:4px 0"><b>${esc(set.speakers[l.s]?.name ?? '')}</b>　${esc(l.text)}</p>`).join('')}${
       set.translation_ja ? `<div class="pt" style="margin-top:12px">全文の訳</div>${lines(set.translation_ja)}` : ''}</div>`),
