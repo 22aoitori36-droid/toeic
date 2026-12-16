@@ -26,9 +26,14 @@ export function japaneseVoices() {
 }
 
 function pickVoice(lang) {
-  // 日本語は日本語の声だけを使う（Microsoft Nanami Online を優先）。なければ端末の既定の声に任せる。
+  // 日本語は日本語の声だけを使う（保存済みの声 → Microsoft Nanami Online → 端末の既定の順）。
   if (lang.startsWith('ja')) {
     const available = japaneseVoices();
+    const savedJa = getSettings().jaVoice;
+    if (savedJa) {
+      const preferred = available.find(v => v.voiceURI === savedJa);
+      if (preferred) return preferred;
+    }
     return available.find(v => /nanami.*online/i.test(v.name))
       || available.find(v => /nanami/i.test(v.name))
       || available.find(v => v.lang.replace('_', '-') === lang)

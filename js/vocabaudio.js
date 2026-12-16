@@ -1,7 +1,7 @@
 // 単語の聞き流し：「英語 → 間 → 日本語」を読み上げで続けて再生する。
 // 学習記録（間隔反復・日別ログ）には書き込まない。設定だけを toeic.settings に保存する。
 import { load, getKnownWords, getSettings, setSettings } from './storage.js';
-import { playSegments, stopSpeech, speechSupported, scaledRate, normalizeSpeed, speedControl, bindSpeedControl } from './speech.js';
+import { playSegments, stopSpeech, speechSupported, scaledRate, normalizeSpeed, speedControl, bindSpeedControl, japaneseVoices, speak } from './speech.js';
 import { BLOCK, rangeLabel, priorityOptions, priorityLabel } from './vocablist.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -44,6 +44,7 @@ export function renderVocabListen(el, words, onBack) {
   let playing = false;
   let session = 0;
   let wakeLock = null;
+  let voiceEvents = null;
 
   function pick() {
     const srs = load('srs', {});
@@ -118,6 +119,8 @@ export function renderVocabListen(el, words, onBack) {
           <option value="seq" ${prefs.order === 'seq' ? 'selected' : ''}>番号順</option>
           <option value="shuffle" ${prefs.order === 'shuffle' ? 'selected' : ''}>シャッフル</option></select></label>
         <label class="word-range">英語と日本語の間<select id="laGap">${GAPS.map(g => `<option value="${g}" ${prefs.gap === g ? 'selected' : ''}>${g}秒</option>`).join('')}</select></label>
+        <label class="word-range">日本語の声<select id="laJaVoice"></select></label>
+        <button type="button" class="btn sm" id="laJaTest">日本語の声を試す</button>
         <label class="chk"><input type="checkbox" role="switch" id="laExample" ${prefs.example ? 'checked' : ''}> 例文も読む（英語のみ）</label>
       </details>
       <p class="hint">画面を見なくても、英語 → 間 → 日本語の順に続けて読み上げます。聞き流しは学習記録に含めません。端末によっては、画面を消したりほかのアプリに切り替えたりすると止まります。</p>`;
@@ -141,6 +144,25 @@ export function renderVocabListen(el, words, onBack) {
     change('laOrder', 'order', t => t.value);
     change('laGap', 'gap', t => Number(t.value));
     change('laExample', 'example', t => t.checked);
+    const jaSelect = el.querySelector('#laJaVoice');
+    const refreshJaVoices = () => {
+      const saved = getSettings().jaVoice ?? '';
+      jaSelect.replaceChildren(new Option('自動選択（推奨）', ''));
+      for (const v of japaneseVoices()) jaSelect.add(new Option(`${v.name}（${v.lang}）`, v.voiceURI));
+      jaSelect.value = japaneseVoices().some(v => v.voiceURI === saved) ? saved : '';
+    };
+    voiceEvents?.abort();
+    voiceEvents = new AbortController();
+    const sig = { signal: voiceEvents.signal };
+    window.speechSynthesis?.addEventListener?.('voiceschanged', refreshJaVoices, sig);
+    window.addEventListener('online', refreshJaVoices, sig);
+    window.addEventListener('offline', refreshJaVoices, sig);
+    refreshJaVoices();
+    jaSelect.onchange = () => { if (playing) pause(); setSettings({ jaVoice: jaSelect.value }); };
+    el.querySelector('#laJaTest').onclick = () => {
+      if (playing) pause();
+      speak('会議は午前9時に始まります。', { lang: 'ja-JP', rate: scaledRate(prefs.speed) });
+    };
     rebuild();
   }
 
@@ -251,6 +273,8 @@ export function renderVocabListen(el, words, onBack) {
   }
 
   function dispose() {
+    voiceEvents?.abort();
+    voiceEvents = null;
     viewObserver.disconnect();
     if (playing) pause();
     keepAwake(false);
