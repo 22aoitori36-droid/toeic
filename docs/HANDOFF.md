@@ -1,5 +1,4 @@
 # 引き継ぎ
-- feature/vocab-ja-mp3-pilot で単語の聞き流し用・日本語固定 MP3 試作版（先頭 10 語 v001〜v010、計 331.8 KB）を実装。sw.js は v43。
-- scripts/generate_vocab_ja_mp3.py（Kokoro ONNX jf_alpha・Apache 2.0・無料／APIキー不要）で audio/ja/v001〜v010.mp3 と data/vocab-audio.json を生成。
-- js/vocabaudio.js が data/vocab-audio.json を読み込み、該当単語は Web Audio API で固定 MP3 を再生（未対応単語は既存の日本語音声合成へ自動フォールバック）。
-- iPhone の「単語 → 聞き流し」の先頭10語で日本語の自然さを確認後、範囲拡大や英語側との組み合わせを判断予定。
+- feature/vocab-ja-azure で Kokoro 生成の日本語 MP3（漢字誤読）を削除し、Azure Speech 無料枠（Free F0・ja-JP-NanamiNeural）用の生成スクリプト scripts/generate_vocab_ja_mp3.py を整備。sw.js は v44。
+- API キーは環境変数（AZURE_SPEECH_KEY / AZURE_SPEECH_REGION）からのみ読み込み、リポジトリには一切置かない。未生成IDのみ差分生成＋45万文字安全上限付き。
+- キー取得後、まず `python scripts/generate_vocab_ja_mp3.py 10` で先頭10語を試作・確認予定。
