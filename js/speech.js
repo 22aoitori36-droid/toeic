@@ -51,6 +51,71 @@ function pickVoice(lang) {
 
 export const speechSupported = !!synth;
 let cancelPending = null;
+const clipPlayer = typeof Audio === 'function' ? new Audio() : null;
+if (clipPlayer) clipPlayer.preload = 'auto';
+
+function playAudioClip(src, start, end, { rate } = {}) {
+  return new Promise(resolve => {
+    if (!clipPlayer || !src) return resolve(false);
+    cancelPending?.();
+    const fullUrl = new URL(src, location.href).href;
+    let timer = null;
+    let done = false;
+    function cleanup() {
+      clearTimeout(timer);
+      clipPlayer.removeEventListener('timeupdate', onTick);
+      clipPlayer.removeEventListener('ended', onEnded);
+      clipPlayer.removeEventListener('error', onError);
+    }
+    function finish(ok) {
+      if (done) return;
+      done = true;
+      cleanup();
+      clipPlayer.pause();
+      if (cancelPending === cancel) cancelPending = null;
+      resolve(ok);
+    }
+    function cancel() { finish(false); }
+    function onTick() {
+      if (clipPlayer.currentTime >= end - 0.03) finish(true);
+    }
+    function onEnded() { finish(true); }
+    function onError() { finish(false); }
+    cancelPending = cancel;
+    const speed = Math.min(2, Math.max(0.5, rate ?? getSettings().rate));
+    const maxMs = Math.max(5000, ((end - start) / speed) * 1000 + 3000);
+    timer = setTimeout(() => finish(false), maxMs);
+
+    const startPlayback = () => {
+      if (done) return;
+      try {
+        clipPlayer.playbackRate = speed;
+        clipPlayer.currentTime = Math.max(0, start);
+      } catch { return finish(false); }
+      clipPlayer.addEventListener('timeupdate', onTick);
+      clipPlayer.addEventListener('ended', onEnded);
+      clipPlayer.addEventListener('error', onError);
+      const p = clipPlayer.play();
+      if (p?.catch) p.catch(() => finish(false));
+    };
+
+    if (clipPlayer.src !== fullUrl) {
+      clipPlayer.src = fullUrl;
+      clipPlayer.load();
+    }
+    if (clipPlayer.readyState >= 1) {
+      startPlayback();
+    } else {
+      const onLoaded = () => {
+        clipPlayer.removeEventListener('loadedmetadata', onLoaded);
+        clipPlayer.removeEventListener('error', onError);
+        startPlayback();
+      };
+      clipPlayer.addEventListener('loadedmetadata', onLoaded, { once: true });
+      clipPlayer.addEventListener('error', onError, { once: true });
+    }
+  });
+}
 
 // ボタンのタップから呼ぶこと（iOSの制限）。終了時に resolve する Promise を返す。
 export function speak(text, { rate, lang = 'en-US', voice, pitch } = {}) {
@@ -133,8 +198,16 @@ export async function playSegments(segments, { rate, from = 0, to = segments.len
         if (alive && !alive()) { if (token === sequence) stopSpeech(); return null; }
         const s = segments[k];
         onStart?.(k);
-        const ok = await speak(s.text, { rate: typeof rate === 'function' ? rate() : rate, lang: s.lang, voice: s.voice, pitch: s.pitch });
-        if (token !== sequence) return null;
+        const r = typeof rate === 'function' ? rate() : rate;
+        let ok = false;
+        if (s.audio) {
+          ok = await playAudioClip(s.audio.src, s.audio.start, s.audio.end, { rate: r });
+          if (token !== sequence) return null;
+        }
+        if (!ok) {
+          ok = await speak(s.text, { rate: r, lang: s.lang, voice: s.voice, pitch: s.pitch });
+          if (token !== sequence) return null;
+        }
         if (!ok) return false;
         await wait(s.gap ?? 500);
       }

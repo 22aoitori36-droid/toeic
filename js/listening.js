@@ -16,6 +16,19 @@ const choiceGap = () => {
 };
 const selectedVoice = () => englishVoices().find(v => v.voiceURI === getSettings().part2Voice);
 
+let audioMap = {};
+let audioMapPromise = null;
+function loadAudioMap() {
+  if (!audioMapPromise) {
+    audioMapPromise = fetch('data/part2-audio.json')
+      .then(r => (r.ok ? r.json() : {}))
+      .then(m => { audioMap = m && typeof m === 'object' ? m : {}; return audioMap; })
+      .catch(() => audioMap);
+  }
+  return audioMapPromise;
+}
+loadAudioMap();
+
 // Part 2 の開始画面を離れたら試聴と音声一覧の監視を終了する。
 class Part2SoundCheck extends HTMLElement {
   connectedCallback() {
@@ -76,7 +89,7 @@ customElements.define('part2-sound-check', Part2SoundCheck);
 export const lsOptions = {
   kind: 'ls',
   hideChoices: q => q.readChoices,
-  question: q => `<div class="qmeta"><span class="tag subj">${TYPE_NAME[q.type]}</span></div>
+  question: q => `<div class="qmeta"><span class="tag subj">${TYPE_NAME[q.type]}</span>${audioMap[q.id] ? '<span class="tag">固定音声</span>' : ''}</div>
     ${playRow()}
     <p class="qtext">${esc(q.question)}</p>`,
   bind: (root, q, state, opts) => {
@@ -88,6 +101,10 @@ export const lsOptions = {
         label: q.type === 'talk' ? `${k + 1}文目` : '問いかけ',
       }));
       if (q.readChoices) q.choices.forEach((c, k) => list.push({ text: `${LETTERS[k]}. ${c}`, label: `(${LETTERS[k]})`, voice: selectedVoice(), gap: k < q.choices.length - 1 ? choiceGap() : 0 }));
+      const fixed = audioMap[q.id];
+      if (fixed?.file && Array.isArray(fixed.segments) && fixed.segments.length === list.length) {
+        list.forEach((seg, idx) => { seg.audio = { src: fixed.file, ...fixed.segments[idx] }; });
+      }
       return list;
     };
     bindPlayback(root, segments, state, opts);
@@ -110,18 +127,23 @@ export const lsOptions = {
     if (!box) return;
     const err = box.querySelector('.p2-audio-err');
     const lines = q.type === 'talk' ? splitSentences(q.script) : [q.script];
-    async function say(text) {
+    const fixed = audioMap[q.id];
+    async function say(text, segIdx = null) {
       if (err) { err.textContent = ''; err.classList.remove('audio-error'); }
-      const ok = await speak(text, { rate: scaledRate(getSettings().listeningSpeed), voice: selectedVoice() });
-      if (!ok && err) {
+      const seg = { text, voice: selectedVoice(), gap: 0 };
+      if (segIdx !== null && fixed?.file && fixed.segments?.[segIdx]) {
+        seg.audio = { src: fixed.file, ...fixed.segments[segIdx] };
+      }
+      const ok = await playSegments([seg], { rate: scaledRate(getSettings().listeningSpeed) });
+      if (ok === false && err) {
         err.textContent = '音声を再生できませんでした。端末の音声設定を確認して再度お試しください。';
         err.classList.add('audio-error');
       }
     }
-    box.querySelector('[data-p2play="prompt"]')?.addEventListener('click', () => say(q.script));
-    box.querySelector('[data-p2play="answer"]')?.addEventListener('click', () => say(q.choices[q.answer]));
+    box.querySelector('[data-p2play="prompt"]')?.addEventListener('click', () => say(q.script, q.type === 'response' ? 0 : null));
+    box.querySelector('[data-p2play="answer"]')?.addEventListener('click', () => say(q.choices[q.answer], q.type === 'response' ? q.answer + 1 : null));
     box.querySelectorAll('.script-line').forEach(btn => {
-      btn.onclick = () => say(lines[Number(btn.dataset.line)]);
+      btn.onclick = () => say(lines[Number(btn.dataset.line)], q.type === 'response' ? 0 : null);
     });
     box.querySelectorAll('[data-p2toggle]').forEach(btn => {
       btn.onclick = () => {
@@ -172,8 +194,16 @@ export function renderListening(el, data) {
       ${typeLabel === TALK_LABEL ? '<p class="hint">会話・説明文を聞き、1問ずつ答えます。</p>' : ''}
       <p class="hint" style="margin-top:12px">音声を聞いて答えます。画面に英文は出ません。</p>
       <part2-sound-check></part2-sound-check>
+      <button class="btn sm" id="lsPilot" type="button" style="margin-top:8px">固定音声の3問を試す（l001〜l003）</button>
       <button class="cta primary" id="lsStart"><b><span data-size></span>問を始める</b><span data-condition>${esc(typeLabel)}</span><i>→</i></button>`;
     el.querySelectorAll('.chip').forEach(c => c.onclick = () => { typeLabel = c.dataset.t; home(); });
+    el.querySelector('#lsPilot').onclick = async () => {
+      const map = await loadAudioMap();
+      const pilotItems = all.filter(q => map[q.id]);
+      if (!pilotItems.length) return alert('固定音声の試験データを読み込めませんでした。');
+      const { runQuiz } = await import('./quiz.js');
+      runQuiz(el, { ...lsOptions, practice: true, items: pilotItems, onExit: home });
+    };
     addSinglePractice(el, pool(), lsOptions, home, all.length, () => { typeLabel = '応答'; home(); });
   }
 
