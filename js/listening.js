@@ -184,9 +184,11 @@ export function renderListening(el, data) {
     const today = load('log', {})[dateStr()]?.ls ?? [0, 0];
     const wrongCount = all.filter(q => wrong[q.id]).length;
     const pool = () => TYPES[typeLabel] ? all.filter(q => q.type === TYPES[typeLabel]) : all;
+    const scoped = pool().length;
+    const filtered = scoped !== all.length;
     el.innerHTML = `
       <div class="summary">
-        <div class="stat"><div class="num">${all.length}</div><div class="lbl">収録問題</div></div>
+        <div class="stat"><div class="num">${filtered ? `${scoped}<small> / ${all.length}</small>` : all.length}</div><div class="lbl">${filtered ? `${esc(typeLabel)}｜全体` : '収録問題'}</div></div>
         <div class="stat"><div class="num">${today[1]}</div><div class="lbl">このPartの今日の解答</div></div>
         <div class="stat"><div class="num">${wrongCount}</div><div class="lbl">復習待ち</div></div>
       </div>

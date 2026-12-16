@@ -1,5 +1,6 @@
 import { initUpdates } from './pwa.js';
 import { getSettings, setSettings, getInstallGuide, setInstallGuideDismissed } from './storage.js';
+import { formLink } from './forms.js';
 import { renderVocab } from './vocab.js';
 import { renderReading } from './reading.js';
 import { renderListeningTab } from './listeningtab.js';
@@ -8,6 +9,7 @@ import { renderStats } from './stats.js';
 
 const TITLES = { vocab: '単語', part5: 'リーディング', listening: 'リスニング', mock: '模試', stats: '記録' };
 const READING_HASH = { part5: 'p5', part6: 'p6', part7: 'p7' };
+const LISTENING_HASH = { part1: 'p1', part2: 'p2', part3: 'p3', part4: 'p4' };
 
 export const data = { vocab: [], part5: [], part6: [], part7: [], part34: [], part1: [], listening: [] };
 
@@ -62,6 +64,9 @@ async function showView(name, part) {
   if (Object.hasOwn(READING_HASH, name)) {
     if (part === undefined) part = READING_HASH[name];
     name = 'part5';
+  } else if (Object.hasOwn(LISTENING_HASH, name)) {
+    if (part === undefined) part = LISTENING_HASH[name];
+    name = 'listening';
   }
   document.querySelector('.view.active')?.dispatchEvent(new Event('view-leave'));
   const current = ++navigation;
@@ -174,9 +179,11 @@ function init() {
     if (bar) resize.observe(bar);
   }).observe(main, { childList: true, subtree: true });
   document.getElementById('themeBtn').addEventListener('click', cycleTheme);
+  const footerFb = document.getElementById('footerFeedback');
+  if (footerFb) footerFb.append(formLink('feedback'));
   const resolveHash = () => {
     const view = location.hash.slice(1);
-    return (Object.hasOwn(TITLES, view) || Object.hasOwn(READING_HASH, view)) ? view : 'vocab';
+    return (Object.hasOwn(TITLES, view) || Object.hasOwn(READING_HASH, view) || Object.hasOwn(LISTENING_HASH, view)) ? view : 'vocab';
   };
   document.getElementById('reloadApp').onclick = () => showView(resolveHash());
   document.querySelector('.tabbar').removeAttribute('inert');
@@ -184,7 +191,7 @@ function init() {
     b.addEventListener('click', () => showView(b.dataset.view, null)));
   window.addEventListener('hashchange', () => {
     const view = location.hash.slice(1);
-    if (Object.hasOwn(TITLES, view) || Object.hasOwn(READING_HASH, view)) showView(view);
+    if (Object.hasOwn(TITLES, view) || Object.hasOwn(READING_HASH, view) || Object.hasOwn(LISTENING_HASH, view)) showView(view);
   });
   showView(resolveHash());
 }
