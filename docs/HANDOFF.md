@@ -1,4 +1,5 @@
 # 引き継ぎ
-- feature/part2-mp3-preload で初回再生時の AudioContext ウォームアップ（120ms）と、問題の全クリップ並列先読み・デコードを追加し、iPhone Safari での1問目の途切れを解消。sw.js は v42。
-- audio/p2/l001_0〜3.mp3・l002_0〜3.mp3・l003_0〜3.mp3（計 201.1 KB）はそのまま利用。
-- 3問すべて滑らかに聞こえることを確認できたら、Task 5（模試追加）や他Partへの展開を判断予定。
+- feature/vocab-ja-mp3-pilot で単語の聞き流し用・日本語固定 MP3 試作版（先頭 10 語 v001〜v010、計 331.8 KB）を実装。sw.js は v43。
+- scripts/generate_vocab_ja_mp3.py（Kokoro ONNX jf_alpha・Apache 2.0・無料／APIキー不要）で audio/ja/v001〜v010.mp3 と data/vocab-audio.json を生成。
+- js/vocabaudio.js が data/vocab-audio.json を読み込み、該当単語は Web Audio API で固定 MP3 を再生（未対応単語は既存の日本語音声合成へ自動フォールバック）。
+- iPhone の「単語 → 聞き流し」の先頭10語で日本語の自然さを確認後、範囲拡大や英語側との組み合わせを判断予定。
