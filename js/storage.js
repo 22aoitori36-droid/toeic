@@ -67,6 +67,8 @@ export function setWordMark(id, key, marked) {
 
 export const getInstallGuide = () => ({ dismissed: load('ui.installGuide', {}).dismissed === true });
 export const setInstallGuideDismissed = dismissed => save('ui.installGuide', { dismissed: dismissed === true });
+export const getLastChoices = () => load('ui.lastChoice', {});
+export const saveLastChoice = (id, chosen) => update('ui.lastChoice', {}, cur => ({ ...cur, [id]: chosen }));
 export const getSchema = () => load('schema', 1);
 
 function migrate() {

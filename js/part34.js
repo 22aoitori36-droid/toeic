@@ -15,8 +15,8 @@ function makeOptions(part) {
     title: set => `${noun}：${set.topic ?? ''}`,
     stimulus: (set, { showFull }) => `${playRow()}
         ${showFull ? '' : '<p class="hint">スクリプトと全文訳は、この音声の全問に答えた後に表示されます。</p>'}`,
-    bind: (root, set, state) => {
-      bindPlayback(root, () => dialogueSegments(set.lines, set.speakers), state);
+    bind: (root, set, state, opts) => {
+      bindPlayback(root, () => dialogueSegments(set.lines, set.speakers), state, opts);
     },
     question: (q, set) => `<div class="qmeta"><span class="tag subj">Part ${part}</span>
       ${set.topic ? `<span class="tag">${esc(set.topic)}</span>` : ''}</div><p class="qtext">${esc(q.question)}</p>`,

@@ -1,4 +1,4 @@
-import { getSettings, setSettings, recordResult, getSolved, getQuestionFlags, setQuestionFlag } from './storage.js';
+import { getSettings, setSettings, recordResult, getSolved, getQuestionFlags, setQuestionFlag, saveLastChoice } from './storage.js';
 import { dateStr } from './srs.js';
 import { stopSpeech } from './speech.js';
 
@@ -54,6 +54,13 @@ export function answerReason(text, details = false) {
   return first ? `<p class="answer-reason">${esc(first)}</p>` : '';
 }
 
+export function choiceBadgeHtml(idx, answer, chosen) {
+  if (idx === answer && idx === chosen) return '<span class="choice-badge ok">あなたの解答・正解</span>';
+  if (idx === answer) return '<span class="choice-badge ok">正解</span>';
+  if (idx === chosen) return '<span class="choice-badge ng">あなたの解答</span>';
+  return '';
+}
+
 export function addQuestionFlag(el, id) {
   const button = document.createElement('button');
   button.className = 'btn sm question-flag';
@@ -64,7 +71,7 @@ export function addQuestionFlag(el, id) {
     if (setQuestionFlag(id, marked)) button.setAttribute('aria-pressed', String(marked));
     else alert('チェックを保存できませんでした。');
   };
-  el.querySelector('#qFb .expl').before(button);
+  el.querySelector('#qFb .expl').after(button);
 }
 
 // TOEIC L&R 公開テストの設問数（IIBC「テストの形式と構成」）。
@@ -169,18 +176,29 @@ export function createPracticeTimer(kind, practice) {
 
 // 固定／全文の選択は、演習や見返しの間だけ保持する。
 export function passageLayout(kind) {
-  let fixed = true;
+  let fixed = kind !== 'p7';
   return el => {
     if (kind !== 'p6' && kind !== 'p7') return;
     const body = el.querySelector('.stimbody');
     const toggle = document.createElement('button');
     toggle.className = 'btn sm passage-toggle';
     body.before(toggle);
-    if (kind === 'p7') toggle.classList.add('reading-toggle');
+    let jumpBtn = null;
+    if (kind === 'p7') {
+      toggle.classList.add('reading-toggle');
+      jumpBtn = document.createElement('button');
+      jumpBtn.type = 'button';
+      jumpBtn.className = 'btn sm passage-jump';
+      jumpBtn.textContent = '設問へ ↓';
+      jumpBtn.onclick = () => el.querySelector('.qcard')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      toggle.after(jumpBtn);
+    }
     body.tabIndex = 0;
     function layout() {
       body.classList.toggle('fixed-passage', fixed);
-      toggle.textContent = fixed ? '本文を広げる' : '本文を固定';
+      el.querySelector('.stim')?.classList.toggle('is-fixed', fixed && kind === 'p7');
+      toggle.textContent = fixed ? '本文を広げる' : '本文を固定する';
+      if (jumpBtn) jumpBtn.hidden = fixed;
       const gap = body.querySelector('.gap.cur');
       if (fixed && gap) {
         const top = gap.getBoundingClientRect().top - body.getBoundingClientRect().top;
@@ -208,7 +226,7 @@ export function bindQuizExit(el, results, timer, leave) {
     const dialog = document.createElement('dialog');
     dialog.className = 'timer-dialog exit-dialog';
     dialog.setAttribute('aria-labelledby', 'exitMessage');
-    dialog.innerHTML = `<p id="exitMessage">演習を終了しますか？<br><span class="exit-note">解答した分は保存済みです。</span></p>
+    dialog.innerHTML = `<p id="exitMessage">演習を終了しますか？<br><span class="exit-note">解答した分は保存済みです。途中からの再開はできないため、次回は新しい演習として始まります。</span></p>
       <form method="dialog">
         <button class="btn primary" autofocus value="continue">続ける</button>
         <button class="btn" value="exit">終了する</button>
@@ -359,8 +377,8 @@ export function addPracticeGroups(el, questions, kind, total, start, onExam) {
 // opts: items, kind('p5'|'ls'), question(item)→HTML, bind?(el,item), hideChoices?(item)→bool,
 //       extra?(item)→HTML, summaryText?(item)→string, summaryTag?(item)→string, review?, onExit()
 export function runQuiz(el, opts) {
-  const { items, kind, question, bind, hideChoices, extra, review = false, onExit } = opts;
-  let i = 0;
+  const { items, kind, question, bind, hideChoices, extra, afterAnswer, review = false, onExit } = opts;
+  let i = 0, skipped = 0;
   const results = [];
   const timer = createPracticeTimer(kind, opts.practice);
   const once = opts.practice && bind && getSettings().listeningExamMode === true;
@@ -372,26 +390,41 @@ export function runQuiz(el, opts) {
 
   function show() {
     window.scrollTo(0, 0);
-    if (i >= items.length) return showResults(el, results, opts, leave, timer);
+    if (i >= items.length) return showResults(el, results, opts, leave, timer, skipped);
     const q = items[i];
     const hidden = hideChoices?.(q);
+    let selected = null;
+    const rem = items.length - i - 1;
     el.innerHTML = `
       <div class="qbar">
         <button class="btn sm exit-button" id="qExit">終了</button>
-        <span class="cnt">${i + 1}/${items.length}</span>
+        <span class="cnt">${i + 1}/${items.length}（残り${rem}問）</span>
         <div class="prog"><span style="width:${i / items.length * 100}%"></span></div>
       </div>
       <div class="qcard">${question(q)}</div>
-      <ul class="choices">${q.choices.map((c, k) => `<li><button class="choice" data-k="${k}">
+      <ul class="choices">${q.choices.map((c, k) => `<li><button class="choice" data-k="${k}" aria-pressed="false">
         <span class="key">${LETTERS[k]}</span><span class="ctext">${hidden ? '—' : esc(c)}</span></button></li>`).join('')}</ul>
       <div id="qFb"></div>
-      <div class="actionbar"><div class="in"><span class="hint" id="answerHint">選択肢を押すと採点します。</span><button class="btn primary wide" id="qNext" hidden></button></div></div>`;
+      <div class="actionbar"><div class="in"><span class="hint" id="answerHint">選択肢を選んで「解答する」を押してください。</span><button class="btn primary wide" id="qConfirm" hidden>解答する</button><button class="btn primary wide" id="qNext" hidden></button></div></div>`;
     questionTools(el, kind, q.id, q.sentence || q.script || q.question);
     timer.start(el);
     playback = once ? {} : null;
-    bind?.(el, q, playback);
+    const onSkip = once ? null : () => { timer.stop(); skipped++; i++; show(); };
+    bind?.(el, q, playback, { onSkip });
     bindQuizExit(el, results, timer, leave);
-    el.querySelectorAll('.choice').forEach(b => b.onclick = () => answer(q, +b.dataset.k, hidden));
+    const confirmBtn = el.querySelector('#qConfirm');
+    const hint = el.querySelector('#answerHint');
+    el.querySelectorAll('.choice').forEach(b => b.onclick = () => {
+      selected = +b.dataset.k;
+      el.querySelectorAll('.choice').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      hint.hidden = true;
+      confirmBtn.hidden = false;
+    });
+    confirmBtn.onclick = () => {
+      if (selected === null) return;
+      confirmBtn.hidden = true;
+      answer(q, selected, hidden);
+    };
   }
 
   function answer(q, k, hidden) {
@@ -405,21 +438,33 @@ export function runQuiz(el, opts) {
     const ok = k === q.answer;
     results.push({ q, ok, duration, chosen: k, id: q.id });
     recordResult(dateStr(), kind, q.id, ok, review, q.genre);
+    saveLastChoice(q.id, k);
+    if (kind === 'p5') {
+      const blank = el.querySelector('.qcard .blank');
+      if (blank) {
+        blank.textContent = q.choices[q.answer];
+        blank.classList.add('filled');
+      }
+    }
     el.querySelectorAll('.choice').forEach((b, idx) => {
       b.disabled = true;
+      b.removeAttribute('aria-pressed');
       if (hidden) b.querySelector('.ctext').textContent = q.choices[idx];
       if (idx === q.answer) b.classList.add('is-correct');
       else if (idx === k) b.classList.add('is-wrong');
       else b.classList.add('is-dim');
+      const badge = choiceBadgeHtml(idx, q.answer, k);
+      if (badge) b.insertAdjacentHTML('beforeend', badge);
     });
     const fb = el.querySelector('#qFb');
     fb.innerHTML = `<div class="fb">
       <div class="verdict ${ok ? 'ok' : 'ng'}"><span class="mark">${ok ? '○' : '×'}</span>
         <div><b>${ok ? '正解' : '不正解'}</b><span>正解は ${LETTERS[q.answer]}. ${esc(q.choices[q.answer])}</span></div></div>
       ${answerReason(q.explanation_ja)}<div class="expl">${answerReason(q.explanation_ja, true)}${extra?.(q) ?? ''}</div></div>`;
-    (fb.querySelector('.answer-reason') ?? fb.querySelector('.verdict')).after(answerTime(duration));
+    fb.querySelector('.expl').after(answerTime(duration));
     addQuestionFlag(el, q.id);
     questionTools(el, kind, q.id, q.sentence || q.script || q.question);
+    afterAnswer?.(el, q);
     const next = el.querySelector('#qNext');
     el.querySelector('#answerHint').hidden = true;
     next.hidden = false;
@@ -434,9 +479,9 @@ export function runQuiz(el, opts) {
 export const partialNotice = '<p class="hint">この資料には未解答の設問があります。解説・全文訳・スクリプトは全問解答後に表示します。</p>';
 
 // 終了した回だけをメモリで見返す。解答処理・成績の記録は呼ばない。
-export function showResults(el, results, opts, leave, timer) {
+export function showResults(el, results, opts, leave, timer, skipped = 0) {
   const layoutPassage = passageLayout(opts.kind);
-  const { summaryText, summaryTag, title, question, stimulus, bind, extra } = opts;
+  const { summaryText, summaryTag, title, question, stimulus, bind, extra, afterAnswer } = opts;
   const correct = results.filter(r => r.ok).length;
   const pct = results.length ? Math.round(correct / results.length * 100) : 0;
   const homeLabel = opts.homeLabel ?? (el.id === 'view-stats' ? '記録に戻る' : '演習の設定に戻る');
@@ -444,12 +489,14 @@ export function showResults(el, results, opts, leave, timer) {
     stopSpeech();
     el.innerHTML = `
       <button class="btn wide" id="qHome">${homeLabel}</button>
-      <div class="score session-score"><div class="big">${correct}<small> / ${results.length}</small></div>
-        <p class="hint">正答率 ${pct}%</p>
+      <div class="score session-score">${results.length
+        ? `<div class="big">${correct}<small> / ${results.length}</small></div>
+        <p class="hint">正答率 ${pct}%${skipped ? `（スキップ ${skipped} 問を除く）` : ''}</p>
         <p><b>今回の講評</b>　${correct === results.length ? '全問正解です。次は別の問題で確かめましょう。'
           : `第${results.findIndex(r => !r.ok) + 1}問を見返して、自分の選択肢と正解の違いを解説で確認しましょう。`}</p>
-        ${timer?.summary(results.length) ?? ''}</div>
-      <h2 class="sec">解いた問題を見返す</h2>
+        ${timer?.summary(results.length) ?? ''}`
+        : `<div class="big">採点なし</div><p class="hint">音声の再生失敗により ${skipped} 問をスキップしました。学習記録・誤答数には反映していません。</p>`}</div>
+      ${results.length ? `<h2 class="sec">解いた問題を見返す</h2>
       <ul class="reslist session-list">${results.map(({ q, set, n, ok }, j) => {
         const text = set ? summaryText(set, q, n) : summaryText?.(q) ?? q.id;
         const tag = set ? `${title(set)} 設問${n}` : summaryTag?.(q);
@@ -457,7 +504,7 @@ export function showResults(el, results, opts, leave, timer) {
           <span class="${ok ? 'o' : 'x'}" aria-label="${ok ? '正解' : '不正解'}">${ok ? '○' : '×'}</span>
           <span class="t"><small>第${j + 1}問　${esc(tag)}</small>${esc(text)}</span><span aria-hidden="true">›</span>
         </button></li>`;
-      }).join('')}</ul>
+      }).join('')}</ul>` : ''}
       <div class="actionbar"><div class="in"><button class="btn primary wide" id="qBack">${homeLabel}</button></div></div>`;
     el.querySelector('#qHome').onclick = el.querySelector('#qBack').onclick = leave;
     const rows = el.querySelectorAll('[data-result]');
@@ -484,7 +531,7 @@ export function showResults(el, results, opts, leave, timer) {
       <div class="qcard">${question(q, set, n)}</div>
       <ul class="choices">${q.choices.map((choice, k) => `
         <li class="choice ${k === q.answer ? 'is-correct' : k === chosen ? 'is-wrong' : 'is-dim'}">
-          <span class="key">${LETTERS[k]}</span><span class="ctext">${esc(choice)}</span>
+          <span class="key">${LETTERS[k]}</span><span class="ctext">${esc(choice)}</span>${choiceBadgeHtml(k, q.answer, chosen)}
         </li>`).join('')}</ul>
       <div id="qFb"><div class="fb">
         <div class="verdict ${ok ? 'ok' : 'ng'}"><b>${ok ? '正解' : '不正解'}</b>
@@ -496,10 +543,18 @@ export function showResults(el, results, opts, leave, timer) {
         <button class="btn" id="qPrev" ${index ? '' : 'disabled'}>前の問題</button>
         <button class="btn primary" id="qNext">${index + 1 < results.length ? '次の問題' : '結果一覧'}</button>
       </div></div>`;
+    if (opts.kind === 'p5') {
+      const blank = el.querySelector('.qcard .blank');
+      if (blank) {
+        blank.textContent = q.choices[q.answer];
+        blank.classList.add('filled');
+      }
+    }
     bind?.(el, set ?? q);
     questionTools(el, opts.kind, id, q.sentence || q.script || q.question || set?.passage);
-    (el.querySelector('.answer-reason') ?? el.querySelector('.verdict')).after(answerTime(results[index].duration));
+    el.querySelector('#qFb .expl').after(answerTime(results[index].duration));
     addQuestionFlag(el, id);
+    afterAnswer?.(el, q);
     if (set) layoutPassage(el);
     el.querySelector('#qResults').onclick = () => list(index);
     el.querySelector('#qHome').onclick = leave;
