@@ -58,14 +58,14 @@ const audioBufferCache = new Map();
 export function unlockAudio() {
   if (!AudioCtx) return;
   if (!audioCtx) audioCtx = new AudioCtx();
-  if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+  if (audioCtx.state !== 'running') audioCtx.resume().catch(() => {});
 }
 
 async function ensureAudioCtx() {
   if (!AudioCtx) return false;
-  const fresh = !audioCtx || audioCtx.state === 'suspended';
+  const fresh = !audioCtx || audioCtx.state !== 'running';
   if (!audioCtx) audioCtx = new AudioCtx();
-  if (audioCtx.state === 'suspended') await audioCtx.resume();
+  if (audioCtx.state !== 'running') await audioCtx.resume();
   if (fresh) await wait(120);
   return true;
 }
@@ -201,7 +201,7 @@ export async function playSegments(segments, { rate, from = 0, to = segments.len
     const audioUrls = [...new Set(segments.slice(from, to + 1).map(s => s.audio?.src).filter(Boolean))];
     if (audioUrls.length && AudioCtx) {
       if (!audioCtx) audioCtx = new AudioCtx();
-      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      if (audioCtx.state !== 'running') audioCtx.resume().catch(() => {});
       await Promise.allSettled(audioUrls.map(src => getDecodedAudio(new URL(src, location.href).href)));
       if (token !== sequence) return null;
     }
