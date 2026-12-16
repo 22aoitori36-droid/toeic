@@ -89,7 +89,7 @@ def main(args: list[str]) -> None:
         list_speakers()
         return
 
-    speaker = 2  # 四国めたん（ノーマル）
+    speaker = 29  # No.7（ノーマル）
     force = "--force" in args
     rest = []
     i = 0
