@@ -476,7 +476,33 @@ export function runQuiz(el, opts) {
   show();
 }
 
-export const partialNotice = '<p class="hint">この資料には未解答の設問があります。解説・全文訳・スクリプトは全問解答後に表示します。</p>';
+export const partialNotice = '<p class="hint">他の設問の正解・解説・全文訳は、この資料を全問解答すると表示します。</p>';
+
+export function findEvidenceParagraph(root, q) {
+  const phrase = typeof q?.evidence === 'string' ? q.evidence.trim() : '';
+  if (!phrase) return null;
+  const paras = [...root.querySelectorAll('.stimbody .doc p:not(.dh)')].filter(p => p.textContent.trim());
+  const matches = paras.filter(p => p.textContent.includes(phrase));
+  return matches.length === 1 ? matches[0] : null;
+}
+
+export function bindPart7Evidence(root, getQuestion) {
+  root.querySelectorAll('.evidence-btn').forEach(btn => {
+    const target = findEvidenceParagraph(root, getQuestion(btn));
+    if (!target) btn.textContent = '本文全体を見る';
+    btn.onclick = () => {
+      const stim = root.querySelector('.stim');
+      if (stim) stim.open = true;
+      root.querySelectorAll('.evidence-hit').forEach(node => node.classList.remove('evidence-hit'));
+      if (target) {
+        target.classList.add('evidence-hit');
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        stim?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+  });
+}
 
 // 終了した回だけをメモリで見返す。解答処理・成績の記録は呼ばない。
 export function showResults(el, results, opts, leave, timer, skipped = 0) {
@@ -536,8 +562,8 @@ export function showResults(el, results, opts, leave, timer, skipped = 0) {
       <div id="qFb"><div class="fb">
         <div class="verdict ${ok ? 'ok' : 'ng'}"><b>${ok ? '正解' : '不正解'}</b>
           <div>あなたの解答　${LETTERS[chosen]}<br>正解　${LETTERS[q.answer]}</div></div>
-        ${!set || showFull ? answerReason(q.explanation_ja) : ''}<div class="expl">${set && !showFull ? partialNotice : answerReason(q.explanation_ja, true)}
-          ${extra?.(q, set, n, showFull) ?? ''}</div>
+        ${answerReason(q.explanation_ja)}<div class="expl">${opts.kind === 'p7' && set ? `<p><button type="button" class="btn sm evidence-btn" data-qidx="${n - 1}">本文の根拠へ</button></p>` : ''}${answerReason(q.explanation_ja, true)}
+          ${set && !showFull ? partialNotice : ''}${extra?.(q, set, n, showFull) ?? ''}</div>
       </div></div>
       <div class="actionbar"><div class="in two">
         <button class="btn" id="qPrev" ${index ? '' : 'disabled'}>前の問題</button>
@@ -556,6 +582,7 @@ export function showResults(el, results, opts, leave, timer, skipped = 0) {
     addQuestionFlag(el, id);
     afterAnswer?.(el, q);
     if (set) layoutPassage(el);
+    if (opts.kind === 'p7' && set) bindPart7Evidence(el, () => q);
     el.querySelector('#qResults').onclick = () => list(index);
     el.querySelector('#qHome').onclick = leave;
     el.querySelector('#qPrev').onclick = () => detail(index - 1);

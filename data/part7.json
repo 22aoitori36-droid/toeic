@@ -20,6 +20,7 @@
      "To cancel a mandatory program"
     ],
     "answer": 1,
+    "evidence": "originally planned for Thursday, March 12, has been moved to Tuesday, March 17",
     "explanation_ja": "冒頭で、研修が3月12日から3月17日に変更されたと伝えている。"
    },
    {
@@ -31,6 +32,7 @@
      "Ask Delmar Staffing for a substitute"
     ],
     "answer": 2,
+    "evidence": "contact me by Friday, March 6",
     "explanation_ja": "3月6日までに Okoro 氏に連絡するよう求められている（第2段落最終文）。"
    },
    {
@@ -42,6 +44,7 @@
      "It will be closed for the entire day of the training."
     ],
     "answer": 1,
+    "evidence": "temporary staff from Delmar Staffing",
     "explanation_ja": "研修当日の朝の勤務は Delmar Staffing の臨時スタッフが担当すると書かれている。"
    }
   ]
