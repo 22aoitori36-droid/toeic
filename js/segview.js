@@ -5,6 +5,8 @@ import { esc } from './quiz.js';
 // key: 最後に開いたパートの保存キー, parts: [{ id, label, render(container, data) }]
 export function renderSegmented(el, data, { key, parts, initial }) {
   const cur = parts.find(p => p.id === (initial ?? load(key, parts[0].id))) || parts[0];
+  if (initial) save(key, cur.id);
+  if (cur.hash) history.replaceState(null, '', `#${cur.hash}`);
   el.innerHTML = `
     <div class="seg" role="tablist">${parts.map(p =>
       `<button class="segbtn" role="tab" data-p="${esc(p.id)}" aria-selected="${p.id === cur.id}">${esc(p.label)}</button>`).join('')}</div>

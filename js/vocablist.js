@@ -21,7 +21,7 @@ export function rangeOptions(words, selected, srs, known, priority) {
   for (let i = 0; i < words.length; i += BLOCK) {
     const remaining = words.slice(i, i + BLOCK).filter(w =>
       !srs[w.id] && !known[w.id] && (!priority || (w.priority ?? 2) === priority)).length;
-    options += `<option value="${i}" ${selected === i ? 'selected' : ''}>${rangeLabel(words.length, i)}（新規${remaining}語）</option>`;
+    options += `<option value="${i}" ${selected === i ? 'selected' : ''}>${rangeLabel(words.length, i)}（未記録 ${remaining}語）</option>`;
   }
   return options;
 }
@@ -164,11 +164,20 @@ export function renderVocabList(el, words, srs, onBack, initialStatus = 'all', r
     if (filtered.length) {
       appendPage();
       while (restore && shown < Math.min(filtered.length, saved.shown)) appendPage();
+      if (restore && saved.scroll > 0) {
+        while (shown < filtered.length && document.documentElement.scrollHeight < saved.scroll + window.innerHeight) {
+          appendPage();
+        }
+      }
       if (shown < filtered.length) observer.observe(sentinel);
     } else {
       list.innerHTML = '<li class="empty">条件に合う単語がありません。</li>';
     }
-    window.scrollTo(0, restore ? saved.scroll : 0);
+    const targetScroll = restore ? saved.scroll : 0;
+    window.scrollTo(0, targetScroll);
+    if (restore && targetScroll > 0) {
+      requestAnimationFrame(() => window.scrollTo(0, targetScroll));
+    }
   }
   el.querySelector('#vlClear').onclick = () => {
     clearTimeout(timer);

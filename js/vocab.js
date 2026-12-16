@@ -89,9 +89,9 @@ export function renderVocab(el, data) {
       </div>
       <details class="study-settings list-card" ${expanded ? 'open' : ''}>
         <summary><b class="closed-label">学習設定</b><b class="open-label">学習設定を閉じる</b> <span>${rangeLabel(words.length, range)} · ${priority ? priorityLabel({ priority }) : '全優先度'}</span></summary>
-        <label class="word-range">新規の範囲<select id="vRange">${rangeOptions(words, range, srs, known, priority)}</select></label>
+        <label class="word-range">新しい単語の範囲<select id="vRange">${rangeOptions(words, range, srs, known, priority)}</select></label>
         <label class="word-range">優先度<select id="vPriority">${priorityOptions(priority)}</select></label>
-        <p class="hint">優先度は仕事や出張で使う場面を想定した目安です。復習は全範囲から出題し、新規の上限は共通です。</p>
+        <p class="hint">優先度は仕事や出張で使う場面を想定した目安です。復習は全範囲から出題し、1日の新しい単語数の上限は共通です。</p>
         <div class="daily-setting">
           <label for="vLimit">1日の新しい単語数</label>
           <div class="stepper">
@@ -111,11 +111,11 @@ export function renderVocab(el, data) {
       q = buildQueue(candidates, srs, limit, today);
       const due = q.filter(w => srs[w.id]).length;
       const remaining = q.length - due;
-      const reason = !fresh.length ? 'この条件の新規はありません。学習設定を変更できます。'
-        : '今日の新規は上限に達しました。';
+      const reason = !fresh.length ? 'この条件の未記録の単語はありません。学習設定を変更できます。'
+        : '今日の新しい単語は上限に達しました。';
       el.querySelector('#vPlan').innerHTML = `
         ${progressRing(completed, q.length)}
-        <div class="daily-breakdown">復習 ${due} 語　·　新規 ${remaining} 語
+        <div class="daily-breakdown">復習 ${due} 語　·　今日の新しい単語 ${remaining} 語
           ${days ? `<span>連続 ${days} 日</span>` : ''}
         </div>
         ${remaining ? '' : `<p class="hint">${reason}</p>`}`;

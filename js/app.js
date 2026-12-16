@@ -7,6 +7,7 @@ import { renderMock } from './mock.js';
 import { renderStats } from './stats.js';
 
 const TITLES = { vocab: '単語', part5: 'リーディング', listening: 'リスニング', mock: '模試', stats: '記録' };
+const READING_HASH = { part5: 'p5', part6: 'p6', part7: 'p7' };
 
 export const data = { vocab: [], part5: [], part6: [], part7: [], part34: [], part1: [], listening: [] };
 
@@ -56,7 +57,12 @@ function cycleTheme() {
 }
 
 let navigation = 0;
-async function showView(name) {
+async function showView(name, part) {
+  const hashName = name;
+  if (Object.hasOwn(READING_HASH, name)) {
+    if (part === undefined) part = READING_HASH[name];
+    name = 'part5';
+  }
   document.querySelector('.view.active')?.dispatchEvent(new Event('view-leave'));
   const current = ++navigation;
   const status = document.getElementById('loadStatus');
@@ -67,7 +73,7 @@ async function showView(name) {
   document.querySelectorAll('.tab').forEach(b =>
     b.dataset.view === name ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   document.getElementById('title').textContent = TITLES[name];
-  history.replaceState(null, '', `#${name}`);
+  history.replaceState(null, '', `#${hashName}`);
   window.scrollTo(0, 0);
   el.replaceChildren();
   status.hidden = reload.hidden = true;
@@ -87,7 +93,7 @@ async function showView(name) {
     if (current !== navigation) return;
     status.hidden = true;
   }
-  renderers[name](el, data);
+  renderers[name](el, data, part);
 }
 
 const renderers = { vocab: renderVocab, part5: renderReading, listening: renderListeningTab, mock: renderMock, stats: renderStats };
@@ -168,15 +174,19 @@ function init() {
     if (bar) resize.observe(bar);
   }).observe(main, { childList: true, subtree: true });
   document.getElementById('themeBtn').addEventListener('click', cycleTheme);
-  document.getElementById('reloadApp').onclick = () => {
+  const resolveHash = () => {
     const view = location.hash.slice(1);
-    showView(Object.hasOwn(TITLES, view) ? view : 'vocab');
+    return (Object.hasOwn(TITLES, view) || Object.hasOwn(READING_HASH, view)) ? view : 'vocab';
   };
+  document.getElementById('reloadApp').onclick = () => showView(resolveHash());
   document.querySelector('.tabbar').removeAttribute('inert');
   document.querySelectorAll('.tab').forEach(b =>
-    b.addEventListener('click', () => showView(b.dataset.view)));
-  const start = location.hash.slice(1);
-  showView(Object.hasOwn(TITLES, start) ? start : 'vocab');
+    b.addEventListener('click', () => showView(b.dataset.view, null)));
+  window.addEventListener('hashchange', () => {
+    const view = location.hash.slice(1);
+    if (Object.hasOwn(TITLES, view) || Object.hasOwn(READING_HASH, view)) showView(view);
+  });
+  showView(resolveHash());
 }
 
 if ('serviceWorker' in navigator) initUpdates();
