@@ -109,6 +109,9 @@ def main(args: list[str]) -> None:
         targets = all_words[:10]
     elif len(rest) == 1 and rest[0] == "all":
         targets = all_words
+    elif len(rest) == 1 and re.fullmatch(r"\d+-\d+", rest[0]):
+        s_idx, e_idx = map(int, rest[0].split("-"))
+        targets = all_words[max(0, s_idx - 1) : e_idx]
     elif len(rest) == 1 and rest[0].isdigit():
         targets = all_words[: int(rest[0])]
     else:
