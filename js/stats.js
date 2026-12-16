@@ -1,5 +1,5 @@
 import { formLink } from './forms.js';
-import { load, getSettings, setSettings, exportBackup, parseBackup, restoreBackup, resetLearning, getQuestionFlags } from './storage.js';
+import { load, getSettings, setSettings, exportBackup, parseBackup, restoreBackup, resetLearning, getQuestionFlags, getLastChoices } from './storage.js';
 import { dateStr, addDays } from './srs.js';
 import { runQuiz, esc, shuffle } from './quiz.js';
 import { runSetQuiz, setQuestions } from './setquiz.js';
@@ -110,6 +110,27 @@ function showQuestions(el, data, query = null, limit = 50) {
       }
     };
   });
+  window.scrollTo(0, 0);
+}
+
+function showReviewPreview(el, data, heading, entries, onStart) {
+  const LETTERS = 'ABCD';
+  const last = getLastChoices();
+  el.innerHTML = `
+    <button class="btn sm" id="rvBack">← 記録に戻る</button>
+    <h2 class="sec">${esc(heading)}（${entries.length} 問）</h2>
+    <p class="hint">間違えた問題の一覧を確認してから復習を始められます。正解すると間違いリストから消えます。</p>
+    <button class="cta primary" id="rvStart"><b>復習を始める（${entries.length} 問）</b><span>ランダム順で出題</span><i>→</i></button>
+    <ul class="rows review-preview">${entries.map(({ id, label, preview }) => {
+      const prev = Number.isInteger(last[id]) ? `前回の解答：${LETTERS[last[id]]}` : '';
+      return `<li class="row review-preview-row">
+        <span class="name">${esc(label)}</span>
+        ${prev ? `<span class="meta">${prev}</span>` : ''}
+        <span class="review-preview-text">${preview}</span>
+      </li>`;
+    }).join('')}</ul>`;
+  el.querySelector('#rvBack').onclick = () => renderStats(el, data);
+  el.querySelector('#rvStart').onclick = onStart;
   window.scrollTo(0, 0);
 }
 
@@ -228,15 +249,31 @@ export function renderStats(el, data) {
   el.querySelector('#firstPractice')?.addEventListener('click', () => document.querySelector('.tab[data-view=part5]').click());
   el.querySelector('#findQuestions').onclick = () => showQuestions(el, data, '');
   el.querySelector('#flagList')?.addEventListener('click', () => showQuestions(el, data));
-  const review = (items, opts) => runQuiz(el, { items: shuffle(items), ...opts, review: true, onExit: () => renderStats(el, data) });
-  el.querySelector('#rvP5')?.addEventListener('click', () => review(wrongP5, p5Options));
-  el.querySelector('#rvP1')?.addEventListener('click', () => review(wrongP1, p1Options));
-  el.querySelector('#rvLs')?.addEventListener('click', () => review(wrongLs, lsOptions));
-  const reviewSets = (w, opts) => runSetQuiz(el, { sets: shuffle(w.sets), onlyIds: w.ids, ...opts, review: true, onExit: () => renderStats(el, data) });
-  el.querySelector('#rvP6')?.addEventListener('click', () => reviewSets(w6, p6Options));
-  el.querySelector('#rvP7')?.addEventListener('click', () => reviewSets(w7, p7Options));
-  el.querySelector('#rvP3')?.addEventListener('click', () => reviewSets(w3, p3Options));
-  el.querySelector('#rvP4')?.addEventListener('click', () => reviewSets(w4, p4Options));
+  const review = (name, items, opts) => {
+    const entries = items.map(q => ({
+      id: q.id,
+      label: `${name} · ${q.id}`,
+      preview: opts.kind === 'p1' ? `<img src="${esc(q.image)}" alt="出題写真" loading="lazy" width="80">` : esc(opts.summaryText(q)),
+    }));
+    showReviewPreview(el, data, `${name} の復習`, entries, () =>
+      runQuiz(el, { items: shuffle(items), ...opts, review: true, onExit: () => renderStats(el, data) }));
+  };
+  el.querySelector('#rvP5')?.addEventListener('click', () => review('Part 5', wrongP5, p5Options));
+  el.querySelector('#rvP1')?.addEventListener('click', () => review('Part 1', wrongP1, p1Options));
+  el.querySelector('#rvLs')?.addEventListener('click', () => review('Part 2', wrongLs, lsOptions));
+  const reviewSets = (name, w, opts) => {
+    const entries = setQuestions(w.sets).filter(it => w.ids.has(it.id)).map(({ set, q, n, id }) => ({
+      id,
+      label: `${opts.title(set)} · 設問 ${n}`,
+      preview: esc(opts.summaryText(set, q, n)),
+    }));
+    showReviewPreview(el, data, `${name} の復習`, entries, () =>
+      runSetQuiz(el, { sets: shuffle(w.sets), onlyIds: w.ids, ...opts, review: true, onExit: () => renderStats(el, data) }));
+  };
+  el.querySelector('#rvP6')?.addEventListener('click', () => reviewSets('Part 6', w6, p6Options));
+  el.querySelector('#rvP7')?.addEventListener('click', () => reviewSets('Part 7', w7, p7Options));
+  el.querySelector('#rvP3')?.addEventListener('click', () => reviewSets('Part 3', w3, p3Options));
+  el.querySelector('#rvP4')?.addEventListener('click', () => reviewSets('Part 4', w4, p4Options));
   bindExamSettings(el, () => {
     renderStats(el, data);
     el.querySelector('#statsSettings').open = true;

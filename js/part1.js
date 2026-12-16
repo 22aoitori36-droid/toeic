@@ -19,12 +19,26 @@ export const p1Options = {
   kind: 'p1',
   hideChoices: () => true,
   question: q => `<div class="qmeta"><span class="tag subj">写真描写</span><span class="tag">${KIND_NAME[q.kind] ?? ''}</span></div>
-    <figure class="photo"><img src="${esc(q.image)}" alt="" decoding="async"></figure>
+    <figure class="photo"><button type="button" class="photo-zoom" aria-label="写真を拡大表示"><img src="${esc(q.image)}" alt="" decoding="async"><span class="photo-hint">タップで拡大</span></button></figure>
     ${playRow()}
     <p class="qtext">写真を見て、最も適切な文を選びましょう。</p>`,
-  bind: (root, q, state) => {
+  bind: (root, q, state, opts) => {
     const segments = () => sequenceSegments(q.choices.map((c, k) => `${LETTERS[k]}. ${c}`), [...LETTERS].map(l => `(${l})`));
-    bindPlayback(root, segments, state);
+    bindPlayback(root, segments, state, opts);
+    const zoom = root.querySelector('.photo-zoom');
+    if (zoom && !zoom.dataset.bound) {
+      zoom.dataset.bound = '1';
+      zoom.onclick = () => {
+        const dialog = document.createElement('dialog');
+        dialog.className = 'photo-dialog';
+        dialog.setAttribute('aria-label', '拡大写真');
+        dialog.innerHTML = `<img src="${esc(q.image)}" alt=""><form method="dialog"><button class="btn primary wide" autofocus>閉じる</button></form>`;
+        root.append(dialog);
+        dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
+        dialog.onclose = () => dialog.remove();
+        dialog.showModal();
+      };
+    }
   },
   extra: q => {
     const words = (q.words ?? []).map(w => `<li><b>${esc(w.en)}</b> ${esc(w.ja)}</li>`).join('');
