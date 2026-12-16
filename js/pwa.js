@@ -19,12 +19,14 @@ export function initUpdates() {
   const sw = navigator.serviceWorker;
   const notice = document.getElementById('updateNotice');
   const apply = document.getElementById('applyUpdate');
+  const dismiss = document.getElementById('dismissUpdate');
   let registration;
   let registering;
   let previous = sw.controller;
   let lastCheck = 0;
   let checking;
   let applying = false;
+  let dismissed = false;
   let applyTimeout;
 
   const offlineStatus = document.getElementById('offlineStatus');
@@ -59,14 +61,24 @@ export function initUpdates() {
   retry.onclick = prepare;
   window.addEventListener('online', prepare);
 
-  const offer = () => { notice.hidden = false; };
+  const offer = (force = false) => {
+    if (force) dismissed = false;
+    if (dismissed) return;
+    notice.hidden = false;
+  };
+  if (dismiss) {
+    dismiss.onclick = () => {
+      dismissed = true;
+      notice.hidden = true;
+    };
+  }
   function observeInstall() {
     if (!registration) return;
     const worker = registration.installing;
     if (registration.waiting && sw.controller) offer();
     worker?.addEventListener('statechange', () => {
       if (worker.state === 'redundant' && !sw.controller) { registration = null; failed(); }
-      if (worker.state === 'installed' && sw.controller) offer();
+      if (worker.state === 'installed' && sw.controller) offer(true);
     });
   }
 
@@ -108,6 +120,7 @@ export function initUpdates() {
 
   apply.onclick = () => {
     if (applying || !notice.getClientRects().length) return;
+    notice.hidden = true;
     if (!registration?.waiting) {
       location.reload();
       return;
@@ -121,6 +134,8 @@ export function initUpdates() {
       apply.disabled = false;
       document.querySelector('main').inert = false;
       document.querySelector('.tabbar').inert = false;
+      dismissed = false;
+      notice.hidden = false;
       notice.querySelector('[role=status]').textContent = '切り替えをもう一度お試しください。';
     }, 10000);
     registration.waiting.postMessage({ type: 'apply-update' });
@@ -134,7 +149,7 @@ export function initUpdates() {
       const reg = await getRegistration();
       if (!reg.active) return '初回の準備中です。しばらくしてから確認してください。';
       const [shell, materials] = await Promise.allSettled([reg.update(), checkMaterials(reg.active)]);
-      if (reg.waiting) offer();
+      if (reg.waiting) offer(manual);
       if (shell.status === 'rejected' || materials.status === 'rejected' || !materials.value) {
         return '更新を確認できませんでした。通信状況を確認してください。';
       }

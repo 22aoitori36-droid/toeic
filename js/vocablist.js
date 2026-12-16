@@ -27,7 +27,7 @@ export function rangeOptions(words, selected, srs, known, priority) {
   for (let i = 0; i < words.length; i += BLOCK) {
     const remaining = words.slice(i, i + BLOCK).filter(w =>
       !srs[w.id] && !known[w.id] && (!priority || (w.priority ?? 2) === priority)).length;
-    options += `<option value="${i}" ${selected === i ? 'selected' : ''}>${rangeLabel(words.length, i)}（未記録 ${remaining}語）</option>`;
+    options += `<option value="${i}" ${selected === i ? 'selected' : ''}>${rangeLabel(words.length, i)}（未学習 ${remaining}語）</option>`;
   }
   return options;
 }
@@ -41,7 +41,8 @@ const level = e => (!e ? 0 : e.box >= 4 ? 2 : 1);
 
 const listSessions = new Map();
 
-export function renderVocabList(el, words, srs, onBack, initialStatus = 'all', range = -1, priority = 0) {
+export function renderVocabList(el, words, _srs, onBack, initialStatus = 'all', range = -1, priority = 0) {
+  const srs = load('srs', {});
   let flags = load('flag', {});
   let known = getKnownWords();
   const initialRange = range, initialPriority = priority;

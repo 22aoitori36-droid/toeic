@@ -118,7 +118,7 @@ export function renderVocab(el, data) {
       q = buildQueue(candidates, srs, limit, today);
       const due = q.filter(w => srs[w.id]).length;
       const remaining = q.length - due;
-      const reason = !fresh.length ? 'この条件の未記録の単語はありません。学習設定を変更できます。'
+      const reason = !fresh.length ? 'この条件の未学習の単語はありません。学習設定を変更できます。'
         : '今日の新しい単語は上限に達しました。';
       el.querySelector('#vPlan').innerHTML = `
         ${progressRing(completed, q.length)}

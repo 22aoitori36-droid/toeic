@@ -42,7 +42,10 @@
   <h1 class="brand" id="title">単語</h1>
   <div class="update-notice" id="updateNotice" hidden>
     <span role="status">更新があります。</span>
-    <button type="button" class="btn sm" id="applyUpdate">更新する</button>
+    <div class="update-actions">
+      <button type="button" class="btn sm" id="applyUpdate">更新する</button>
+      <button type="button" class="btn sm" id="dismissUpdate" aria-label="更新のお知らせを閉じる">閉じる</button>
+    </div>
   </div>
   <main id="studyContent" tabindex="-1">
     <p id="loadStatus" class="load-status" role="status">読み込み中…</p>

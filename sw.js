@@ -1,6 +1,6 @@
 // アプリ本体(js/css/html)を変更して公開したら、VERSION を上げること。
 // data/*.json だけ変えた場合は上げなくてよい（開くたびに裏で更新される）。
-const VERSION = 'v57';
+const VERSION = 'v58';
 const SHELL = `toeic-shell-${VERSION}`;
 const DATA = 'toeic-data';
 const IMG = 'toeic-img';
@@ -62,7 +62,7 @@ async function refresh(url) {
   const etag = response.headers.get('ETag');
   if (old && etag && etag === old.headers.get('ETag')) return old;
   const body = await response.clone().text();
-  if (old && !etag && body === await old.clone().text()) return old;
+  if (old && body === await old.clone().text()) return old;
   const items = JSON.parse(body);
   if (!Array.isArray(items) || !items.length) throw Error('Empty material');
   if (old && url === photoMaterial) await cachePhotos(items);
