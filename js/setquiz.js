@@ -94,12 +94,17 @@ export function runSetQuiz(el, opts) {
     const stop = new Set(['the', 'and', 'for', 'that', 'this', 'with', 'from', 'have', 'will', 'would', 'about', 'what', 'which', 'where', 'when', 'according', 'passage', 'article', 'email', 'notice', 'memo', 'letter', 'most', 'likely', 'true', 'not', 'are', 'was', 'were', 'been', 'into', 'your', 'their', 'they', 'there', 'than', 'then']);
     const tokens = `${q.question ?? ''} ${q.choices[q.answer] ?? ''} ${q.explanation_ja ?? ''}`
       .toLowerCase().match(/[a-z0-9]{3,}/g)?.filter(w => !stop.has(w)) ?? [];
-    let best = paras[0], bestScore = -1;
+    let best = null, bestScore = 0;
     for (const p of paras) {
-      const text = p.textContent.toLowerCase();
+      const words = new Set(p.textContent.toLowerCase().match(/[a-z0-9]+/g));
       let score = 0;
-      for (const t of tokens) if (text.includes(t)) score += t.length >= 6 ? 2 : 1;
-      if (score > bestScore) { bestScore = score; best = p; }
+      for (const t of tokens) if (words.has(t)) score += t.length >= 6 ? 2 : 1;
+      if (score > bestScore) {
+        bestScore = score;
+        best = p;
+      } else if (score === bestScore) {
+        best = null;
+      }
     }
     return best;
   }
@@ -230,14 +235,17 @@ export function runSetQuiz(el, opts) {
     questionTools(el, kind, id, q.question || set.passage);
     if (kind === 'p7') {
       el.querySelectorAll('.evidence-btn').forEach(btn => {
+        const target = findEvidenceParagraph(el, set.questions[+btn.dataset.qidx]);
+        if (!target) btn.textContent = '本文全体を見る';
         btn.onclick = () => {
           const stim = el.querySelector('.stim');
           if (stim) stim.open = true;
           el.querySelectorAll('.evidence-hit').forEach(node => node.classList.remove('evidence-hit'));
-          const target = findEvidenceParagraph(el, set.questions[+btn.dataset.qidx]);
           if (target) {
             target.classList.add('evidence-hit');
             target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          } else {
+            stim?.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
         };
       });
