@@ -136,7 +136,7 @@ export function renderVocabListen(el, words, onBack) {
         <button type="button" class="btn sm" id="laJaTest">日本語の声を試す</button>
         <label class="chk"><input type="checkbox" role="switch" id="laExample" ${prefs.example ? 'checked' : ''}> 例文も読む（英語のみ）</label>
       </details>
-      <p class="hint">画面を見なくても、英語 → 間 → 日本語の順に続けて読み上げます。聞き流しは学習記録に含めません。端末によっては、画面を消したりほかのアプリに切り替えたりすると止まります。</p>`;
+      <p class="hint">画面を見なくても、英語 → 間 → 日本語の順に続けて読み上げます。聞き流しは学習記録に含めません。端末によっては、画面を消したりほかのアプリに切り替えたりすると止まります。日本語固定音声：VOICEVOX:No.7</p>`;
 
     el.querySelector('#laExit').onclick = leave;
     el.querySelector('#laPlay').onclick = () => (playing ? pause() : play());
