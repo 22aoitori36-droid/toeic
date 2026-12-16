@@ -110,10 +110,16 @@ export async function renderMock(el) {
       alert('保存時と問題データが異なるため開けません。');
       return home();
     }
-    document.body.classList.add('inquiz');
     window.scrollTo(0, 0);
-    if (saved?.date) return showScore(el, items, saved, home);
-    if (saved) return takeExam(el, items, saved, home);
+    if (saved?.date) {
+      document.body.classList.add('inquiz');
+      return showScore(el, items, saved, home);
+    }
+    if (saved) {
+      document.body.classList.add('inquiz');
+      return takeExam(el, items, saved, home);
+    }
+    el.addEventListener('view-leave', stopSpeech, { once: true });
     el.innerHTML = `<div class="qcard mock-intro">
       <h2>${esc(entry.title)}</h2>
       <b>${entry.minutes}分 ／ 全${items.length}問</b>
@@ -153,6 +159,7 @@ export async function renderMock(el) {
     find('#mockStart').onclick = () => {
       if (restart && !confirm('中断した回答を消して最初から始めますか？')) return;
       stopSpeech();
+      document.body.classList.add('inquiz');
       takeExam(el, items, {
         attempt: crypto.randomUUID(), exam: exam.id, title: entry.title, version: exam.version,
         index: 0, left: exam.minutes * 60000, duration: exam.minutes * 60000,

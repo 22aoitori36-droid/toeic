@@ -607,7 +607,7 @@ body:not(.inquiz) .app { padding-bottom: var(--tab-clearance, 112px); }
 .answer-reason { margin-block: 8px; line-height: 1.65; }
 .exit-dialog p { word-break: auto-phrase; }
 .exit-note { display: inline-block; max-width: 100%; }
-body.inquiz :is(.offline-info,.trademark-note) { display: none; }
+body.inquiz .offline-info { display: none; }
 .update-actions { display: flex; align-items: center; gap: 6px; flex: none; }
 
 /* 更新案内は開始画面・結果・設定にだけ表示する。 */
@@ -745,7 +745,17 @@ input[role="switch"]:checked::before { left: 21px; background: var(--accent-ink)
 .footer-links > a:hover { color: var(--ink); text-decoration: underline; }
 .footer-links .form-link { min-height: 36px; padding: 4px 10px; font-size: 12px; }
 .legal-page { padding-block-end: 40px; }
-.legal-back { margin-left: auto; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.legal-back {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  line-height: 1.2;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
 .legal-doc { gap: 18px; font-size: 15px; line-height: 1.8; }
 .legal-doc section { display: grid; gap: 8px; }
 .legal-doc h2 { font-size: 16px; font-weight: 700; color: var(--ink); }

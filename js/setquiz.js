@@ -1,7 +1,7 @@
 import { recordResult, getSolved, getSettings, saveLastChoice } from './storage.js';
 import { dateStr } from './srs.js';
 import { stopSpeech } from './speech.js';
-import { choiceBadgeHtml, answerReason, positionAnswer, answerTime, questionTools, passageLayout, bindQuizExit, createPracticeTimer, esc, shuffle, showResults, partialNotice, addQuestionFlag, addPracticeGroups, bindPart7Evidence } from './quiz.js';
+import { choiceBadgeHtml, answerReason, positionAnswer, answerTime, questionTools, passageLayout, bindQuizExit, createPracticeTimer, esc, shuffle, showResults, partialNotice, singlePartialNotice, addQuestionFlag, addPracticeGroups, bindPart7Evidence } from './quiz.js';
 
 const LETTERS = 'ABCD';
 
@@ -163,13 +163,17 @@ export function runSetQuiz(el, opts) {
     results.push({ ...it, ok, duration, chosen: k, filled: answers });
     recordResult(dateStr(), kind, id, ok, review, genre?.(q, set));
     saveLastChoice(id, k);
-    const showFull = lastInSet && Object.keys(answers).length === set.questions.length;
+    const allAnswered = lastInSet && Object.keys(answers).length === set.questions.length;
+    const showFull = allAnswered || (lastInSet && !opts.practice);
     const supplement = extra?.(q, set, n, showFull) ?? '';
     let explanation = '<p class="hint">解説はこの資料の最後にまとめて表示します。</p>';
     if (lastInSet) {
       const group = results.filter(item => item.set === set);
-      for (const result of group) result.showFull = showFull;
-      const entries = showFull
+      for (const result of group) {
+        result.showFull = showFull;
+        result.allAnswered = allAnswered;
+      }
+      const entries = allAnswered
         ? set.questions.map((question, index) => ({
           question, index, item: group.find(result => result.n === index + 1),
         }))
@@ -178,6 +182,7 @@ export function runSetQuiz(el, opts) {
       if (kind === 'p7') {
         entries.sort((a, b) => Number(a.item ? a.item.ok : true) - Number(b.item ? b.item.ok : true));
       }
+      const notice = allAnswered ? '' : (showFull ? singlePartialNotice : partialNotice);
       explanation = entries.map(({ question, index, item }) => {
         const mark = item ? (item.ok ? '○' : '×') : '解答済み';
         const mine = item ? `自分の答え ${LETTERS[item.chosen]} → ` : '';
@@ -186,7 +191,7 @@ export function runSetQuiz(el, opts) {
         return `<div class="set-explanation ${item && !item.ok ? 'is-wrong-item' : ''}">
           <div class="set-exp-head"><h3>設問 ${index + 1}　${mark}</h3><span class="set-exp-ans">${mine}正解 ${LETTERS[question.answer]}</span>${evidenceBtn}</div>
           <p>${esc(question.explanation_ja)}</p></div>`;
-      }).join('') + (showFull ? '' : partialNotice);
+      }).join('') + notice;
     }
     el.querySelectorAll('.choice').forEach((b, idx) => {
       b.disabled = true;
