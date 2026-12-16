@@ -1058,12 +1058,12 @@
           "explanation": "水彩プリントの額装が仕上がり、受け取り可能になったことを知らせています。",
           "choices": [
             {
-              "en": "To recommend a different frame style",
-              "ja": "別の額のスタイルを勧めるため"
-            },
-            {
               "en": "To inform a customer that an order is ready",
               "ja": "注文品が仕上がったことを顧客に知らせるため"
+            },
+            {
+              "en": "To recommend a different frame style",
+              "ja": "別の額のスタイルを勧めるため"
             },
             {
               "en": "To confirm a delivery address",
@@ -1074,7 +1074,7 @@
               "ja": "追加料金の支払いを求めるため"
             }
           ],
-          "answer": 1
+          "answer": 0
         },
         {
           "id": "m02-040",
@@ -1304,6 +1304,10 @@
           "explanation": "工具カウンターのレジ返品手順を伝える週次シフト連絡会なので、店舗スタッフ向けです。",
           "choices": [
             {
+              "en": "Retail store employees",
+              "ja": "小売店舗の従業員"
+            },
+            {
               "en": "Factory assembly workers",
               "ja": "工場の組立作業員"
             },
@@ -1314,13 +1318,9 @@
             {
               "en": "Power tool manufacturers",
               "ja": "電動工具メーカーの担当者"
-            },
-            {
-              "en": "Retail store employees",
-              "ja": "小売店舗の従業員"
             }
           ],
-          "answer": 3
+          "answer": 0
         },
         {
           "id": "m02-049",
