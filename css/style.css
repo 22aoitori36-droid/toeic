@@ -744,13 +744,6 @@ input[role="switch"]:checked::before { left: 21px; background: var(--accent-ink)
 .footer-links > a { color: var(--ink-soft); text-decoration: none; min-height: 36px; display: inline-flex; align-items: center; }
 .footer-links > a:hover { color: var(--ink); text-decoration: underline; }
 .footer-links .form-link { min-height: 36px; padding: 4px 10px; font-size: 12px; }
-.legal-links { margin-top: 10px; }
-.legal-link {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  min-height: 44px; padding: 12px 16px; color: var(--ink); text-decoration: none; font-size: 14px;
-}
-.legal-link:hover { background: var(--surface-2); }
-.legal-link i { font-style: normal; color: var(--ink-soft); font-size: 16px; flex: none; }
 .legal-page { padding-block-end: 40px; }
 .legal-back { margin-left: auto; color: var(--ink); text-decoration: none; white-space: nowrap; }
 .legal-doc { gap: 18px; font-size: 15px; line-height: 1.8; }
