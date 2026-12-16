@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F8FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1929" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Q Loop English の利用規約です。">
+<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="icons/q-loop.svg" type="image/svg+xml" sizes="any">
+<link rel="stylesheet" href="css/style.css">
+<title>利用規約｜Q Loop English</title>
+</head>
+<body>
+<div class="app legal-page">
+  <header class="app-brand">
+    <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <rect width="100" height="100" rx="22" fill="#102A43"/>
+      <circle cx="46" cy="46" r="24" fill="none" stroke="#2EC4B6" stroke-width="11"/>
+      <path d="M60 60l14 14" fill="none" stroke="#2EC4B6" stroke-width="11" stroke-linecap="round"/>
+    </svg>
+    <span>Q Loop English</span>
+    <a class="btn sm legal-back" href="./#stats">← アプリに戻る</a>
+  </header>
+
+  <main>
+    <h1 class="brand">利用規約</h1>
+    <article class="panel legal-doc">
+      <p>本規約は、Q Loop English（以下「本サービス」）の利用条件を定めるものです。利用者は、本規約に同意したうえで本サービスを利用するものとします。</p>
+
+      <section>
+        <h2>1. 本サービスについて</h2>
+        <p>Q Loop Englishは、TOEIC®対策の単語とPart 1〜7の問題を、登録なしで無料で練習できるウェブアプリです。</p>
+        <p>TOEIC®はETSの登録商標です。本サービスはETSの承認・推奨を受けたものではなく、非公式のサービスです。</p>
+        <p lang="en">TOEIC is a registered trademark of ETS. This product is not endorsed or approved by ETS.</p>
+      </section>
+
+      <section>
+        <h2>2. 著作権</h2>
+        <p>本サービスに掲載されている問題・解説・デザイン等の著作権は、運営者または各権利者に帰属します。</p>
+      </section>
+
+      <section>
+        <h2>3. 禁止事項</h2>
+        <p>利用者は、次の行為をしてはなりません。</p>
+        <ul>
+          <li>本サービスのコンテンツの無断転載・再配布</li>
+          <li>プログラム等を用いた問題データの大量取得（スクレイピング等）</li>
+          <li>本サービスの運営を妨げる行為</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. 学習内容と記録について</h2>
+        <p>本サービスの問題・解説の正確性や、試験のスコア向上を保証するものではありません。</p>
+        <p>学習記録はブラウザ内に保存されるため、ブラウザのデータ削除や機種変更等により失われる場合があります。大切な記録は、バックアップ機能をご利用ください。</p>
+      </section>
+
+      <section>
+        <h2>5. サービスの変更・終了</h2>
+        <p>運営者は、本サービスの内容を変更し、または提供を終了することがあります。</p>
+      </section>
+
+      <section>
+        <h2>6. 規約の変更</h2>
+        <p>運営者は、必要に応じて本規約を変更することがあります。変更後の規約は、本ページに掲載した時点から効力を持ちます。</p>
+      </section>
+
+      <section>
+        <h2>7. お問い合わせ先</h2>
+        <p><a href="mailto:qloopenglish.jp@gmail.com">qloopenglish.jp@gmail.com</a></p>
+      </section>
+
+      <p class="legal-date">2026年12月16日 制定</p>
+    </article>
+
+    <nav class="legal-nav" aria-label="関連ページ">
+      <a class="form-link" href="privacy.html">プライバシーポリシーを見る</a>
+      <a class="form-link" href="./#stats">記録タブに戻る</a>
+    </nav>
+  </main>
+
+  <footer class="trademark-note">
+    <p>TOEIC®はETSの登録商標です。本サービスはETSの承認・推奨を受けたものではありません（非公式アプリです）。</p>
+    <p lang="en">TOEIC is a registered trademark of ETS. This product is not endorsed or approved by ETS.</p>
+  </footer>
+</div>
+<script type="module">
+  import { getSettings } from './js/storage.js';
+  const theme = getSettings().theme;
+  if (theme && theme !== 'auto') document.documentElement.dataset.theme = theme;
+</script>
+</body>
+</html>

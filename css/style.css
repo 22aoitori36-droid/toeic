@@ -601,7 +601,7 @@ body:not(.inquiz) .app { padding-bottom: var(--tab-clearance, 112px); }
 .answer-reason { margin-block: 8px; line-height: 1.65; }
 .exit-dialog p { word-break: auto-phrase; }
 .exit-note { display: inline-block; max-width: 100%; }
-body.inquiz :is(.offline-info,.trademark-note), .app:not(:has(#view-stats.active)) .trademark-note { display: none; }
+body.inquiz :is(.offline-info,.trademark-note), .app:has(#view-stats):not(:has(#view-stats.active)) .trademark-note { display: none; }
 @media (max-height: 700px) { .vl-tools { position: static; } }
 
 /* 更新案内は開始画面・結果・設定にだけ表示する。 */
@@ -725,3 +725,20 @@ input[role="switch"]:checked::before { left: 21px; background: var(--accent-ink)
   input[type="checkbox"][role="switch"] { appearance: auto; }
   input[role="switch"]::before { display: none; }
 }
+.trademark-note p + p { margin-top: 4px; }
+.legal-links { margin-top: 10px; }
+.legal-link {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 44px; padding: 12px 16px; color: var(--ink); text-decoration: none; font-size: 14px;
+}
+.legal-link:hover { background: var(--surface-2); }
+.legal-link i { font-style: normal; color: var(--ink-soft); font-size: 16px; flex: none; }
+.legal-page { padding-block-end: 40px; }
+.legal-back { margin-left: auto; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.legal-doc { gap: 18px; font-size: 15px; line-height: 1.8; }
+.legal-doc section { display: grid; gap: 8px; }
+.legal-doc h2 { font-size: 16px; font-weight: 700; color: var(--ink); }
+.legal-doc ul { margin: 0; padding-left: 1.4em; display: grid; gap: 4px; }
+.legal-doc a { color: var(--accent); overflow-wrap: anywhere; }
+.legal-date { font-size: 13px; color: var(--ink-soft); text-align: right; margin-top: 4px; }
+.legal-nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; }
