@@ -126,7 +126,7 @@ function initInstallGuide() {
       return;
     }
     renderGuide();
-    document.getElementById('studyContent').focus();
+    document.getElementById('studyContent').focus({ preventScroll: true });
   };
   document.getElementById('view-stats').addEventListener('click', event => {
     if (!event.target.closest('#restoreInstallGuide') || !canShow()) return;

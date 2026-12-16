@@ -25,11 +25,14 @@ function readPrefs(words) {
   return p;
 }
 
-function shuffled(list) {
+function shuffled(list, avoidFirstId = null) {
   const a = list.slice();
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [a[i], a[j]] = [a[j], a[i]];
+  }
+  if (avoidFirstId != null && a.length > 1 && a[0].id === avoidFirstId) {
+    [a[0], a[a.length - 1]] = [a[a.length - 1], a[0]];
   }
   return a;
 }
@@ -50,8 +53,12 @@ function loadVocabAudio() {
 }
 loadVocabAudio();
 
-export function renderVocabListen(el, words, onBack) {
+export function renderVocabListen(el, words, onBack, initialOrder) {
   let prefs = readPrefs(words);
+  if (initialOrder === 'seq' || initialOrder === 'shuffle') {
+    prefs = { ...prefs, order: initialOrder };
+    setSettings({ vocabListen: prefs });
+  }
   let list = [];
   let index = 0;
   let playing = false;
@@ -106,7 +113,7 @@ export function renderVocabListen(el, words, onBack) {
       <div class="qbar">
         <button class="btn sm exit-button" id="laExit">終了</button>
         <span class="cnt" id="laCount"></span>
-        <span></span>
+        <span class="tag" id="laMode"></span>
         <div class="prog"><span id="laProg" style="width:0%"></span></div>
       </div>
       <div class="qcard vcard listen-card" aria-live="off">
@@ -128,8 +135,8 @@ export function renderVocabListen(el, words, onBack) {
         <label class="word-range">優先度<select id="laPriority">${priorityOptions(prefs.priority)}</select></label>
         <label class="word-range">範囲<select id="laRange">${rangeOpts()}</select></label>
         <label class="word-range">順番<select id="laOrder">
-          <option value="seq" ${prefs.order === 'seq' ? 'selected' : ''}>番号順</option>
-          <option value="shuffle" ${prefs.order === 'shuffle' ? 'selected' : ''}>シャッフル</option></select></label>
+          <option value="seq" ${prefs.order === 'seq' ? 'selected' : ''}>順番どおり</option>
+          <option value="shuffle" ${prefs.order === 'shuffle' ? 'selected' : ''}>ランダム</option></select></label>
         <label class="word-range">英語と日本語の間<select id="laGap">${GAPS.map(g => `<option value="${g}" ${prefs.gap === g ? 'selected' : ''}>${g}秒</option>`).join('')}</select></label>
         <label class="chk"><input type="checkbox" role="switch" id="laExample" ${prefs.example ? 'checked' : ''}> 例文も読む（英語のみ）</label>
       </details>
@@ -160,7 +167,7 @@ export function renderVocabListen(el, words, onBack) {
 
   function summary() {
     const target = TARGETS.find(([k]) => k === prefs.target)?.[1];
-    const parts = [target, prefs.priority ? priorityLabel({ priority: prefs.priority }) : '', prefs.range === -1 ? '' : rangeLabel(words.length, prefs.range), `間${prefs.gap}秒`];
+    const parts = [prefs.order === 'shuffle' ? 'ランダム' : '順番', target, prefs.priority ? priorityLabel({ priority: prefs.priority }) : '', prefs.range === -1 ? '' : rangeLabel(words.length, prefs.range), `間${prefs.gap}秒`];
     el.querySelector('#laSummary').textContent = parts.filter(Boolean).join(' · ');
   }
 
@@ -178,6 +185,7 @@ export function renderVocabListen(el, words, onBack) {
     const w = list[index];
     const has = !!w;
     el.querySelector('#laCount').textContent = has ? `${index + 1}/${list.length}` : '0/0';
+    el.querySelector('#laMode').textContent = prefs.order === 'shuffle' ? 'ランダム' : '順番';
     el.querySelector('#laProg').style.width = has ? `${(index + 1) / list.length * 100}%` : '0%';
     el.querySelector('#laPlay').disabled = !has;
     el.querySelector('#laPrev').disabled = !has || index === 0;
@@ -235,9 +243,12 @@ export function renderVocabListen(el, words, onBack) {
       if (index >= list.length - 1) {
         playing = false;
         keepAwake(false);
+        if (prefs.order === 'shuffle' && list.length > 1) list = shuffled(list, w.id);
         index = 0;
         show();
-        el.querySelector('#laNow').textContent = '最後まで読み上げました。▶ 再生で最初からくり返します。';
+        el.querySelector('#laNow').textContent = prefs.order === 'shuffle'
+          ? '最後まで読み上げました。▶ 再生で新しい順番でくり返します。'
+          : '最後まで読み上げました。▶ 再生で最初からくり返します。';
         return;
       }
       index++;

@@ -52,11 +52,18 @@ export function formatJapaneseDate(str) {
   return `${y}年${m}月${d}日`;
 }
 
+export function maxExamDate(today = dateStr()) {
+  const [y, m, d] = today.split('-').map(Number);
+  const lastDay = new Date(y + 10, m, 0).getDate();
+  const day = Math.min(d, lastDay);
+  return `${y + 10}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
 export function countdownLabel(days) {
   if (days > 1) return `試験まであと ${days} 日`;
   if (days === 1) return '試験まであと 1 日（前日）';
   if (days === 0) return '試験当日';
-  return '試験日が過ぎました';
+  return '試験日が過ぎています';
 }
 
 function parseScoreInput(raw) {
@@ -68,12 +75,16 @@ function parseScoreInput(raw) {
   return { ok: true, value: num };
 }
 
-function validateGoalInputs(dateRaw, scoreRaw, today, allowExistingPast = '') {
+function validateGoalInputs(dateRaw, scoreRaw, today, allowExisting = '') {
   const dateVal = String(dateRaw ?? '').trim();
+  const maxDate = maxExamDate(today);
   if (dateVal) {
     if (!isValidDate(dateVal)) return { ok: false, error: '試験日を正しく入力してください。' };
-    if (dateVal < today && dateVal !== allowExistingPast) {
+    if (dateVal < today && dateVal !== allowExisting) {
       return { ok: false, error: '試験日は今日以降の日付を選んでください。' };
+    }
+    if (dateVal > maxDate && dateVal !== allowExisting) {
+      return { ok: false, error: `試験日は${formatJapaneseDate(maxDate)}（10年先）までの日付を選んでください。` };
     }
   }
   const score = parseScoreInput(scoreRaw);
@@ -85,12 +96,13 @@ function validateGoalInputs(dateRaw, scoreRaw, today, allowExistingPast = '') {
 }
 
 function goalFormHTML(prefix, { examDate, targetScore, today, showDelete }) {
+  const maxDate = maxExamDate(today);
   return `
     <form class="exam-inline-form" id="${prefix}Form" novalidate>
       <div class="exam-fields">
         <div class="exam-field">
           <label for="${prefix}Date">試験日（任意）</label>
-          <input id="${prefix}Date" type="date" min="${today}" value="${esc(examDate)}">
+          <input id="${prefix}Date" type="date" min="${today}" max="${maxDate}" value="${esc(examDate)}">
         </div>
         <div class="exam-field">
           <label for="${prefix}Score">目標スコア（任意）</label>
@@ -203,7 +215,7 @@ export function statsCountdownHTML(today = dateStr()) {
         <div class="exam-banner-item">
           <span class="tag subj">試験日</span>
           <b>${esc(countdownLabel(days))}</b>
-          <small>${esc(formatJapaneseDate(examDate))}</small>
+          <small>${esc(formatJapaneseDate(examDate))}${days < 0 ? '・設定から変更できます' : ''}</small>
         </div>` : ''}
       ${targetScore !== null ? `
         <div class="exam-banner-item">
@@ -217,6 +229,7 @@ export function statsCountdownHTML(today = dateStr()) {
 export function examSettingsHTML(today = dateStr()) {
   const examDate = getExamDate();
   const targetScore = getTargetScore();
+  const past = examDate && diffDays(today, examDate) < 0;
   const summary = [
     examDate ? `試験日：${formatJapaneseDate(examDate)}` : '',
     targetScore !== null ? `目標：${targetScore}点` : '',
@@ -226,6 +239,7 @@ export function examSettingsHTML(today = dateStr()) {
       <h3>試験日・目標スコア</h3>
       ${goalFormHTML('statsGoal', { examDate, targetScore, today, showDelete: !!(examDate || targetScore !== null) })}
       <p class="hint">${summary ? `設定中：${esc(summary)}` : '未設定です。設定すると単語タブと記録タブに表示されます。'}</p>
+      ${past ? '<p class="hint">試験日が過ぎています。次の予定が決まったら新しく設定してください。</p>' : ''}
     </div>`;
 }
 

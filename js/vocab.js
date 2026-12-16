@@ -91,7 +91,8 @@ export function renderVocab(el, data) {
         ${wordRow('vList', '単語一覧', selected.length, icon('M4 5h16v14H4zM8 9h8M8 13h5'))}
         ${wordRow('vKnown', '出題から外した単語', knownCount, check)}
         ${wordRow('vChecked', 'チェック', flagged, icon('M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0'))}
-        ${speechSupported ? `<button class="word-row" id="vListen">${icon('M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z')}<b>聞き流し</b><span>英語 → 日本語</span>${chevron}</button>` : ''}
+        ${speechSupported ? `<button class="word-row" id="vListenSeq">${icon('M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z')}<b>順番に聞き流す</b><span>英語 → 日本語</span>${chevron}</button>
+        <button class="word-row" id="vListenRandom">${icon('M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5')}<b>ランダムに聞き流す</b><span>英語 → 日本語</span>${chevron}</button>` : ''}
       </div>
       <details class="study-settings list-card" ${expanded ? 'open' : ''}>
         <summary><b class="closed-label">学習設定</b><b class="open-label">学習設定を閉じる</b> <span>${rangeLabel(words.length, range)} · ${priority ? priorityLabel({ priority }) : '全優先度'}</span></summary>
@@ -176,7 +177,8 @@ export function renderVocab(el, data) {
     el.querySelector('#vChecked').onclick = () => renderVocabList(el, words, srs, start, 'flag');
     el.querySelector('#vList').onclick = () => renderVocabList(el, words, srs, start, 'all', range, priority);
     el.querySelector('#vKnown').onclick = () => renderVocabList(el, words, srs, start, 'known');
-    el.querySelector('#vListen')?.addEventListener('click', () => renderVocabListen(el, words, start));
+    el.querySelector('#vListenSeq')?.addEventListener('click', () => renderVocabListen(el, words, start, 'seq'));
+    el.querySelector('#vListenRandom')?.addEventListener('click', () => renderVocabListen(el, words, start, 'shuffle'));
     launch.addEventListener('click', () => { queue = q; done = 0; total = q.length; requeued = 0; showCard(); });
   }
 

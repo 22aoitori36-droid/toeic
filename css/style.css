@@ -35,7 +35,8 @@ body{
 }
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 input{font:inherit;font-size:16px;color:var(--ink)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+:is(a[href],button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#studyContent:focus,#studyContent:focus-visible,[tabindex="-1"]:focus,[tabindex="-1"]:focus-visible{outline:none}
 [hidden]{display:none!important}
 h1,h2,h3{text-wrap:balance;margin:0}
 p{margin:0}
