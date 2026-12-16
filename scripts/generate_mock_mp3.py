@@ -71,7 +71,7 @@ def main(args: list[str]) -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     audio_map = json.loads(AUDIO_MAP_JSON.read_text(encoding="utf-8")) if AUDIO_MAP_JSON.exists() else {}
 
-    mock_files = sorted(p for p in DATA_DIR.glob("mock*.json") if p.name != "mock-index.json")
+    mock_files = sorted(p for p in DATA_DIR.glob("mock*.json") if p.name not in ("mock-index.json", "mock-audio.json"))
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
         total_kb = 0.0
