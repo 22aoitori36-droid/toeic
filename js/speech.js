@@ -15,10 +15,32 @@ if (synth) {
   synth.addEventListener?.('voiceschanged', loadVoices);
 }
 
+export function englishVoices() {
+  loadVoices();
+  return navigator.onLine ? voices : voices.filter(v => v.localService);
+}
+
+export function japaneseVoices() {
+  loadVoices();
+  return navigator.onLine ? jaVoices : jaVoices.filter(v => v.localService);
+}
+
 function pickVoice(lang) {
-  // 日本語は日本語の声だけを使う。なければ端末の既定の声に任せる。
-  const candidates = lang.startsWith('ja') ? jaVoices : voices;
-  const available = navigator.onLine ? candidates : candidates.filter(v => v.localService);
+  // 日本語は日本語の声だけを使う（Microsoft Nanami Online を優先）。なければ端末の既定の声に任せる。
+  if (lang.startsWith('ja')) {
+    const available = japaneseVoices();
+    return available.find(v => /nanami.*online/i.test(v.name))
+      || available.find(v => /nanami/i.test(v.name))
+      || available.find(v => v.lang.replace('_', '-') === lang)
+      || available[0]
+      || null;
+  }
+  const available = englishVoices();
+  const savedUri = getSettings().part2Voice;
+  if (savedUri) {
+    const preferred = available.find(v => v.voiceURI === savedUri);
+    if (preferred) return preferred;
+  }
   return available.find(v => v.lang.replace('_', '-') === lang) || available[0] || null;
 }
 
@@ -135,6 +157,11 @@ const MALE = /alex|daniel|david|mark|fred|aaron|guy\b|george|james|tom\b|oliver|
 // speakers: [{ name, gender:'female'|'male' }] → 各話者の { voice, pitch }
 // 端末に合う声があればそれを使い、なければ声の高さを変えて区別する
 export function assignVoices(speakers) {
+  if (speakers.length === 1) {
+    const savedUri = getSettings().part2Voice;
+    const preferred = savedUri && englishVoices().find(v => v.voiceURI === savedUri);
+    if (preferred) return [{ voice: preferred, pitch: 1 }];
+  }
   const used = new Set();
   return speakers.map((sp, i) => {
     const re = sp.gender === 'female' ? FEMALE : MALE;
