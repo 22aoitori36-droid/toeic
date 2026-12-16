@@ -38,7 +38,7 @@ function progressRing(completed, remaining) {
 export function renderVocab(el, data) {
   const words = data.vocab;
   let previous;
-  let queue = [], done = 0, total = 0;
+  let queue = [], done = 0, total = 0, requeued = 0;
 
   function leave() { stopSpeech(); document.body.classList.remove('inquiz'); start(); }
 
@@ -171,56 +171,89 @@ export function renderVocab(el, data) {
     el.querySelector('#vList').onclick = () => renderVocabList(el, words, srs, start, 'all', range, priority);
     el.querySelector('#vKnown').onclick = () => renderVocabList(el, words, srs, start, 'known');
     el.querySelector('#vListen')?.addEventListener('click', () => renderVocabListen(el, words, start));
-    launch.addEventListener('click', () => { queue = q; done = 0; total = q.length; showCard(); });
+    launch.addEventListener('click', () => { queue = q; done = 0; total = q.length; requeued = 0; showCard(); });
   }
 
   function showCard() {
     if (!queue.length) return finish();
     const w = queue[0];
+    const srsEntry = load('srs', {})[w.id];
+    const knowDays = INTERVALS[rate(srsEntry, 'know', dateStr()).box];
     document.body.classList.add('inquiz');
     window.scrollTo(0, 0);
     el.innerHTML = `
       <div class="qbar">
         <button class="btn sm exit-button" id="vExit">終了</button>
-        <span class="cnt">完了 ${done}/${total}</span>
+        <span class="cnt">完了 ${done}/${total}${requeued ? `（再練習 ${requeued}語）` : ''}</span>
         ${undoButton()}
         <div class="prog"><span style="width:${done / total * 100}%"></span></div>
       </div>
-      <div class="qcard vcard">
+      <div class="qcard vcard is-front" id="vCard">
         <div class="qmeta"><span class="tag">${priorityLabel(w)}</span>${(w.tags ?? []).map(t => `<span class="tag subj">${esc(t)}</span>`).join('')}</div>
         <div class="vword">${esc(w.word)}</div>
-        ${speechSupported ? '<button class="btn sm" id="vSpeak">🔊 発音</button>' : ''}
+        ${speechSupported ? '<button class="btn sm" id="vSpeak" type="button">🔊 発音</button>' : ''}
+        <p class="hint vflip-hint" id="vFlipHint">カードをタップして答えを見る</p>
         <div class="vback" id="vBack" hidden>
           <p class="vmean"><span class="tag">${esc(w.pos)}</span>${esc(w.meaning)}</p>
           <p class="vex">${esc(w.example)}</p>
-          <p class="hint">${esc(w.example_ja)}</p>
-          ${speechSupported ? '<button class="btn sm" id="vSpeakEx">🔊 例文</button>' : ''}
-          <button class="btn sm vflag" id="vFlag" aria-pressed="${!!load('flag', {})[w.id]}">⚑ 後で見返す</button>
-          <button class="btn sm" id="vExclude">今後の出題から外す</button>
+          <p class="vex-ja">${esc(w.example_ja)}</p>
+          ${speechSupported ? '<button class="btn sm" id="vSpeakEx" type="button">🔊 例文</button>' : ''}
+          <button class="btn sm vflag" id="vFlag" type="button" aria-pressed="${!!load('flag', {})[w.id]}">⚑ 後で見返す</button>
+          <button class="btn sm" id="vExclude" type="button">今後の出題から外す</button>
         </div>
+        <p class="hint play-status" id="vAudioStatus" role="status"></p>
       </div>
       <div class="actionbar">
         <div class="in" id="vShowRow"><button class="btn primary wide" id="vShow">答えを見る</button></div>
-        <div class="in two" id="vRate" hidden>
-          <button class="btn r-unknown" data-r="unknown">もう一度練習</button>
-          <button class="btn r-know" data-r="know">わかった</button>
+        <div class="in three" id="vRate" hidden>
+          <button class="btn r-unknown" data-r="unknown"><span>もう一度練習</span><small>この後すぐ</small></button>
+          <button class="btn r-unsure" data-r="unsure"><span>あやしい</span><small>1日後</small></button>
+          <button class="btn r-know" data-r="know"><span>わかった</span><small>${knowDays}日後</small></button>
         </div>
       </div>`;
     el.querySelector('#vExit').onclick = leave;
     el.querySelector('#vExclude').onclick = () => answer('exclude');
     el.querySelector('#vUndo').onclick = undo;
-    el.querySelector('#vSpeak')?.addEventListener('click', () => speak(w.word));
+    const audioStatus = el.querySelector('#vAudioStatus');
+    let audioGen = 0;
+    async function playVocab(text, btn, baseLabel) {
+      const gen = ++audioGen;
+      if (audioStatus) { audioStatus.textContent = ''; audioStatus.classList.remove('audio-error'); }
+      const ok = await speak(text);
+      if (gen !== audioGen || !el.isConnected) return;
+      if (!ok) {
+        if (audioStatus) {
+          audioStatus.textContent = '音声を再生できませんでした。端末の音声設定を確認して再試行してください。';
+          audioStatus.classList.add('audio-error');
+        }
+        if (btn) btn.textContent = `再試行（${baseLabel}）`;
+      } else if (btn) {
+        btn.textContent = `🔊 ${baseLabel}`;
+      }
+    }
+    const speakBtn = el.querySelector('#vSpeak');
+    const speakExBtn = el.querySelector('#vSpeakEx');
+    speakBtn?.addEventListener('click', () => playVocab(w.word, speakBtn, '発音'));
     if (speechSupported && getSettings().autoSpeak) speak(w.word);
-    el.querySelector('#vSpeakEx')?.addEventListener('click', () => speak(w.example));
+    speakExBtn?.addEventListener('click', () => playVocab(w.example, speakExBtn, '例文'));
     el.querySelector('#vFlag').onclick = e => {
       const marked = !load('flag', {})[w.id];
       if (setWordMark(w.id, 'flag', marked)) e.currentTarget.setAttribute('aria-pressed', String(marked));
       else alert('チェックを保存できませんでした。');
     };
-    el.querySelector('#vShow').onclick = () => {
-      el.querySelector('#vBack').hidden = false;
+    const reveal = () => {
+      const back = el.querySelector('#vBack');
+      if (!back.hidden) return;
+      back.hidden = false;
+      el.querySelector('#vCard').classList.remove('is-front');
+      el.querySelector('#vFlipHint').hidden = true;
       el.querySelector('#vShowRow').hidden = true;
       el.querySelector('#vRate').hidden = false;
+    };
+    el.querySelector('#vShow').onclick = reveal;
+    el.querySelector('#vCard').onclick = e => {
+      if (e.target.closest('button, a')) return;
+      reveal();
     };
     el.querySelectorAll('[data-r]').forEach(b => b.onclick = () => answer(b.dataset.r));
   }
@@ -238,6 +271,7 @@ export function renderVocab(el, data) {
     stopSpeech();
     queue = previous.queue;
     done = previous.done;
+    requeued = previous.requeued;
     previous = null;
     showCard();
   }
@@ -249,10 +283,12 @@ export function renderVocab(el, data) {
     const next = r === 'exclude' ? null : rate(load('srs', {})[w.id], r, date);
     const revert = applyCard(w.id, date, r, next);
     if (!revert) return alert('保存できませんでした。もう一度お試しください。');
-    previous = { queue: queue.slice(), done, revert };
+    previous = { queue: queue.slice(), done, requeued, revert };
     queue.shift();
-    if (r === 'unknown') queue.splice(requeueIndex(queue.length), 0, w);
-    else done++;
+    if (r === 'unknown') {
+      queue.splice(requeueIndex(queue.length), 0, w);
+      requeued++;
+    } else done++;
     showCard();
   }
 

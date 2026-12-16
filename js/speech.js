@@ -175,8 +175,8 @@ const speedButtons = selected => SPEEDS.map(f =>
   `<button type="button" class="speed-btn" data-speed="${f}" aria-pressed="${f === selected}">${speedLabel(f)}</button>`).join('');
 
 // 速度の段階切替（0.75／1.0／1.25倍）。onChange(倍率) で保存先を決める。
-export function speedControl(selected, label = '速度') {
-  return `<div class="speed" role="group" aria-label="${label}"><span>${label}</span>${speedButtons(normalizeSpeed(selected))}</div>`;
+export function speedControl(selected, label = '速度', showNote = false) {
+  return `<div class="speed-wrap"><div class="speed" role="group" aria-label="${label}"><span>${label}</span>${speedButtons(normalizeSpeed(selected))}</div>${showNote ? '<span class="hint speed-note">選んだ速度は次の問題にも引き継がれます</span>' : ''}</div>`;
 }
 export function bindSpeedControl(root, onChange) {
   root.querySelectorAll('.speed-btn').forEach(b => b.onclick = () => {
@@ -193,16 +193,17 @@ const listeningSpeed = () => normalizeSpeed(getSettings().listeningSpeed);
 
 // getSegments() は [{ text, label, voice?, pitch?, gap? }] を返す。
 // state は問題または会話ごとに共有する（本番モードの1回再生）。復習・見返しでは渡さない。
-export function bindPlayback(root, getSegments, state) {
+export function bindPlayback(root, getSegments, state, { onSkip } = {}) {
   const row = root.querySelector('.playrow');
   const segments = getSegments();
   const options = segments.map((s, k) => `<option value="${k}">${s.label ?? k + 1}</option>`).join('');
   row.innerHTML = `
     <div class="play-main">
       <button type="button" class="btn primary" data-act="play">▶ 再生</button>
+      <button type="button" class="btn" data-act="skip" hidden>採点せずスキップ</button>
       <button type="button" class="btn" data-act="repeat" aria-expanded="false">🔁 区間リピート</button>
     </div>
-    ${speedControl(listeningSpeed())}
+    ${speedControl(listeningSpeed(), '速度', true)}
     <div class="repeat-panel" hidden>
       <label>開始<select data-from>${options}</select></label>
       <label>終了<select data-to>${options}</select></label>
@@ -211,6 +212,7 @@ export function bindPlayback(root, getSegments, state) {
     </div>
     <span class="hint play-status" role="status"></span>`;
   const playBtn = row.querySelector('[data-act="play"]');
+  const skipBtn = row.querySelector('[data-act="skip"]');
   const repeatBtn = row.querySelector('[data-act="repeat"]');
   const loopBtn = row.querySelector('[data-act="loop"]');
   const panel = row.querySelector('.repeat-panel');
@@ -233,10 +235,11 @@ export function bindPlayback(root, getSegments, state) {
       : progress.failed ? '▶ 再試行' : state?.used ? '再生済み' : progress.finished ? '▶ もう一度' : '▶ 再生';
     loopBtn.textContent = active === 'loop' ? '■ 停止' : '🔁 くり返し再生';
     playBtn.disabled = !!state?.used || active === 'loop';
+    skipBtn.hidden = !progress.failed || !!state || !onSkip;
     repeatBtn.hidden = !!state;
     if (state) panel.hidden = true;
     status.classList.toggle('audio-error', !!progress.failed);
-    if (progress.failed) status.textContent = '音声を再生できませんでした。端末の音声設定を確認して再度お試しください。';
+    if (progress.failed) status.textContent = '音声を再生できませんでした。端末の音声設定を確認して再試行するか、採点せずスキップできます。';
     else if (active) status.textContent = `${active === 'loop' ? '区間リピート中' : '再生中'}（${progress.index + 1} / ${segments.length}）`;
     else status.textContent = state ? (state.used ? '本番モードの再生は1回です。' : '本番モードでは1回だけ再生できます。') : '';
   }
@@ -271,6 +274,7 @@ export function bindPlayback(root, getSegments, state) {
   }
   if (state) state.render = render;
   playBtn.onclick = start;
+  skipBtn.onclick = () => { stopSpeech(); onSkip?.(); };
   loopBtn.onclick = loop;
   repeatBtn.onclick = () => {
     panel.hidden = !panel.hidden;

@@ -1,7 +1,7 @@
 import { choicesTr } from './trhtml.js';
 import { esc, addSinglePractice } from './quiz.js';
-import { speechSupported, bindPlayback, playRow, splitSentences } from './speech.js';
-import { load } from './storage.js';
+import { speechSupported, bindPlayback, playRow, splitSentences, speak, scaledRate } from './speech.js';
+import { load, getSettings } from './storage.js';
 import { dateStr } from './srs.js';
 
 const TALK_LABEL = '短い会話・アナウンス練習';
@@ -15,7 +15,7 @@ export const lsOptions = {
   question: q => `<div class="qmeta"><span class="tag subj">${TYPE_NAME[q.type]}</span></div>
     ${playRow()}
     <p class="qtext">${esc(q.question)}</p>`,
-  bind: (root, q, state) => {
+  bind: (root, q, state, opts) => {
     const segments = () => {
       // 会話・アナウンスは文ごとに区切って、区間リピートで選べるようにする。
       const parts = q.type === 'talk' ? splitSentences(q.script) : [q.script];
@@ -26,9 +26,52 @@ export const lsOptions = {
       if (q.readChoices) q.choices.forEach((c, k) => list.push({ text: `${LETTERS[k]}. ${c}`, label: `(${LETTERS[k]})`, gap: 500 }));
       return list;
     };
-    bindPlayback(root, segments, state);
+    bindPlayback(root, segments, state, opts);
   },
-  extra: q => `<div class="point"><div class="pt">スクリプト</div><p class="en">${esc(q.script)}</p>${q.script_ja ? `<p class="tr">${esc(q.script_ja)}</p>` : ''}</div>${choicesTr(q, { question: q.type === 'talk' ? q.question_ja : '' })}`,
+  extra: q => {
+    const lines = q.type === 'talk' ? splitSentences(q.script) : [q.script];
+    const quick = speechSupported ? `<div class="script-actions">
+      <button type="button" class="btn sm" data-p2play="prompt">▶ 問いだけ</button>
+      ${q.readChoices ? '<button type="button" class="btn sm" data-p2play="answer">▶ 正解の応答だけ</button>' : ''}
+      <button type="button" class="btn sm" data-p2toggle="en" aria-pressed="false">英文を隠す</button>
+      ${q.script_ja ? '<button type="button" class="btn sm" data-p2toggle="ja" aria-pressed="false">和訳を隠す</button>' : ''}
+    </div>` : '';
+    const lineHtml = lines.map((line, idx) => speechSupported
+      ? `<button type="button" class="script-line" data-line="${idx}" title="タップしてこの文を再生">${esc(line)}</button>`
+      : `<p class="en">${esc(line)}</p>`).join('');
+    return `<div class="point p2-script"><div class="pt">スクリプト${speechSupported ? '（文をタップして再生）' : ''}</div>${quick}<div class="script-en">${lineHtml}</div>${q.script_ja ? `<p class="tr script-ja">${esc(q.script_ja)}</p>` : ''}<span class="hint p2-audio-err" role="status"></span></div>${choicesTr(q, { question: q.type === 'talk' ? q.question_ja : '' })}`;
+  },
+  afterAnswer: (root, q) => {
+    const box = root.querySelector('.p2-script');
+    if (!box) return;
+    const err = box.querySelector('.p2-audio-err');
+    const lines = q.type === 'talk' ? splitSentences(q.script) : [q.script];
+    async function say(text) {
+      if (err) { err.textContent = ''; err.classList.remove('audio-error'); }
+      const ok = await speak(text, { rate: scaledRate(getSettings().listeningSpeed) });
+      if (!ok && err) {
+        err.textContent = '音声を再生できませんでした。端末の音声設定を確認して再度お試しください。';
+        err.classList.add('audio-error');
+      }
+    }
+    box.querySelector('[data-p2play="prompt"]')?.addEventListener('click', () => say(q.script));
+    box.querySelector('[data-p2play="answer"]')?.addEventListener('click', () => say(q.choices[q.answer]));
+    box.querySelectorAll('.script-line').forEach(btn => {
+      btn.onclick = () => say(lines[Number(btn.dataset.line)]);
+    });
+    box.querySelectorAll('[data-p2toggle]').forEach(btn => {
+      btn.onclick = () => {
+        const target = btn.dataset.p2toggle === 'en' ? box.querySelector('.script-en') : box.querySelector('.script-ja');
+        if (!target) return;
+        const hidden = btn.getAttribute('aria-pressed') !== 'true';
+        btn.setAttribute('aria-pressed', String(hidden));
+        target.classList.toggle('is-hidden-text', hidden);
+        btn.textContent = btn.dataset.p2toggle === 'en'
+          ? (hidden ? '英文を表示' : '英文を隠す')
+          : (hidden ? '和訳を表示' : '和訳を隠す');
+      };
+    });
+  },
   summaryText: q => q.script,
   summaryTag: q => TYPE_NAME[q.type],
 };
