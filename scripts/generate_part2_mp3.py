@@ -31,7 +31,8 @@ MODEL_URL = f"https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/
 CONFIG_URL = f"{MODEL_URL}.json"
 
 LETTERS = "ABCD"
-PAD_SEC = 0.15
+PAD_SEC = 0.40
+TAIL_SEC = 0.08
 
 
 def find_ffmpeg() -> str:
@@ -104,7 +105,7 @@ def main(ids: list[str]) -> None:
                 clip = tmp_dir / f"{qid}_{idx}.wav"
                 dur = synth_clip(voice, text, clip)
                 start = round(cursor, 3)
-                end = round(cursor + dur, 3)
+                end = round(cursor + dur + (TAIL_SEC if idx < len(texts) - 1 else 0.0), 3)
                 segments.append({"start": start, "end": end})
                 concat_lines.append(f"file '{clip.as_posix()}'")
                 cursor += dur

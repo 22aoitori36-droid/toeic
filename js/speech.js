@@ -51,69 +51,58 @@ function pickVoice(lang) {
 
 export const speechSupported = !!synth;
 let cancelPending = null;
-const clipPlayer = typeof Audio === 'function' ? new Audio() : null;
-if (clipPlayer) clipPlayer.preload = 'auto';
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+const audioBufferCache = new Map();
+
+async function getDecodedAudio(fullUrl) {
+  if (!AudioCtx) return null;
+  if (!audioCtx) audioCtx = new AudioCtx();
+  if (audioCtx.state === 'suspended') await audioCtx.resume();
+  if (!audioBufferCache.has(fullUrl)) {
+    const promise = fetch(fullUrl)
+      .then(res => (res.ok ? res.arrayBuffer() : Promise.reject(new Error('fetch failed'))))
+      .then(buf => audioCtx.decodeAudioData(buf))
+      .catch(err => { audioBufferCache.delete(fullUrl); throw err; });
+    audioBufferCache.set(fullUrl, promise);
+  }
+  return audioBufferCache.get(fullUrl);
+}
 
 function playAudioClip(src, start, end, { rate } = {}) {
   return new Promise(resolve => {
-    if (!clipPlayer || !src) return resolve(false);
+    if (!AudioCtx || !src) return resolve(false);
     cancelPending?.();
     const fullUrl = new URL(src, location.href).href;
-    let timer = null;
+    let source = null;
     let done = false;
-    function cleanup() {
-      clearTimeout(timer);
-      clipPlayer.removeEventListener('timeupdate', onTick);
-      clipPlayer.removeEventListener('ended', onEnded);
-      clipPlayer.removeEventListener('error', onError);
-    }
     function finish(ok) {
       if (done) return;
       done = true;
-      cleanup();
-      clipPlayer.pause();
+      if (source) {
+        source.onended = null;
+        try { source.stop(); } catch { /* already stopped */ }
+        source.disconnect();
+        source = null;
+      }
       if (cancelPending === cancel) cancelPending = null;
       resolve(ok);
     }
     function cancel() { finish(false); }
-    function onTick() {
-      if (clipPlayer.currentTime >= end - 0.03) finish(true);
-    }
-    function onEnded() { finish(true); }
-    function onError() { finish(false); }
     cancelPending = cancel;
-    const speed = Math.min(2, Math.max(0.5, rate ?? getSettings().rate));
-    const maxMs = Math.max(5000, ((end - start) / speed) * 1000 + 3000);
-    timer = setTimeout(() => finish(false), maxMs);
 
-    const startPlayback = () => {
-      if (done) return;
-      try {
-        clipPlayer.playbackRate = speed;
-        clipPlayer.currentTime = Math.max(0, start);
-      } catch { return finish(false); }
-      clipPlayer.addEventListener('timeupdate', onTick);
-      clipPlayer.addEventListener('ended', onEnded);
-      clipPlayer.addEventListener('error', onError);
-      const p = clipPlayer.play();
-      if (p?.catch) p.catch(() => finish(false));
-    };
-
-    if (clipPlayer.src !== fullUrl) {
-      clipPlayer.src = fullUrl;
-      clipPlayer.load();
-    }
-    if (clipPlayer.readyState >= 1) {
-      startPlayback();
-    } else {
-      const onLoaded = () => {
-        clipPlayer.removeEventListener('loadedmetadata', onLoaded);
-        clipPlayer.removeEventListener('error', onError);
-        startPlayback();
-      };
-      clipPlayer.addEventListener('loadedmetadata', onLoaded, { once: true });
-      clipPlayer.addEventListener('error', onError, { once: true });
-    }
+    getDecodedAudio(fullUrl).then(buffer => {
+      if (done || !buffer) return finish(false);
+      const speed = Math.min(2, Math.max(0.5, rate ?? getSettings().rate));
+      const offset = Math.max(0, Math.min(start, buffer.duration));
+      const duration = Math.max(0.05, Math.min(end, buffer.duration) - offset);
+      source = audioCtx.createBufferSource();
+      source.buffer = buffer;
+      source.playbackRate.value = speed;
+      source.connect(audioCtx.destination);
+      source.onended = () => finish(true);
+      source.start(0, offset, duration);
+    }).catch(() => finish(false));
   });
 }
 
