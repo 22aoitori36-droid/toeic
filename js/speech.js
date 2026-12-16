@@ -55,10 +55,17 @@ const AudioCtx = window.AudioContext || window.webkitAudioContext;
 let audioCtx = null;
 const audioBufferCache = new Map();
 
-async function getDecodedAudio(fullUrl) {
-  if (!AudioCtx) return null;
+async function ensureAudioCtx() {
+  if (!AudioCtx) return false;
+  const fresh = !audioCtx || audioCtx.state === 'suspended';
   if (!audioCtx) audioCtx = new AudioCtx();
   if (audioCtx.state === 'suspended') await audioCtx.resume();
+  if (fresh) await wait(120);
+  return true;
+}
+
+async function getDecodedAudio(fullUrl) {
+  if (!await ensureAudioCtx()) return null;
   if (!audioBufferCache.has(fullUrl)) {
     const promise = fetch(fullUrl)
       .then(res => (res.ok ? res.arrayBuffer() : Promise.reject(new Error('fetch failed'))))
@@ -185,6 +192,13 @@ export async function playSegments(segments, { rate, from = 0, to = segments.len
   playing = token;
   onPlayingChange?.();
   try {
+    const audioUrls = [...new Set(segments.slice(from, to + 1).map(s => s.audio?.src).filter(Boolean))];
+    if (audioUrls.length && AudioCtx) {
+      if (!audioCtx) audioCtx = new AudioCtx();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      await Promise.allSettled(audioUrls.map(src => getDecodedAudio(new URL(src, location.href).href)));
+      if (token !== sequence) return null;
+    }
     do {
       for (let k = from; k <= to; k++) {
         if (token !== sequence) return null;
