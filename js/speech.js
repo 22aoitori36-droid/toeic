@@ -26,10 +26,17 @@ export function japaneseVoices() {
 }
 
 function pickVoice(lang) {
-  // 日本語は日本語の声だけを使う。なければ端末の既定の声に任せる。
-  const isJa = lang.startsWith('ja');
-  const available = isJa ? japaneseVoices() : englishVoices();
-  const savedUri = isJa ? getSettings().jaVoice : getSettings().part2Voice;
+  // 日本語は日本語の声だけを使う（Microsoft Nanami Online を優先）。なければ端末の既定の声に任せる。
+  if (lang.startsWith('ja')) {
+    const available = japaneseVoices();
+    return available.find(v => /nanami.*online/i.test(v.name))
+      || available.find(v => /nanami/i.test(v.name))
+      || available.find(v => v.lang.replace('_', '-') === lang)
+      || available[0]
+      || null;
+  }
+  const available = englishVoices();
+  const savedUri = getSettings().part2Voice;
   if (savedUri) {
     const preferred = available.find(v => v.voiceURI === savedUri);
     if (preferred) return preferred;
