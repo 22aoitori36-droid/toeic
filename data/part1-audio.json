@@ -1,0 +1,902 @@
+{
+  "ph001": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph001_0.mp3",
+      "audio/p1/ph001_1.mp3",
+      "audio/p1/ph001_2.mp3",
+      "audio/p1/ph001_3.mp3"
+    ]
+  },
+  "ph002": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph002_0.mp3",
+      "audio/p1/ph002_1.mp3",
+      "audio/p1/ph002_2.mp3",
+      "audio/p1/ph002_3.mp3"
+    ]
+  },
+  "ph003": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph003_0.mp3",
+      "audio/p1/ph003_1.mp3",
+      "audio/p1/ph003_2.mp3",
+      "audio/p1/ph003_3.mp3"
+    ]
+  },
+  "ph004": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph004_0.mp3",
+      "audio/p1/ph004_1.mp3",
+      "audio/p1/ph004_2.mp3",
+      "audio/p1/ph004_3.mp3"
+    ]
+  },
+  "ph005": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph005_0.mp3",
+      "audio/p1/ph005_1.mp3",
+      "audio/p1/ph005_2.mp3",
+      "audio/p1/ph005_3.mp3"
+    ]
+  },
+  "ph006": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph006_0.mp3",
+      "audio/p1/ph006_1.mp3",
+      "audio/p1/ph006_2.mp3",
+      "audio/p1/ph006_3.mp3"
+    ]
+  },
+  "ph007": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph007_0.mp3",
+      "audio/p1/ph007_1.mp3",
+      "audio/p1/ph007_2.mp3",
+      "audio/p1/ph007_3.mp3"
+    ]
+  },
+  "ph008": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph008_0.mp3",
+      "audio/p1/ph008_1.mp3",
+      "audio/p1/ph008_2.mp3",
+      "audio/p1/ph008_3.mp3"
+    ]
+  },
+  "ph009": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph009_0.mp3",
+      "audio/p1/ph009_1.mp3",
+      "audio/p1/ph009_2.mp3",
+      "audio/p1/ph009_3.mp3"
+    ]
+  },
+  "ph010": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph010_0.mp3",
+      "audio/p1/ph010_1.mp3",
+      "audio/p1/ph010_2.mp3",
+      "audio/p1/ph010_3.mp3"
+    ]
+  },
+  "ph011": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph011_0.mp3",
+      "audio/p1/ph011_1.mp3",
+      "audio/p1/ph011_2.mp3",
+      "audio/p1/ph011_3.mp3"
+    ]
+  },
+  "ph012": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph012_0.mp3",
+      "audio/p1/ph012_1.mp3",
+      "audio/p1/ph012_2.mp3",
+      "audio/p1/ph012_3.mp3"
+    ]
+  },
+  "ph013": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph013_0.mp3",
+      "audio/p1/ph013_1.mp3",
+      "audio/p1/ph013_2.mp3",
+      "audio/p1/ph013_3.mp3"
+    ]
+  },
+  "ph014": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph014_0.mp3",
+      "audio/p1/ph014_1.mp3",
+      "audio/p1/ph014_2.mp3",
+      "audio/p1/ph014_3.mp3"
+    ]
+  },
+  "ph015": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph015_0.mp3",
+      "audio/p1/ph015_1.mp3",
+      "audio/p1/ph015_2.mp3",
+      "audio/p1/ph015_3.mp3"
+    ]
+  },
+  "ph016": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph016_0.mp3",
+      "audio/p1/ph016_1.mp3",
+      "audio/p1/ph016_2.mp3",
+      "audio/p1/ph016_3.mp3"
+    ]
+  },
+  "ph017": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph017_0.mp3",
+      "audio/p1/ph017_1.mp3",
+      "audio/p1/ph017_2.mp3",
+      "audio/p1/ph017_3.mp3"
+    ]
+  },
+  "ph018": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph018_0.mp3",
+      "audio/p1/ph018_1.mp3",
+      "audio/p1/ph018_2.mp3",
+      "audio/p1/ph018_3.mp3"
+    ]
+  },
+  "ph019": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph019_0.mp3",
+      "audio/p1/ph019_1.mp3",
+      "audio/p1/ph019_2.mp3",
+      "audio/p1/ph019_3.mp3"
+    ]
+  },
+  "ph020": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph020_0.mp3",
+      "audio/p1/ph020_1.mp3",
+      "audio/p1/ph020_2.mp3",
+      "audio/p1/ph020_3.mp3"
+    ]
+  },
+  "ph021": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph021_0.mp3",
+      "audio/p1/ph021_1.mp3",
+      "audio/p1/ph021_2.mp3",
+      "audio/p1/ph021_3.mp3"
+    ]
+  },
+  "ph022": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph022_0.mp3",
+      "audio/p1/ph022_1.mp3",
+      "audio/p1/ph022_2.mp3",
+      "audio/p1/ph022_3.mp3"
+    ]
+  },
+  "ph023": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph023_0.mp3",
+      "audio/p1/ph023_1.mp3",
+      "audio/p1/ph023_2.mp3",
+      "audio/p1/ph023_3.mp3"
+    ]
+  },
+  "ph024": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph024_0.mp3",
+      "audio/p1/ph024_1.mp3",
+      "audio/p1/ph024_2.mp3",
+      "audio/p1/ph024_3.mp3"
+    ]
+  },
+  "ph025": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph025_0.mp3",
+      "audio/p1/ph025_1.mp3",
+      "audio/p1/ph025_2.mp3",
+      "audio/p1/ph025_3.mp3"
+    ]
+  },
+  "ph026": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph026_0.mp3",
+      "audio/p1/ph026_1.mp3",
+      "audio/p1/ph026_2.mp3",
+      "audio/p1/ph026_3.mp3"
+    ]
+  },
+  "ph027": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph027_0.mp3",
+      "audio/p1/ph027_1.mp3",
+      "audio/p1/ph027_2.mp3",
+      "audio/p1/ph027_3.mp3"
+    ]
+  },
+  "ph028": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph028_0.mp3",
+      "audio/p1/ph028_1.mp3",
+      "audio/p1/ph028_2.mp3",
+      "audio/p1/ph028_3.mp3"
+    ]
+  },
+  "ph029": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph029_0.mp3",
+      "audio/p1/ph029_1.mp3",
+      "audio/p1/ph029_2.mp3",
+      "audio/p1/ph029_3.mp3"
+    ]
+  },
+  "ph030": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph030_0.mp3",
+      "audio/p1/ph030_1.mp3",
+      "audio/p1/ph030_2.mp3",
+      "audio/p1/ph030_3.mp3"
+    ]
+  },
+  "ph031": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph031_0.mp3",
+      "audio/p1/ph031_1.mp3",
+      "audio/p1/ph031_2.mp3",
+      "audio/p1/ph031_3.mp3"
+    ]
+  },
+  "ph032": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph032_0.mp3",
+      "audio/p1/ph032_1.mp3",
+      "audio/p1/ph032_2.mp3",
+      "audio/p1/ph032_3.mp3"
+    ]
+  },
+  "ph033": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph033_0.mp3",
+      "audio/p1/ph033_1.mp3",
+      "audio/p1/ph033_2.mp3",
+      "audio/p1/ph033_3.mp3"
+    ]
+  },
+  "ph034": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph034_0.mp3",
+      "audio/p1/ph034_1.mp3",
+      "audio/p1/ph034_2.mp3",
+      "audio/p1/ph034_3.mp3"
+    ]
+  },
+  "ph035": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph035_0.mp3",
+      "audio/p1/ph035_1.mp3",
+      "audio/p1/ph035_2.mp3",
+      "audio/p1/ph035_3.mp3"
+    ]
+  },
+  "ph036": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph036_0.mp3",
+      "audio/p1/ph036_1.mp3",
+      "audio/p1/ph036_2.mp3",
+      "audio/p1/ph036_3.mp3"
+    ]
+  },
+  "ph037": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph037_0.mp3",
+      "audio/p1/ph037_1.mp3",
+      "audio/p1/ph037_2.mp3",
+      "audio/p1/ph037_3.mp3"
+    ]
+  },
+  "ph038": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph038_0.mp3",
+      "audio/p1/ph038_1.mp3",
+      "audio/p1/ph038_2.mp3",
+      "audio/p1/ph038_3.mp3"
+    ]
+  },
+  "ph039": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph039_0.mp3",
+      "audio/p1/ph039_1.mp3",
+      "audio/p1/ph039_2.mp3",
+      "audio/p1/ph039_3.mp3"
+    ]
+  },
+  "ph040": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph040_0.mp3",
+      "audio/p1/ph040_1.mp3",
+      "audio/p1/ph040_2.mp3",
+      "audio/p1/ph040_3.mp3"
+    ]
+  },
+  "ph041": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph041_0.mp3",
+      "audio/p1/ph041_1.mp3",
+      "audio/p1/ph041_2.mp3",
+      "audio/p1/ph041_3.mp3"
+    ]
+  },
+  "ph042": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph042_0.mp3",
+      "audio/p1/ph042_1.mp3",
+      "audio/p1/ph042_2.mp3",
+      "audio/p1/ph042_3.mp3"
+    ]
+  },
+  "ph043": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph043_0.mp3",
+      "audio/p1/ph043_1.mp3",
+      "audio/p1/ph043_2.mp3",
+      "audio/p1/ph043_3.mp3"
+    ]
+  },
+  "ph044": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph044_0.mp3",
+      "audio/p1/ph044_1.mp3",
+      "audio/p1/ph044_2.mp3",
+      "audio/p1/ph044_3.mp3"
+    ]
+  },
+  "ph045": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph045_0.mp3",
+      "audio/p1/ph045_1.mp3",
+      "audio/p1/ph045_2.mp3",
+      "audio/p1/ph045_3.mp3"
+    ]
+  },
+  "ph046": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph046_0.mp3",
+      "audio/p1/ph046_1.mp3",
+      "audio/p1/ph046_2.mp3",
+      "audio/p1/ph046_3.mp3"
+    ]
+  },
+  "ph047": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph047_0.mp3",
+      "audio/p1/ph047_1.mp3",
+      "audio/p1/ph047_2.mp3",
+      "audio/p1/ph047_3.mp3"
+    ]
+  },
+  "ph048": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph048_0.mp3",
+      "audio/p1/ph048_1.mp3",
+      "audio/p1/ph048_2.mp3",
+      "audio/p1/ph048_3.mp3"
+    ]
+  },
+  "ph049": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph049_0.mp3",
+      "audio/p1/ph049_1.mp3",
+      "audio/p1/ph049_2.mp3",
+      "audio/p1/ph049_3.mp3"
+    ]
+  },
+  "ph050": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph050_0.mp3",
+      "audio/p1/ph050_1.mp3",
+      "audio/p1/ph050_2.mp3",
+      "audio/p1/ph050_3.mp3"
+    ]
+  },
+  "ph051": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph051_0.mp3",
+      "audio/p1/ph051_1.mp3",
+      "audio/p1/ph051_2.mp3",
+      "audio/p1/ph051_3.mp3"
+    ]
+  },
+  "ph052": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph052_0.mp3",
+      "audio/p1/ph052_1.mp3",
+      "audio/p1/ph052_2.mp3",
+      "audio/p1/ph052_3.mp3"
+    ]
+  },
+  "ph053": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph053_0.mp3",
+      "audio/p1/ph053_1.mp3",
+      "audio/p1/ph053_2.mp3",
+      "audio/p1/ph053_3.mp3"
+    ]
+  },
+  "ph054": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph054_0.mp3",
+      "audio/p1/ph054_1.mp3",
+      "audio/p1/ph054_2.mp3",
+      "audio/p1/ph054_3.mp3"
+    ]
+  },
+  "ph055": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph055_0.mp3",
+      "audio/p1/ph055_1.mp3",
+      "audio/p1/ph055_2.mp3",
+      "audio/p1/ph055_3.mp3"
+    ]
+  },
+  "ph056": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph056_0.mp3",
+      "audio/p1/ph056_1.mp3",
+      "audio/p1/ph056_2.mp3",
+      "audio/p1/ph056_3.mp3"
+    ]
+  },
+  "ph057": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph057_0.mp3",
+      "audio/p1/ph057_1.mp3",
+      "audio/p1/ph057_2.mp3",
+      "audio/p1/ph057_3.mp3"
+    ]
+  },
+  "ph058": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph058_0.mp3",
+      "audio/p1/ph058_1.mp3",
+      "audio/p1/ph058_2.mp3",
+      "audio/p1/ph058_3.mp3"
+    ]
+  },
+  "ph059": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph059_0.mp3",
+      "audio/p1/ph059_1.mp3",
+      "audio/p1/ph059_2.mp3",
+      "audio/p1/ph059_3.mp3"
+    ]
+  },
+  "ph060": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph060_0.mp3",
+      "audio/p1/ph060_1.mp3",
+      "audio/p1/ph060_2.mp3",
+      "audio/p1/ph060_3.mp3"
+    ]
+  },
+  "ph061": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph061_0.mp3",
+      "audio/p1/ph061_1.mp3",
+      "audio/p1/ph061_2.mp3",
+      "audio/p1/ph061_3.mp3"
+    ]
+  },
+  "ph062": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph062_0.mp3",
+      "audio/p1/ph062_1.mp3",
+      "audio/p1/ph062_2.mp3",
+      "audio/p1/ph062_3.mp3"
+    ]
+  },
+  "ph063": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph063_0.mp3",
+      "audio/p1/ph063_1.mp3",
+      "audio/p1/ph063_2.mp3",
+      "audio/p1/ph063_3.mp3"
+    ]
+  },
+  "ph064": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph064_0.mp3",
+      "audio/p1/ph064_1.mp3",
+      "audio/p1/ph064_2.mp3",
+      "audio/p1/ph064_3.mp3"
+    ]
+  },
+  "ph065": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph065_0.mp3",
+      "audio/p1/ph065_1.mp3",
+      "audio/p1/ph065_2.mp3",
+      "audio/p1/ph065_3.mp3"
+    ]
+  },
+  "ph066": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph066_0.mp3",
+      "audio/p1/ph066_1.mp3",
+      "audio/p1/ph066_2.mp3",
+      "audio/p1/ph066_3.mp3"
+    ]
+  },
+  "ph067": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph067_0.mp3",
+      "audio/p1/ph067_1.mp3",
+      "audio/p1/ph067_2.mp3",
+      "audio/p1/ph067_3.mp3"
+    ]
+  },
+  "ph068": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph068_0.mp3",
+      "audio/p1/ph068_1.mp3",
+      "audio/p1/ph068_2.mp3",
+      "audio/p1/ph068_3.mp3"
+    ]
+  },
+  "ph069": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph069_0.mp3",
+      "audio/p1/ph069_1.mp3",
+      "audio/p1/ph069_2.mp3",
+      "audio/p1/ph069_3.mp3"
+    ]
+  },
+  "ph070": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph070_0.mp3",
+      "audio/p1/ph070_1.mp3",
+      "audio/p1/ph070_2.mp3",
+      "audio/p1/ph070_3.mp3"
+    ]
+  },
+  "ph071": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph071_0.mp3",
+      "audio/p1/ph071_1.mp3",
+      "audio/p1/ph071_2.mp3",
+      "audio/p1/ph071_3.mp3"
+    ]
+  },
+  "ph072": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph072_0.mp3",
+      "audio/p1/ph072_1.mp3",
+      "audio/p1/ph072_2.mp3",
+      "audio/p1/ph072_3.mp3"
+    ]
+  },
+  "ph073": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph073_0.mp3",
+      "audio/p1/ph073_1.mp3",
+      "audio/p1/ph073_2.mp3",
+      "audio/p1/ph073_3.mp3"
+    ]
+  },
+  "ph074": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph074_0.mp3",
+      "audio/p1/ph074_1.mp3",
+      "audio/p1/ph074_2.mp3",
+      "audio/p1/ph074_3.mp3"
+    ]
+  },
+  "ph075": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph075_0.mp3",
+      "audio/p1/ph075_1.mp3",
+      "audio/p1/ph075_2.mp3",
+      "audio/p1/ph075_3.mp3"
+    ]
+  },
+  "ph076": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph076_0.mp3",
+      "audio/p1/ph076_1.mp3",
+      "audio/p1/ph076_2.mp3",
+      "audio/p1/ph076_3.mp3"
+    ]
+  },
+  "ph077": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph077_0.mp3",
+      "audio/p1/ph077_1.mp3",
+      "audio/p1/ph077_2.mp3",
+      "audio/p1/ph077_3.mp3"
+    ]
+  },
+  "ph078": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph078_0.mp3",
+      "audio/p1/ph078_1.mp3",
+      "audio/p1/ph078_2.mp3",
+      "audio/p1/ph078_3.mp3"
+    ]
+  },
+  "ph079": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph079_0.mp3",
+      "audio/p1/ph079_1.mp3",
+      "audio/p1/ph079_2.mp3",
+      "audio/p1/ph079_3.mp3"
+    ]
+  },
+  "ph080": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph080_0.mp3",
+      "audio/p1/ph080_1.mp3",
+      "audio/p1/ph080_2.mp3",
+      "audio/p1/ph080_3.mp3"
+    ]
+  },
+  "ph081": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph081_0.mp3",
+      "audio/p1/ph081_1.mp3",
+      "audio/p1/ph081_2.mp3",
+      "audio/p1/ph081_3.mp3"
+    ]
+  },
+  "ph082": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph082_0.mp3",
+      "audio/p1/ph082_1.mp3",
+      "audio/p1/ph082_2.mp3",
+      "audio/p1/ph082_3.mp3"
+    ]
+  },
+  "ph083": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph083_0.mp3",
+      "audio/p1/ph083_1.mp3",
+      "audio/p1/ph083_2.mp3",
+      "audio/p1/ph083_3.mp3"
+    ]
+  },
+  "ph084": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph084_0.mp3",
+      "audio/p1/ph084_1.mp3",
+      "audio/p1/ph084_2.mp3",
+      "audio/p1/ph084_3.mp3"
+    ]
+  },
+  "ph085": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph085_0.mp3",
+      "audio/p1/ph085_1.mp3",
+      "audio/p1/ph085_2.mp3",
+      "audio/p1/ph085_3.mp3"
+    ]
+  },
+  "ph086": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph086_0.mp3",
+      "audio/p1/ph086_1.mp3",
+      "audio/p1/ph086_2.mp3",
+      "audio/p1/ph086_3.mp3"
+    ]
+  },
+  "ph087": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph087_0.mp3",
+      "audio/p1/ph087_1.mp3",
+      "audio/p1/ph087_2.mp3",
+      "audio/p1/ph087_3.mp3"
+    ]
+  },
+  "ph088": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph088_0.mp3",
+      "audio/p1/ph088_1.mp3",
+      "audio/p1/ph088_2.mp3",
+      "audio/p1/ph088_3.mp3"
+    ]
+  },
+  "ph089": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph089_0.mp3",
+      "audio/p1/ph089_1.mp3",
+      "audio/p1/ph089_2.mp3",
+      "audio/p1/ph089_3.mp3"
+    ]
+  },
+  "ph090": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph090_0.mp3",
+      "audio/p1/ph090_1.mp3",
+      "audio/p1/ph090_2.mp3",
+      "audio/p1/ph090_3.mp3"
+    ]
+  },
+  "ph091": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph091_0.mp3",
+      "audio/p1/ph091_1.mp3",
+      "audio/p1/ph091_2.mp3",
+      "audio/p1/ph091_3.mp3"
+    ]
+  },
+  "ph092": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph092_0.mp3",
+      "audio/p1/ph092_1.mp3",
+      "audio/p1/ph092_2.mp3",
+      "audio/p1/ph092_3.mp3"
+    ]
+  },
+  "ph093": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph093_0.mp3",
+      "audio/p1/ph093_1.mp3",
+      "audio/p1/ph093_2.mp3",
+      "audio/p1/ph093_3.mp3"
+    ]
+  },
+  "ph094": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph094_0.mp3",
+      "audio/p1/ph094_1.mp3",
+      "audio/p1/ph094_2.mp3",
+      "audio/p1/ph094_3.mp3"
+    ]
+  },
+  "ph095": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph095_0.mp3",
+      "audio/p1/ph095_1.mp3",
+      "audio/p1/ph095_2.mp3",
+      "audio/p1/ph095_3.mp3"
+    ]
+  },
+  "ph096": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph096_0.mp3",
+      "audio/p1/ph096_1.mp3",
+      "audio/p1/ph096_2.mp3",
+      "audio/p1/ph096_3.mp3"
+    ]
+  },
+  "ph097": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph097_0.mp3",
+      "audio/p1/ph097_1.mp3",
+      "audio/p1/ph097_2.mp3",
+      "audio/p1/ph097_3.mp3"
+    ]
+  },
+  "ph098": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph098_0.mp3",
+      "audio/p1/ph098_1.mp3",
+      "audio/p1/ph098_2.mp3",
+      "audio/p1/ph098_3.mp3"
+    ]
+  },
+  "ph099": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph099_0.mp3",
+      "audio/p1/ph099_1.mp3",
+      "audio/p1/ph099_2.mp3",
+      "audio/p1/ph099_3.mp3"
+    ]
+  },
+  "ph100": {
+    "voice": "en_US-lessac-medium",
+    "files": [
+      "audio/p1/ph100_0.mp3",
+      "audio/p1/ph100_1.mp3",
+      "audio/p1/ph100_2.mp3",
+      "audio/p1/ph100_3.mp3"
+    ]
+  }
+}

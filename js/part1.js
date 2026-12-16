@@ -8,6 +8,19 @@ const KINDS = { すべて: null, 人物: 'people', '物・場所': 'scene' };
 const KIND_NAME = { people: '人物', scene: '物・場所' };
 const LETTERS = 'ABCD';
 
+let audioMap = {};
+let audioMapPromise = null;
+function loadAudioMap() {
+  if (!audioMapPromise) {
+    audioMapPromise = fetch('data/part1-audio.json', { cache: 'no-cache' })
+      .then(r => (r.ok ? r.json() : {}))
+      .then(m => { audioMap = m && typeof m === 'object' ? m : {}; return audioMap; })
+      .catch(() => audioMap);
+  }
+  return audioMapPromise;
+}
+loadAudioMap();
+
 // 写真の出典表示（CC BY / CC BY-SA は表示が条件）
 function creditHtml(c) {
   if (!c) return '';
@@ -18,12 +31,19 @@ function creditHtml(c) {
 export const p1Options = {
   kind: 'p1',
   hideChoices: () => true,
-  question: q => `<div class="qmeta"><span class="tag subj">写真描写</span><span class="tag">${KIND_NAME[q.kind] ?? ''}</span></div>
+  question: q => `<div class="qmeta"><span class="tag subj">写真描写</span><span class="tag">${KIND_NAME[q.kind] ?? ''}</span>${audioMap[q.id] ? '<span class="tag">固定音声</span>' : ''}</div>
     <figure class="photo"><button type="button" class="photo-zoom" aria-label="写真を拡大表示"><img src="${esc(q.image)}" alt="" decoding="async"><span class="photo-hint">タップで拡大</span></button></figure>
     ${playRow()}
     <p class="qtext">写真を見て、最も適切な文を選びましょう。</p>`,
   bind: (root, q, state, opts) => {
-    const segments = () => sequenceSegments(q.choices.map((c, k) => `${LETTERS[k]}. ${c}`), [...LETTERS].map(l => `(${l})`));
+    const segments = () => {
+      const list = sequenceSegments(q.choices.map((c, k) => `${LETTERS[k]}. ${c}`), [...LETTERS].map(l => `(${l})`));
+      const fixed = audioMap[q.id];
+      if (Array.isArray(fixed?.files) && fixed.files.length === list.length) {
+        list.forEach((seg, idx) => { seg.audio = { src: fixed.files[idx] }; });
+      }
+      return list;
+    };
     bindPlayback(root, segments, state, opts);
     const zoom = root.querySelector('.photo-zoom');
     if (zoom && !zoom.dataset.bound) {
