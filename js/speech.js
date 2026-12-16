@@ -94,14 +94,18 @@ function playAudioClip(src, start, end, { rate } = {}) {
     getDecodedAudio(fullUrl).then(buffer => {
       if (done || !buffer) return finish(false);
       const speed = Math.min(2, Math.max(0.5, rate ?? getSettings().rate));
-      const offset = Math.max(0, Math.min(start, buffer.duration));
-      const duration = Math.max(0.05, Math.min(end, buffer.duration) - offset);
       source = audioCtx.createBufferSource();
       source.buffer = buffer;
       source.playbackRate.value = speed;
       source.connect(audioCtx.destination);
       source.onended = () => finish(true);
-      source.start(0, offset, duration);
+      if (start == null && end == null) {
+        source.start(0);
+      } else {
+        const offset = Math.max(0, Math.min(start ?? 0, buffer.duration));
+        const duration = Math.max(0.05, Math.min(end ?? buffer.duration, buffer.duration) - offset);
+        source.start(0, offset, duration);
+      }
     }).catch(() => finish(false));
   });
 }

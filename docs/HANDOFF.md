@@ -1,4 +1,4 @@
 # 引き継ぎ
-- feature/part2-mp3-smooth で固定 MP3 の区間再生を Web Audio API（AudioContext + AudioBufferSourceNode）へ移行し、iPhone Safari の timeupdate（約0.25秒間隔）由来のぶつ切り・音漏れを解消。sw.js は v40。
-- scripts/generate_part2_mp3.py のクリップ間無音を 0.15s → 0.40s・語尾マージン 0.08s に拡大し、audio/p2/l001〜l003.mp3（計 214.2 KB）と data/part2-audio.json を再生成済み。
-- デコード済み AudioBuffer をメモリキャッシュするため、区間リピートや「問いだけ」「正解の応答だけ」の再再生も即応。
+- feature/part2-mp3-clips で Part 2 の固定 MP3 を「1問1結合ファイル＋秒数切り出し」から「問い・A・B・C の4個別MP3ファイル（末尾0.05秒パッド付き）」へ変更し、MP3エンコード遅延による語尾切れ・音漏れを根本解消。sw.js は v41。
+- audio/p2/l001_0〜3.mp3・l002_0〜3.mp3・l003_0〜3.mp3（計 201.1 KB）と data/part2-audio.json を更新済み（旧結合 MP3 は削除）。
+- js/speech.js は個別クリップを Web Audio API で先頭から末尾まで丸ごと再生し、未登録問・エラー時は自動で既存の音声合成にフォールバック。
