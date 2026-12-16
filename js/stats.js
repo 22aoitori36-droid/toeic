@@ -210,7 +210,14 @@ export function renderStats(el, data) {
       <p class="hint" id="bkStatus" role="status"></p>
       <button class="btn" id="bkExport">バックアップを書き出す</button>
       <button class="btn" id="bkImport">バックアップを読み込む</button>
-    </div></details>`;
+    </div></details>
+    <h2 class="sec">このアプリについて</h2>
+    <ul class="rows legal-links">
+      <li><a class="legal-link" href="privacy.html"><span>プライバシーポリシー</span><i aria-hidden="true">›</i></a></li>
+      <li><a class="legal-link" href="terms.html"><span>利用規約</span><i aria-hidden="true">›</i></a></li>
+      <li><a class="legal-link" href="https://www.instagram.com/qloop_english/" target="_blank" rel="noopener noreferrer"><span>Instagram（@qloop_english）</span><i aria-hidden="true">↗</i></a></li>
+      <li><a class="legal-link" href="https://x.com/qloop_english" target="_blank" rel="noopener noreferrer"><span>X（@qloop_english）</span><i aria-hidden="true">↗</i></a></li>
+    </ul>`;
 
   el.querySelector('#feedbackLink').append(formLink('feedback'));
   const settings = el.querySelector('#statsSettings');

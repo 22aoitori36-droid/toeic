@@ -1,8 +1,6 @@
 # 引き継ぎ
-- feature/ui-polish-2、6a8f5e7 の上にPDF第3・4段階（20〜30）を実装。sw.js は v31。
-- 単語は手動の出題除外と自動の定着を区別。演習は正誤・理由・詳細の順にし、要注意チェックと各種条件・進捗を明確化。
-- 記録ゼロからの練習、条件解除、記録・バックアップの案内、模試のPart別件数を追加。既存の保存形式を使用。
-- #part5 に戻るとPart 5を表示。Part 7本文と単語一覧の読書位置を維持。演習の固定バーは実際の高さ分の余白を確保。
-- オフライン教材の保存進捗・失敗時の再試行を追加。完了後は案内を消し、商標注記は記録タブに表示。
-- Chromeの360px・390px、ライト・ダーク、拡大文字で演習・一覧・解説・バックアップを確認。写真取得を503にして再試行後100枚のキャッシュを確認。
-- ホーム画面追加案内はiPhone・Androidの識別情報を使ったChromeで再表示を確認。スマホ実機のSafari・Chromeでの確認は未実施。
+- feature/privacy-terms でプライバシーポリシー（privacy.html）と利用規約（terms.html）を追加。sw.js は v32。
+- 記録タブ下部に「このアプリについて」を追加し、プライバシーポリシー・利用規約・Instagram（@qloop_english）・X（@qloop_english）へのリンクを配置。
+- 実装確認済み：学習記録は localStorage のみ（外部送信なし）、アクセス解析なし。広告は「将来的に」表現で記載。
+- ETS 商標注記の英文（TOEIC is a registered trademark of ETS. This product is not endorsed or approved by ETS.）を index.html・privacy.html・terms.html に併記。
+- 360px・390px およびライト・ダークモードで表示とリンク遷移を確認済み。
