@@ -15,6 +15,11 @@ if (synth) {
   synth.addEventListener?.('voiceschanged', loadVoices);
 }
 
+export function englishVoices() {
+  loadVoices();
+  return navigator.onLine ? voices : voices.filter(v => v.localService);
+}
+
 function pickVoice(lang) {
   // 日本語は日本語の声だけを使う。なければ端末の既定の声に任せる。
   const candidates = lang.startsWith('ja') ? jaVoices : voices;

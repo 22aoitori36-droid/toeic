@@ -1,13 +1,76 @@
 import { choicesTr } from './trhtml.js';
 import { esc, addSinglePractice } from './quiz.js';
-import { speechSupported, bindPlayback, playRow, splitSentences, speak, scaledRate } from './speech.js';
-import { load, getSettings } from './storage.js';
+import { speechSupported, bindPlayback, playRow, splitSentences, speak, scaledRate, englishVoices, playSegments, stopSpeech } from './speech.js';
+import { load, getSettings, setSettings } from './storage.js';
 import { dateStr } from './srs.js';
 
 const TALK_LABEL = '短い会話・アナウンス練習';
 const TYPES = { '応答': 'response', [TALK_LABEL]: 'talk' };
 const TYPE_NAME = { response: '応答問題', talk: TALK_LABEL };
 const LETTERS = 'ABCD';
+
+const GAPS = [500, 800, 1200];
+const choiceGap = () => {
+  const gap = getSettings().part2Gap;
+  return GAPS.includes(gap) ? gap : 500;
+};
+const selectedVoice = () => englishVoices().find(v => v.voiceURI === getSettings().part2Voice);
+
+// Part 2 の開始画面を離れたら試聴と音声一覧の監視を終了する。
+class Part2SoundCheck extends HTMLElement {
+  connectedCallback() {
+    this.innerHTML = `<details class="practice-settings"><summary>音声テスト</summary>
+      <label class="word-range">英語の声<select data-voice></select></label>
+      <button type="button" class="btn sm" data-sample>同じ短文を聞く（1.0倍）</button>
+      <label class="word-range">A・B・Cの間隔<select data-gap></select></label>
+      <div class="chips" style="margin-top:8px">
+        <button type="button" class="btn sm" data-choices>選択肢の間隔を試す</button>
+        <button type="button" class="btn sm" data-stop>停止</button>
+      </div>
+      <p class="hint" role="status"></p></details>`;
+    const voice = this.querySelector('[data-voice]');
+    const gap = this.querySelector('[data-gap]');
+    const status = this.querySelector('[role="status"]');
+    const refresh = () => {
+      voice.replaceChildren(new Option('端末の自動選択', ''));
+      for (const v of englishVoices()) voice.add(new Option(`${v.name}（${v.lang}）`, v.voiceURI));
+      voice.value = selectedVoice()?.voiceURI ?? '';
+    };
+    this.events = new AbortController();
+    const options = { signal: this.events.signal };
+    window.speechSynthesis.addEventListener?.('voiceschanged', refresh, options);
+    window.addEventListener('online', refresh, options);
+    window.addEventListener('offline', refresh, options);
+    refresh();
+    for (const ms of GAPS) gap.add(new Option(`${ms / 1000}秒`, String(ms)));
+    gap.value = String(choiceGap());
+    const stop = () => {
+      stopSpeech();
+      status.textContent = '';
+    };
+    voice.onchange = () => { stop(); setSettings({ part2Voice: voice.value }); };
+    gap.onchange = () => { stop(); setSettings({ part2Gap: Number(gap.value) }); };
+    const preview = async texts => {
+      stop();
+      status.textContent = '再生中';
+      const segments = texts.map((text, i) => ({
+        text, voice: selectedVoice(), gap: i < texts.length - 1 ? choiceGap() : 0,
+      }));
+      const ok = await playSegments(segments, { rate: 1 });
+      if (ok !== null) status.textContent = ok ? '再生しました。' : '再生できませんでした。端末の音声設定を確認してください。';
+    };
+    this.querySelector('[data-sample]').onclick = () => preview(['The meeting starts at nine.']);
+    this.querySelector('[data-choices]').onclick = () => preview(['A. This morning.', 'B. In the office.', 'C. With my team.']);
+    this.querySelector('[data-stop]').onclick = stop;
+    this.querySelector('details').ontoggle = e => { if (!e.target.open) stop(); };
+  }
+
+  disconnectedCallback() {
+    this.events.abort();
+    stopSpeech();
+  }
+}
+customElements.define('part2-sound-check', Part2SoundCheck);
 
 export const lsOptions = {
   kind: 'ls',
@@ -20,10 +83,10 @@ export const lsOptions = {
       // 会話・アナウンスは文ごとに区切って、区間リピートで選べるようにする。
       const parts = q.type === 'talk' ? splitSentences(q.script) : [q.script];
       const list = parts.map((text, k) => ({
-        text, gap: k === parts.length - 1 ? 500 : 250,
+        text, voice: selectedVoice(), gap: k === parts.length - 1 ? 500 : 250,
         label: q.type === 'talk' ? `${k + 1}文目` : '問いかけ',
       }));
-      if (q.readChoices) q.choices.forEach((c, k) => list.push({ text: `${LETTERS[k]}. ${c}`, label: `(${LETTERS[k]})`, gap: 500 }));
+      if (q.readChoices) q.choices.forEach((c, k) => list.push({ text: `${LETTERS[k]}. ${c}`, label: `(${LETTERS[k]})`, voice: selectedVoice(), gap: k < q.choices.length - 1 ? choiceGap() : 0 }));
       return list;
     };
     bindPlayback(root, segments, state, opts);
@@ -48,7 +111,7 @@ export const lsOptions = {
     const lines = q.type === 'talk' ? splitSentences(q.script) : [q.script];
     async function say(text) {
       if (err) { err.textContent = ''; err.classList.remove('audio-error'); }
-      const ok = await speak(text, { rate: scaledRate(getSettings().listeningSpeed) });
+      const ok = await speak(text, { rate: scaledRate(getSettings().listeningSpeed), voice: selectedVoice() });
       if (!ok && err) {
         err.textContent = '音声を再生できませんでした。端末の音声設定を確認して再度お試しください。';
         err.classList.add('audio-error');
@@ -107,6 +170,7 @@ export function renderListening(el, data) {
       }).join('')}</div>
       ${typeLabel === TALK_LABEL ? '<p class="hint">会話・説明文を聞き、1問ずつ答えます。</p>' : ''}
       <p class="hint" style="margin-top:12px">音声を聞いて答えます。画面に英文は出ません。</p>
+      <part2-sound-check></part2-sound-check>
       <button class="cta primary" id="lsStart"><b><span data-size></span>問を始める</b><span data-condition>${esc(typeLabel)}</span><i>→</i></button>`;
     el.querySelectorAll('.chip').forEach(c => c.onclick = () => { typeLabel = c.dataset.t; home(); });
     addSinglePractice(el, pool(), lsOptions, home, all.length, () => { typeLabel = '応答'; home(); });
