@@ -102,7 +102,9 @@ export const lsOptions = {
       }));
       if (q.readChoices) q.choices.forEach((c, k) => list.push({ text: `${LETTERS[k]}. ${c}`, label: `(${LETTERS[k]})`, voice: selectedVoice(), gap: k < q.choices.length - 1 ? choiceGap() : 0 }));
       const fixed = audioMap[q.id];
-      if (fixed?.file && Array.isArray(fixed.segments) && fixed.segments.length === list.length) {
+      if (Array.isArray(fixed?.files) && fixed.files.length === list.length) {
+        list.forEach((seg, idx) => { seg.audio = { src: fixed.files[idx] }; });
+      } else if (fixed?.file && Array.isArray(fixed.segments) && fixed.segments.length === list.length) {
         list.forEach((seg, idx) => { seg.audio = { src: fixed.file, ...fixed.segments[idx] }; });
       }
       return list;
@@ -131,7 +133,9 @@ export const lsOptions = {
     async function say(text, segIdx = null) {
       if (err) { err.textContent = ''; err.classList.remove('audio-error'); }
       const seg = { text, voice: selectedVoice(), gap: 0 };
-      if (segIdx !== null && fixed?.file && fixed.segments?.[segIdx]) {
+      if (segIdx !== null && Array.isArray(fixed?.files) && fixed.files[segIdx]) {
+        seg.audio = { src: fixed.files[segIdx] };
+      } else if (segIdx !== null && fixed?.file && fixed.segments?.[segIdx]) {
         seg.audio = { src: fixed.file, ...fixed.segments[segIdx] };
       }
       const ok = await playSegments([seg], { rate: scaledRate(getSettings().listeningSpeed) });
