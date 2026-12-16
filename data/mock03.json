@@ -1431,11 +1431,11 @@
           "id": "m03-053",
           "prompt": "All laboratory personnel must wear safety goggles ----- handling chemical solvents.",
           "translation": "すべての実験室職員は、化学溶剤を扱う際は安全ゴーグルを着用しなければなりません。",
-          "explanation": "現在分詞 handling の前に置き「〜する間」を表す接続詞 when が適切です。during は前置詞で分詞は直後に置けません。",
+          "explanation": "when handling は when they are handling の省略で「〜するときは」を表します。within・except・toward では意味が通りません。",
           "choices": [
             {
-              "en": "during",
-              "ja": "〜の間に（前置詞）"
+              "en": "within",
+              "ja": "〜以内に（前置詞）"
             },
             {
               "en": "except",
