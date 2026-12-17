@@ -36,40 +36,40 @@
 :root[data-theme="light"]{color-scheme:light}
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --paper:#141210; --surface:#1E1C19; --surface-2:#2A2723;
-    --ink:#F2EFE9; --ink-soft:#B0A99D; --ink-legal:#A6A096; --line:#34302A; --card-line:#3D3830;
-    --warm-line:#3D3830; --warm-track:#2D2924; --bar-track:#2D2924; --summary-sep:#332F29;
-    --red:#E85D4F; --red-cta:#C0392B; --red-shadow:#7A1E15; --red-ring:#E85D4F;
-    --navy:#8AB8EB; --navy-ink:#0E1A26; --navy-soft:#1B334D; --focus-ring:#8AB8EB;
-    --btn-shadow:#0B0A08;
-    --panel-dark:#16283A; --panel-dark-border:#2E4B68;
+    --paper:#0E1622; --surface:#182435; --surface-2:#213148;
+    --ink:#EEF3F9; --ink-soft:#9DB2C8; --ink-legal:#9DB2C8; --line:#26374D; --card-line:#26374D;
+    --warm-line:#26374D; --warm-track:#26374D; --bar-track:#26374D; --summary-sep:#26374D;
+    --red:#FF9A8A; --red-cta:#D64541; --red-shadow:#8E2A27; --red-ring:#D64541;
+    --navy:#9CC8FF; --navy-ink:#0E1622; --navy-soft:#1D4E89; --focus-ring:#9CC8FF;
+    --btn-shadow:#091019;
+    --panel-dark:#182435; --panel-dark-border:#2E4B68;
     --accent:var(--navy); --accent-cta:var(--red-cta); --accent-ink:#FFFFFF; --accent-soft:var(--navy-soft);
-    --ok:#3CD08C; --ok-soft:#163324; --ng:#F47292; --ng-soft:#3A1C26; --warn:#F5B749; --warn-soft:#3A2D15;
-    --evidence-bg:#3B3112; --evidence-border:#D4A72C;
-    --tone-navy-bg:#1E344D; --tone-navy-fg:#92C0F2;
-    --tone-red-bg:#40201C; --tone-red-fg:#F48073;
-    --tone-yellow-bg:#3D3114; --tone-yellow-fg:#F5C85B;
-    --tone-green-bg:#163630; --tone-green-fg:#5BD1BE;
-    --tone-purple-bg:#2D234A; --tone-purple-fg:#B8A5FA;
+    --ok:#4FE0A8; --ok-soft:#123328; --ng:#FF8FA3; --ng-soft:#3D1D28; --warn:#FFC94D; --warn-soft:#3D3114;
+    --evidence-bg:#3A3114; --evidence-border:#D4A72C;
+    --tone-navy-bg:#1D3A5F; --tone-navy-fg:#9CC8FF;
+    --tone-red-bg:#4A2320; --tone-red-fg:#FF9A8A;
+    --tone-yellow-bg:#453610; --tone-yellow-fg:#FFC94D;
+    --tone-green-bg:#0E3A34; --tone-green-fg:#4FE0C8;
+    --tone-purple-bg:#2E2450; --tone-purple-fg:#B9A7FF;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --paper:#141210; --surface:#1E1C19; --surface-2:#2A2723;
-  --ink:#F2EFE9; --ink-soft:#B0A99D; --ink-legal:#A6A096; --line:#34302A; --card-line:#3D3830;
-  --warm-line:#3D3830; --warm-track:#2D2924; --bar-track:#2D2924; --summary-sep:#332F29;
-  --red:#E85D4F; --red-cta:#C0392B; --red-shadow:#7A1E15; --red-ring:#E85D4F;
-  --navy:#8AB8EB; --navy-ink:#0E1A26; --navy-soft:#1B334D; --focus-ring:#8AB8EB;
-  --btn-shadow:#0B0A08;
-  --panel-dark:#16283A; --panel-dark-border:#2E4B68;
+  --paper:#0E1622; --surface:#182435; --surface-2:#213148;
+  --ink:#EEF3F9; --ink-soft:#9DB2C8; --ink-legal:#9DB2C8; --line:#26374D; --card-line:#26374D;
+  --warm-line:#26374D; --warm-track:#26374D; --bar-track:#26374D; --summary-sep:#26374D;
+  --red:#FF9A8A; --red-cta:#D64541; --red-shadow:#8E2A27; --red-ring:#D64541;
+  --navy:#9CC8FF; --navy-ink:#0E1622; --navy-soft:#1D4E89; --focus-ring:#9CC8FF;
+  --btn-shadow:#091019;
+  --panel-dark:#182435; --panel-dark-border:#2E4B68;
   --accent:var(--navy); --accent-cta:var(--red-cta); --accent-ink:#FFFFFF; --accent-soft:var(--navy-soft);
-  --ok:#3CD08C; --ok-soft:#163324; --ng:#F47292; --ng-soft:#3A1C26; --warn:#F5B749; --warn-soft:#3A2D15;
-  --evidence-bg:#3B3112; --evidence-border:#D4A72C;
-  --tone-navy-bg:#1E344D; --tone-navy-fg:#92C0F2;
-  --tone-red-bg:#40201C; --tone-red-fg:#F48073;
-  --tone-yellow-bg:#3D3114; --tone-yellow-fg:#F5C85B;
-  --tone-green-bg:#163630; --tone-green-fg:#5BD1BE;
-  --tone-purple-bg:#2D234A; --tone-purple-fg:#B8A5FA;
+  --ok:#4FE0A8; --ok-soft:#123328; --ng:#FF8FA3; --ng-soft:#3D1D28; --warn:#FFC94D; --warn-soft:#3D3114;
+  --evidence-bg:#3A3114; --evidence-border:#D4A72C;
+  --tone-navy-bg:#1D3A5F; --tone-navy-fg:#9CC8FF;
+  --tone-red-bg:#4A2320; --tone-red-fg:#FF9A8A;
+  --tone-yellow-bg:#453610; --tone-yellow-fg:#FFC94D;
+  --tone-green-bg:#0E3A34; --tone-green-fg:#4FE0C8;
+  --tone-purple-bg:#2E2450; --tone-purple-fg:#B9A7FF;
   color-scheme:dark;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -313,26 +313,47 @@ mark.fill{background:var(--ok-soft);color:var(--ink);border-radius:4px;padding:0
 /* ホーム画面への追加案内 */
 .install-guide {
   margin-block: 0 16px;
-  padding: 16px 18px 12px;
+  padding: 12px 16px 10px;
   border: 2px solid var(--accent);
-  border-radius: 20px;
+  border-radius: 16px;
   background: var(--surface);
   box-shadow: var(--shadow);
-  font-size: 15px;
+  font-size: 14px;
+  line-height: 1.6;
 }
-.install-guide h2 {
-  margin-block-end: 8px;
+.install-guide summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+  padding-block: 2px;
   color: var(--accent);
-  font-family: var(--f-body);
-  font-size: 18px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
 }
-.install-guide p + div p { margin-block-start: 8px; }
-.install-guide ol { margin: 12px 0; padding-inline-start: 1.4em; }
+.install-guide[open] summary {
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.install-guide p + div p { margin-block-start: 6px; }
+.install-guide ol { margin: 8px 0 6px; padding-inline-start: 1.4em; }
 .install-guide li + li { margin-block-start: 4px; }
-.install-guide-note { display: block; color: var(--ink-soft); font-size: 14px; }
+.install-guide-note { display: block; color: var(--ink-soft); font-size: 12.5px; margin-top: 2px; }
 .install-guide-icon { width: 1.15em; height: 1.15em; color: var(--accent); vertical-align: -0.18em; }
-.install-guide-actions { text-align: center; }
-.install-guide-actions a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-soft); }
+.install-guide-actions { text-align: center; margin-top: 4px; }
+.install-guide-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 12px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .install-guide-restore { display: none; }
 [data-install-guide-dismissed] .install-guide-restore { display: inline-block; }
 body.inquiz .install-guide { display: none; }
@@ -753,8 +774,7 @@ details:not([open]) > summary .open-label, details[open] > summary .closed-label
 .practice-settings .sec { margin-top: 10px; }
 .practice-settings .word-range { margin-block: 12px; }
 .stats-group { margin-block: 16px; border-top: 1px solid var(--line); }
-.stats-group summary, .install-guide summary { cursor: pointer; min-height: 44px; padding-block: 12px; font-weight: 700; }
-.install-guide:not([open]) { border: 0; background: transparent; padding: 0; box-shadow: none; color: var(--ink-soft); font-size: 14px; }
+.stats-group summary { cursor: pointer; min-height: 44px; padding-block: 12px; font-weight: 700; }
 .form-link {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   justify-self: start;
