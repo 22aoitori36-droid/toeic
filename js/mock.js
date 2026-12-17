@@ -2,6 +2,7 @@ import { load, save, update } from './storage.js';
 import { answerReason, answerTime, questionTools, esc } from './quiz.js';
 import { playSegments, sequenceSegments, dialogueSegments, speechSupported, stopSpeech, unlockAudio } from './speech.js';
 import { formLink } from './forms.js';
+import { bilingualMockSourceHtml, setSplitMode, scrollSourceToEvidence } from './bilingual.js';
 
 const HISTORY = 'mock.history';
 const PROGRESS = 'mock.progress';
@@ -126,6 +127,7 @@ export async function renderMock(el) {
   });
   function home() {
     stopSpeech();
+    setSplitMode(false);
     document.body.classList.remove('inquiz');
     window.scrollTo(0, 0);
     renderMock(el);
@@ -487,6 +489,7 @@ function showScore(el, items, result, home) {
     Math.min(990, Math.ceil((center + 50) / 5) * 5);
   function list(index) {
     stopSpeech();
+    setSplitMode(false);
     el.innerHTML = `${button('mockHome', '模試一覧に戻る', 'wide')}
       <div class="score session-score done-panel mock-score-panel">
         <b class="mock-score-title">${esc(result.title)}</b>
@@ -516,6 +519,133 @@ function showScore(el, items, result, home) {
     stopSpeech();
     const item = items[i], { part, q, group } = item;
     const chosen = result.answers[i];
+    if (part !== 5) {
+      setSplitMode(true);
+      const groupIndices = items.map((it, idx) => it.group === group ? idx : -1).filter(idx => idx >= 0);
+      const isSet = groupIndices.length > 1;
+      const groupOk = groupIndices.filter(idx => correct(idx)).length;
+      const qLabelPrefix = part === 6 ? '空所' : '設問';
+      let curIdx = i;
+
+      function sourceHtmlFor(curItem) {
+        if (part === 1) {
+          return `<div class="split-p1-media">
+            <figure class="photo"><img src="${esc(group.image)}" alt="出題写真"></figure>
+            ${button('mockPlay', '▶ 音声を再生', 'wide')}
+            <p class="hint" id="mockAudio" role="status"></p>
+            <p class="credit"><a href="${esc(group.credit.url)}" target="_blank" rel="noopener">写真提供元</a>　${esc(group.credit.artist)} / ${esc(group.credit.license)}</p>
+          </div>`;
+        }
+        if (part <= 4) {
+          return `${button('mockPlay', '▶ 音声を再生', 'wide')}<p class="hint" id="mockAudio" role="status"></p>
+            ${bilingualMockSourceHtml(group, part)}`;
+        }
+        return bilingualMockSourceHtml(group, part, part === 6 ? curItem.n : null);
+      }
+
+      function bindMockAudio(curItem) {
+        if (part > 4) return;
+        const status = find('#mockAudio');
+        const btn = find('#mockPlay');
+        if (!btn) return;
+        btn.disabled = !speechSupported;
+        if (!speechSupported) btn.textContent = '音声を利用できません';
+        let generation = 0;
+        btn.onclick = async () => {
+          const current = ++generation;
+          status.textContent = '';
+          const ok = await play(curItem).catch(() => false);
+          if (current === generation && !ok) status.textContent = '音声を再生できませんでした。';
+        };
+      }
+
+      function renderExplain(idx) {
+        curIdx = idx;
+        const curItem = items[idx], { q: cq, n: cn } = curItem;
+        const cChosen = result.answers[idx];
+        const isOk = correct(idx);
+        const prompt = part === 1 ? '写真を最もよく表す文を選んでください。'
+          : part === 2 ? '最も適切な応答を選んでください。'
+          : part === 6 ? `空所 [${cn}] に入るものを選んでください。` : cq.prompt;
+
+        find('.qbar .cnt').textContent = `${idx + 1} / ${items.length}`;
+        find('#mockPrev').disabled = !idx;
+        find('#mockNext').textContent = idx === items.length - 1 ? '結果一覧' : '次の問題';
+        el.querySelectorAll('.set-q-tab').forEach(t =>
+          t.setAttribute('aria-selected', String(Number(t.dataset.midx) === idx)));
+
+        const body = find('#mockExplainBody');
+        body.innerHTML = `
+          <div class="qcard"><div class="qmeta"><span class="tag subj">Part ${part}</span>${names[part]}</div>
+            <p class="qtext">${esc(prompt)}</p></div>
+          <ul class="choices">${cq.choices.map((c, k) => {
+            const cls = k === cq.answer ? 'is-correct' : cChosen === k ? 'is-wrong' : 'is-dim';
+            return `<li><button class="choice ${cls}" data-k="${k}" disabled>
+              <span class="key">${LETTERS[k]}</span><span class="ctext">${esc(c.en)}<small>${esc(c.ja)}</small></span></button></li>`;
+          }).join('')}</ul>
+          <div class="fb"><div class="verdict ${isOk ? 'ok' : 'ng'}"><span class="mark">${isOk ? '○' : '×'}</span>
+            <div><b>${isOk ? '正解' : '不正解'}</b><span>あなたの解答 ${LETTERS[cChosen] ?? '未解答'} ／ 正解 ${LETTERS[cq.answer]}</span></div></div>
+            ${answerReason(cq.explanation)}<div class="expl">${answerReason(cq.explanation, true)}
+              ${cq.translation ? `<div class="point"><b>設問の訳</b><p>${esc(cq.translation)}</p></div>` : ''}
+            </div></div>`;
+        questionTools(body, 'p' + part, cq.id, cq.prompt || group.source, group.questions.length);
+        if (Number.isFinite(result.questionTimes?.[idx])) {
+          (body.querySelector('.answer-reason') ?? body.querySelector('.verdict')).after(answerTime(result.questionTimes[idx]));
+        }
+      }
+
+      el.innerHTML = `
+        <div class="qbar">
+          ${button('mockList', '結果一覧', 'sm')}<span class="cnt">${i + 1} / ${items.length}</span>
+          ${button('mockHome', '模試に戻る', 'sm')}
+        </div>
+        <div class="split-review">
+          <section class="split-source" aria-label="本文と訳">${sourceHtmlFor(item)}</section>
+          <section class="split-explain" aria-label="解説">
+            ${isSet ? `<div class="set-score-bar ${groupOk === groupIndices.length ? 'is-perfect' : ''}">
+              <span>このセットの結果</span><b>${groupOk} / ${groupIndices.length} 問正解</b>
+            </div>
+            <div class="set-q-tabs" role="tablist" aria-label="このセットの設問">
+              ${groupIndices.map(gIdx => {
+                const okFlag = correct(gIdx);
+                return `<button type="button" class="set-q-tab ${okFlag ? 'is-ok' : 'is-ng'}" role="tab" data-midx="${gIdx}" aria-selected="${gIdx === i}">
+                  ${qLabelPrefix}${items[gIdx].n} <span class="tab-mark">${okFlag ? '○' : '×'}</span>
+                </button>`;
+              }).join('')}
+            </div>` : ''}
+            <div id="mockExplainBody"></div>
+          </section>
+        </div>
+        <div class="actionbar split-actionbar"><div class="in two">
+          ${button('mockPrev', '前の問題')}${button('mockNext', i === items.length - 1 ? '結果一覧' : '次の問題', 'primary')}
+        </div></div>`;
+
+      bindMockAudio(item);
+      renderExplain(i);
+      requestAnimationFrame(() => scrollSourceToEvidence(el, true));
+
+      const sourcePane = find('.split-source');
+      const explainPane = find('.split-explain');
+      el.querySelectorAll('.set-q-tab').forEach(tab => {
+        tab.onclick = () => {
+          const targetIdx = Number(tab.dataset.midx);
+          if (targetIdx === curIdx) return;
+          renderExplain(targetIdx);
+          explainPane.scrollTop = 0;
+          if (part === 6) {
+            sourcePane.innerHTML = sourceHtmlFor(items[targetIdx]);
+            requestAnimationFrame(() => scrollSourceToEvidence(el, false));
+          }
+        };
+      });
+      find('#mockHome').onclick = home;
+      find('#mockList').onclick = () => list(curIdx);
+      find('#mockPrev').onclick = () => detail(curIdx - 1);
+      find('#mockNext').onclick = () => curIdx + 1 < items.length ? detail(curIdx + 1) : list(curIdx);
+      return;
+    }
+
+    setSplitMode(false);
     el.innerHTML = `<div class="qbar">
       ${button('mockList', '結果一覧', 'sm')}<span class="cnt">${i + 1} / ${items.length}</span>
       ${button('mockHome', '模試に戻る', 'sm')}</div>
@@ -523,9 +653,7 @@ function showScore(el, items, result, home) {
       <div class="fb"><div class="verdict ${correct(i) ? 'ok' : 'ng'}">
         <b>${correct(i) ? '正解' : '不正解'}</b><div>あなたの解答　${LETTERS[chosen] ?? '未解答'}<br>正解　${LETTERS[q.answer]}</div></div>
       ${answerReason(q.explanation)}<div class="expl">${answerReason(q.explanation, true)}
-        ${q.translation ? `<div class="point"><b>${part === 5 ? '文の訳' : '設問の訳'}</b><p>${esc(q.translation)}</p></div>` : ''}
-        ${part >= 2 && part <= 4 ? `<div class="point"><b>スクリプト</b><p class="mock-text">${esc(group.source.split(' / ').join('\n'))}</p></div>` : ''}
-        ${group.translation ? `<div class="point"><b>全文の訳</b><p class="mock-text">${esc(group.translation)}</p></div>` : ''}
+        ${q.translation ? `<div class="point"><b>文の訳</b><p>${esc(q.translation)}</p></div>` : ''}
       </div></div>
       ${actions(button('mockPrev', '前の問題'), button('mockNext', i === items.length - 1 ? '結果一覧' : '次の問題', 'primary'))}`;
     find('#mockHome').onclick = home;
@@ -535,19 +663,6 @@ function showScore(el, items, result, home) {
     questionTools(el, 'p' + part, q.id, q.prompt || group.source, group.questions.length);
     if (Number.isFinite(result.questionTimes?.[i])) (el.querySelector('.answer-reason') ?? el.querySelector('.verdict')).after(answerTime(result.questionTimes[i]));
     find('#mockNext').onclick = () => i + 1 < items.length ? detail(i + 1) : list(i);
-    if (part <= 4) {
-      const status = find('#mockAudio');
-      const btn = find('#mockPlay');
-      btn.disabled = !speechSupported;
-      if (!speechSupported) btn.textContent = '音声を利用できません';
-      let generation = 0;
-      btn.onclick = async () => {
-        const current = ++generation;
-        status.textContent = '';
-        const ok = await play(item).catch(() => false);
-        if (current === generation && !ok) status.textContent = '音声を再生できませんでした。';
-      };
-    }
     window.scrollTo(0, 0);
   }
   list();

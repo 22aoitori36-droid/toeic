@@ -1,7 +1,8 @@
 import { recordResult, recordHistory, getSolved, getSettings, saveLastChoice } from './storage.js';
 import { dateStr } from './srs.js';
 import { stopSpeech } from './speech.js';
-import { choiceBadgeHtml, answerReason, positionAnswer, answerTime, questionTools, passageLayout, bindQuizExit, createPracticeTimer, esc, shuffle, showResults, partialNotice, singlePartialNotice, addQuestionFlag, addPracticeGroups, bindPart7Evidence } from './quiz.js';
+import { choiceBadgeHtml, answerReason, answerTime, questionTools, passageLayout, bindQuizExit, createPracticeTimer, esc, shuffle, showResults, partialNotice, singlePartialNotice, addQuestionFlag, addPracticeGroups } from './quiz.js';
+import { setSplitMode, scrollSourceToEvidence } from './bilingual.js';
 
 const LETTERS = 'ABCD';
 
@@ -49,24 +50,22 @@ export function addSetPractice(el, sets, options, onExit, total, typeFilter) {
 }
 
 // セット問題（1つの文書／音声に複数の設問）の共通部品。Part 3・4・6・7 で使う。
-// opts:
-//   sets            [{ id, questions:[{choices, answer, explanation_ja, ...}], ... }]
-//   kind            'p3'|'p4'|'p6'|'p7'（記録用）
-//   onlyIds?        Set。指定すると、その設問（"<セットid>-<番号>"）だけ出す（間違い復習用）
-//   title(set)      文書ヘッダに出す短い名前
-//   stimulus(set, ctx) → HTML   文書または音声ボタン。ctx = { n, filled:{番号:選んだ文}, answered }
-//   bind?(root, set)            stimulus を描いたあとに呼ぶ（音声ボタンの設定など）
-//   question(q, set, n) → HTML  設問の表示
-//   hideChoices?(q, set) → bool 解答前は選択肢の文字を隠す
-//   extra?(q, set, n, showFull) → HTML   設問訳は毎回、全文は全問解答後のみ
-//   genre?(q, set)              ジャンル別正答率用の名前
-//   summaryText(set, q, n)      結果一覧の1行
-//   review, onExit
+// 途中では選択肢を選ぶだけにし、全設問に答えたあとまとめて採点・対訳つき上下（大画面では左右）分割解説を表示する。
 export function runSetQuiz(el, opts) {
-  const { sets, kind, onlyIds, title, stimulus, bind, question, hideChoices, extra, genre, review = false, onExit } = opts;
+  const { sets, kind, onlyIds, title, stimulus, bind, question, hideChoices, extra, reviewSource, reviewExtra, genre, review = false, onExit } = opts;
   const items = setQuestions(sets)
     .filter(it => !onlyIds || onlyIds.has(it.id));
-  let i = 0, skipped = 0, stimOpen = true, prevSet = null, passageScroll = 0;
+
+  const groups = [];
+  for (const it of items) {
+    if (!groups.length || groups[groups.length - 1].set !== it.set) {
+      groups.push({ set: it.set, items: [it] });
+    } else {
+      groups[groups.length - 1].items.push(it);
+    }
+  }
+
+  let groupIdx = 0, skipped = 0, stimOpen = true;
   const layoutPassage = passageLayout(kind);
   // 今回出さない既習の空所だけ事前に補う。再出題する設問の答えは伏せる。
   const solved = getSolved();
@@ -81,157 +80,280 @@ export function runSetQuiz(el, opts) {
   const results = [];
   const timer = createPracticeTimer(kind, opts.practice);
   const once = opts.practice && bind && getSettings().listeningExamMode === true;
-  let playback;
   document.body.classList.add('inquiz');
+  setSplitMode(false);
   window.scrollTo(0, 0);
 
-  const leave = () => { timer?.stop(); stopSpeech(); document.body.classList.remove('inquiz'); onExit(); window.scrollTo(0, 0); };
+  const leave = () => {
+    timer?.stop();
+    stopSpeech();
+    setSplitMode(false);
+    document.body.classList.remove('inquiz');
+    onExit();
+    window.scrollTo(0, 0);
+  };
   const ctxOf = (it, answered) => ({ n: it.n, filled: filled[it.set.id] ?? {}, answered });
 
-  function show() {
-    if (i >= items.length) return showResults(el, results, opts, leave, timer, skipped);
-    const it = items[i], { set, q, n } = it;
-    const sameSet = prevSet === set;
-    if (!sameSet) { passageScroll = 0; window.scrollTo(0, 0); }
-    prevSet = set;
-    const hidden = hideChoices?.(q, set);
-    const group = items.filter(item => item.set === set);
-    const position = group.indexOf(it) + 1;
-    const rem = items.length - i - 1;
-    let selected = null;
-    const unitLabel = bind ? 'この音声の設問' : 'この文書の設問';
-    el.innerHTML = `
-      <div class="qbar">
-        <button class="btn sm exit-button" id="qExit">終了</button>
-        <span class="cnt">全体 ${i + 1}/${items.length}（残り${rem}問）</span>
-        <div class="prog"><span style="width:${i / items.length * 100}%"></span></div>
-      </div>
-      <details class="stim" ${stimOpen ? 'open' : ''}>
-        <summary><span>${esc(title(set))}</span><small>${unitLabel} ${position}/${group.length}</small></summary>
-        <div class="stimbody">${stimulus(set, ctxOf(it, false))}</div>
-      </details>
-      <div class="qcard">${question(q, set, n)}</div>
-      <ul class="choices">${q.choices.map((c, k) => `<li><button class="choice" data-k="${k}" aria-pressed="false">
-        <span class="key">${LETTERS[k]}</span><span class="ctext">${hidden ? '—' : esc(c)}</span></button></li>`).join('')}</ul>
-      <div id="qFb"></div>
-      <div class="actionbar"><div class="in"><span class="hint" id="answerHint">選択肢を選んで「解答する」を押してください。</span><button class="btn primary wide" id="qConfirm" hidden>解答する</button><button class="btn primary wide" id="qNext" hidden></button></div></div>`;
-    el.querySelector('.stim').addEventListener('toggle', e => { stimOpen = e.target.open; });
-    layoutPassage(el);
-    const stimBody = el.querySelector('.stimbody');
-    if (sameSet && stimBody && passageScroll > 0) {
-      stimBody.scrollTop = passageScroll;
-      requestAnimationFrame(() => { stimBody.scrollTop = passageScroll; });
-    }
-    questionTools(el, kind, it.id, q.question || set.passage, group.length);
-    timer.start(el);
-    if (position === 1) playback = once ? {} : null;
-    const onSkip = once ? null : () => {
-      timer.stop();
-      while (i < items.length && items[i].set === set) { skipped++; i++; }
-      show();
-    };
-    bind?.(el, set, playback, { onSkip });
-    bindQuizExit(el, results, timer, leave);
-    const confirmBtn = el.querySelector('#qConfirm');
-    const hint = el.querySelector('#answerHint');
-    el.querySelectorAll('.choice').forEach(b => b.onclick = () => {
-      selected = +b.dataset.k;
-      el.querySelectorAll('.choice').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-      hint.hidden = true;
-      confirmBtn.hidden = false;
-    });
-    confirmBtn.onclick = () => {
-      if (selected === null) return;
-      confirmBtn.hidden = true;
-      answer(it, selected, hidden);
-    };
-  }
+  function showGroup() {
+    setSplitMode(false);
+    if (groupIdx >= groups.length) return showResults(el, results, opts, leave, timer, skipped);
+    const { set, items: group } = groups[groupIdx];
+    const drafts = Array(group.length).fill(null);
+    const durations = Array(group.length).fill(0);
+    const answeredBeforeSet = results.length;
+    let qIdx = 0;
+    let passageScroll = 0;
+    const playback = once ? {} : null;
+    window.scrollTo(0, 0);
 
-  function answer(it, k, hidden) {
-    const duration = timer.stop();
-    const stimBodyBefore = el.querySelector('.stimbody');
-    if (stimBodyBefore) passageScroll = stimBodyBefore.scrollTop;
-    el.querySelector('.prog span').style.width = ((i + 1) / items.length * 100) + '%';
-    const { set, q, n, id } = it;
-    // 同じ資料の設問は連続する。絞り込み・復習では今回出題する最後の設問で判定する。
-    const lastInSet = items[i + 1]?.set !== set;
-    // 本番モードでは同じ音声の途中で解答しても、次の設問まで再生を続ける。
-    if (!once || lastInSet) stopSpeech();
-    const ok = k === q.answer;
-    const answers = filled[set.id];
-    answers[n] = q.choices[q.answer];
-    results.push({ ...it, ok, duration, chosen: k, filled: answers });
-    recordResult(dateStr(), kind, id, ok, review, genre?.(q, set));
-    recordHistory(kind, id, k, ok);
-    saveLastChoice(id, k);
-    const allAnswered = lastInSet && Object.keys(answers).length === set.questions.length;
-    const showFull = allAnswered || (lastInSet && !opts.practice);
-    const supplement = extra?.(q, set, n, showFull) ?? '';
-    let explanation = '<p class="hint">解説はこの資料の最後にまとめて表示します。</p>';
-    if (lastInSet) {
-      const group = results.filter(item => item.set === set);
-      for (const result of group) {
-        result.showFull = showFull;
-        result.allAnswered = allAnswered;
-      }
-      const entries = allAnswered
-        ? set.questions.map((question, index) => ({
-          question, index, item: group.find(result => result.n === index + 1),
-        }))
-        : group.map(item => ({ question: item.q, index: item.n - 1, item }));
-      // Part 7 は誤答を先に表示し、本文の根拠へ戻れるようにする。
-      if (kind === 'p7') {
-        entries.sort((a, b) => Number(a.item ? a.item.ok : true) - Number(b.item ? b.item.ok : true));
-      }
-      const notice = allAnswered ? '' : (showFull ? singlePartialNotice : partialNotice);
-      explanation = entries.map(({ question, index, item }) => {
-        const mark = item ? (item.ok ? '○' : '×') : '解答済み';
-        const mine = item ? `自分の答え ${LETTERS[item.chosen]} → ` : '';
-        const evidenceBtn = kind === 'p7'
-          ? `<button type="button" class="btn sm evidence-btn" data-qidx="${index}">本文の根拠へ</button>` : '';
-        return `<div class="set-explanation ${item && !item.ok ? 'is-wrong-item' : ''}">
-          <div class="set-exp-head"><h3>設問 ${index + 1}　${mark}</h3><span class="set-exp-ans">${mine}正解 ${LETTERS[question.answer]}</span>${evidenceBtn}</div>
-          <p>${esc(question.explanation_ja)}</p></div>`;
-      }).join('') + notice;
-    }
-    el.querySelectorAll('.choice').forEach((b, idx) => {
-      b.disabled = true;
-      b.removeAttribute('aria-pressed');
-      if (hidden) b.querySelector('.ctext').textContent = q.choices[idx];
-      if (idx === q.answer) b.classList.add('is-correct');
-      else if (idx === k) b.classList.add('is-wrong');
-      else b.classList.add('is-dim');
-      const badge = choiceBadgeHtml(idx, q.answer, k);
-      if (badge) b.insertAdjacentHTML('beforeend', badge);
-    });
-    // 解答後は、文書の空所に正解を入れて見せる（音声ボタンの場合はそのまま）
-    const stimBody = el.querySelector('.stimbody');
-    stimBody.innerHTML = stimulus(set, { ...ctxOf(it, true), showFull });
-    if (passageScroll > 0) stimBody.scrollTop = passageScroll;
-    bind?.(el, set, lastInSet ? null : playback);
-    el.querySelector('#qFb').innerHTML = `<div class="fb">
-      <div class="verdict ${ok ? 'ok' : 'ng'}"><span class="mark">${ok ? '○' : '×'}</span>
-        <div><b>${ok ? '正解' : '不正解'}</b><span>正解は ${LETTERS[q.answer]}. ${esc(q.choices[q.answer])}</span></div></div>
-      <div class="expl">${explanation}${supplement}</div></div>`;
-    el.querySelector('#qFb .expl').after(answerTime(duration));
-    addQuestionFlag(el, id);
-    questionTools(el, kind, id, q.question || set.passage);
-    if (kind === 'p7') {
-      bindPart7Evidence(el, btn => set.questions[+btn.dataset.qidx]);
-    }
-    const next = el.querySelector('#qNext');
-    el.querySelector('#answerHint').hidden = true;
-    next.hidden = false;
-    next.textContent = i + 1 >= items.length ? '結果を見る' : '次へ';
-    next.onclick = () => {
+    function saveScroll() {
       const sb = el.querySelector('.stimbody');
       if (sb) passageScroll = sb.scrollTop;
-      if (!once || lastInSet) stopSpeech();
-      i++;
-      show();
-    };
-    positionAnswer(el);
+    }
+
+    function showQuestion(idx) {
+      qIdx = idx;
+      const it = group[qIdx], { q, n } = it;
+      const hidden = hideChoices?.(q, set);
+      const globalIdx = answeredBeforeSet + qIdx;
+      const rem = items.length - globalIdx - 1;
+      const answeredCount = drafts.filter(d => d !== null).length;
+      const unitLabel = bind ? 'この音声の設問' : 'この文書の設問';
+      const qLabelPrefix = kind === 'p6' ? '空所' : '設問';
+      const isLast = qIdx === group.length - 1;
+      const allDrafted = drafts.every(d => d !== null);
+
+      const pillsHtml = group.length > 1 ? `
+        <div class="set-progress-pills" role="navigation" aria-label="このセットの設問">
+          ${group.map((gItem, k) => {
+            const done = drafts[k] !== null;
+            return `<button type="button" class="set-pill${done ? ' is-answered' : ''}" data-qidx="${k}" ${k === qIdx ? 'aria-current="step"' : ''}>${qLabelPrefix}${gItem.n}${done ? ' ✓' : ''}</button>`;
+          }).join('')}
+        </div>` : '';
+
+      const actionInner = group.length > 1
+        ? `<div class="in two">
+            <button type="button" class="btn" id="qPrev" ${qIdx === 0 ? 'disabled' : ''}>前の設問</button>
+            <button type="button" class="btn primary" id="qNext" ${isLast ? (allDrafted ? '' : 'disabled') : (drafts[qIdx] === null ? 'disabled' : '')}>${isLast ? '採点する' : '次の設問へ'}</button>
+          </div>`
+        : `<div class="in">
+            <button type="button" class="btn primary wide" id="qNext" ${drafts[0] === null ? 'disabled' : ''}>採点する</button>
+          </div>`;
+
+      el.innerHTML = `
+        <div class="qbar">
+          <button class="btn sm exit-button" id="qExit">終了</button>
+          <span class="cnt">全体 ${globalIdx + 1}/${items.length}（残り${rem}問）</span>
+          <div class="prog"><span style="width:${(answeredBeforeSet + answeredCount) / items.length * 100}%"></span></div>
+        </div>
+        <details class="stim" ${stimOpen ? 'open' : ''}>
+          <summary><span>${esc(title(set))}</span><small>${unitLabel} ${qIdx + 1}/${group.length}</small></summary>
+          <div class="stimbody">${stimulus(set, ctxOf(it, false))}</div>
+        </details>
+        ${pillsHtml}
+        <div class="qcard">${question(q, set, n)}</div>
+        <ul class="choices">${q.choices.map((c, k) => `<li><button class="choice" data-k="${k}" aria-pressed="${drafts[qIdx] === k}">
+          <span class="key">${LETTERS[k]}</span><span class="ctext">${hidden ? '—' : esc(c)}</span></button></li>`).join('')}</ul>
+        <p class="hint set-nav-hint" id="setNavHint">${group.length > 1
+          ? (isLast && !allDrafted ? 'すべての設問に答えると採点できます。上の番号や「前の設問」から戻れます。' : '選択肢を選ぶと次へ進めます。採点は最後の設問の後に行います。')
+          : '選択肢を選んで「採点する」を押してください。'}</p>
+        <div class="actionbar">${actionInner}</div>`;
+
+      el.querySelector('.stim').addEventListener('toggle', e => { stimOpen = e.target.open; });
+      layoutPassage(el);
+      const stimBody = el.querySelector('.stimbody');
+      if (stimBody && passageScroll > 0) {
+        stimBody.scrollTop = passageScroll;
+        requestAnimationFrame(() => { stimBody.scrollTop = passageScroll; });
+      }
+      questionTools(el, kind, it.id, q.question || set.passage, group.length);
+      timer.start(el);
+      const onSkip = once ? null : () => {
+        timer.stop();
+        skipped += group.length;
+        groupIdx++;
+        showGroup();
+      };
+      bind?.(el, set, playback, { onSkip });
+      bindQuizExit(el, results, timer, leave);
+
+      const nextBtn = el.querySelector('#qNext');
+      const hintEl = el.querySelector('#setNavHint');
+      const progBar = el.querySelector('.prog span');
+
+      function syncNav() {
+        const doneCount = drafts.filter(d => d !== null).length;
+        progBar.style.width = ((answeredBeforeSet + doneCount) / items.length * 100) + '%';
+        const pill = el.querySelector(`.set-pill[data-qidx="${qIdx}"]`);
+        if (pill && drafts[qIdx] !== null) {
+          pill.classList.add('is-answered');
+          pill.textContent = `${qLabelPrefix}${n} ✓`;
+        }
+        if (isLast) {
+          const ready = drafts.every(d => d !== null);
+          nextBtn.disabled = !ready;
+          if (hintEl) hintEl.textContent = ready
+            ? '「採点する」を押すと、このセットの結果と解説を表示します。'
+            : '未解答の設問があります。上の番号や「前の設問」から戻って選んでください。';
+        } else {
+          nextBtn.disabled = drafts[qIdx] === null;
+        }
+      }
+
+      el.querySelectorAll('.choice').forEach(b => b.onclick = () => {
+        drafts[qIdx] = +b.dataset.k;
+        el.querySelectorAll('.choice').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        syncNav();
+      });
+
+      el.querySelector('#qPrev')?.addEventListener('click', () => {
+        if (qIdx <= 0) return;
+        durations[qIdx] += timer.stop();
+        saveScroll();
+        showQuestion(qIdx - 1);
+      });
+
+      el.querySelectorAll('.set-pill').forEach(btn => {
+        btn.onclick = () => {
+          const targetIdx = Number(btn.dataset.qidx);
+          if (targetIdx === qIdx) return;
+          durations[qIdx] += timer.stop();
+          saveScroll();
+          showQuestion(targetIdx);
+        };
+      });
+
+      nextBtn.onclick = () => {
+        if (isLast) {
+          if (!drafts.every(d => d !== null)) return;
+          durations[qIdx] += timer.stop();
+          gradeSet();
+        } else {
+          if (drafts[qIdx] === null) return;
+          durations[qIdx] += timer.stop();
+          saveScroll();
+          showQuestion(qIdx + 1);
+        }
+      };
+    }
+
+    function gradeSet() {
+      stopSpeech();
+      const answers = filled[set.id];
+      const setResults = group.map((it, idx) => {
+        const chosen = drafts[idx];
+        const ok = chosen === it.q.answer;
+        answers[it.n] = it.q.choices[it.q.answer];
+        recordResult(dateStr(), kind, it.id, ok, review, genre?.(it.q, set));
+        recordHistory(kind, it.id, chosen, ok);
+        saveLastChoice(it.id, chosen);
+        const rec = { ...it, ok, duration: durations[idx], chosen, filled: answers };
+        results.push(rec);
+        return rec;
+      });
+      const allAnswered = Object.keys(answers).length === set.questions.length;
+      const showFull = true;
+      for (const rec of setResults) {
+        rec.showFull = showFull;
+        rec.allAnswered = allAnswered;
+      }
+      showSetReview(setResults, allAnswered);
+    }
+
+    function showSetReview(setResults, allAnswered) {
+      setSplitMode(true);
+      const okCount = setResults.filter(r => r.ok).length;
+      const firstWrong = setResults.findIndex(r => !r.ok);
+      let activeIdx = firstWrong >= 0 ? firstWrong : 0;
+      const qLabelPrefix = kind === 'p6' ? '空所' : '設問';
+      const hasNextGroup = groupIdx + 1 < groups.length;
+      const nextLabel = !hasNextGroup ? '結果を見る'
+        : groups[groupIdx + 1].items.length > 1 ? '次のセットへ' : '次の問題へ';
+      const sourceRenderer = reviewSource ?? ((s, c) => stimulus(s, c));
+      const extraRenderer = reviewExtra ?? ((q, s, n, sf) => extra?.(q, s, n, sf) ?? '');
+      const hasAudio = !!bind;
+
+      el.innerHTML = `
+        <div class="qbar">
+          <button class="btn sm exit-button" id="qExit">終了</button>
+          <span class="cnt">全体 ${results.length}/${items.length}</span>
+          <div class="prog"><span style="width:${results.length / items.length * 100}%"></span></div>
+        </div>
+        <div class="split-review">
+          <section class="split-source" aria-label="本文と訳"></section>
+          <section class="split-explain" aria-label="解説">
+            <div class="set-score-bar ${okCount === setResults.length ? 'is-perfect' : ''}">
+              <span>このセットの結果</span>
+              <b>${okCount} / ${setResults.length} 問正解</b>
+            </div>
+            ${setResults.length > 1 ? `<div class="set-q-tabs" role="tablist" aria-label="設問を切り替え">
+              ${setResults.map((rec, k) => `<button type="button" class="set-q-tab ${rec.ok ? 'is-ok' : 'is-ng'}" role="tab" data-ridx="${k}" aria-selected="${k === activeIdx}">
+                ${qLabelPrefix}${rec.n} <span class="tab-mark">${rec.ok ? '○' : '×'}</span>
+              </button>`).join('')}
+            </div>` : ''}
+            <div id="setExplainBody"></div>
+          </section>
+        </div>
+        <div class="actionbar split-actionbar"><div class="in">
+          <button type="button" class="btn primary wide" id="qNext">${nextLabel}</button>
+        </div></div>`;
+
+      bindQuizExit(el, results, timer, leave);
+      const sourceEl = el.querySelector('.split-source');
+      const explainPane = el.querySelector('.split-explain');
+      const explainBody = el.querySelector('#setExplainBody');
+
+      function renderSource(rec, instant = false) {
+        sourceEl.innerHTML = sourceRenderer(set, { n: rec.n, q: rec.q, filled: filled[set.id], answered: true, showFull: true });
+        if (hasAudio) bind(el, set, null);
+        requestAnimationFrame(() => scrollSourceToEvidence(el, instant));
+      }
+
+      function renderExplain(rec) {
+        const { q, n, id, chosen, ok, duration } = rec;
+        const notice = allAnswered ? '' : (opts.practice ? partialNotice : singlePartialNotice);
+        explainBody.innerHTML = `
+          <div class="qcard">${question(q, set, n)}</div>
+          <ul class="choices">${q.choices.map((choice, k) => `
+            <li class="choice ${k === q.answer ? 'is-correct' : k === chosen ? 'is-wrong' : 'is-dim'}">
+              <span class="key">${LETTERS[k]}</span><span class="ctext">${esc(choice)}</span>${choiceBadgeHtml(k, q.answer, chosen)}
+            </li>`).join('')}</ul>
+          <div id="qFb"><div class="fb">
+            <div class="verdict ${ok ? 'ok' : 'ng'}"><span class="mark">${ok ? '○' : '×'}</span>
+              <div><b>${ok ? '正解' : '不正解'}</b><span>自分の答え ${LETTERS[chosen]} ／ 正解 ${LETTERS[q.answer]}</span></div></div>
+            ${answerReason(q.explanation_ja)}
+            <div class="expl">${answerReason(q.explanation_ja, true)}${extraRenderer(q, set, n, true)}${notice}</div>
+          </div></div>`;
+        explainBody.querySelector('#qFb .expl').after(answerTime(duration));
+        addQuestionFlag(explainBody, id);
+        questionTools(explainBody, kind, id, q.question || set.passage);
+      }
+
+      renderSource(setResults[activeIdx], true);
+      renderExplain(setResults[activeIdx]);
+
+      el.querySelectorAll('.set-q-tab').forEach(tab => {
+        tab.onclick = () => {
+          const nextIdx = Number(tab.dataset.ridx);
+          if (nextIdx === activeIdx) return;
+          activeIdx = nextIdx;
+          el.querySelectorAll('.set-q-tab').forEach(t => t.setAttribute('aria-selected', String(Number(t.dataset.ridx) === activeIdx)));
+          renderExplain(setResults[activeIdx]);
+          explainPane.scrollTop = 0;
+          if (!hasAudio) renderSource(setResults[activeIdx], false);
+        };
+      });
+
+      el.querySelector('#qNext').onclick = () => {
+        stopSpeech();
+        setSplitMode(false);
+        groupIdx++;
+        showGroup();
+      };
+    }
+
+    showQuestion(0);
   }
 
-  show();
+  showGroup();
 }

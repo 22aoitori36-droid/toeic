@@ -2,6 +2,7 @@ import { addSetPractice } from './setquiz.js';
 import { esc } from './quiz.js';
 import { speechSupported, bindPlayback, playRow, dialogueSegments } from './speech.js';
 import { choicesTr, lines } from './trhtml.js';
+import { bilingualPart34Html } from './bilingual.js';
 
 const WHO = { female: '女性', male: '男性' };
 
@@ -42,6 +43,8 @@ function makeOptions(part) {
     extra: (q, set, n, showFull) => choicesTr(q, { question: q.question_ja }) + (!showFull ? '' : `<div class="point"><div class="pt">スクリプト</div>${
       set.lines.map(l => `<p class="en" style="font-weight:400;margin:4px 0"><b>${esc(set.speakers[l.s]?.name ?? '')}</b>　${esc(l.text)}</p>`).join('')}${
       set.translation_ja ? `<div class="pt" style="margin-top:12px">全文の訳</div>${lines(set.translation_ja)}` : ''}</div>`),
+    reviewSource: set => `${playRow()}${bilingualPart34Html(set)}`,
+    reviewExtra: q => choicesTr(q, { question: q.question_ja }),
     genre: () => `Part ${part}`,
     summaryText: (set, q) => q.question,
   };

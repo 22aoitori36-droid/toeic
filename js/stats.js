@@ -11,6 +11,7 @@ import { p3Options, p4Options } from './part34.js';
 import { p1Options } from './part1.js';
 import { speechSupported, stopSpeech } from './speech.js';
 import { getPlanState, statsCountdownHTML, examSettingsHTML, bindExamSettings } from './plan.js';
+import { setSplitMode, scrollSourceToEvidence } from './bilingual.js';
 
 // 学習の種類（ログのキー）。単語以外は [正解数, 解答数]
 const KINDS = [['p1', 'Part 1'], ['ls', 'Part 2'], ['p3', 'Part 3'], ['p4', 'Part 4'], ['p5', 'Part 5'], ['p6', 'Part 6'], ['p7', 'Part 7']];
@@ -155,6 +156,7 @@ function historyDateParts(sec) {
 
 function showHistory(el, data, state = {}) {
   stopSpeech();
+  setSplitMode(false);
   document.body.classList.remove('inquiz');
   const partFilter = state.part ?? 'all';
   const resultFilter = state.result ?? 'all';
@@ -261,6 +263,51 @@ function showHistoryDetail(el, data, list, index, state) {
   const filled = set ? Object.fromEntries(set.questions.map((sq, k) => [k + 1, sq.choices[sq.answer]])) : {};
   const layoutPassage = passageLayout(options.kind);
 
+  if (options.reviewSource) {
+    setSplitMode(true);
+    const qHtml = (options.reviewQuestion ?? options.question)(q, set, n);
+    const extraHtml = (options.reviewExtra ?? options.extra)?.(q, set, n, true) ?? '';
+    el.innerHTML = `
+      <div class="qbar">
+        <button class="btn sm" id="histListBtn">履歴一覧</button>
+        <span class="cnt">${index + 1} / ${list.length}</span>
+        <button class="btn sm" id="histStatsBtn">記録に戻る</button>
+      </div>
+      <div class="split-review">
+        <section class="split-source" aria-label="本文と訳">${options.reviewSource(set ?? q, { n, q, filled, answered: true, showFull: true })}</section>
+        <section class="split-explain" aria-label="解説">
+          <p class="hint hist-detail-time">${esc(dateDisp)} ${time} に解答</p>
+          <div class="qcard">${qHtml}</div>
+          <ul class="choices">${q.choices.map((choice, k) => `
+            <li class="choice ${k === q.answer ? 'is-correct' : k === chosen ? 'is-wrong' : 'is-dim'}">
+              <span class="key">${HIST_LETTERS[k]}</span><span class="ctext">${esc(choice)}</span>${choiceBadgeHtml(k, q.answer, chosen)}
+            </li>`).join('')}</ul>
+          <div id="qFb"><div class="fb">
+            <div class="verdict ${ok ? 'ok' : 'ng'}"><span class="mark">${ok ? '○' : '×'}</span>
+              <div><b>${ok ? '正解' : '不正解'}</b><span>あなたの解答 ${HIST_LETTERS[chosen] ?? '—'} ／ 正解 ${HIST_LETTERS[q.answer]}</span></div></div>
+            ${answerReason(q.explanation_ja)}<div class="expl">${answerReason(q.explanation_ja, true)}${extraHtml}</div>
+          </div></div>
+        </section>
+      </div>
+      <div class="actionbar split-actionbar"><div class="in two">
+        <button class="btn" id="hPrev" ${index ? '' : 'disabled'}>前の履歴</button>
+        <button class="btn primary" id="hNext">${index + 1 < list.length ? '次の履歴' : '履歴一覧'}</button>
+      </div></div>`;
+    if (speechSupported) options.bind?.(el, set ?? q);
+    questionTools(el, options.kind, id, q.sentence || q.script || q.question || set?.passage);
+    addQuestionFlag(el, id);
+    options.afterAnswer?.(el, q);
+    el.querySelector('#histListBtn').onclick = () => showHistory(el, data, { ...state, focusIndex: index });
+    el.querySelector('#histStatsBtn').onclick = () => { stopSpeech(); setSplitMode(false); renderStats(el, data); };
+    el.querySelector('#hPrev').onclick = () => showHistoryDetail(el, data, list, index - 1, state);
+    el.querySelector('#hNext').onclick = () => index + 1 < list.length
+      ? showHistoryDetail(el, data, list, index + 1, state)
+      : showHistory(el, data, { ...state, focusIndex: index });
+    requestAnimationFrame(() => scrollSourceToEvidence(el, true));
+    return;
+  }
+
+  setSplitMode(false);
   el.innerHTML = `
     <div class="qbar">
       <button class="btn sm" id="histListBtn">履歴一覧</button>
@@ -309,6 +356,7 @@ function showHistoryDetail(el, data, list, index, state) {
 }
 
 export function renderStats(el, data) {
+  setSplitMode(false);
   document.body.classList.remove('inquiz');
   const log = load('log', {});
   const wrong = load('wrong', {});

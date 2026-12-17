@@ -2,6 +2,7 @@ import { choicesTr } from './trhtml.js';
 import { esc, addSinglePractice } from './quiz.js';
 import { speechSupported, bindPlayback, playRow, splitSentences, speak, scaledRate, englishVoices, playSegments, stopSpeech, unlockAudio } from './speech.js';
 import { getSettings, setSettings } from './storage.js';
+import { bilingualPart2Html } from './bilingual.js';
 
 const TALK_LABEL = '短い会話・アナウンス練習';
 const TYPES = { '応答': 'response', [TALK_LABEL]: 'talk' };
@@ -146,6 +147,10 @@ export const lsOptions = {
       : `<p class="en">${esc(line)}</p>`).join('');
     return `<div class="point p2-script"><div class="pt">スクリプト${speechSupported ? '（文をタップして再生）' : ''}</div>${quick}<div class="script-en">${lineHtml}</div>${q.script_ja ? `<p class="tr script-ja">${esc(q.script_ja)}</p>` : ''}<span class="hint p2-audio-err" role="status"></span></div>${choicesTr(q, { question: q.type === 'talk' ? q.question_ja : '' })}`;
   },
+  reviewSource: q => `${playRow()}${bilingualPart2Html(q, speechSupported)}`,
+  reviewQuestion: q => `<div class="qmeta"><span class="tag subj">${TYPE_NAME[q.type]}</span>${audioMap[q.id] ? '<span class="tag">固定音声</span>' : ''}</div>
+    <p class="qtext">${esc(q.question)}</p>`,
+  reviewExtra: q => choicesTr(q, { question: q.type === 'talk' ? q.question_ja : '' }),
   afterAnswer: (root, q) => {
     const box = root.querySelector('.p2-script');
     if (!box) return;
@@ -168,17 +173,27 @@ export const lsOptions = {
     }
     box.querySelector('[data-p2play="prompt"]')?.addEventListener('click', () => say(q.script, q.type === 'response' ? 0 : null));
     box.querySelector('[data-p2play="answer"]')?.addEventListener('click', () => say(q.choices[q.answer], q.type === 'response' ? q.answer + 1 : null));
-    box.querySelectorAll('.script-line').forEach(btn => {
-      btn.onclick = () => say(lines[Number(btn.dataset.line)], Number(btn.dataset.line));
+    const lineBtns = box.querySelectorAll('.script-line');
+    lineBtns.forEach(btn => {
+      btn.onclick = () => {
+        const idx = Number(btn.dataset.line);
+        const sameCount = lineBtns.length === lines.length;
+        say(btn.textContent || lines[idx], sameCount ? idx : null);
+      };
     });
     box.querySelectorAll('[data-p2toggle]').forEach(btn => {
       btn.onclick = () => {
-        const target = btn.dataset.p2toggle === 'en' ? box.querySelector('.script-en') : box.querySelector('.script-ja');
-        if (!target) return;
+        const isEn = btn.dataset.p2toggle === 'en';
         const hidden = btn.getAttribute('aria-pressed') !== 'true';
         btn.setAttribute('aria-pressed', String(hidden));
-        target.classList.toggle('is-hidden-text', hidden);
-        btn.textContent = btn.dataset.p2toggle === 'en'
+        const biBody = box.querySelector('.bi-script-body');
+        if (biBody) {
+          biBody.classList.toggle(isEn ? 'is-hide-en' : 'is-hide-ja', hidden);
+        } else {
+          const target = isEn ? box.querySelector('.script-en') : box.querySelector('.script-ja');
+          target?.classList.toggle('is-hidden-text', hidden);
+        }
+        btn.textContent = isEn
           ? (hidden ? '英文を表示' : '英文を隠す')
           : (hidden ? '和訳を表示' : '和訳を隠す');
       };
