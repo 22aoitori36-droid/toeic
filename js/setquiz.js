@@ -11,7 +11,7 @@ export function setQuestions(sets) {
   })));
 }
 
-export function addSetPractice(el, sets, options, onExit, total) {
+export function addSetPractice(el, sets, options, onExit, total, typeFilter) {
   addPracticeGroups(el, setQuestions(sets), options.kind, total, (questions, count) => {
     const grouped = new Map();
     for (const item of questions) {
@@ -45,7 +45,7 @@ export function addSetPractice(el, sets, options, onExit, total) {
       selected.push(set);
     }
     runSetQuiz(el, { ...options, practice: true, sets: selected, onlyIds, onExit });
-  });
+  }, undefined, typeFilter);
 }
 
 // セット問題（1つの文書／音声に複数の設問）の共通部品。Part 3・4・6・7 で使う。

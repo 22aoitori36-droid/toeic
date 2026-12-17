@@ -221,7 +221,7 @@ export function renderStats(el, data) {
       <div class="chart-axis"><span>${max}</span><span>${step}</span><span>0</span></div>
       <div class="bars">${bars}</div></div><small class="hint">単位は問です。単語カード1枚を1問として数えます。</small></div>
     ${partRows ? `<h2 class="sec">パート別の正答率</h2><ul class="rows">${partRows}</ul>` : ''}
-    ${genreRows ? `<details class="stats-group"><summary>ジャンル別の正答率</summary><ul class="rows">${genreRows}</ul></details>` : ''}
+    ${genreRows ? `<details class="stats-group"><summary>種類別の正答率</summary><ul class="rows">${genreRows}</ul></details>` : ''}
     `}
     ${statsCountdownHTML(today)}
     <details class="stats-group" id="statsSettings"><summary><b class="closed-label">設定</b><b class="open-label">設定を閉じる</b></summary>

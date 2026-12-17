@@ -23,12 +23,10 @@ export function rangeLabel(count, start) {
   return start === -1 ? '全範囲' : `${fmt(start + 1)}〜${fmt(Math.min(start + BLOCK, count))}語`;
 }
 
-export function rangeOptions(words, selected, known, priority) {
+export function rangeOptions(words, selected) {
   let options = '<option value="-1">すべて</option>';
   for (let i = 0; i < words.length; i += BLOCK) {
-    const remaining = words.slice(i, i + BLOCK).filter(w =>
-      !known[w.id] && (!priority || (w.priority ?? 2) === priority)).length;
-    options += `<option value="${i}" ${selected === i ? 'selected' : ''}>${rangeLabel(words.length, i)}（あやしい ${remaining.toLocaleString('ja-JP')}語）</option>`;
+    options += `<option value="${i}" ${selected === i ? 'selected' : ''}>${rangeLabel(words.length, i)}</option>`;
   }
   return options;
 }

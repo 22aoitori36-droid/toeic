@@ -1,7 +1,5 @@
 import { addSetPractice } from './setquiz.js';
 import { esc } from './quiz.js';
-import { load } from './storage.js';
-import { dateStr } from './srs.js';
 
 
 // 本文の [1]〜[4] を、現在の空所（強調）・他の空所（番号だけ）・解答済み（正解の文）に置き換える
@@ -34,27 +32,24 @@ export function renderPart6(el, data) {
       el.innerHTML = `<div class="empty">問題データがありません。data/part6.json に追加してください。</div>`;
       return;
     }
-    const wrong = load('wrong', {});
-    const today = load('log', {})[dateStr()]?.p6 ?? [0, 0];
     const qTotal = all.reduce((s, x) => s + x.questions.length, 0);
-    const wrongCount = all.reduce((s, x) => s + x.questions.filter((_, k) => wrong[`${x.id}-${k + 1}`]).length, 0);
     const types = ['すべて', ...new Set(all.map(s => s.docType))];
     const pool = () => docType === 'すべて' ? all : all.filter(s => s.docType === docType);
+    const typeOptions = types.map(t => ({
+      value: t,
+      label: t,
+      count: all.reduce((sum, s) => sum + (t === 'すべて' || s.docType === t ? s.questions.length : 0), 0),
+    }));
     el.innerHTML = `
-      <div class="summary">
-        <div class="stat"><div class="num">${qTotal}</div><div class="lbl">収録設問</div></div>
-        <div class="stat"><div class="num">${today[1]}</div><div class="lbl">このPartの今日の解答</div></div>
-        <div class="stat"><div class="num">${wrongCount}</div><div class="lbl">復習待ち</div></div>
-      </div>
-      <h2 class="sec">文書の種類</h2>
-      <div class="chips">${types.map(t => {
-        const c = all.reduce((sum, s) => sum + (t === 'すべて' || s.docType === t ? s.questions.length : 0), 0);
-        return `<button class="chip" data-t="${esc(t)}" aria-pressed="${t === docType}">${esc(t)}<span class="cn">${c}</span></button>`;
-      }).join('')}</div>
+      <div class="summary"></div>
       <p class="hint" style="margin-top:12px">文書の空所に入る語句・文を選びます。1文書に空所が4つあります。</p>
-      <button class="cta primary" id="p6Start"><b><span data-size></span>問を始める</b><span data-condition>${esc(docType)}</span><i>→</i></button>`;
-    el.querySelectorAll('.chip').forEach(c => c.onclick = () => { docType = c.dataset.t; home(); });
-    addSetPractice(el, pool(), p6Options, home, qTotal);
+      <button class="cta primary" id="p6Start"><b><span data-size></span>問を始める</b><span data-condition></span><i>→</i></button>`;
+    addSetPractice(el, pool(), p6Options, home, qTotal, {
+      options: typeOptions,
+      value: docType,
+      resetValue: 'すべて',
+      onChange: v => { docType = v; home(); },
+    });
   }
 
   home();
