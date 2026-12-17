@@ -1,6 +1,4 @@
 import { esc, addSinglePractice } from './quiz.js';
-import { load } from './storage.js';
-import { dateStr } from './srs.js';
 
 const blankText = s => String(s).replace(/-{3,}/g, '____');
 
@@ -24,25 +22,22 @@ export function renderPart5(el, data) {
       el.innerHTML = `<div class="empty">問題データがありません。data/part5.json に追加してください。</div>`;
       return;
     }
-    const wrong = load('wrong', {});
-    const today = load('log', {})[dateStr()]?.p5 ?? [0, 0];
-    const wrongCount = all.filter(q => wrong[q.id]).length;
     const genres = ['すべて', ...new Set(all.map(q => q.genre))];
     const pool = () => genre === 'すべて' ? all : all.filter(q => q.genre === genre);
+    const typeOptions = genres.map(g => ({
+      value: g,
+      label: g,
+      count: g === 'すべて' ? all.length : all.filter(q => q.genre === g).length,
+    }));
     el.innerHTML = `
-      <div class="summary">
-        <div class="stat"><div class="num">${all.length}</div><div class="lbl">収録問題</div></div>
-        <div class="stat"><div class="num">${today[1]}</div><div class="lbl">このPartの今日の解答</div></div>
-        <div class="stat"><div class="num">${wrongCount}</div><div class="lbl">復習待ち</div></div>
-      </div>
-      <h2 class="sec">ジャンル</h2>
-      <div class="chips">${genres.map(g => {
-        const c = g === 'すべて' ? all.length : all.filter(q => q.genre === g).length;
-        return `<button class="chip" data-g="${esc(g)}" aria-pressed="${g === genre}">${esc(g)}<span class="cn">${c}</span></button>`;
-      }).join('')}</div>
-      <button class="cta primary" id="p5Start"><b><span data-size></span>問を始める</b><span data-condition>${esc(genre)}</span><i>→</i></button>`;
-    el.querySelectorAll('.chip').forEach(c => c.onclick = () => { genre = c.dataset.g; home(); });
-    addSinglePractice(el, pool(), p5Options, home, all.length);
+      <div class="summary"></div>
+      <button class="cta primary" id="p5Start"><b><span data-size></span>問を始める</b><span data-condition></span><i>→</i></button>`;
+    addSinglePractice(el, pool(), p5Options, home, all.length, undefined, {
+      options: typeOptions,
+      value: genre,
+      resetValue: 'すべて',
+      onChange: v => { genre = v; home(); },
+    });
   }
 
   home();

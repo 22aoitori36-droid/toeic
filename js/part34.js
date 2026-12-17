@@ -1,8 +1,6 @@
 import { addSetPractice } from './setquiz.js';
 import { esc } from './quiz.js';
 import { speechSupported, bindPlayback, playRow, dialogueSegments } from './speech.js';
-import { load } from './storage.js';
-import { dateStr } from './srs.js';
 import { choicesTr, lines } from './trhtml.js';
 
 const WHO = { female: '女性', male: '男性' };
@@ -68,29 +66,24 @@ function makeRender(part, opts) {
         el.innerHTML = `<div class="empty">このブラウザは読み上げに対応していません。</div>`;
         return;
       }
-      const wrong = load('wrong', {});
-      const today = load('log', {})[dateStr()]?.[kind] ?? [0, 0];
       const qTotal = all.reduce((s, x) => s + x.questions.length, 0);
-      const wrongCount = all.reduce((s, x) => s + x.questions.filter((_, k) => wrong[`${x.id}-${k + 1}`]).length, 0);
       const topics = ['すべて', ...new Set(all.map(s => s.topic).filter(Boolean))];
       const pool = () => topic === 'すべて' ? all : all.filter(s => s.topic === topic);
-      const scoped = pool().reduce((s, x) => s + x.questions.length, 0);
-      const filtered = scoped !== qTotal;
+      const typeOptions = topics.map(t => ({
+        value: t,
+        label: t,
+        count: all.reduce((sum, s) => sum + (t === 'すべて' || s.topic === t ? s.questions.length : 0), 0),
+      }));
       el.innerHTML = `
-        <div class="summary">
-          <div class="stat"><div class="num">${filtered ? `${scoped}<small> / ${qTotal}</small>` : qTotal}</div><div class="lbl">${filtered ? `${esc(topic)}｜全体` : '収録設問'}</div></div>
-          <div class="stat"><div class="num">${today[1]}</div><div class="lbl">このPartの今日の解答</div></div>
-          <div class="stat"><div class="num">${wrongCount}</div><div class="lbl">復習待ち</div></div>
-        </div>
-        <h2 class="sec">場面</h2>
-        <div class="chips">${topics.map(t => {
-          const c = all.reduce((sum, s) => sum + (t === 'すべて' || s.topic === t ? s.questions.length : 0), 0);
-          return `<button class="chip" data-t="${esc(t)}" aria-pressed="${t === topic}">${esc(t)}<span class="cn">${c}</span></button>`;
-        }).join('')}</div>
+        <div class="summary"></div>
         <p class="hint" style="margin-top:12px">${part === 3 ? '2人の会話を聞いて、設問に答えます。男女で声が変わります（端末の声の種類によって聞こえ方は変わります）。' : '1人の話（案内・留守番電話など）を聞いて、設問に答えます。'}</p>
-        <button class="cta primary" id="startBtn"><b><span data-size></span>問を始める</b><span data-condition>${esc(topic)}</span><i>→</i></button>`;
-      el.querySelectorAll('.chip').forEach(c => c.onclick = () => { topic = c.dataset.t; home(); });
-      addSetPractice(el, pool(), opts, home, qTotal);
+        <button class="cta primary" id="startBtn"><b><span data-size></span>問を始める</b><span data-condition></span><i>→</i></button>`;
+      addSetPractice(el, pool(), opts, home, qTotal, {
+        options: typeOptions,
+        value: topic,
+        resetValue: 'すべて',
+        onChange: v => { topic = v; home(); },
+      });
     }
     home();
   };

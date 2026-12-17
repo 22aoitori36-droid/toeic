@@ -1,6 +1,6 @@
 // アプリ本体(js/css/html)を変更して公開したら、VERSION を上げること。
 // data/*.json だけ変えた場合は上げなくてよい（開くたびに裏で更新される）。
-const VERSION = 'v66';
+const VERSION = 'v67';
 const SHELL = `toeic-shell-${VERSION}`;
 const DATA = 'toeic-data';
 const IMG = 'toeic-img';

@@ -1,8 +1,6 @@
 import { esc, addSinglePractice } from './quiz.js';
 import { speechSupported, bindPlayback, playRow, sequenceSegments } from './speech.js';
-import { load } from './storage.js';
 import { choicesTr } from './trhtml.js';
-import { dateStr } from './srs.js';
 
 const KINDS = { すべて: null, 人物: 'people', '物・場所': 'scene' };
 const KIND_NAME = { people: '人物', scene: '物・場所' };
@@ -79,27 +77,22 @@ export function renderPart1(el, data) {
     document.body.classList.remove('inquiz');
     if (!all.length) { el.innerHTML = `<div class="empty">Part 1 の問題データがありません。</div>`; return; }
     if (!speechSupported) { el.innerHTML = `<div class="empty">このブラウザは読み上げに対応していません。</div>`; return; }
-    const wrong = load('wrong', {});
-    const today = load('log', {})[dateStr()]?.p1 ?? [0, 0];
-    const wrongCount = all.filter(q => wrong[q.id]).length;
     const pool = () => KINDS[kindLabel] ? all.filter(q => q.kind === KINDS[kindLabel]) : all;
-    const scoped = pool().length;
-    const filtered = scoped !== all.length;
+    const typeOptions = Object.entries(KINDS).map(([t, v]) => ({
+      value: t,
+      label: t,
+      count: v ? all.filter(q => q.kind === v).length : all.length,
+    }));
     el.innerHTML = `
-      <div class="summary">
-        <div class="stat"><div class="num">${filtered ? `${scoped}<small> / ${all.length}</small>` : all.length}</div><div class="lbl">${filtered ? `${esc(kindLabel)}｜全体` : '収録問題'}</div></div>
-        <div class="stat"><div class="num">${today[1]}</div><div class="lbl">このPartの今日の解答</div></div>
-        <div class="stat"><div class="num">${wrongCount}</div><div class="lbl">復習待ち</div></div>
-      </div>
-      <h2 class="sec">写真の種類</h2>
-      <div class="chips">${Object.entries(KINDS).map(([t, v]) => {
-        const c = v ? all.filter(q => q.kind === v).length : all.length;
-        return `<button class="chip" data-t="${esc(t)}" aria-pressed="${t === kindLabel}">${esc(t)}<span class="cn">${c}</span></button>`;
-      }).join('')}</div>
+      <div class="summary"></div>
       <p class="hint" style="margin-top:12px">写真を見て、読み上げられる4つの文から正しいものを選びます。文は解答後に表示されます。</p>
-      <button class="cta primary" id="p1Start"><b><span data-size></span>問を始める</b><span data-condition>${esc(kindLabel)}</span><i>→</i></button>`;
-    el.querySelectorAll('.chip').forEach(c => c.onclick = () => { kindLabel = c.dataset.t; home(); });
-    addSinglePractice(el, pool(), p1Options, home, all.length);
+      <button class="cta primary" id="p1Start"><b><span data-size></span>問を始める</b><span data-condition></span><i>→</i></button>`;
+    addSinglePractice(el, pool(), p1Options, home, all.length, undefined, {
+      options: typeOptions,
+      value: kindLabel,
+      resetValue: 'すべて',
+      onChange: v => { kindLabel = v; home(); },
+    });
   }
   home();
 }

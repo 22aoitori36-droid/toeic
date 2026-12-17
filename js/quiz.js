@@ -1,4 +1,4 @@
-import { getSettings, setSettings, recordResult, getSolved, getQuestionFlags, setQuestionFlag, saveLastChoice } from './storage.js';
+import { load, getSettings, setSettings, recordResult, getSolved, getQuestionFlags, setQuestionFlag, saveLastChoice } from './storage.js';
 import { dateStr } from './srs.js';
 import { stopSpeech } from './speech.js';
 
@@ -249,7 +249,7 @@ export function bindQuizExit(el, results, timer, leave) {
   };
 }
 
-function addQuestionCount(el, kind, pool, total, onExam) {
+function addQuestionCount(el, kind, pool, total, onExam, typeSummary = '') {
   const exam = EXAM[kind];
   const saved = getSettings().questionCounts?.[kind];
   const count = Number.isSafeInteger(saved) && saved > 0 && saved <= total ? saved : DEFAULT_COUNT[kind];
@@ -262,18 +262,29 @@ function addQuestionCount(el, kind, pool, total, onExam) {
     <div class="question-count">
       <label for="count-${kind}">1回の問題数</label>
       <div><input id="count-${kind}" type="number" min="1" max="${total}" aria-describedby="countNote-${kind}" required inputmode="numeric" value="${count}"> 問</div>
-      <button class="btn sm" type="button" aria-label="本番と同じ${exam}問に設定">本番の${exam}問にする</button>
     </div>
     <p class="hint">本番の目安　Part ${part} は ${exam}問${kind === 'ls' ? '（応答問題）' : ''} ／ ${part <= 4 ? 'リスニング' : 'リーディング'}全体で100問</p>
-    <p id="countNote-${kind}" class="hint count-note" role="status"></p></details>`);
+    <p id="countNote-${kind}" class="hint count-note" role="status"></p></details>
+    <div class="count-seg" role="group" aria-label="1回の問題数">
+      <button class="count-seg-btn" type="button" data-count="5" aria-pressed="false">5問</button>
+      <button class="count-seg-btn" type="button" data-count="${exam}" aria-pressed="false">${exam}問</button>
+    </div>`);
   const input = el.querySelector('.question-count input');
   const note = el.querySelector('.count-note');
   const settings = el.querySelector('.practice-settings');
+  const segBtns = el.querySelectorAll('.count-seg-btn');
   const toggle = addPracticeMode(el, kind);
+  function syncCountSeg() {
+    const val = valid() ? input.valueAsNumber : NaN;
+    segBtns.forEach(btn => btn.setAttribute('aria-pressed', String(val === Number(btn.dataset.count))));
+  }
   function describe() {
     const label = PACE[kind] ? 'タイマー' : '本番モード';
-    settings.querySelector('summary span').textContent =
-      `${valid() ? input.valueAsNumber + '問' : '要確認'}・${label}${toggle.checked ? 'ON' : 'OFF'}`;
+    const parts = [];
+    if (typeSummary) parts.push(`種類：${typeSummary}`);
+    parts.push(valid() ? input.valueAsNumber + '問' : '要確認');
+    parts.push(`${label}${toggle.checked ? 'ON' : 'OFF'}`);
+    settings.querySelector('summary span').textContent = parts.join('・');
   }
   toggle.addEventListener('change', describe);
   describe();
@@ -286,6 +297,7 @@ function addQuestionCount(el, kind, pool, total, onExam) {
   }
   function validate() {
     describe();
+    syncCountSeg();
     const ok = valid();
     input.setAttribute('aria-invalid', String(!ok));
     if (ok) preview(input.valueAsNumber);
@@ -309,10 +321,14 @@ function addQuestionCount(el, kind, pool, total, onExam) {
   // 先に blur しても不正な入力を残し、直後の開始操作でも必ず検査する。
   input.onblur = commit;
   input.onkeydown = event => { if (event.key === 'Enter' && commit()) input.blur(); };
-  el.querySelector('.question-count button').onclick = () => {
-    input.value = exam;
-    if (commit()) onExam?.();
-  };
+  segBtns.forEach(btn => {
+    btn.onclick = () => {
+      const targetCount = Number(btn.dataset.count);
+      input.value = targetCount;
+      if (commit() && targetCount === exam) onExam?.();
+    };
+  });
+  syncCountSeg();
   preview(count);
   return (pool, start) => {
     if (!commit()) { settings.open = true; input.focus(); return; }
@@ -320,62 +336,109 @@ function addQuestionCount(el, kind, pool, total, onExam) {
   };
 }
 
-export function addSinglePractice(el, questions, options, onExit, total, onExam) {
+export function addSinglePractice(el, questions, options, onExit, total, onExam, typeFilter) {
   addPracticeGroups(el, questions, options.kind, total, (pool, count) => {
     runQuiz(el, { ...options, practice: true, items: shuffle(pool).slice(0, count), onExit });
-  }, onExam);
+  }, onExam, typeFilter);
 }
 
-// 分類は既存のジャンル・場面などで絞り込んだ後の設問に適用する。
-export function addPracticeGroups(el, questions, kind, total, start, onExam) {
-
+// 分類は全Part共通（収録問題／新規問題／要注意）。種類で絞り込んだ後の設問に適用する。
+export function addPracticeGroups(el, questions, kind, total, start, onExam, typeFilter) {
   const solved = getSolved();
   const flags = getQuestionFlags();
-  const groups = { 未記録: [], 学習済み: [], 要注意: [] };
-  for (const question of questions) {
-    const id = question.id;
-    const group = flags[id] ? '要注意' : solved[id] ? '学習済み' : '未記録';
-    groups[group].push(question);
+  const wrong = load('wrong', {});
+  const groups = {
+    収録問題: questions,
+    新規問題: questions.filter(q => !solved[q.id]),
+    要注意: questions.filter(q => flags[q.id] || wrong[q.id]),
+  };
+  const groupNames = ['収録問題', '新規問題', '要注意'];
+  const summaryCard = el.querySelector('.summary');
+  if (summaryCard) {
+    summaryCard.innerHTML = groupNames.map(name =>
+      `<div class="stat"><div class="num">${groups[name].length}</div><div class="lbl">${name}</div></div>`
+    ).join('');
   }
+  let activeGroup = Object.hasOwn(groups, el.dataset.practiceGroup) && groups[el.dataset.practiceGroup].length
+    ? el.dataset.practiceGroup
+    : '収録問題';
+  el.dataset.practiceGroup = activeGroup;
+
+  const groupBar = document.createElement('div');
+  groupBar.className = 'chips group-chips';
+  groupBar.setAttribute('role', 'group');
+  groupBar.setAttribute('aria-label', '問題の分類');
+  groupBar.innerHTML = groupNames.map(name => {
+    const count = groups[name].length;
+    return `<button type="button" class="chip group-chip" data-group="${name}" aria-pressed="${name === activeGroup}" ${count ? '' : 'disabled'}>${name}<span class="cn">${count}</span></button>`;
+  }).join('');
+  summaryCard?.after(groupBar);
+
+  const selectedTypeLabel = typeFilter
+    ? (typeFilter.options.find(o => o.value === typeFilter.value)?.label ?? '')
+    : '';
   const button = el.querySelector('.cta.primary');
-  const condition = button.querySelector('[data-condition]').textContent;
-  const state = document.createElement('select');
-  state.innerHTML = '<option value="">すべて</option>' + Object.entries(groups).map(([name, items]) =>
-    `<option value="${name}" ${items.length ? '' : 'disabled'}>${name}（${items.length}問）</option>`).join('');
-  if (Object.hasOwn(groups, el.dataset.practiceGroup)) state.value = el.dataset.practiceGroup;
-  const pool = () => groups[state.value] ?? questions;
-  const begin = addQuestionCount(el, kind, pool, total, onExam);
+  const pool = () => groups[activeGroup] ?? questions;
+  const begin = addQuestionCount(el, kind, pool, total, onExam, selectedTypeLabel);
   const settings = el.querySelector('.practice-settings');
   settings.open = el.dataset.practiceSettingsOpen === 'true';
   settings.addEventListener('toggle', () => { el.dataset.practiceSettingsOpen = String(settings.open); });
-  const summary = settings.querySelector('summary');
-  const chips = el.querySelector('.chips');
-  // Part 2 は応答と短い会話練習の入口を常に表示する。
-  if (kind === 'ls') settings.before(chips.previousElementSibling, chips);
-  else summary.after(chips.previousElementSibling, chips);
-  const label = document.createElement('label');
-  label.className = 'word-range';
-  label.append('学習状態', state);
-  settings.querySelector('.question-count').before(label);
-  label.insertAdjacentHTML('afterend', '<p class="hint">未記録は解答履歴のない問題です。以前の版で解いた問題も含みます。チェックした問題は「要注意」、その他の解答済みの問題は「学習済み」に入ります。</p>');
+
+  if (typeFilter) {
+    const typeLabelEl = document.createElement('label');
+    typeLabelEl.className = 'word-range';
+    const typeSelect = document.createElement('select');
+    typeSelect.className = 'practice-type';
+    typeSelect.innerHTML = typeFilter.options.map(o =>
+      `<option value="${esc(o.value)}" ${o.value === typeFilter.value ? 'selected' : ''}>${esc(o.label)}（${o.count}）</option>`
+    ).join('');
+    typeLabelEl.append('種類', typeSelect);
+    settings.querySelector('.question-count').before(typeLabelEl);
+    typeSelect.onchange = () => {
+      el.dataset.practiceFocus = 'type';
+      typeFilter.onChange(typeSelect.value);
+    };
+    if (el.dataset.practiceFocus === 'type') {
+      delete el.dataset.practiceFocus;
+      typeSelect.focus({ preventScroll: true });
+    }
+  }
+
   const clear = document.createElement('button');
   clear.type = 'button';
   clear.className = 'btn sm';
   clear.textContent = '条件を解除';
   clear.onclick = () => {
-    state.value = '';
     delete el.dataset.practiceGroup;
-    chips.querySelector('button')?.click();
+    if (typeFilter && typeFilter.value !== typeFilter.resetValue) {
+      typeFilter.onChange(typeFilter.resetValue);
+    } else {
+      activeGroup = '収録問題';
+      groupBar.querySelectorAll('.group-chip').forEach(b =>
+        b.setAttribute('aria-pressed', String(b.dataset.group === activeGroup)));
+      update();
+    }
   };
   button.after(clear);
+
   const update = () => {
-    button.querySelector('[data-condition]').textContent = [condition, state.value].filter(Boolean).join('・');
+    const typePart = selectedTypeLabel && selectedTypeLabel !== 'すべて' ? selectedTypeLabel : '';
+    button.querySelector('[data-condition]').textContent = [typePart, activeGroup].filter(Boolean).join('・');
     el.querySelector('.question-count input').dispatchEvent(new Event('input'));
     button.disabled = !pool().length;
     clear.hidden = !button.disabled;
     if (button.disabled) el.querySelector('.count-note').textContent = 'この条件に合う問題がありません。';
   };
-  state.onchange = () => { el.dataset.practiceGroup = state.value; update(); };
+  groupBar.querySelectorAll('.group-chip').forEach(chip => {
+    chip.onclick = () => {
+      if (chip.disabled) return;
+      activeGroup = chip.dataset.group;
+      el.dataset.practiceGroup = activeGroup;
+      groupBar.querySelectorAll('.group-chip').forEach(b =>
+        b.setAttribute('aria-pressed', String(b.dataset.group === activeGroup)));
+      update();
+    };
+  });
   update();
   button.onclick = () => { delete el.dataset.practiceSettingsOpen; begin(pool(), start); };
 }

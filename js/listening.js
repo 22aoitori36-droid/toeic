@@ -1,8 +1,7 @@
 import { choicesTr } from './trhtml.js';
 import { esc, addSinglePractice } from './quiz.js';
 import { speechSupported, bindPlayback, playRow, splitSentences, speak, scaledRate, englishVoices, playSegments, stopSpeech, unlockAudio } from './speech.js';
-import { load, getSettings, setSettings } from './storage.js';
-import { dateStr } from './srs.js';
+import { getSettings, setSettings } from './storage.js';
 
 const TALK_LABEL = '短い会話・アナウンス練習';
 const TYPES = { '応答': 'response', [TALK_LABEL]: 'talk' };
@@ -203,29 +202,32 @@ export function renderListening(el, data) {
       el.innerHTML = `<div class="empty">このブラウザは読み上げに対応していません。</div>`;
       return;
     }
-    const wrong = load('wrong', {});
-    const today = load('log', {})[dateStr()]?.ls ?? [0, 0];
-    const wrongCount = all.filter(q => wrong[q.id]).length;
     const pool = () => TYPES[typeLabel] ? all.filter(q => q.type === TYPES[typeLabel]) : all;
-    const scoped = pool().length;
-    const filtered = scoped !== all.length;
+    const typeOptions = Object.entries(TYPES).map(([t, v]) => ({
+      value: t,
+      label: t,
+      count: v ? all.filter(q => q.type === v).length : all.length,
+    }));
     el.innerHTML = `
-      <div class="summary">
-        <div class="stat"><div class="num">${filtered ? `${scoped}<small> / ${all.length}</small>` : all.length}</div><div class="lbl">${filtered ? `${esc(typeLabel)}｜全体` : '収録問題'}</div></div>
-        <div class="stat"><div class="num">${today[1]}</div><div class="lbl">このPartの今日の解答</div></div>
-        <div class="stat"><div class="num">${wrongCount}</div><div class="lbl">復習待ち</div></div>
-      </div>
-      <h2 class="sec">種類</h2>
-      <div class="chips">${Object.entries(TYPES).map(([t, v]) => {
-        const c = v ? all.filter(q => q.type === v).length : all.length;
-        return `<button class="chip" data-t="${esc(t)}" aria-pressed="${t === typeLabel}">${esc(t)}<span class="cn">${c}</span></button>`;
-      }).join('')}</div>
+      <div class="summary"></div>
       ${typeLabel === TALK_LABEL ? '<p class="hint">会話・説明文を聞き、1問ずつ答えます。</p>' : ''}
       <p class="hint" style="margin-top:12px">音声を聞いて答えます。画面に英文は出ません。</p>
       <part2-sound-check></part2-sound-check>
-      <button class="cta primary" id="lsStart"><b><span data-size></span>問を始める</b><span data-condition>${esc(typeLabel)}</span><i>→</i></button>`;
-    el.querySelectorAll('.chip').forEach(c => c.onclick = () => { typeLabel = c.dataset.t; home(); });
-    addSinglePractice(el, pool(), lsOptions, home, all.length, () => { typeLabel = '応答'; home(); });
+      <button class="cta primary" id="lsStart"><b><span data-size></span>問を始める</b><span data-condition></span><i>→</i></button>`;
+    addSinglePractice(
+      el,
+      pool(),
+      lsOptions,
+      home,
+      all.length,
+      () => { if (typeLabel !== '応答') { typeLabel = '応答'; home(); } },
+      {
+        options: typeOptions,
+        value: typeLabel,
+        resetValue: '応答',
+        onChange: v => { typeLabel = v; home(); },
+      }
+    );
   }
 
   home();
