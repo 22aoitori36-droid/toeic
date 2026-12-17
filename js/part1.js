@@ -62,6 +62,17 @@ export const p1Options = {
     const words = (q.words ?? []).map(w => `<li><b>${esc(w.en)}</b> ${esc(w.ja)}</li>`).join('');
     return `${choicesTr(q)}${words ? `<div class="point"><div class="pt">語彙</div><ul class="vlist">${words}</ul></div>` : ''}${creditHtml(q.credit)}`;
   },
+  reviewSource: q => `<div class="split-p1-media">
+    <figure class="photo"><button type="button" class="photo-zoom" aria-label="写真を拡大表示"><img src="${esc(q.image)}" alt="" decoding="async"><span class="photo-hint">タップで拡大</span></button></figure>
+    ${playRow()}
+    ${creditHtml(q.credit)}
+  </div>`,
+  reviewQuestion: q => `<div class="qmeta"><span class="tag subj">写真描写</span><span class="tag">${KIND_NAME[q.kind] ?? ''}</span>${audioMap[q.id] ? '<span class="tag">固定音声</span>' : ''}</div>
+    <p class="qtext">写真を見て、最も適切な文を選びましょう。</p>`,
+  reviewExtra: q => {
+    const words = (q.words ?? []).map(w => `<li><b>${esc(w.en)}</b> ${esc(w.ja)}</li>`).join('');
+    return `${choicesTr(q)}${words ? `<div class="point"><div class="pt">語彙</div><ul class="vlist">${words}</ul></div>` : ''}`;
+  },
   genre: 'Part 1',
   summaryText: q => q.choices[q.answer],
   summaryTag: q => KIND_NAME[q.kind] ?? '',

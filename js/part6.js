@@ -1,5 +1,6 @@
 import { addSetPractice } from './setquiz.js';
 import { esc } from './quiz.js';
+import { bilingualPart6Html } from './bilingual.js';
 
 
 // 本文の [1]〜[4] を、現在の空所（強調）・他の空所（番号だけ）・解答済み（正解の文）に置き換える
@@ -18,6 +19,8 @@ export const p6Options = {
     <p class="qtext">空所 <b>${n}</b> に入る最も適切なものを選びましょう。</p>`,
   extra: (q, set, n, showFull) => showFull && set.translation_ja
     ? `<div class="point"><div class="pt">全文の訳</div><p class="tr">${esc(set.translation_ja)}</p></div>` : '',
+  reviewSource: (set, { filled, n }) => bilingualPart6Html(set, filled, n),
+  reviewExtra: () => '',
   genre: q => `P6 ${q.kind}`,
   summaryText: (set, q, n) => `空所 ${n}（${q.kind}）`,
 };

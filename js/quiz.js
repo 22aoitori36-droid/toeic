@@ -1,6 +1,7 @@
 import { load, getSettings, setSettings, recordResult, recordHistory, getSolved, getQuestionFlags, setQuestionFlag, saveLastChoice } from './storage.js';
 import { dateStr } from './srs.js';
 import { stopSpeech } from './speech.js';
+import { setSplitMode, scrollSourceToEvidence } from './bilingual.js';
 
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -456,9 +457,10 @@ export function runQuiz(el, opts) {
   document.body.classList.add('inquiz');
   window.scrollTo(0, 0);
 
-  const leave = () => { timer?.stop(); stopSpeech(); document.body.classList.remove('inquiz'); onExit(); window.scrollTo(0, 0); };
+  const leave = () => { timer?.stop(); stopSpeech(); setSplitMode(false); document.body.classList.remove('inquiz'); onExit(); window.scrollTo(0, 0); };
 
   function show() {
+    setSplitMode(false);
     window.scrollTo(0, 0);
     if (i >= items.length) return showResults(el, results, opts, leave, timer, skipped);
     const q = items[i];
@@ -510,6 +512,44 @@ export function runQuiz(el, opts) {
     recordResult(dateStr(), kind, q.id, ok, review, q.genre);
     recordHistory(kind, q.id, k, ok);
     saveLastChoice(q.id, k);
+    if (opts.reviewSource) {
+      setSplitMode(true);
+      const qHtml = (opts.reviewQuestion ?? question)(q);
+      const extraHtml = (opts.reviewExtra ?? extra)?.(q) ?? '';
+      el.innerHTML = `
+        <div class="qbar">
+          <button class="btn sm exit-button" id="qExit">終了</button>
+          <span class="cnt">${i + 1}/${items.length}（残り${items.length - i - 1}問）</span>
+          <div class="prog"><span style="width:${(i + 1) / items.length * 100}%"></span></div>
+        </div>
+        <div class="split-review">
+          <section class="split-source" aria-label="本文と訳">${opts.reviewSource(q)}</section>
+          <section class="split-explain" aria-label="解説">
+            <div class="qcard">${qHtml}</div>
+            <ul class="choices">${q.choices.map((choice, idx) => `
+              <li class="choice ${idx === q.answer ? 'is-correct' : idx === k ? 'is-wrong' : 'is-dim'}">
+                <span class="key">${LETTERS[idx]}</span><span class="ctext">${esc(choice)}</span>${choiceBadgeHtml(idx, q.answer, k)}
+              </li>`).join('')}</ul>
+            <div id="qFb"><div class="fb">
+              <div class="verdict ${ok ? 'ok' : 'ng'}"><span class="mark">${ok ? '○' : '×'}</span>
+                <div><b>${ok ? '正解' : '不正解'}</b><span>正解は ${LETTERS[q.answer]}. ${esc(q.choices[q.answer])}</span></div></div>
+              ${answerReason(q.explanation_ja)}<div class="expl">${answerReason(q.explanation_ja, true)}${extraHtml}</div>
+            </div></div>
+          </section>
+        </div>
+        <div class="actionbar split-actionbar"><div class="in">
+          <button class="btn primary wide" id="qNext">${i + 1 >= items.length ? '結果を見る' : '次の問題へ'}</button>
+        </div></div>`;
+      if (playback) playback.render = null;
+      bind?.(el, q);
+      bindQuizExit(el, results, timer, leave);
+      el.querySelector('#qFb .expl').after(answerTime(duration));
+      addQuestionFlag(el, q.id);
+      questionTools(el, kind, q.id, q.sentence || q.script || q.question);
+      afterAnswer?.(el, q);
+      el.querySelector('#qNext').onclick = () => { stopSpeech(); setSplitMode(false); i++; show(); };
+      return;
+    }
     if (kind === 'p5') {
       const blank = el.querySelector('.qcard .blank');
       if (blank) {
@@ -585,6 +625,7 @@ export function showResults(el, results, opts, leave, timer, skipped = 0) {
   const homeLabel = opts.homeLabel ?? (el.id === 'view-stats' ? '記録に戻る' : '演習の設定に戻る');
   function list(index) {
     stopSpeech();
+    setSplitMode(false);
     el.innerHTML = `
       <button class="btn wide" id="qHome">${homeLabel}</button>
       <div class="score session-score">${results.length
@@ -620,6 +661,68 @@ export function showResults(el, results, opts, leave, timer, skipped = 0) {
     stopSpeech();
     const { q, id, set, n, chosen, ok } = results[index];
     const { filled, showFull, allAnswered = showFull } = results[index];
+    if (opts.reviewSource) {
+      setSplitMode(true);
+      const sameSetIndices = set
+        ? results.map((r, idx) => r.set === set ? idx : -1).filter(idx => idx >= 0)
+        : [];
+      const qLabelPrefix = opts.kind === 'p6' ? '空所' : '設問';
+      const qHtml = (opts.reviewQuestion ?? question)(q, set, n);
+      const extraHtml = (opts.reviewExtra ?? extra)?.(q, set, n, true) ?? '';
+      const tabsHtml = sameSetIndices.length > 1 ? `<div class="set-q-tabs" role="tablist" aria-label="このセットの設問">
+        ${sameSetIndices.map(rIdx => {
+          const rec = results[rIdx];
+          return `<button type="button" class="set-q-tab ${rec.ok ? 'is-ok' : 'is-ng'}" role="tab" data-ridx="${rIdx}" aria-selected="${rIdx === index}">
+            ${qLabelPrefix}${rec.n} <span class="tab-mark">${rec.ok ? '○' : '×'}</span>
+          </button>`;
+        }).join('')}
+      </div>` : '';
+      el.innerHTML = `
+        <div class="qbar">
+          <button class="btn sm" id="qResults">結果一覧</button>
+          <span class="cnt">${index + 1} / ${results.length}</span>
+          <button class="btn sm" id="qHome">${homeLabel}</button>
+        </div>
+        <div class="split-review">
+          <section class="split-source" aria-label="本文と訳">${opts.reviewSource(set ?? q, { n, q, filled, answered: true, showFull: true })}</section>
+          <section class="split-explain" aria-label="解説">
+            ${tabsHtml}
+            <div class="qcard">${qHtml}</div>
+            <ul class="choices">${q.choices.map((choice, k) => `
+              <li class="choice ${k === q.answer ? 'is-correct' : k === chosen ? 'is-wrong' : 'is-dim'}">
+                <span class="key">${LETTERS[k]}</span><span class="ctext">${esc(choice)}</span>${choiceBadgeHtml(k, q.answer, chosen)}
+              </li>`).join('')}</ul>
+            <div id="qFb"><div class="fb">
+              <div class="verdict ${ok ? 'ok' : 'ng'}"><span class="mark">${ok ? '○' : '×'}</span>
+                <div><b>${ok ? '正解' : '不正解'}</b><span>自分の答え ${LETTERS[chosen]} ／ 正解 ${LETTERS[q.answer]}</span></div></div>
+              ${answerReason(q.explanation_ja)}<div class="expl">${answerReason(q.explanation_ja, true)}
+                ${set && !allAnswered ? (showFull ? singlePartialNotice : partialNotice) : ''}${extraHtml}</div>
+            </div></div>
+          </section>
+        </div>
+        <div class="actionbar split-actionbar"><div class="in two">
+          <button class="btn" id="qPrev" ${index ? '' : 'disabled'}>前の問題</button>
+          <button class="btn primary" id="qNext">${index + 1 < results.length ? '次の問題' : '結果一覧'}</button>
+        </div></div>`;
+      bind?.(el, set ?? q);
+      questionTools(el, opts.kind, id, q.sentence || q.script || q.question || set?.passage);
+      el.querySelector('#qFb .expl').after(answerTime(results[index].duration));
+      addQuestionFlag(el, id);
+      afterAnswer?.(el, q);
+      el.querySelectorAll('.set-q-tab').forEach(tab => {
+        tab.onclick = () => {
+          const targetIdx = Number(tab.dataset.ridx);
+          if (targetIdx !== index) detail(targetIdx);
+        };
+      });
+      el.querySelector('#qResults').onclick = () => list(index);
+      el.querySelector('#qHome').onclick = leave;
+      el.querySelector('#qPrev').onclick = () => detail(index - 1);
+      el.querySelector('#qNext').onclick = () => index + 1 < results.length ? detail(index + 1) : list(index);
+      requestAnimationFrame(() => scrollSourceToEvidence(el, true));
+      return;
+    }
+    setSplitMode(false);
     el.innerHTML = `
       <div class="qbar">
         <button class="btn sm" id="qResults">結果一覧</button>
