@@ -4,7 +4,7 @@ import { getKnownWords, getSettings, setSettings } from './storage.js';
 import { playSegments, stopSpeech, speechSupported, scaledRate, normalizeSpeed, speedControl, bindSpeedControl, unlockAudio } from './speech.js';
 import { BLOCK, rangeLabel, priorityOptions, priorityLabel } from './vocablist.js';
 
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const TARGETS = [
   ['all', 'すべて'], ['unsure', 'あやしい単語'], ['known', '覚えた単語'],

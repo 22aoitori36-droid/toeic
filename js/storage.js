@@ -1,6 +1,6 @@
 const PREFIX = 'toeic.';
 const SCHEMA = 3;
-const LEARNING_KEYS = ['srs', 'flag', 'log', 'wrong', 'genre', 'solved', 'qflag', 'known', 'vseen', 'history', 'mock.history', 'mock.progress', 'plan'];
+const LEARNING_KEYS = ['srs', 'flag', 'log', 'wrong', 'genre', 'solved', 'qflag', 'known', 'vseen', 'history', 'mock.history', 'mock.progress', 'plan', 'ui.lastChoice'];
 const HISTORY_MAX = 1000;
 const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 

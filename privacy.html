@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FAF7F0" media="(prefers-color-scheme: light)">
@@ -36,34 +37,45 @@
 
       <section>
         <h2>2. お問い合わせ・誤り報告について</h2>
-        <p>本サービスでは、問題の誤り報告や改善の要望、お問い合わせを受け付けるため、Googleフォームを利用しています。フォームへの送信は任意です。</p>
-        <p>送信された内容と、返信先の連絡先が入力された場合はその連絡先を、お問い合わせへの対応とサービスの改善のために利用します。</p>
-        <p>問題画面の「問題の誤りを報告」リンクからフォームを開くと、報告の対象を特定するため、問題のPart・問題ID・問題文の冒頭部分があらかじめ入力された状態になります。</p>
+        <p>本サービスでは、問題の誤り報告や改善の要望、お問い合わせを受け付けるため、Googleフォームを利用しています。フォームへの入力・送信は任意です。</p>
+        <p>問題画面の「問題の誤りを報告」リンクや「ご意見・改善案を送る」リンクをクリックした時点で、報告区分や対象の問題情報（Part・問題ID・問題文の冒頭部分）が事前入力パラメータ（URLパラメータ）としてGoogle LLCのGoogleフォームへ送信されます。これらのパラメータに利用者の学習記録や個人情報は含まれません。</p>
+        <p>フォームから送信された内容と、返信先の連絡先が入力された場合はその連絡先を、お問い合わせへの対応とサービスの改善のために利用します。</p>
         <p>送信内容は、Googleフォームを通じてGoogle LLCのサービス上で取り扱われます。送信内容は対応と改善に必要な期間だけ保管し、不要になった時点で削除します。</p>
       </section>
 
       <section>
-        <h2>3. アクセス情報について</h2>
-        <p>本サービスはGitHub Pagesで公開しています。GitHub Pagesでは、セキュリティ確保のため、運営元のGitHub社が訪問者のIPアドレスを記録・保存します。詳しくは、GitHubのプライバシーステートメントをご確認ください。</p>
+        <h2>3. 音声読み上げ機能について</h2>
+        <p>本サービスでは、あらかじめ収録した固定音声（MP3）を優先して再生し、固定音声がない場合やオフライン時などにはブラウザ／OSの音声合成機能（Web Speech API）を利用します。</p>
+        <p>音声合成では端末内の音声を優先して使用しますが、オンライン音声を選択した場合や端末内に利用可能な音声がない場合には、ブラウザ／OSが提供するオンライン音声合成が使用されることがあります。その場合、読み上げ対象の単語・例文・問題文がブラウザ／OSの音声提供元（Microsoft、Google等）へ送信される可能性があります。学習記録や個人情報が送信されることはありません。</p>
+      </section>
+
+      <section>
+        <h2>4. アクセス情報について</h2>
+        <p>本サービスはGitHub Pagesで公開しています。アクセス時には、運営元のGitHub社により通常のアクセスログ（IPアドレス等）が記録・処理されることがあります。詳しくは、GitHubのプライバシーステートメントをご確認ください。</p>
         <p>本サービスでは、アクセス解析ツールを使用していません。</p>
       </section>
 
       <section>
-        <h2>4. 広告について</h2>
+        <h2>5. 外部リンクについて</h2>
+        <p>本サービス内には、InstagramおよびX（旧Twitter）のアカウントや、写真の出典ページ等への外部リンクが含まれます。外部リンク先における個人情報の取り扱いについては、各リンク先のプライバシーポリシー等をご確認ください。</p>
+      </section>
+
+      <section>
+        <h2>6. 広告について</h2>
         <p>現在、本サービスでは広告を配信していません。将来的に広告やアクセス解析ツールを導入する場合は、本ポリシーを改定し、本ページでお知らせします。</p>
       </section>
 
       <section>
-        <h2>5. お問い合わせ先</h2>
+        <h2>7. お問い合わせ先</h2>
         <p>本ポリシーに関するお問い合わせは、<a href="mailto:qloopenglish.jp@gmail.com">qloopenglish.jp@gmail.com</a> までご連絡ください。</p>
       </section>
 
       <section>
-        <h2>6. 改定</h2>
+        <h2>8. 改定</h2>
         <p>本ポリシーは、必要に応じて改定されることがあります。改定後の内容は、本ページに掲載した時点から効力を持ちます。</p>
       </section>
 
-      <p class="legal-date">2026年12月16日 制定</p>
+      <p class="legal-date">2026年12月16日 制定／2026年12月17日 改定</p>
     </article>
 
     <nav class="legal-nav" aria-label="関連ページ">
@@ -77,10 +89,6 @@
     <p lang="en">TOEIC is a registered trademark of ETS. This product is not endorsed or approved by ETS.</p>
   </footer>
 </div>
-<script type="module">
-  import { getSettings } from './js/storage.js';
-  const theme = getSettings().theme;
-  if (theme && theme !== 'auto') document.documentElement.dataset.theme = theme;
-</script>
+<script type="module" src="js/legal-theme.js"></script>
 </body>
 </html>

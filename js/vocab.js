@@ -7,7 +7,7 @@ import { renderVocabList, rangeOptions, inRange, priorityLabel, rangeLabel, BLOC
 import { renderVocabListen } from './vocabaudio.js';
 import { formLink } from './forms.js';
 
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 let vocabAudio = {};
 fetch('data/vocab-audio.json', { cache: 'no-cache' })

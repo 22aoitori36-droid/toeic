@@ -39,6 +39,7 @@ class Part2SoundCheck extends HTMLElement {
       </div>
       <p class="hint">本番の練習は収録済みの固定音声を優先します（オフライン時など取得できない場合は端末の読み上げを使います）。</p>
       <label class="word-range">端末の英語の声<select data-voice></select></label>
+      <p class="hint" data-voice-note></p>
       <label class="word-range">A・B・Cの間隔<select data-gap></select></label>
       <div class="chips" style="margin-top:8px">
         <button type="button" class="btn sm" data-choices>選択肢の間隔を試す</button>
@@ -46,12 +47,29 @@ class Part2SoundCheck extends HTMLElement {
       </div>
       <p class="hint" role="status"></p></details>`;
     const voice = this.querySelector('[data-voice]');
+    const voiceNote = this.querySelector('[data-voice-note]');
     const gap = this.querySelector('[data-gap]');
     const status = this.querySelector('[role="status"]');
+    const updateVoiceNote = () => {
+      const list = englishVoices();
+      const chosen = selectedVoice();
+      const hasLocal = list.some(v => v.localService);
+      if (chosen && !chosen.localService) {
+        voiceNote.textContent = 'オンライン音声が選ばれています。読み上げ対象の英文がブラウザ／OSの音声提供元へ送信されることがあります。';
+      } else if (!chosen && list.length && !hasLocal) {
+        voiceNote.textContent = '端末内の英語音声が見つからないため、オンライン音声が使われることがあります（読み上げ対象の英文が音声提供元へ送信される可能性があります）。';
+      } else {
+        voiceNote.textContent = '端末内の音声を優先して読み上げます。オンライン音声を選ぶと、読み上げ対象の英文がブラウザ／OSの音声提供元へ送信されることがあります。';
+      }
+    };
     const refresh = () => {
-      voice.replaceChildren(new Option('端末の自動選択', ''));
-      for (const v of englishVoices()) voice.add(new Option(`${v.name}（${v.lang}）`, v.voiceURI));
+      voice.replaceChildren(new Option('端末内音声を優先（自動選択）', ''));
+      for (const v of englishVoices()) {
+        const kind = v.localService ? '端末内' : 'オンライン';
+        voice.add(new Option(`${v.name}（${v.lang}・${kind}）`, v.voiceURI));
+      }
       voice.value = selectedVoice()?.voiceURI ?? '';
+      updateVoiceNote();
     };
     this.events = new AbortController();
     const options = { signal: this.events.signal };
@@ -65,7 +83,7 @@ class Part2SoundCheck extends HTMLElement {
       stopSpeech();
       status.textContent = '';
     };
-    voice.onchange = () => { stop(); setSettings({ part2Voice: voice.value }); };
+    voice.onchange = () => { stop(); setSettings({ part2Voice: voice.value }); updateVoiceNote(); };
     gap.onchange = () => { stop(); setSettings({ part2Gap: Number(gap.value) }); };
     const preview = async texts => {
       stop();
