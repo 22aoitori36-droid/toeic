@@ -3848,5 +3848,1006 @@
         ]
       }
     ]
+  },
+  {
+    "id": "s651",
+    "docType": "レビュー",
+    "title": "湖畔のレストランの口コミ",
+    "passage": "Review: Lakeside Bistro (4 out of 5 stars)\nI visited Lakeside Bistro last weekend with three colleagues, and we were [1] impressed by the quality of the food. The grilled salmon was cooked perfectly, and the vegetables were clearly fresh. [2] Service was friendly, but we had to wait nearly twenty minutes for a table even though we had made a reservation. The manager [3] for the delay and offered each of us a free dessert. Prices are slightly higher than at nearby restaurants, [4] I think the portions and the lakeside view make it worth the cost. I will certainly return.",
+    "translation_ja": "レビュー：レイクサイド・ビストロ（5つ星中4つ）\n先週末、同僚3人とレイクサイド・ビストロを訪れ、私たちは料理の質に非常に感銘を受けました。サーモンのグリルは完璧に焼かれ、野菜も明らかに新鮮でした。食堂は明るく、私たちのテーブルからは湖がすてきに見えました。接客は親切でしたが、予約をしていたにもかかわらず、席に着くまでに20分近く待たされました。支配人は遅れを謝罪し、私たち全員に無料のデザートを出してくれました。価格は近隣の店より少し高めですが、量と湖畔の景色を考えれば、それだけの価値があると思います。必ずまた訪れるつもりです。",
+    "questions": [
+      {
+        "kind": "文法",
+        "choices": [
+          "extremely",
+          "extreme",
+          "extremity",
+          "extremes"
+        ],
+        "answer": 0,
+        "explanation_ja": "過去分詞 impressed を修飾するのは副詞なので extremely。",
+        "choices_ja": [
+          "非常に（副詞）",
+          "極端な（形容詞）",
+          "極限（名詞）",
+          "極端なもの（名詞の複数）"
+        ]
+      },
+      {
+        "kind": "文挿入",
+        "choices": [
+          "My flight to Chicago was delayed because of heavy snow.",
+          "The restaurant will be closed for renovation until next spring.",
+          "The dining room was bright, and our table had a lovely view of the lake.",
+          "Please send your application to the personnel office by Friday."
+        ],
+        "answer": 2,
+        "explanation_ja": "料理の感想に続き、店内の様子と景色を述べるのが自然。他は話題が外れる。",
+        "choices_ja": [
+          "シカゴ行きの私の便は大雪のため遅れました。",
+          "そのレストランは来春まで改装のため休業します。",
+          "食堂は明るく、私たちのテーブルからは湖がすてきに見えました。",
+          "応募書類は金曜日までに人事部へお送りください。"
+        ]
+      },
+      {
+        "kind": "語彙",
+        "choices": [
+          "excused",
+          "apologized",
+          "regretted",
+          "forgave"
+        ],
+        "answer": 1,
+        "explanation_ja": "遅れに対して謝罪した、の意味で apologized for が適切。",
+        "choices_ja": [
+          "許した（excuse）",
+          "謝罪した",
+          "後悔した",
+          "許した（forgive）"
+        ]
+      },
+      {
+        "kind": "文法",
+        "choices": [
+          "so",
+          "because",
+          "unless",
+          "but"
+        ],
+        "answer": 3,
+        "explanation_ja": "「高いが、価値がある」と対比になるので逆接の but。",
+        "choices_ja": [
+          "だから",
+          "なぜなら",
+          "～でない限り",
+          "しかし"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s652",
+    "docType": "レビュー",
+    "title": "ワイヤレスイヤホンの購入者レビュー",
+    "passage": "Customer Review: SoundPeak Wireless Earbuds\nRating: 4 out of 5\nI bought these earbuds two months ago for my daily commute, and they have [1] my expectations in most areas. The sound is clear, and the battery lasts about eight hours on a single charge. [2] Pairing with my phone took less than a minute. My only complaint is that the charging case is [3] larger than I expected, so it does not fit easily in a small pocket. The company's support team was helpful when I asked about replacement ear tips. These earbuds are a good choice [4] anyone who wants good sound at a reasonable price.",
+    "translation_ja": "お客様レビュー：サウンドピーク・ワイヤレスイヤホン\n評価：5点中4点\n毎日の通勤用に2か月前にこのイヤホンを買いましたが、ほとんどの点で期待どおりでした。音は澄んでおり、バッテリーは1回の充電で約8時間もちます。設定もとても簡単でした。スマートフォンとのペアリングは1分もかかりませんでした。唯一の不満は、充電ケースが想像よりずっと大きく、小さなポケットには入れにくいことです。交換用のイヤーチップについて尋ねたとき、会社のサポート担当者は親切でした。手頃な価格で良い音を求める人には、これらのイヤホンは良い選択です。",
+    "questions": [
+      {
+        "kind": "語彙",
+        "choices": [
+          "invited",
+          "met",
+          "joined",
+          "hoped"
+        ],
+        "answer": 1,
+        "explanation_ja": "「期待に応える」は meet expectations。",
+        "choices_ja": [
+          "招いた",
+          "満たした／応えた",
+          "加わった",
+          "望んだ"
+        ]
+      },
+      {
+        "kind": "文挿入",
+        "choices": [
+          "The battery in my old camera lasted only two hours.",
+          "I returned the earbuds to the store on the same day.",
+          "Several musicians performed at the electronics fair.",
+          "Setting them up was also very easy."
+        ],
+        "answer": 3,
+        "explanation_ja": "音とバッテリーの良い点に続き、次の「ペアリングが1分」へつながるのは設定の簡単さ。",
+        "choices_ja": [
+          "古いカメラのバッテリーは2時間しかもちませんでした。",
+          "私は同じ日にそのイヤホンを店に返品しました。",
+          "電子機器の見本市で数人の音楽家が演奏しました。",
+          "設定もとても簡単でした。"
+        ]
+      },
+      {
+        "kind": "文法",
+        "choices": [
+          "much",
+          "very",
+          "more",
+          "most"
+        ],
+        "answer": 0,
+        "explanation_ja": "比較級 larger を強めるのは much。very は比較級を修飾できない。",
+        "choices_ja": [
+          "ずっと（比較級を強める）",
+          "とても（原級を強める）",
+          "もっと",
+          "最も"
+        ]
+      },
+      {
+        "kind": "文法",
+        "choices": [
+          "of",
+          "at",
+          "for",
+          "by"
+        ],
+        "answer": 2,
+        "explanation_ja": "a good choice for anyone「～にとって良い選択」。",
+        "choices_ja": [
+          "～の",
+          "～で",
+          "～にとって／～向けの",
+          "～によって"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s653",
+    "docType": "案内",
+    "title": "地域センターの春の講座の申込案内",
+    "passage": "Greenfield Community Center: Spring Class Registration\nRegistration for spring classes begins on Monday, March 3, and will continue until all seats are filled. Classes [1] pottery, digital photography, beginner Spanish, and yoga for all levels. [2] Residents of Greenfield may register online or at the front desk, and a ten percent discount is [3] to those who sign up for two or more classes. Participants should bring [4] own materials, except in the pottery class, where clay is provided. Fees must be paid in full at the time of registration.",
+    "translation_ja": "グリーンフィールド地域センター：春の講座の申込み\n春の講座の申込みは3月3日月曜日に始まり、定員に達するまで続きます。講座には、陶芸、デジタル写真、スペイン語の初級、全レベル対象のヨガがあります。各講座は週1回、8週間にわたって開かれます。グリーンフィールドの住民は、オンラインまたは受付で申し込むことができ、2講座以上を申し込む方には10パーセント割引が提供されます。参加者は、粘土が用意される陶芸講座を除き、自分の材料を持参してください。料金は申込み時に全額をお支払いください。",
+    "questions": [
+      {
+        "kind": "語彙",
+        "choices": [
+          "attend",
+          "carry",
+          "include",
+          "gather"
+        ],
+        "answer": 2,
+        "explanation_ja": "講座に陶芸などが「含まれる」の意味で include。",
+        "choices_ja": [
+          "出席する",
+          "運ぶ",
+          "含む",
+          "集まる"
+        ]
+      },
+      {
+        "kind": "文挿入",
+        "choices": [
+          "Each class meets once a week for eight weeks.",
+          "The center will be closed for repairs throughout the spring.",
+          "Tickets for the winter concert are almost sold out.",
+          "Most participants have never visited the city before."
+        ],
+        "answer": 0,
+        "explanation_ja": "講座の紹介に続き、開催頻度や期間を述べるのが自然。2つ目は講座の実施と矛盾する。",
+        "choices_ja": [
+          "各講座は週1回、8週間にわたって開かれます。",
+          "当センターは春の間ずっと修理のため閉館します。",
+          "冬のコンサートのチケットはほぼ売り切れです。",
+          "参加者の大半はこの市を訪れたことがありません。"
+        ]
+      },
+      {
+        "kind": "文法",
+        "choices": [
+          "offer",
+          "offers",
+          "offering",
+          "offered"
+        ],
+        "answer": 3,
+        "explanation_ja": "discount is の後で受け身「提供される」となる過去分詞 offered。",
+        "choices_ja": [
+          "提供する（原形）",
+          "提供する（三単現）",
+          "提供すること",
+          "提供される（過去分詞）"
+        ]
+      },
+      {
+        "kind": "文法",
+        "choices": [
+          "them",
+          "their",
+          "theirs",
+          "they"
+        ],
+        "answer": 1,
+        "explanation_ja": "名詞 own materials の前に置く所有格 their。",
+        "choices_ja": [
+          "彼らを（目的格）",
+          "彼らの（所有格）",
+          "彼らのもの",
+          "彼らは（主格）"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s654",
+    "docType": "手紙",
+    "title": "マーケティング職への応募の手紙",
+    "passage": "Helen Alvarez, Human Resources Manager\nBrightline Media\nDear Ms. Alvarez,\nI am writing to apply for the marketing coordinator position that was [1] on your Web site last week. For the past four years, I have worked at Cortez Foods, where I manage social media campaigns and organize customer events. [2] Under my direction, the company's online followers increased by sixty percent in a single year. I am [3] interested in Brightline Media because of its commitment to local businesses. I have attached my résumé and two letters of reference. I would welcome the chance to discuss my qualifications with you [4] your convenience.\nSincerely,\nDaniel Okafor",
+    "translation_ja": "ヘレン・アルバレス 人事部長\nブライトライン・メディア\nアルバレス様\n先週、貴社のウェブサイトで募集されていたマーケティング・コーディネーターの職に応募したく、ご連絡いたします。過去4年間、私はコルテス・フーズに勤務し、ソーシャルメディアのキャンペーンを管理し、顧客向けイベントを企画してまいりました。その役割の中で、私は文章力とデータ分析の力を身につけました。私の指揮のもと、同社のオンラインのフォロワーは1年で60パーセント増えました。私は、地元企業への貴社の取り組みから、特にブライトライン・メディアに関心を持っております。履歴書と推薦状2通を添付いたしました。ご都合のよいときに、私の資格についてお話しする機会をいただければ幸いです。\n敬具\nダニエル・オカフォー",
+    "questions": [
+      {
+        "kind": "語彙",
+        "choices": [
+          "attended",
+          "deposited",
+          "completed",
+          "advertised"
+        ],
+        "answer": 3,
+        "explanation_ja": "求人が「掲載・広告された」の意味で advertised。",
+        "choices_ja": [
+          "出席された",
+          "預けられた",
+          "完了された",
+          "広告された／募集された"
+        ]
+      },
+      {
+        "kind": "文挿入",
+        "choices": [
+          "I would like to cancel my subscription to your magazine.",
+          "In that role, I have developed strong skills in writing and data analysis.",
+          "Cortez Foods will relocate its headquarters to Denver next spring.",
+          "Your office is located on the fifth floor of the Harper Building."
+        ],
+        "answer": 1,
+        "explanation_ja": "職務経歴の説明に続き、その経験で得た技能を述べるのが自然。他は応募の手紙の流れに合わない。",
+        "choices_ja": [
+          "貴誌の定期購読を解約したく存じます。",
+          "その役割の中で、私は文章力とデータ分析の力を身につけました。",
+          "コルテス・フーズは来春、本社をデンバーに移転します。",
+          "貴社の事務所はハーパービルの5階にあります。"
+        ]
+      },
+      {
+        "kind": "文法",
+        "choices": [
+          "especial",
+          "especials",
+          "especially",
+          "specialist"
+        ],
+        "answer": 2,
+        "explanation_ja": "形容詞 interested を修飾する副詞 especially「特に」。",
+        "choices_ja": [
+          "特別な（形容詞）",
+          "特別なもの（名詞の複数）",
+          "特に（副詞）",
+          "専門家（名詞）"
+        ]
+      },
+      {
+        "kind": "文法",
+        "choices": [
+          "at",
+          "in",
+          "on",
+          "for"
+        ],
+        "answer": 0,
+        "explanation_ja": "at your convenience「ご都合のよいときに」の定型表現。",
+        "choices_ja": [
+          "～に（at）",
+          "～の中に",
+          "～の上に",
+          "～のために"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s655",
+    "docType": "手紙",
+    "title": "寄付への感謝状と演奏会への招待",
+    "passage": "Riverside Youth Orchestra\n214 Mill Street, Portland\nDear Mr. Stevens,\nOn behalf of everyone at the Riverside Youth Orchestra, I would like to thank you for your generous donation of $2,500. Your gift has [1] us to purchase six new violins for students who could not otherwise afford their own instruments. [2] We hope you will join us at our spring concert on April 12, where you will hear the students play on their new instruments. A seat in the front row has been [3] for you and a guest. Please contact our office at 555-0148 to confirm your attendance [4] we can prepare your tickets.\nWarm regards,\nMaria Chen\nDirector",
+    "translation_ja": "リバーサイド青少年オーケストラ\nポートランド、ミル通り214番地\nスティーブンス様\nリバーサイド青少年オーケストラの一同を代表して、2,500ドルという多額のご寄付に御礼申し上げます。ご支援のおかげで、自分の楽器を買う余裕のない生徒たちのために、新しいバイオリンを6本購入することができました。皆様のような寄付者のおかげで、私たちはすべての家庭にとってレッスン料を低く保つことができています。4月12日の春のコンサートに、生徒たちが新しい楽器で演奏するのを聴きにぜひお越しください。前列の席を、あなたとお連れ様のためにお取りしてあります。チケットをご用意できるよう、出席のご確認のため、555-0148の事務所までご連絡ください。\n心を込めて\nマリア・チェン\n代表",
+    "questions": [
+      {
+        "kind": "語彙",
+        "choices": [
+          "enabled",
+          "prevented",
+          "reminded",
+          "refused"
+        ],
+        "answer": 0,
+        "explanation_ja": "寄付が購入を「可能にした」の意味で enabled。",
+        "choices_ja": [
+          "可能にした",
+          "妨げた",
+          "思い出させた",
+          "断った"
+        ]
+      },
+      {
+        "kind": "文挿入",
+        "choices": [
+          "Please remember that concert tickets cannot be exchanged for cash.",
+          "The violins you ordered will be delivered to your home by Friday.",
+          "Because of donors like you, we are able to keep our lesson fees low for every family.",
+          "Our director studied at a music school in Vienna."
+        ],
+        "answer": 2,
+        "explanation_ja": "寄付への感謝の流れで、その成果を述べるのが自然。2つ目は寄付者が楽器を注文した話になり不適切。",
+        "choices_ja": [
+          "コンサートのチケットは現金に換えられないことにご注意ください。",
+          "ご注文のバイオリンは金曜日までにご自宅へ配達されます。",
+          "皆様のような寄付者のおかげで、私たちはすべての家庭にとってレッスン料を低く保つことができています。",
+          "当楽団の代表はウィーンの音楽学校で学びました。"
+        ]
+      },
+      {
+        "kind": "語彙",
+        "choices": [
+          "delivered",
+          "reserved",
+          "repaired",
+          "borrowed"
+        ],
+        "answer": 1,
+        "explanation_ja": "席が「予約されている／取ってある」の意味で reserved。",
+        "choices_ja": [
+          "配達された",
+          "予約された",
+          "修理された",
+          "借りられた"
+        ]
+      },
+      {
+        "kind": "文法",
+        "choices": [
+          "despite",
+          "whether",
+          "although",
+          "so that"
+        ],
+        "answer": 3,
+        "explanation_ja": "「チケットを用意できるように」と目的を表す so that。",
+        "choices_ja": [
+          "～にもかかわらず",
+          "～かどうか",
+          "～だけれども",
+          "～できるように"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s656",
+    "docType": "広告",
+    "title": "自転車修理店の広告",
+    "passage": "Spoke & Chain Cycle Repair\nIs your bicycle [1] a tune-up before the riding season? Our certified mechanics can inspect brakes, gears, and tires in less than an hour. [2] We also sell a wide range of helmets, lights, and locks at [3] prices. Bring this advertisement to our shop on Fulton Avenue before May 31 and receive fifteen percent off any repair. Appointments are not required, [4] we recommend calling ahead on weekends.",
+    "translation_ja": "スポーク＆チェーン自転車修理店\nお客様の自転車は、乗る季節の前の整備が必要ではありませんか。当店の有資格の整備士が、ブレーキ、ギア、タイヤを1時間足らずで点検いたします。ほとんどの修理は当日中に終わりますので、すぐに再び走り出せます。ヘルメット、ライト、錠も手頃な価格で幅広く取りそろえております。5月31日までにこの広告をフルトン通りの当店にお持ちいただくと、どの修理も15パーセント引きになります。予約は不要ですが、週末は事前のお電話をおすすめします。",
+    "questions": [
+      {
+        "kind": "文法",
+        "choices": [
+          "in need of",
+          "in need",
+          "needing of",
+          "needed of"
+        ],
+        "answer": 0,
+        "explanation_ja": "「～を必要としている」は in need of ～。",
+        "choices_ja": [
+          "～を必要としている",
+          "必要な状態で（of がなく後に続かない）",
+          "誤った形",
+          "誤った形"
+        ]
+      },
+      {
+        "kind": "文挿入",
+        "choices": [
+          "Our new store in Boston will open its doors next year.",
+          "Bicycle helmets are required by law in this state.",
+          "The mechanics also teach a weekly cooking class.",
+          "Most repairs are finished the same day, so you can be back on the road quickly."
+        ],
+        "answer": 3,
+        "explanation_ja": "整備の紹介に続き、修理の所要日数を述べるのが自然。他は修理店の広告の流れに合わない。",
+        "choices_ja": [
+          "ボストンの新店舗は来年開店します。",
+          "この州では自転車用ヘルメットが法律で義務づけられています。",
+          "整備士は毎週料理教室も開いています。",
+          "ほとんどの修理は当日中に終わりますので、すぐに再び走り出せます。"
+        ]
+      },
+      {
+        "kind": "語彙",
+        "choices": [
+          "expensive",
+          "reasonable",
+          "uncertain",
+          "limited"
+        ],
+        "answer": 1,
+        "explanation_ja": "手頃な価格を表す reasonable prices。",
+        "choices_ja": [
+          "高価な",
+          "手頃な",
+          "不確かな",
+          "限られた"
+        ]
+      },
+      {
+        "kind": "文法",
+        "choices": [
+          "so",
+          "because",
+          "but",
+          "unless"
+        ],
+        "answer": 2,
+        "explanation_ja": "「予約不要だが、電話をおすすめする」と逆接になるので but。",
+        "choices_ja": [
+          "だから",
+          "なぜなら",
+          "しかし",
+          "～でない限り"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s657",
+    "docType": "記事",
+    "title": "市議会が自転車レーンを承認",
+    "passage": "City Council Approves New Bike Lanes\nThe Ashford City Council voted 7 to 2 on Tuesday to add protected bike lanes along Main Street. Construction is [1] to begin in September and take about three months. [2] Supporters say the lanes will make the downtown area safer for cyclists and reduce traffic. Some business owners, however, have [3] concern that fewer parking spaces will hurt sales. In response, the council promised to build a new parking lot behind the library. The project will be paid for [4] a state transportation grant.",
+    "translation_ja": "市議会、新しい自転車レーンを承認\nアッシュフォード市議会は火曜日、メイン通り沿いに保護された自転車レーンを追加することを賛成7、反対2で可決した。工事は9月に始まり、約3か月かかる見込みである。この計画は、2年前に地元住民のグループによって最初に提案された。賛成派は、このレーンによって中心街が自転車利用者にとってより安全になり、交通量も減ると述べている。しかし、一部の商店主は、駐車スペースが減ると売り上げに響くという懸念を示している。これを受けて、市議会は図書館の裏に新しい駐車場を建設すると約束した。この事業は、州の交通補助金で賄われる。",
+    "questions": [
+      {
+        "kind": "文法",
+        "choices": [
+          "expecting",
+          "expect",
+          "expected",
+          "expects"
+        ],
+        "answer": 2,
+        "explanation_ja": "is の後で「～する見込みである」となる受け身 is expected to ～。",
+        "choices_ja": [
+          "期待している（現在分詞）",
+          "期待する（原形）",
+          "期待されている（過去分詞）",
+          "期待する（三単現）"
+        ]
+      },
+      {
+        "kind": "文挿入",
+        "choices": [
+          "The mayor will travel to Washington to meet with officials next week.",
+          "The plan was first proposed by a group of local residents two years ago.",
+          "Main Street is the longest road in the state.",
+          "Several new restaurants have opened in the suburbs."
+        ],
+        "answer": 1,
+        "explanation_ja": "可決と工事予定の説明に続き、計画の経緯を述べるのが自然。他は自転車レーンの話題から外れる。",
+        "choices_ja": [
+          "市長は来週、当局者に会うためワシントンへ行きます。",
+          "この計画は、2年前に地元住民のグループによって最初に提案された。",
+          "メイン通りは州で最も長い道路です。",
+          "郊外では新しいレストランがいくつか開店しました。"
+        ]
+      },
+      {
+        "kind": "語彙",
+        "choices": [
+          "voiced",
+          "recovered",
+          "arranged",
+          "borrowed"
+        ],
+        "answer": 0,
+        "explanation_ja": "have voiced concern で「懸念を表明した」。",
+        "choices_ja": [
+          "口にした／表明した",
+          "回復した",
+          "手配した",
+          "借りた"
+        ]
+      },
+      {
+        "kind": "文法",
+        "choices": [
+          "to",
+          "at",
+          "into",
+          "with"
+        ],
+        "answer": 3,
+        "explanation_ja": "補助金で賄われる、という手段を表す with。",
+        "choices_ja": [
+          "～へ",
+          "～で（地点）",
+          "～の中へ",
+          "～で／～を使って"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s658",
+    "docType": "社内文書",
+    "title": "リサイクル開始のお知らせ",
+    "passage": "MEMO\nTo: All Employees\nFrom: Facilities Department\nDate: October 14\nSubject: New recycling program\nStarting next Monday, blue recycling bins will be placed on every floor near the copy rooms. [1] bins will accept paper, cans, and plastic bottles only. [2] Food waste and cardboard boxes should still be [3] in the kitchen area. We hope this change will help the company reduce its waste by at least thirty percent this year. If you have questions, please [4] Ms. Tanaka in the Facilities Department at extension 214.",
+    "translation_ja": "社内連絡\n宛先：全従業員\n差出人：施設管理部\n日付：10月14日\n件名：新しいリサイクルの取り組み\n来週の月曜日から、各階のコピー室の近くに青いリサイクル箱を設置します。これらの箱で受け付けるのは、紙、缶、ペットボトルのみです。箱に入れる前に、缶とボトルはすべてすすいでください。生ごみと段ボール箱は、これまでどおり給湯室で廃棄してください。この変更により、今年、会社のごみを少なくとも30パーセント減らせることを期待しています。ご質問があれば、内線214の施設管理部のタナカさんまでご連絡ください。",
+    "questions": [
+      {
+        "kind": "文法",
+        "choices": [
+          "It",
+          "That",
+          "Each",
+          "These"
+        ],
+        "answer": 3,
+        "explanation_ja": "複数名詞 bins を前の文の箱と結びつける指示語は These。",
+        "choices_ja": [
+          "それは",
+          "あの（単数）",
+          "それぞれの（単数）",
+          "これらの"
+        ]
+      },
+      {
+        "kind": "文挿入",
+        "choices": [
+          "Please rinse all cans and bottles before putting them in a bin.",
+          "The copy rooms will be moved to the second floor next year.",
+          "Employees may bring bins from home for their own use.",
+          "The cafeteria will offer a discount on lunch this Friday."
+        ],
+        "answer": 0,
+        "explanation_ja": "回収できるものの説明に続き、出し方の注意を述べるのが自然。",
+        "choices_ja": [
+          "箱に入れる前に、缶とボトルはすべてすすいでください。",
+          "コピー室は来年2階に移ります。",
+          "従業員は自宅から自分用の箱を持ち込んでもかまいません。",
+          "カフェテリアは今週金曜日にランチを割引します。"
+        ]
+      },
+      {
+        "kind": "語彙",
+        "choices": [
+          "borrowed",
+          "hired",
+          "discarded",
+          "translated"
+        ],
+        "answer": 2,
+        "explanation_ja": "生ごみなどを「廃棄する」の意味で discarded。",
+        "choices_ja": [
+          "借りられた",
+          "雇われた",
+          "捨てられた",
+          "翻訳された"
+        ]
+      },
+      {
+        "kind": "語彙",
+        "choices": [
+          "attend",
+          "contact",
+          "decide",
+          "remain"
+        ],
+        "answer": 1,
+        "explanation_ja": "人に「連絡する」は contact。",
+        "choices_ja": [
+          "出席する",
+          "連絡する",
+          "決める",
+          "とどまる"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s659",
+    "docType": "案内",
+    "title": "図書館の学習室の予約案内",
+    "passage": "Study Room Reservations at Central Library\nCentral Library offers six private study rooms for use by library members. Each room [1] a whiteboard, a large table, and free Wi-Fi. [2] Reservations can be made at the information desk or through the library's Web site up to seven days [3] advance. Each member may book a room for a maximum of two hours per day. If you cannot use a room you have reserved, please cancel at least one hour before your time slot so that others [4] use it.",
+    "translation_ja": "中央図書館の学習室の予約\n中央図書館では、会員が使える個室の学習室を6室ご用意しています。各部屋にはホワイトボード、大きなテーブル、無料のWi-Fiが備わっています。これらの部屋は学生に人気があるため、会員の皆様には早めの予約をおすすめします。予約は、最大7日前までに受付カウンターまたは図書館のウェブサイトで行えます。会員1人につき、1日に最大2時間まで部屋を予約できます。予約した部屋を使えなくなった場合は、他の方が使えるよう、利用時間帯の1時間前までにキャンセルしてください。",
+    "questions": [
+      {
+        "kind": "文法",
+        "choices": [
+          "equip",
+          "is equipped with",
+          "equipping",
+          "equipped"
+        ],
+        "answer": 1,
+        "explanation_ja": "「～を備えている」は受け身の be equipped with。",
+        "choices_ja": [
+          "備える（原形）",
+          "備えている",
+          "備えること",
+          "備えた（単独では不可）"
+        ]
+      },
+      {
+        "kind": "文挿入",
+        "choices": [
+          "The library's collection includes more than two hundred thousand books.",
+          "Library cards can be renewed online for a fee of five dollars.",
+          "The rooms are popular with students, so we encourage members to book early.",
+          "The library closes at noon on public holidays."
+        ],
+        "answer": 2,
+        "explanation_ja": "学習室の説明に続き、予約の話題へつなぐのが自然。",
+        "choices_ja": [
+          "図書館の蔵書は20万冊を超えます。",
+          "図書館カードは5ドルでオンライン更新できます。",
+          "これらの部屋は学生に人気があるため、会員の皆様には早めの予約をおすすめします。",
+          "図書館は祝日には正午に閉まります。"
+        ]
+      },
+      {
+        "kind": "文法",
+        "choices": [
+          "on",
+          "at",
+          "by",
+          "in"
+        ],
+        "answer": 3,
+        "explanation_ja": "「事前に」は in advance。",
+        "choices_ja": [
+          "～の上に",
+          "～で",
+          "～までに",
+          "～に（in advance）"
+        ]
+      },
+      {
+        "kind": "文法",
+        "choices": [
+          "can",
+          "to",
+          "using",
+          "used"
+        ],
+        "answer": 0,
+        "explanation_ja": "so that の後に続く節の助動詞 can。",
+        "choices_ja": [
+          "～できる",
+          "～に／～するために",
+          "使うこと",
+          "使われた"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s660",
+    "docType": "レビュー",
+    "title": "ホテルの宿泊レビュー",
+    "passage": "Review of Harborview Inn (5 out of 5 stars)\n[1] My family stayed at Harborview Inn for three nights during our vacation in Seattle. The room was spotless, and the staff [2] us with a map of local attractions on arrival. Breakfast, which is included in the room rate, offers a [3] selection of fresh fruit, eggs, and pastries. The only drawback is that the street outside can be noisy in the evening, [4] the windows block most of the sound. I would gladly stay here again.",
+    "translation_ja": "ハーバービュー・インのレビュー（5つ星中5つ）\nこの小さなホテルは、ウォーターフロントと中央駅から歩いてすぐです。私たち家族は、シアトルでの休暇中にハーバービュー・インに3泊しました。部屋は塵一つなく、スタッフは到着時に地元の見どころの地図を提供してくれました。宿泊料金に含まれる朝食は、新鮮な果物、卵、パンなど幅広い品ぞろえです。唯一の欠点は、夕方に外の通りがうるさくなることですが、窓がほとんどの音を遮ってくれます。喜んでまた宿泊したいと思います。",
+    "questions": [
+      {
+        "kind": "文挿入",
+        "choices": [
+          "This small hotel is a short walk from the waterfront and the main train station.",
+          "I have worked as a hotel manager for more than twenty years.",
+          "The Seattle Aquarium will be closed for repairs this month.",
+          "Please enclose a check for the full amount with your order."
+        ],
+        "answer": 0,
+        "explanation_ja": "レビューの冒頭で、ホテルの立地を紹介するのが自然。他はレビューの流れに合わない。",
+        "choices_ja": [
+          "この小さなホテルは、ウォーターフロントと中央駅から歩いてすぐです。",
+          "私は20年以上ホテルの支配人として働いてきました。",
+          "シアトル水族館は今月、修理のため閉館します。",
+          "ご注文時に全額分の小切手を同封してください。"
+        ]
+      },
+      {
+        "kind": "語彙",
+        "choices": [
+          "gave",
+          "allowed",
+          "provided",
+          "showed"
+        ],
+        "answer": 2,
+        "explanation_ja": "provide A with B「AにBを提供する」。gave や showed は with を取らない。",
+        "choices_ja": [
+          "与えた（with は不可）",
+          "許可した",
+          "提供した",
+          "見せた（with は不可）"
+        ]
+      },
+      {
+        "kind": "語彙",
+        "choices": [
+          "silent",
+          "rough",
+          "fragile",
+          "wide"
+        ],
+        "answer": 3,
+        "explanation_ja": "朝食の品ぞろえが「幅広い」の意味で wide selection。",
+        "choices_ja": [
+          "静かな",
+          "粗い",
+          "壊れやすい",
+          "幅広い"
+        ]
+      },
+      {
+        "kind": "文法",
+        "choices": [
+          "despite",
+          "although",
+          "in spite",
+          "because of"
+        ],
+        "answer": 1,
+        "explanation_ja": "節（the windows block ...）を続けられる接続詞は although。他は名詞句が続く形。",
+        "choices_ja": [
+          "～にもかかわらず（名詞が続く）",
+          "～だけれども",
+          "不完全な形",
+          "～のせいで（名詞が続く）"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s661",
+    "docType": "案内",
+    "title": "新入社員オリエンテーションの案内",
+    "passage": "Welcome to Dalton Logistics: New Employee Orientation\nOrientation for new employees will be held in Conference Room B on Monday, August 4, from 9 A.M. to 3 P.M. [1] Lunch will be provided, so please let us know about any food allergies. The morning session will [2] company policies and safety procedures. In the afternoon, you will meet your department managers and [3] a tour of the warehouse. Please arrive at least fifteen minutes early to pick up your security badge. If you are unable to attend, notify Mr. Boyd in Human Resources as [4] as possible.",
+    "translation_ja": "ダルトン・ロジスティクスへようこそ：新入社員オリエンテーション\n新入社員向けのオリエンテーションは、8月4日月曜日の午前9時から午後3時まで、会議室Bで開催されます。出席は、今月入社したすべての社員に必須です。昼食を用意しますので、食物アレルギーがある場合はお知らせください。午前の部では、会社の方針と安全手順を扱います。午後は、部署の責任者に会い、倉庫の見学をします。保安バッジを受け取るため、少なくとも15分前までにお越しください。出席できない場合は、できるだけ早く人事部のボイドさんにご連絡ください。",
+    "questions": [
+      {
+        "kind": "文挿入",
+        "choices": [
+          "The warehouse will be expanded by the end of next year.",
+          "Employees may take vacation days after six months of service.",
+          "Our company was founded in 1998 by two former truck drivers.",
+          "Attendance is required for all employees who joined the company this month."
+        ],
+        "answer": 3,
+        "explanation_ja": "オリエンテーションの日程に続き、出席が必須であることを述べるのが自然。",
+        "choices_ja": [
+          "倉庫は来年末までに拡張されます。",
+          "従業員は勤続6か月後から休暇を取れます。",
+          "当社は1998年に元トラック運転手2人によって創業されました。",
+          "出席は、今月入社したすべての社員に必須です。"
+        ]
+      },
+      {
+        "kind": "語彙",
+        "choices": [
+          "borrow",
+          "cover",
+          "wait",
+          "invite"
+        ],
+        "answer": 1,
+        "explanation_ja": "午前の部が方針などを「扱う」の意味で cover。",
+        "choices_ja": [
+          "借りる",
+          "扱う",
+          "待つ",
+          "招待する"
+        ]
+      },
+      {
+        "kind": "文法",
+        "choices": [
+          "take",
+          "taking",
+          "taken",
+          "takes"
+        ],
+        "answer": 0,
+        "explanation_ja": "will meet と並ぶ動詞で、助動詞 will の後なので原形 take。",
+        "choices_ja": [
+          "受ける（原形）",
+          "受けること",
+          "受けた／受けられた",
+          "受ける（三単現）"
+        ]
+      },
+      {
+        "kind": "文法",
+        "choices": [
+          "more",
+          "that",
+          "as",
+          "than"
+        ],
+        "answer": 2,
+        "explanation_ja": "as soon as possible「できるだけ早く」。",
+        "choices_ja": [
+          "もっと",
+          "その／それ",
+          "～と同じくらい",
+          "～よりも"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s662",
+    "docType": "広告",
+    "title": "ケータリング会社の広告",
+    "passage": "Golden Spoon Catering\nPlanning a company lunch or a family celebration? Golden Spoon Catering will take care of every detail, [1] you can focus on your guests. Our menus are prepared by award-winning chefs using locally grown ingredients. [2] We can also accommodate guests with special dietary needs, including vegetarian and gluten-free diets. Orders of more than fifty people receive a [3] ten percent discount. For a free quote, please call 555-0172 or visit our Web site. Be sure to place your order at least one week [4] your event.",
+    "translation_ja": "ゴールデン・スプーン・ケータリング\n会社の昼食会やご家族のお祝いをご計画ですか。ゴールデン・スプーン・ケータリングがあらゆる細部をお引き受けしますので、お客様はゲストの皆様に集中できます。当店のメニューは、地元産の食材を使い、受賞歴のあるシェフが調理します。すべての料理は、イベント当日にできたてで作られます。菜食やグルテンフリーなど、特別な食事制限のあるゲストにも対応いたします。50名を超えるご注文には、特別に10パーセントの割引があります。無料のお見積りは、555-0172までお電話いただくか、当店のウェブサイトをご覧ください。ご注文は、イベントの少なくとも1週間前にお済ませください。",
+    "questions": [
+      {
+        "kind": "文法",
+        "choices": [
+          "even if",
+          "so that",
+          "whether",
+          "as if"
+        ],
+        "answer": 1,
+        "explanation_ja": "「～できるように」と目的を表す so that。",
+        "choices_ja": [
+          "たとえ～でも",
+          "～できるように",
+          "～かどうか",
+          "まるで～のように"
+        ]
+      },
+      {
+        "kind": "文挿入",
+        "choices": [
+          "Every dish is made fresh on the day of your event.",
+          "Our office will be closed for a company trip on Friday.",
+          "Chef Morales wrote his first cookbook in 2010.",
+          "Free parking is available behind the library."
+        ],
+        "answer": 0,
+        "explanation_ja": "メニューの紹介に続き、調理の特徴を述べるのが自然。",
+        "choices_ja": [
+          "すべての料理は、イベント当日にできたてで作られます。",
+          "当社の事務所は金曜日、社員旅行のため休業します。",
+          "モラレス料理長は2010年に初めての料理本を書きました。",
+          "図書館の裏に無料駐車場があります。"
+        ]
+      },
+      {
+        "kind": "語彙",
+        "choices": [
+          "distant",
+          "narrow",
+          "special",
+          "hollow"
+        ],
+        "answer": 2,
+        "explanation_ja": "大口注文への「特別な」割引を表す special。",
+        "choices_ja": [
+          "遠い",
+          "狭い",
+          "特別な",
+          "中空の"
+        ]
+      },
+      {
+        "kind": "文法",
+        "choices": [
+          "during",
+          "while",
+          "since",
+          "before"
+        ],
+        "answer": 3,
+        "explanation_ja": "「イベントの1週間前に」は before + 名詞。",
+        "choices_ja": [
+          "～の間に",
+          "～する間に（節が続く）",
+          "～以来",
+          "～の前に"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s663",
+    "docType": "手紙",
+    "title": "歯科医院の移転のお知らせ",
+    "passage": "Maple Dental Clinic\n88 Orchard Road, Denver\nDear Patient,\nWe are pleased to announce that Maple Dental Clinic will move to a larger office at 120 Bridge Street on March 1. [1] The new building has a convenient parking garage and is only two blocks from the current location. Because the move will take place over the weekend, there will be no [2] to your appointments. Please note that [3] the address is changing, the clinic's telephone number and e-mail address will remain the same. Patients who would like to [4] their records to another dentist may do so by submitting a written request. We thank you for your continued trust.\nSincerely,\nDr. Paul Reyes",
+    "translation_ja": "メープル歯科\nデンバー、オーチャード通り88番地\n患者の皆様へ\nメープル歯科は、3月1日にブリッジ通り120番地の、より広い医院へ移転いたしますことをお知らせいたします。この移転により、より多くの患者様を診察でき、夜間の診療時間も延長できるようになります。新しい建物には便利な駐車場があり、現在の場所からわずか2ブロックの距離です。移転は週末に行われるため、ご予約に支障が出ることはありません。住所は変わりますが、医院の電話番号とメールアドレスは変わりません。記録を別の歯科医に移したい患者様は、書面でご請求いただければ可能です。これからもご信頼いただけますよう、お願い申し上げます。\n敬具\nポール・レイエス 医師",
+    "questions": [
+      {
+        "kind": "文挿入",
+        "choices": [
+          "Our clinic has been open every weekday since 2005.",
+          "All patients must bring a photo ID to their first visit.",
+          "The move will allow us to see more patients and offer extended evening hours.",
+          "Dr. Reyes will attend a medical conference in Chicago in April."
+        ],
+        "answer": 2,
+        "explanation_ja": "移転の知らせに続き、移転の目的・利点を述べるのが自然。",
+        "choices_ja": [
+          "当院は2005年から平日毎日診療しています。",
+          "初回の来院時には、すべての患者様が写真付き身分証をお持ちください。",
+          "この移転により、より多くの患者様を診察でき、夜間の診療時間も延長できるようになります。",
+          "レイエス医師は4月にシカゴで開かれる医学会に出席します。"
+        ]
+      },
+      {
+        "kind": "文法",
+        "choices": [
+          "interrupt",
+          "interrupts",
+          "interrupted",
+          "interruption"
+        ],
+        "answer": 3,
+        "explanation_ja": "no の後に置く名詞 interruption「中断・支障」。",
+        "choices_ja": [
+          "中断する（動詞）",
+          "中断する（三単現）",
+          "中断された",
+          "中断・支障（名詞）"
+        ]
+      },
+      {
+        "kind": "文法",
+        "choices": [
+          "unless",
+          "although",
+          "because",
+          "therefore"
+        ],
+        "answer": 1,
+        "explanation_ja": "「住所は変わるが、電話番号は変わらない」と譲歩を表す although。",
+        "choices_ja": [
+          "～でない限り",
+          "～だけれども",
+          "～なので",
+          "したがって（副詞）"
+        ]
+      },
+      {
+        "kind": "語彙",
+        "choices": [
+          "transfer",
+          "reserve",
+          "adopt",
+          "argue"
+        ],
+        "answer": 0,
+        "explanation_ja": "記録を別の歯科医に「移す」の意味で transfer。",
+        "choices_ja": [
+          "移す",
+          "予約する",
+          "採用する",
+          "議論する"
+        ]
+      }
+    ]
   }
 ]
