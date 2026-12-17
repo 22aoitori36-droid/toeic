@@ -1,6 +1,6 @@
 // アプリ本体(js/css/html)を変更して公開したら、VERSION を上げること。
 // data/*.json だけ変えた場合は上げなくてよい（開くたびに裏で更新される）。
-const VERSION = 'v71';
+const VERSION = 'v72';
 const SHELL = `toeic-shell-${VERSION}`;
 const DATA = 'toeic-data';
 const IMG = 'toeic-img';
@@ -11,7 +11,8 @@ const FILES = [
   'js/forms.js', 'js/app.js', 'js/pwa.js', 'js/plan.js', 'js/mock.js', 'js/storage.js', 'js/speech.js', 'js/srs.js', 'js/quiz.js', 'js/bilingual.js',
   'js/segview.js', 'js/setquiz.js', 'js/part6.js', 'js/part7.js', 'js/part34.js', 'js/part1.js', 'js/vocablist.js', 'js/trhtml.js', 'js/reading.js', 'js/listeningtab.js',
   'js/vocab.js', 'js/vocabaudio.js', 'js/part5.js', 'js/listening.js', 'js/stats.js',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/q-loop.svg',
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-512-maskable.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/favicon-16.png', 'icons/q-loop.svg',
+  'img/ogp.png',
 ];
 
 const materials = ['vocab', 'part1', 'listening', 'part34', 'part5', 'part6', 'part7']
@@ -135,7 +136,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.open(DATA).then(async cache => (await cache.match(req)) || (await fresh).clone()));
     return;
   }
-  if (new URL(req.url).pathname.includes('/img/')) {
+  if (new URL(req.url).pathname.includes('/img/') && !new URL(req.url).pathname.endsWith('/img/ogp.png')) {
     const cache = caches.open(IMG);
     const fresh = cache.then(store => refreshPhoto(store, req.url));
     e.waitUntil(fresh.catch(() => {}));

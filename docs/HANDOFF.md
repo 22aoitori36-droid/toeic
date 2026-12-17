@@ -1,5 +1,6 @@
-# HANDOFF
+# 引き継ぎメモ
 
-- 完了: 追加依頼その4（ダークモードを「紺夜」配色へ変更：背景 `#0E1622`・カード `#182435`・文字 `#EEF3F9`・補助文字 `#9DB2C8`・罫線 `#26374D`・見出しマーカー `#1D4E89`・主ボタン `#D64541`/影 `#8E2A27`・赤文字 `#FF9A8A`・5色アイコン暗版・`theme-color` `#0E1622`、`sw.js` `v71`）および「ホーム画面への追加方法」案内を画面上部（`<main>`直前）へ移動・初期展開の枠つきカード表示に変更。
-- 確認: ヘッドレスChrome（iPhone Safari UA・390px/360px・ライト＆ダーク）で案内カードと「今日の学習」が1画面内に見やすく収まること、配色・コントラスト・横はみ出し0・ライトモード無変更・`localStorage`保持を確認済み。
-- 未完了・注意点: 実機 iPhone Safari での見え方および `sw.js` `v71` へのPWA更新は未確認。
+- 完了: B1吹き出しQアイコン（favicon 16/32、apple-touch-icon 180、PWA 192/512・maskable 512、SVG）・OGP画像（1200×630）・meta/OGP/Twitter Card説明文を更新し、`manifest.webmanifest` の `theme_color` を `#FAF7F0` へ統一、`sw.js` を `v72` へ更新（`icons/favicon-16.png`・`icons/icon-512-maskable.png`・`img/ogp.png` をオフラインキャッシュ対象に追加）。
+- 収録数確認: `data/vocab.json` は 5,000語、`data/mock-index.json` は 3回分（`mock01`〜`mock03`）で説明文と一致。問題数は説明文・OGP・ヘッダーに記載なし。
+- 変更ファイル: `icons/favicon-16.png`, `icons/favicon-32.png`, `icons/apple-touch-icon.png`, `icons/icon-192.png`, `icons/icon-512.png`, `icons/icon-512-maskable.png`, `icons/q-loop.svg`, `img/ogp.png`, `index.html`, `manifest.webmanifest`, `sw.js`, `privacy.html`, `terms.html`, `docs/CREDITS.md`, `docs/HANDOFF.md`。
+- 未確認（実機・外部）: 公開後の iPhone Safari / Android Chrome でのホーム画面追加アイコン表示、X/LINE等のSNSクローラーによるOGPカード実表示、オフライン時の実機SW更新。
