@@ -1,4 +1,4 @@
-import { load, getSettings, setSettings, recordResult, getSolved, getQuestionFlags, setQuestionFlag, saveLastChoice } from './storage.js';
+import { load, getSettings, setSettings, recordResult, recordHistory, getSolved, getQuestionFlags, setQuestionFlag, saveLastChoice } from './storage.js';
 import { dateStr } from './srs.js';
 import { stopSpeech } from './speech.js';
 
@@ -508,6 +508,7 @@ export function runQuiz(el, opts) {
     const ok = k === q.answer;
     results.push({ q, ok, duration, chosen: k, id: q.id });
     recordResult(dateStr(), kind, q.id, ok, review, q.genre);
+    recordHistory(kind, q.id, k, ok);
     saveLastChoice(q.id, k);
     if (kind === 'p5') {
       const blank = el.querySelector('.qcard .blank');

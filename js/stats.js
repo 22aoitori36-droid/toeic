@@ -1,7 +1,7 @@
 import { formLink } from './forms.js';
-import { load, getSettings, setSettings, exportBackup, parseBackup, restoreBackup, resetLearning, getQuestionFlags, getLastChoices } from './storage.js';
+import { load, getSettings, setSettings, exportBackup, parseBackup, restoreBackup, resetLearning, getQuestionFlags, getLastChoices, getHistory } from './storage.js';
 import { dateStr, addDays } from './srs.js';
-import { runQuiz, esc, shuffle } from './quiz.js';
+import { runQuiz, esc, shuffle, choiceBadgeHtml, answerReason, questionTools, addQuestionFlag, passageLayout, bindPart7Evidence } from './quiz.js';
 import { runSetQuiz, setQuestions } from './setquiz.js';
 import { p5Options } from './part5.js';
 import { p6Options } from './part6.js';
@@ -9,7 +9,7 @@ import { p7Options } from './part7.js';
 import { lsOptions } from './listening.js';
 import { p3Options, p4Options } from './part34.js';
 import { p1Options } from './part1.js';
-import { speechSupported } from './speech.js';
+import { speechSupported, stopSpeech } from './speech.js';
 import { getPlanState, statsCountdownHTML, examSettingsHTML, bindExamSettings } from './plan.js';
 
 // 学習の種類（ログのキー）。単語以外は [正解数, 解答数]
@@ -137,7 +137,176 @@ function showReviewPreview(el, data, heading, entries, onStart) {
 const rowIcon = (path, tone) => `<span class="row-icon-box tone-${tone}" aria-hidden="true"><svg class="word-icon" viewBox="0 0 24 24"><path d="${path}"/></svg></span>`;
 const ICON_SEARCH = 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16-4.3-4.3';
 const ICON_FLAG = 'M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0';
+const ICON_HISTORY = 'M12 7v5l3 2M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9z';
 const ICON_REVIEW = 'M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5';
+
+const HIST_LETTERS = 'ABCD';
+const KIND_LABEL = Object.fromEntries(KINDS);
+
+function historyDateParts(sec) {
+  const d = new Date(sec * 1000);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  return { dateKey: `${y}-${m}-${day}`, dateDisp: `${y}/${d.getMonth() + 1}/${d.getDate()}`, time: `${hh}:${mm}` };
+}
+
+function showHistory(el, data, state = {}) {
+  stopSpeech();
+  document.body.classList.remove('inquiz');
+  const partFilter = state.part ?? 'all';
+  const resultFilter = state.result ?? 'all';
+  const limit = state.limit ?? 50;
+
+  const lookup = new Map();
+  for (const item of questionsMatching(data, () => true)) {
+    lookup.set(`${item.options.kind}:${item.id}`, item);
+    if (!lookup.has(item.id)) lookup.set(item.id, item);
+  }
+
+  const allResolved = getHistory().slice().reverse().map(entry => {
+    const item = lookup.get(`${entry.k}:${entry.id}`) ?? lookup.get(entry.id);
+    return item ? { entry, item } : null;
+  }).filter(Boolean);
+
+  const byPart = partFilter === 'all' ? allResolved : allResolved.filter(x => x.entry.k === partFilter);
+  const wrongCount = byPart.filter(x => x.entry.ok === 0).length;
+  const okCount = byPart.filter(x => x.entry.ok === 1).length;
+  const filtered = resultFilter === 'ng' ? byPart.filter(x => x.entry.ok === 0)
+    : resultFilter === 'ok' ? byPart.filter(x => x.entry.ok === 1)
+      : byPart;
+
+  const today = dateStr();
+  const yesterday = addDays(today, -1);
+  const shown = filtered.slice(0, limit);
+  const groupedHtml = [];
+  let prevDate = '';
+  shown.forEach(({ entry, item }, index) => {
+    const { dateKey, dateDisp, time } = historyDateParts(entry.t);
+    if (dateKey !== prevDate) {
+      if (prevDate) groupedHtml.push('</ul>');
+      const heading = dateKey === today ? '今日' : dateKey === yesterday ? '昨日' : dateDisp;
+      groupedHtml.push(`<h3 class="hist-date">${esc(heading)}</h3><ul class="reslist session-list hist-list">`);
+      prevDate = dateKey;
+    }
+    const { options, set, q, n, id } = item;
+    const partName = KIND_LABEL[entry.k] ?? `Part ${options.kind.slice(1)}`;
+    const subTag = set ? `${options.title(set)} 設問${n}` : (options.summaryTag?.(q) || id);
+    const preview = entry.k === 'p1'
+      ? `写真描写（${esc(id)}）`
+      : esc(set ? options.summaryText(set, q, n) : options.summaryText(q));
+    groupedHtml.push(`<li><button type="button" data-hidx="${index}">
+      <span class="${entry.ok ? 'o' : 'x'}" aria-label="${entry.ok ? '正解' : '不正解'}">${entry.ok ? '○' : '×'}</span>
+      <span class="t"><small>${esc(partName)} · ${esc(subTag)} · ${time}</small>${preview}</span>
+      <span aria-hidden="true">›</span>
+    </button></li>`);
+  });
+  if (prevDate) groupedHtml.push('</ul>');
+
+  el.innerHTML = `
+    <div><button class="btn sm" id="histBack">← 記録に戻る</button></div>
+    <h2 class="sec">解いた問題の履歴</h2>
+    <div class="hist-filters">
+      <label class="word-range">パート<select id="histPart">
+        <option value="all" ${partFilter === 'all' ? 'selected' : ''}>すべて（${allResolved.length}）</option>
+        ${KINDS.map(([k, name]) => {
+          const c = allResolved.filter(x => x.entry.k === k).length;
+          return `<option value="${k}" ${partFilter === k ? 'selected' : ''}>${name}（${c}）</option>`;
+        }).join('')}
+      </select></label>
+      <div class="chips hist-chips" role="group" aria-label="正誤で絞り込み">
+        <button type="button" class="chip" data-res="all" aria-pressed="${resultFilter === 'all'}">すべて<span class="cn">${byPart.length}</span></button>
+        <button type="button" class="chip" data-res="ng" aria-pressed="${resultFilter === 'ng'}">不正解<span class="cn">${wrongCount}</span></button>
+        <button type="button" class="chip" data-res="ok" aria-pressed="${resultFilter === 'ok'}">正解<span class="cn">${okCount}</span></button>
+      </div>
+    </div>
+    <p class="hint" role="status">${filtered.length} 件表示（最新1,000件まで自動保存）</p>
+    ${shown.length ? groupedHtml.join('') : '<p class="empty">該当する履歴はありません。</p>'}
+    ${filtered.length > limit ? '<button type="button" class="btn wide" id="histMore">さらに表示</button>' : ''}`;
+
+  el.querySelector('#histBack').onclick = () => renderStats(el, data);
+  el.querySelector('#histPart').onchange = e => {
+    showHistory(el, data, { part: e.target.value, result: resultFilter, limit: 50 });
+  };
+  el.querySelectorAll('.hist-chips .chip').forEach(btn => {
+    btn.onclick = () => showHistory(el, data, { part: partFilter, result: btn.dataset.res, limit: 50 });
+  });
+  el.querySelector('#histMore')?.addEventListener('click', () => {
+    showHistory(el, data, { part: partFilter, result: resultFilter, limit: limit + 50 });
+  });
+  el.querySelectorAll('[data-hidx]').forEach(btn => {
+    btn.onclick = () => showHistoryDetail(el, data, filtered, Number(btn.dataset.hidx), { part: partFilter, result: resultFilter, limit });
+  });
+  if (state.focusIndex !== undefined) {
+    const row = el.querySelector(`[data-hidx="${state.focusIndex}"]`);
+    if (row) {
+      row.focus({ preventScroll: true });
+      row.scrollIntoView({ block: 'center' });
+      return;
+    }
+  }
+  window.scrollTo(0, 0);
+}
+
+function showHistoryDetail(el, data, list, index, state) {
+  stopSpeech();
+  document.body.classList.add('inquiz');
+  const { entry, item } = list[index];
+  const { options, set, q, n, id } = item;
+  const chosen = entry.c;
+  const ok = entry.ok === 1;
+  const { dateDisp, time } = historyDateParts(entry.t);
+  const filled = set ? Object.fromEntries(set.questions.map((sq, k) => [k + 1, sq.choices[sq.answer]])) : {};
+  const layoutPassage = passageLayout(options.kind);
+
+  el.innerHTML = `
+    <div class="qbar">
+      <button class="btn sm" id="histListBtn">履歴一覧</button>
+      <span class="cnt">${index + 1} / ${list.length}</span>
+      <button class="btn sm" id="histStatsBtn">記録に戻る</button>
+    </div>
+    <p class="hint hist-detail-time">${esc(dateDisp)} ${time} に解答</p>
+    ${set ? `<details class="stim" open><summary>${esc(options.title(set))}</summary>
+      <div class="stimbody">${options.stimulus(set, { n, filled, answered: true, showFull: true })}</div></details>` : ''}
+    <div class="qcard">${options.question(q, set, n)}</div>
+    <ul class="choices">${q.choices.map((choice, k) => `
+      <li class="choice ${k === q.answer ? 'is-correct' : k === chosen ? 'is-wrong' : 'is-dim'}">
+        <span class="key">${HIST_LETTERS[k]}</span><span class="ctext">${esc(choice)}</span>${choiceBadgeHtml(k, q.answer, chosen)}
+      </li>`).join('')}</ul>
+    <div id="qFb"><div class="fb">
+      <div class="verdict ${ok ? 'ok' : 'ng'}"><b>${ok ? '正解' : '不正解'}</b>
+        <div>あなたの解答　${HIST_LETTERS[chosen] ?? '—'}<br>正解　${HIST_LETTERS[q.answer]}</div></div>
+      ${answerReason(q.explanation_ja)}<div class="expl">${options.kind === 'p7' && set ? `<p><button type="button" class="btn sm evidence-btn" data-qidx="${n - 1}">本文の根拠へ</button></p>` : ''}${answerReason(q.explanation_ja, true)}${options.extra?.(q, set, n, true) ?? ''}</div>
+    </div></div>
+    <div class="actionbar"><div class="in two">
+      <button class="btn" id="hPrev" ${index ? '' : 'disabled'}>前の履歴</button>
+      <button class="btn primary" id="hNext">${index + 1 < list.length ? '次の履歴' : '履歴一覧'}</button>
+    </div></div>`;
+
+  if (options.kind === 'p5') {
+    const blank = el.querySelector('.qcard .blank');
+    if (blank) {
+      blank.textContent = q.choices[q.answer];
+      blank.classList.add('filled');
+    }
+  }
+  if (speechSupported) options.bind?.(el, set ?? q);
+  questionTools(el, options.kind, id, q.sentence || q.script || q.question || set?.passage);
+  addQuestionFlag(el, id);
+  options.afterAnswer?.(el, q);
+  if (set) layoutPassage(el);
+  if (options.kind === 'p7' && set) bindPart7Evidence(el, () => q);
+
+  el.querySelector('#histListBtn').onclick = () => showHistory(el, data, { ...state, focusIndex: index });
+  el.querySelector('#histStatsBtn').onclick = () => { stopSpeech(); renderStats(el, data); };
+  el.querySelector('#hPrev').onclick = () => showHistoryDetail(el, data, list, index - 1, state);
+  el.querySelector('#hNext').onclick = () => index + 1 < list.length
+    ? showHistoryDetail(el, data, list, index + 1, state)
+    : showHistory(el, data, { ...state, focusIndex: index });
+  window.scrollTo(0, 0);
+}
 
 export function renderStats(el, data) {
   document.body.classList.remove('inquiz');
@@ -186,8 +355,9 @@ export function renderStats(el, data) {
   const w6 = setWrong(data.part6), w7 = setWrong(data.part7);
   const w3 = setWrong((data.part34 ?? []).filter(s => s.part === 3)), w4 = setWrong((data.part34 ?? []).filter(s => s.part === 4));
   const s = getSettings();
+  const historyCount = getHistory().length;
   const hasActivity = Object.values(log).some(day => activity(day) > 0)
-    || Object.keys(wrong).length > 0 || Object.keys(getQuestionFlags()).length > 0;
+    || Object.keys(wrong).length > 0 || Object.keys(getQuestionFlags()).length > 0 || historyCount > 0;
 
   const flaggedCount = flaggedQuestions(data).length;
   const reviewParts = [
@@ -209,6 +379,7 @@ export function renderStats(el, data) {
     <div class="list-card review-list">
     <button class="cta has-icon" id="findQuestions">${rowIcon(ICON_SEARCH, 'navy')}<b>問題を探す</b><span>キーワード・問題ID</span><i>›</i></button>
     <button class="cta has-icon" id="flagList" ${flaggedCount ? '' : 'disabled'}>${rowIcon(ICON_FLAG, 'yellow')}<b>要注意の問題一覧</b><span>${flaggedCount} 問</span><i>›</i></button>
+    <button class="cta has-icon" id="historyList" ${historyCount ? '' : 'disabled'}>${rowIcon(ICON_HISTORY, 'green')}<b>解いた問題の履歴</b><span>${historyCount} 件</span><i>›</i></button>
       <h3>間違えた問題の復習</h3>
     ${reviewParts.length
       ? reviewParts.map(([id, name, n, audio]) => `<button class="cta has-icon" id="${id}" ${!audio || speechSupported ? '' : 'disabled'}>${rowIcon(ICON_REVIEW, 'red')}<b>${name}</b><span>${n} 問</span><i>›</i></button>`).join('')
@@ -275,6 +446,7 @@ export function renderStats(el, data) {
   el.querySelector('#firstPractice')?.addEventListener('click', () => document.querySelector('.tab[data-view=part5]').click());
   el.querySelector('#findQuestions').onclick = () => showQuestions(el, data, '');
   el.querySelector('#flagList')?.addEventListener('click', () => showQuestions(el, data));
+  el.querySelector('#historyList')?.addEventListener('click', () => showHistory(el, data));
   const review = (name, items, opts) => {
     const entries = items.map(q => ({
       id: q.id,

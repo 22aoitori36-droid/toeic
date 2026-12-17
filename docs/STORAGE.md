@@ -17,6 +17,7 @@
 | `toeic.qflag` | わからなかった問題のIDを `1` で記録。手動で外すまで保持 |
 | `toeic.known` | 覚えた単語のIDを `1` で記録（ここに載っていない単語は「あやしい」） |
 | `toeic.vseen` | 単語カードで最後に判定した日（`YYYY-MM-DD`）。出題順と今日の完了数に使用 |
+| `toeic.history` | 解いた問題の履歴（最新1,000件）。`{ id, k, c, ok, t }` の配列 |
 | `toeic.ui.installGuide` | ホーム画面への案内を閉じたか。`{ dismissed: true }` または `{ dismissed: false }` |
 | `toeic.ui.vocabMigration` | 版2→版3移行時の集計（`prevKnown`, `nextKnown`, `addedFromMastered`, `conflictFlagMastered`） |
 | `toeic.schema` | データの版。未設定は版1、版2を経て現行は版3 |

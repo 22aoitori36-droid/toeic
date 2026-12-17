@@ -1,6 +1,7 @@
 const PREFIX = 'toeic.';
 const SCHEMA = 3;
-const LEARNING_KEYS = ['srs', 'flag', 'log', 'wrong', 'genre', 'solved', 'qflag', 'known', 'vseen', 'mock.history', 'mock.progress', 'plan'];
+const LEARNING_KEYS = ['srs', 'flag', 'log', 'wrong', 'genre', 'solved', 'qflag', 'known', 'vseen', 'history', 'mock.history', 'mock.progress', 'plan'];
+const HISTORY_MAX = 1000;
 const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 
 export function load(key, fallback) {
@@ -58,6 +59,23 @@ export const getInstallGuide = () => ({ dismissed: load('ui.installGuide', {}).d
 export const setInstallGuideDismissed = dismissed => save('ui.installGuide', { dismissed: dismissed === true });
 export const getLastChoices = () => load('ui.lastChoice', {});
 export const saveLastChoice = (id, chosen) => update('ui.lastChoice', {}, cur => ({ ...cur, [id]: chosen }));
+export function getHistory() {
+  return load('history', []).filter(entry =>
+    isRecord(entry) &&
+    typeof entry.id === 'string' &&
+    typeof entry.k === 'string' &&
+    Number.isInteger(entry.c) &&
+    (entry.ok === 0 || entry.ok === 1) &&
+    Number.isFinite(entry.t)
+  );
+}
+export function recordHistory(kind, id, chosen, ok) {
+  const entry = { id, k: kind, c: chosen, ok: ok ? 1 : 0, t: Math.floor(Date.now() / 1000) };
+  return update('history', [], current => {
+    const next = Array.isArray(current) ? [...current, entry] : [entry];
+    return next.length > HISTORY_MAX ? next.slice(-HISTORY_MAX) : next;
+  });
+}
 export const getSchema = () => load('schema', 1);
 
 function migrate() {
