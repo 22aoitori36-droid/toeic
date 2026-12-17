@@ -1,4 +1,4 @@
-import { recordResult, getSolved, getSettings, saveLastChoice } from './storage.js';
+import { recordResult, recordHistory, getSolved, getSettings, saveLastChoice } from './storage.js';
 import { dateStr } from './srs.js';
 import { stopSpeech } from './speech.js';
 import { choiceBadgeHtml, answerReason, positionAnswer, answerTime, questionTools, passageLayout, bindQuizExit, createPracticeTimer, esc, shuffle, showResults, partialNotice, singlePartialNotice, addQuestionFlag, addPracticeGroups, bindPart7Evidence } from './quiz.js';
@@ -162,6 +162,7 @@ export function runSetQuiz(el, opts) {
     answers[n] = q.choices[q.answer];
     results.push({ ...it, ok, duration, chosen: k, filled: answers });
     recordResult(dateStr(), kind, id, ok, review, genre?.(q, set));
+    recordHistory(kind, id, k, ok);
     saveLastChoice(id, k);
     const allAnswered = lastInSet && Object.keys(answers).length === set.questions.length;
     const showFull = allAnswered || (lastInSet && !opts.practice);
