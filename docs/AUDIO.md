@@ -6,8 +6,8 @@
 
 - エンジン：Piper TTS（ローカル実行、無料、APIキー不要）。確認した版は `piper-tts 1.9.2`（`pip show piper-tts`）。モデルは初回に Hugging Face の `rhasspy/piper-voices`（`main`）から取得し、OSの一時フォルダ `piper-models/` に置く。モデルのハッシュは記録していない。
 - 変換：ffmpeg（PATH、なければ `imageio-ffmpeg`）で `-ac 1 -ar 22050 -b:a 64k -af apad=pad_dur=0.05`。モノラル、22.05kHz、64kbps、末尾に0.05秒の無音。新しい音声も、必ずこの設定で作る（声・速度・音量をそろえるため）。速度などの調整は行っていない（Piper の既定）。
-- 話者：Part 1・2・単語は `en_US-lessac-medium`（女性）。Part 3・4 は、セットの話者を `speakers` の順に割り当てる。女性は lessac → amy、男性は ryan → joe の順で、同じ性別が3人以上なら先頭に戻る。ナレーション1人の Part 4 は女性（lessac）。模試は lessac と ryan。
-- 区切り：Part 3・4 は台本の1行（`lines[i]`）ごとに1ファイル。Part 2 は「問い」と選択肢（A〜C）を別ファイルにする。Part 1 は選択肢ごと。再生側が区間の頭から終わりまでをそのまま鳴らし、間隔はアプリが空ける。
+- 話者：Part 1・2・単語は `en_US-lessac-medium`（女性）。Part 3・4 は、セットの話者を `speakers` の順に割り当てる。女性は lessac → amy、男性は ryan → joe の順で、同じ性別が3人以上なら先頭に戻る。Part 4 は話者が1人で、`gender` が female なら lessac、male なら ryan（現在は女性37件・男性30件）。模試は lessac と ryan。
+- 区切り：Part 3・4 は台本の1行（`lines[i]`）ごとに1ファイル。Part 2 は「問い」と選択肢（A〜C）を別ファイルにする（`l001_0` が問い、`_1`〜`_3` が選択肢）。Part 1 は選択肢ごと（`ph001_0`〜`_3`）。再生側が区間の頭から終わりまでをそのまま鳴らし、間隔はアプリが空ける。
 
 ## ファイルと対応表
 
@@ -16,8 +16,8 @@
 | Part 1 | `audio/p1/` | `ph001_0.mp3`〜 | `data/part1-audio.json` | `python scripts/generate_part1_mp3.py all` |
 | Part 2 | `audio/p2/` | `l001_0.mp3`〜（0=問い、1〜3=選択肢） | `data/part2-audio.json` | `python scripts/generate_part2_mp3.py all` |
 | Part 3・4 | `audio/p34/` | `c301_0.mp3`、`t401_0.mp3`（行番号） | `data/part34-audio.json` | `python scripts/generate_part34_mp3.py all` |
-| 模試 | `audio/mock/` | 問題IDごと | `data/mock-audio.json` | `python scripts/generate_mock_mp3.py all` |
-| 単語（英） | `audio/en/` | `v0001.mp3` | `data/vocab-audio.json` | `python scripts/generate_vocab_en_mp3.py all` |
+| 模試 | `audio/mock/` | `m01-001_0.mp3`（最初の問題ID_行番号） | `data/mock-audio.json` | `python scripts/generate_mock_mp3.py all` |
+| 単語（英） | `audio/en/` | `v001.mp3` | `data/vocab-audio.json` | `python scripts/generate_vocab_en_mp3.py all` |
 
 - IDを指定して作ることもできる：`python scripts/generate_part34_mp3.py c368 c369`。作り直すときは `--force`。
 - 対応表に無いIDは、アプリが自動でブラウザの音声合成に切り替える（壊れない）。
