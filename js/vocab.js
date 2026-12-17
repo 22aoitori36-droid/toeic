@@ -1,6 +1,6 @@
 import { load, applyCard, getSettings, setSettings, getKnownWords, getVocabSeen } from './storage.js';
 import { dateStr } from './srs.js';
-import { speak, stopSpeech, speechSupported, playSegments, unlockAudio } from './speech.js';
+import { stopSpeech, speechSupported, playSegments, unlockAudio } from './speech.js';
 import { streak } from './stats.js';
 import { renderHomePlan } from './plan.js';
 import { renderVocabList, rangeOptions, inRange, priorityLabel, rangeLabel, BLOCK, priorityOptions } from './vocablist.js';
@@ -111,7 +111,7 @@ export function renderVocab(el, data) {
       <div class="list-card">
         ${wordRow('vList', '単語一覧', `${selected.length.toLocaleString('ja-JP')} 語`, icon('M4 5h16v14H4zM8 9h8M8 13h5'), 'navy')}
         ${wordRow('vKnown', '覚えた単語', `${knownCount.toLocaleString('ja-JP')} 語`, check, 'red')}
-        ${wordRow('vUnsure', 'あやしい単語', `${unsureCount.toLocaleString('ja-JP')} 語`, icon('M12 9v4m0 4h.01M10.3 3.8L1.8 18.5A2 2 0 0 0 3.5 21.5h17a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0z'), 'yellow')}
+        ${wordRow('vUnsure', 'あやしい単語', `${unsureCount.toLocaleString('ja-JP')} 語`, icon('M6 21V4h11v9H6'), 'yellow')}
         ${speechSupported ? `${wordRow('vListenSeq', '順番に聞き流す', '英語 → 日本語', icon('M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z'), 'green')}
         ${wordRow('vListenRandom', 'ランダムに聞き流す', '英語 → 日本語', icon('M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5'), 'green')}` : ''}
       </div>
@@ -241,13 +241,13 @@ export function renderVocab(el, data) {
       <div class="qcard vcard is-front" id="vCard">
         <div class="qmeta"><span class="tag">${priorityLabel(w)}</span>${(w.tags ?? []).map(t => `<span class="tag subj">${esc(t)}</span>`).join('')}</div>
         <div class="vword">${esc(w.word)}</div>
-        ${speechSupported ? '<button class="btn sm" id="vSpeak" type="button">▶ 発音</button>' : ''}
+        ${speechSupported ? '<button class="btn sm" id="vSpeak" type="button" aria-pressed="false">▶ 発音</button>' : ''}
         <p class="hint vflip-hint" id="vFlipHint">カードをタップして答えを見る</p>
         <div class="vback" id="vBack" hidden>
           <p class="vmean"><span class="tag">${esc(w.pos)}</span>${esc(w.meaning)}</p>
           <p class="vex">${esc(w.example)}</p>
           <p class="vex-ja">${esc(w.example_ja)}</p>
-          ${speechSupported ? '<button class="btn sm" id="vSpeakEx" type="button">▶ 例文</button>' : ''}
+          ${speechSupported && w.example ? '<button class="btn sm" id="vSpeakEx" type="button" aria-pressed="false">▶ 例文</button>' : ''}
           <div class="feedback-inline" id="vCardFeedback"></div>
         </div>
         <p class="hint play-status" id="vAudioStatus" role="status"></p>
@@ -264,36 +264,64 @@ export function renderVocab(el, data) {
     el.querySelector('#vUndo').onclick = undo;
     const audioStatus = el.querySelector('#vAudioStatus');
     let audioGen = 0;
+    let activeBtn = null;
+    let activeLabel = '';
+    function resetAudioBtn() {
+      if (!activeBtn) return;
+      activeBtn.textContent = `▶ ${activeLabel}`;
+      activeBtn.setAttribute('aria-pressed', 'false');
+      activeBtn = null;
+      activeLabel = '';
+    }
     async function playVocab(text, btn, baseLabel, audioSrc = null) {
-      const gen = ++audioGen;
-      if (audioStatus) { audioStatus.textContent = ''; audioStatus.classList.remove('audio-error'); }
-      let ok;
-      if (audioSrc) {
-        unlockAudio();
-        ok = await playSegments([{ text, audio: { src: audioSrc }, gap: 0 }]);
-      } else {
-        ok = await speak(text);
+      if (!text) return;
+      if (activeBtn === btn) {
+        audioGen++;
+        stopSpeech();
+        resetAudioBtn();
+        return;
       }
+      const gen = ++audioGen;
+      stopSpeech();
+      resetAudioBtn();
+      if (audioStatus) { audioStatus.textContent = ''; audioStatus.classList.remove('audio-error'); }
+      if (btn) {
+        activeBtn = btn;
+        activeLabel = baseLabel;
+        btn.textContent = '■ 停止';
+        btn.setAttribute('aria-pressed', 'true');
+      }
+      unlockAudio();
+      const seg = { text, gap: 0 };
+      if (audioSrc) seg.audio = { src: audioSrc };
+      const ok = await playSegments([seg], { alive: () => gen === audioGen && el.isConnected }).catch(() => false);
       if (gen !== audioGen || !el.isConnected) return;
+      if (activeBtn === btn) { activeBtn = null; activeLabel = ''; }
       if (ok === false) {
         if (audioStatus) {
           audioStatus.textContent = '音声を再生できませんでした。端末の音声設定を確認して再試行してください。';
           audioStatus.classList.add('audio-error');
         }
-        if (btn) btn.textContent = `再試行（${baseLabel}）`;
+        if (btn) {
+          btn.textContent = `再試行（${baseLabel}）`;
+          btn.setAttribute('aria-pressed', 'false');
+        }
       } else if (btn) {
         btn.textContent = `▶ ${baseLabel}`;
+        btn.setAttribute('aria-pressed', 'false');
       }
     }
     const speakBtn = el.querySelector('#vSpeak');
     const speakExBtn = el.querySelector('#vSpeakEx');
     const wordAudio = vocabAudio[w.id]?.en ?? null;
+    const exAudio = vocabAudio[w.id]?.ex ?? null;
     speakBtn?.addEventListener('click', () => playVocab(w.word, speakBtn, '発音', wordAudio));
     if (speechSupported && getSettings().autoSpeak) {
-      if (wordAudio) playSegments([{ text: w.word, audio: { src: wordAudio }, gap: 0 }]);
-      else speak(w.word);
+      const seg = { text: w.word, gap: 0 };
+      if (wordAudio) seg.audio = { src: wordAudio };
+      playSegments([seg], { alive: () => el.isConnected }).catch(() => {});
     }
-    speakExBtn?.addEventListener('click', () => playVocab(w.example, speakExBtn, '例文'));
+    speakExBtn?.addEventListener('click', () => playVocab(w.example, speakExBtn, '例文', exAudio));
     const reveal = () => {
       const back = el.querySelector('#vBack');
       if (!back.hidden) return;

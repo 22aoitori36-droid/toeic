@@ -222,7 +222,11 @@ export function renderVocabListen(el, words, onBack, initialOrder) {
       if (fixed?.en) enSeg.audio = { src: fixed.en };
       if (fixed?.ja) jaSeg.audio = { src: fixed.ja };
       const segments = [enSeg, jaSeg];
-      if (prefs.example && w.example) segments.push({ text: w.example, gap: 1200, phase: '例文' });
+      if (prefs.example && w.example) {
+        const exSeg = { text: w.example, gap: 1200, phase: '例文' };
+        if (fixed?.ex) exSeg.audio = { src: fixed.ex };
+        segments.push(exSeg);
+      }
       const result = await playSegments(segments, {
         rate: () => scaledRate(prefs.speed),
         onStart: k => { if (token === session) show(segments[k].phase); },
