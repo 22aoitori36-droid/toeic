@@ -1,10 +1,11 @@
-import { load, applyCard, getSettings, setSettings, getKnownWords, setWordMark } from './storage.js';
-import { rate, buildQueue, dateStr, requeueIndex, INTERVALS, addDays } from './srs.js';
+import { load, applyCard, getSettings, setSettings, getKnownWords, getVocabSeen } from './storage.js';
+import { dateStr } from './srs.js';
 import { speak, stopSpeech, speechSupported, playSegments, unlockAudio } from './speech.js';
 import { streak } from './stats.js';
 import { renderHomePlan } from './plan.js';
 import { renderVocabList, rangeOptions, inRange, priorityLabel, rangeLabel, BLOCK, priorityOptions } from './vocablist.js';
 import { renderVocabListen } from './vocabaudio.js';
+import { formLink } from './forms.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -18,12 +19,21 @@ const icon = path => `<svg class="word-icon" viewBox="0 0 24 24" aria-hidden="tr
 const check = icon('M5 12l4 4L19 6');
 const chevron = icon('M9 5l7 7-7 7');
 
-function wordRow(id, label, count, symbol) {
-  return `<button class="word-row" id="${id}">${symbol}<b>${label}</b>
-    <span>${count.toLocaleString('ja-JP')} 語</span>${chevron}</button>`;
+function wordRow(id, label, subtext, symbol, tone) {
+  return `<button class="word-row" id="${id}"><span class="row-icon-box tone-${tone}" aria-hidden="true">${symbol}</span><b>${label}</b>
+    <span>${subtext}</span>${chevron}</button>`;
 }
 
-function progressRing(completed, remaining) {
+function progressRing(completed, remaining, allKnown = false) {
+  if (allKnown) {
+    return `<div class="daily-ring" role="img" aria-label="全部覚えた！">
+      <svg class="ring-track" viewBox="0 0 140 140" aria-hidden="true">
+        <circle cx="70" cy="70" r="64"/>
+        <circle class="ring-fill" cx="70" cy="70" r="64"/>
+      </svg>
+      ${check}<b>全部覚えた！</b><span>お疲れさまです</span>
+    </div>`;
+  }
   const planned = completed + remaining;
   const fraction = planned ? completed / planned : 0;
   // 両端では破線を使わず、12時位置の描画誤差を避ける。
@@ -44,40 +54,48 @@ function progressRing(completed, remaining) {
 export function renderVocab(el, data) {
   const words = data.vocab;
   let previous;
-  let queue = [], done = 0, total = 0, requeued = 0;
+  let queue = [], done = 0, total = 0;
 
   function leave() { stopSpeech(); document.body.classList.remove('inquiz'); start(); }
 
   function start(expanded = false) {
     previous = null;
-    const srs = load('srs', {});
     document.body.classList.remove('inquiz');
     if (!words.length) {
       el.innerHTML = `<div class="empty">単語データがありません。data/vocab.json に追加してください。</div>`;
       return;
     }
     const known = getKnownWords();
+    const vseen = getVocabSeen();
     const knownCount = words.filter(w => known[w.id]).length;
+    const unsureCount = words.length - knownCount;
+    const knownPct = words.length ? (knownCount / words.length) * 100 : 0;
     const today = dateStr();
     const { newPerDay, vocabStart, vocabPriority } = getSettings();
     let limit = Number.isInteger(newPerDay) && newPerDay >= 1 && newPerDay <= 100 ? newPerDay : 10;
     const range = Number.isInteger(vocabStart) && words[vocabStart] && vocabStart % BLOCK === 0 ? vocabStart : -1;
-    // 範囲指定は新規のみ。復習と当日の新規上限は単語帳全体で共有する。
     const priority = [1, 2, 3].includes(vocabPriority) ? vocabPriority : 0;
     const selected = words.filter((w, i) => inRange(i, range) && (!priority || (w.priority ?? 2) === priority));
-    const fresh = selected.filter(w => !known[w.id] && !srs[w.id]);
-    const candidates = [...words.filter(w => !known[w.id] && srs[w.id]), ...fresh];
-    let q;
-    const mastered = words.filter(w => srs[w.id]?.box >= 4).length;
-    const flags = load('flag', {});
-    const flagged = words.filter(w => flags[w.id]).length;
-    // 「わかった」で次回復習日が今日から各箱の間隔だけ先に進む。再出題中の箱0は数えない。
-    const dueDates = INTERVALS.map(days => addDays(today, days));
-    const completed = words.filter(w => {
-      const entry = srs[w.id];
-      return entry?.box > 0 && entry.due === dueDates[entry.box];
-    }).length;
+    const unsureSelected = selected.filter(w => !known[w.id]);
+    const completed = words.filter(w => vseen[w.id] === today).length;
     const days = streak(load('log', {}), today);
+    let q = [];
+
+    function buildTodayQueue(limitVal) {
+      const room = Math.max(0, limitVal - completed);
+      if (!room) return [];
+      const candidates = unsureSelected.filter(w => vseen[w.id] !== today);
+      candidates.sort((a, b) => {
+        const sa = vseen[a.id] ?? '';
+        const sb = vseen[b.id] ?? '';
+        if (!sa && !sb) return 0;
+        if (!sa) return -1;
+        if (!sb) return 1;
+        return sa.localeCompare(sb);
+      });
+      return candidates.slice(0, room);
+    }
+
     el.innerHTML = `
       <section aria-label="今日の学習"><h2 class="sec">今日の学習</h2>
       <div id="vPlan" aria-live="polite"></div>
@@ -85,26 +103,29 @@ export function renderVocab(el, data) {
         ${completed ? '今日の学習を続ける' : '今日の学習を始める'}${icon('M4 12h16m-7-7 7 7-7 7')}</button>
       </section>
       <div id="examPlan"></div>
-      <div class="word-heading"><h2>単語帳</h2><span>定着 ${mastered.toLocaleString('ja-JP')} / ${words.length.toLocaleString('ja-JP')} 語</span></div>
-      <p class="hint">復習を重ねると自動で「定着」になります。自分で出題から外した単語は、一覧から戻せます。</p>
+      <div class="word-heading"><h2>単語帳</h2><span>覚えた ${knownCount.toLocaleString('ja-JP')} / ${words.length.toLocaleString('ja-JP')} 語</span></div>
+      <div class="vocab-progress" role="progressbar" aria-label="覚えた単語の進捗" aria-valuemin="0" aria-valuemax="${words.length}" aria-valuenow="${knownCount}">
+        <span style="width:${knownPct}%"></span>
+      </div>
+      <p class="hint">覚えた単語は出題から外れます。あやしい単語はまた出てきます。</p>
       <div class="list-card">
-        ${wordRow('vList', '単語一覧', selected.length, icon('M4 5h16v14H4zM8 9h8M8 13h5'))}
-        ${wordRow('vKnown', '出題から外した単語', knownCount, check)}
-        ${wordRow('vChecked', 'チェック', flagged, icon('M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0'))}
-        ${speechSupported ? `<button class="word-row" id="vListenSeq">${icon('M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z')}<b>順番に聞き流す</b><span>英語 → 日本語</span>${chevron}</button>
-        <button class="word-row" id="vListenRandom">${icon('M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5')}<b>ランダムに聞き流す</b><span>英語 → 日本語</span>${chevron}</button>` : ''}
+        ${wordRow('vList', '単語一覧', `${selected.length.toLocaleString('ja-JP')} 語`, icon('M4 5h16v14H4zM8 9h8M8 13h5'), 'navy')}
+        ${wordRow('vKnown', '覚えた単語', `${knownCount.toLocaleString('ja-JP')} 語`, check, 'red')}
+        ${wordRow('vUnsure', 'あやしい単語', `${unsureCount.toLocaleString('ja-JP')} 語`, icon('M12 9v4m0 4h.01M10.3 3.8L1.8 18.5A2 2 0 0 0 3.5 21.5h17a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0z'), 'yellow')}
+        ${speechSupported ? `${wordRow('vListenSeq', '順番に聞き流す', '英語 → 日本語', icon('M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z'), 'green')}
+        ${wordRow('vListenRandom', 'ランダムに聞き流す', '英語 → 日本語', icon('M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5'), 'green')}` : ''}
       </div>
       <details class="study-settings list-card" ${expanded ? 'open' : ''}>
         <summary><b class="closed-label">学習設定</b><b class="open-label">学習設定を閉じる</b> <span>${rangeLabel(words.length, range)} · ${priority ? priorityLabel({ priority }) : '全優先度'}</span></summary>
-        <label class="word-range">新しい単語の範囲<select id="vRange">${rangeOptions(words, range, srs, known, priority)}</select></label>
+        <label class="word-range">出題する単語の範囲<select id="vRange">${rangeOptions(words, range, known, priority)}</select></label>
         <label class="word-range">優先度<select id="vPriority">${priorityOptions(priority)}</select></label>
-        <p class="hint">優先度は仕事や出張で使う場面を想定した目安です。復習は全範囲から出題し、1日の新しい単語数の上限は共通です。</p>
+        <p class="hint">優先度は仕事や出張で使う場面を想定した目安です。あやしい単語から、まだ見ていない順・最後に見た日が古い順に出題します。</p>
         <div class="daily-setting">
-          <label for="vLimit">1日の新しい単語数</label>
+          <label for="vLimit">1日の単語数</label>
           <div class="stepper">
-            <button type="button" data-step="-1" aria-label="1日の新しい単語数を減らす">${icon('M5 12h14')}</button>
+            <button type="button" data-step="-1" aria-label="1日の単語数を減らす">${icon('M5 12h14')}</button>
             <input id="vLimit" type="number" inputmode="numeric" min="1" max="100" required value="${limit}" aria-describedby="limitHint">
-            <button type="button" data-step="1" aria-label="1日の新しい単語数を増やす">${icon('M5 12h14M12 5v14')}</button>
+            <button type="button" data-step="1" aria-label="1日の単語数を増やす">${icon('M5 12h14M12 5v14')}</button>
           </div>
         </div>
         <p class="hint" id="limitHint" role="status"></p>
@@ -115,16 +136,34 @@ export function renderVocab(el, data) {
     const launch = el.querySelector('#vStart');
     const buttons = el.querySelectorAll('[data-step]');
     function refreshPlan() {
-      q = buildQueue(candidates, srs, limit, today);
-      const due = q.filter(w => srs[w.id]).length;
-      const remaining = q.length - due;
-      const reason = !fresh.length ? 'この条件の未学習の単語はありません。学習設定を変更できます。'
-        : '今日の新しい単語は上限に達しました。';
-      el.querySelector('#vPlan').innerHTML = `
+      q = buildTodayQueue(limit);
+      const allDone = unsureCount === 0;
+      const condDone = !allDone && unsureSelected.length === 0;
+      const planEl = el.querySelector('#vPlan');
+      if (allDone) {
+        planEl.innerHTML = `
+          ${progressRing(completed, 0, true)}
+          <div class="daily-breakdown">全 ${words.length.toLocaleString('ja-JP')} 語を覚えました${days ? `　·　<span>連続 ${days} 日</span>` : ''}</div>
+          <div class="all-known-actions"><button type="button" class="btn sm" id="vReturnUnsure">覚えた単語をあやしいに戻す</button></div>`;
+        planEl.querySelector('#vReturnUnsure').onclick = () => renderVocabList(el, words, start, 'known');
+        launch.hidden = true;
+        return;
+      }
+      if (condDone) {
+        planEl.innerHTML = `
+          ${progressRing(completed, 0, true)}
+          <div class="daily-breakdown">この条件の単語は全部覚えました${days ? `　·　<span>連続 ${days} 日</span>` : ''}</div>
+          <p class="hint">学習設定で範囲や優先度を変えるか、覚えた単語からあやしいに戻せます。</p>
+          <div class="all-known-actions"><button type="button" class="btn sm" id="vReturnUnsure">覚えた単語を見る</button></div>`;
+        planEl.querySelector('#vReturnUnsure').onclick = () => renderVocabList(el, words, start, 'known', range, priority);
+        launch.hidden = true;
+        return;
+      }
+      const reachedLimit = !q.length && unsureSelected.length > 0;
+      planEl.innerHTML = `
         ${progressRing(completed, q.length)}
-        <div class="daily-breakdown">復習 ${due} 語　·　今日の新しい単語 ${remaining} 語${days ? `　·　<span>連続 ${days} 日</span>` : ''}
-        </div>
-        ${remaining ? '' : `<p class="hint">${reason}</p>`}`;
+        <div class="daily-breakdown">あやしい ${unsureSelected.length.toLocaleString('ja-JP')} 語${days ? `　·　<span>連続 ${days} 日</span>` : ''}</div>
+        ${reachedLimit ? '<p class="hint">今日の目標数に達しました。1日の単語数は下の学習設定から増やせます。</p>' : ''}`;
       launch.hidden = !q.length;
     }
     function syncButtons() {
@@ -173,9 +212,9 @@ export function renderVocab(el, data) {
         el.querySelector('#' + id).focus({ preventScroll: true });
       };
     }
-    el.querySelector('#vChecked').onclick = () => renderVocabList(el, words, srs, start, 'flag');
-    el.querySelector('#vList').onclick = () => renderVocabList(el, words, srs, start, 'all', range, priority);
-    el.querySelector('#vKnown').onclick = () => renderVocabList(el, words, srs, start, 'known');
+    el.querySelector('#vUnsure').onclick = () => renderVocabList(el, words, start, 'unsure');
+    el.querySelector('#vList').onclick = () => renderVocabList(el, words, start, 'all', range, priority);
+    el.querySelector('#vKnown').onclick = () => renderVocabList(el, words, start, 'known');
     el.querySelector('#vListenSeq')?.addEventListener('click', () => {
       const open = !!el.querySelector('.study-settings')?.open;
       renderVocabListen(el, words, () => start(open), 'seq');
@@ -184,20 +223,18 @@ export function renderVocab(el, data) {
       const open = !!el.querySelector('.study-settings')?.open;
       renderVocabListen(el, words, () => start(open), 'shuffle');
     });
-    launch.addEventListener('click', () => { queue = q; done = 0; total = q.length; requeued = 0; showCard(); });
+    launch.addEventListener('click', () => { queue = q.slice(); done = 0; total = q.length; showCard(); });
   }
 
   function showCard() {
     if (!queue.length) return finish();
     const w = queue[0];
-    const srsEntry = load('srs', {})[w.id];
-    const knowDays = INTERVALS[rate(srsEntry, 'know', dateStr()).box];
     document.body.classList.add('inquiz');
     window.scrollTo(0, 0);
     el.innerHTML = `
       <div class="qbar">
         <button class="btn sm exit-button" id="vExit">終了</button>
-        <span class="cnt">完了 ${done}/${total}${requeued ? `（再練習 ${requeued}語）` : ''}</span>
+        <span class="cnt">完了 ${done}/${total}</span>
         ${undoButton()}
         <div class="prog"><span style="width:${done / total * 100}%"></span></div>
       </div>
@@ -211,22 +248,19 @@ export function renderVocab(el, data) {
           <p class="vex">${esc(w.example)}</p>
           <p class="vex-ja">${esc(w.example_ja)}</p>
           ${speechSupported ? '<button class="btn sm" id="vSpeakEx" type="button">▶ 例文</button>' : ''}
-          <button class="btn sm vflag" id="vFlag" type="button" aria-pressed="${!!load('flag', {})[w.id]}">⚑ 後で見返す</button>
-          <button class="btn sm" id="vExclude" type="button">今後の出題から外す</button>
-          <p class="hint">あやしい＝1日後に再確認／わかった＝復習間隔を延長（4回連続で「定着」）</p>
+          <div class="feedback-inline" id="vCardFeedback"></div>
         </div>
         <p class="hint play-status" id="vAudioStatus" role="status"></p>
       </div>
       <div class="actionbar">
         <div class="in" id="vShowRow"><button class="btn primary wide" id="vShow">答えを見る</button></div>
-        <div class="in three" id="vRate" hidden>
-          <button class="btn r-unknown" data-r="unknown"><span>もう一度練習</span><small>この後すぐ</small></button>
-          <button class="btn r-unsure" data-r="unsure"><span>あやしい</span><small>1日後</small></button>
-          <button class="btn r-know" data-r="know"><span>わかった</span><small>${knowDays}日後</small></button>
+        <div class="in two" id="vRate" hidden>
+          <button class="btn r-unsure" data-r="unsure">あやしい</button>
+          <button class="btn r-know" data-r="know">覚えた</button>
         </div>
       </div>`;
+    el.querySelector('#vCardFeedback').append(formLink('feedback'));
     el.querySelector('#vExit').onclick = leave;
-    el.querySelector('#vExclude').onclick = () => answer('exclude');
     el.querySelector('#vUndo').onclick = undo;
     const audioStatus = el.querySelector('#vAudioStatus');
     let audioGen = 0;
@@ -260,11 +294,6 @@ export function renderVocab(el, data) {
       else speak(w.word);
     }
     speakExBtn?.addEventListener('click', () => playVocab(w.example, speakExBtn, '例文'));
-    el.querySelector('#vFlag').onclick = e => {
-      const marked = !load('flag', {})[w.id];
-      if (setWordMark(w.id, 'flag', marked)) e.currentTarget.setAttribute('aria-pressed', String(marked));
-      else alert('チェックを保存できませんでした。');
-    };
     const reveal = () => {
       const back = el.querySelector('#vBack');
       if (!back.hidden) return;
@@ -295,7 +324,6 @@ export function renderVocab(el, data) {
     stopSpeech();
     queue = previous.queue;
     done = previous.done;
-    requeued = previous.requeued;
     previous = null;
     showCard();
   }
@@ -304,15 +332,11 @@ export function renderVocab(el, data) {
     stopSpeech();
     const w = queue[0];
     const date = dateStr();
-    const next = r === 'exclude' ? null : rate(load('srs', {})[w.id], r, date);
-    const revert = applyCard(w.id, date, r, next);
+    const revert = applyCard(w.id, date, r);
     if (!revert) return alert('保存できませんでした。もう一度お試しください。');
-    previous = { queue: queue.slice(), done, requeued, revert };
+    previous = { queue: queue.slice(), done, revert };
     queue.shift();
-    if (r === 'unknown') {
-      queue.splice(requeueIndex(queue.length), 0, w);
-      requeued++;
-    } else done++;
+    done++;
     showCard();
   }
 
@@ -330,7 +354,9 @@ export function renderVocab(el, data) {
         <h2 class="done-title">今日の分終わり！</h2>
         ${days ? `<div class="streak-stamp">連続 ${days} 日</div>` : ''}
       </div>
+      <div class="feedback-inline" id="vDoneFeedback"></div>
       <div class="actionbar"><div class="in"><button class="btn primary wide" id="vDone">戻る</button></div></div>`;
+    el.querySelector('#vDoneFeedback').append(formLink('feedback'));
     el.querySelector('#vUndo').onclick = undo;
     el.querySelector('#vDone').onclick = leave;
   }
@@ -338,6 +364,6 @@ export function renderVocab(el, data) {
   if (el.dataset.resumeList) {
     const args = JSON.parse(el.dataset.resumeList);
     delete el.dataset.resumeList;
-    renderVocabList(el, words, load('srs', {}), start, ...args);
+    renderVocabList(el, words, start, ...args);
   } else start();
 }

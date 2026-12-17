@@ -1,6 +1,6 @@
 const PREFIX = 'toeic.';
-const SCHEMA = 2;
-const LEARNING_KEYS = ['srs', 'flag', 'log', 'wrong', 'genre', 'solved', 'qflag', 'known', 'mock.history', 'mock.progress', 'plan'];
+const SCHEMA = 3;
+const LEARNING_KEYS = ['srs', 'flag', 'log', 'wrong', 'genre', 'solved', 'qflag', 'known', 'vseen', 'mock.history', 'mock.progress', 'plan'];
 const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 
 export function load(key, fallback) {
@@ -47,22 +47,11 @@ export const getQuestionFlags = () => readMarks('qflag');
 export const setQuestionFlag = (id, marked) => setMark('qflag', id, marked);
 export const getKnownWords = () => readMarks('known');
 export const setKnownWord = (id, marked) => setMark('known', id, marked);
+export const getVocabSeen = () => load('vseen', {});
 
-// 印を切り替えるときだけ反対の印を外し、保存に失敗したら元に戻す。
 export function setWordMark(id, key, marked) {
-  const setFlag = enabled => update('flag', {}, flags => {
-    if (enabled) flags[id] = 1;
-    else delete flags[id];
-    return flags;
-  });
-  const setKnown = enabled => setKnownWord(id, enabled);
-  const write = key === 'known' ? setKnown : setFlag;
-  const opposite = key === 'known' ? setFlag : setKnown;
-  const switching = marked && (key === 'known' ? load('flag', {})[id] : getKnownWords()[id]);
-  if (switching && !opposite(false)) return false;
-  if (write(marked)) return true;
-  if (switching) opposite(true);
-  return false;
+  if (key === 'known') return setKnownWord(id, marked);
+  return setKnownWord(id, !marked);
 }
 
 export const getInstallGuide = () => ({ dismissed: load('ui.installGuide', {}).dismissed === true });
@@ -72,13 +61,45 @@ export const saveLastChoice = (id, chosen) => update('ui.lastChoice', {}, cur =>
 export const getSchema = () => load('schema', 1);
 
 function migrate() {
-  if (getSchema() >= SCHEMA) return true;
-  const wrongIds = Object.keys(load('wrong', {}));
-  if (wrongIds.length) {
-    const inherited = Object.fromEntries(wrongIds.map(id => [id, 1]));
-    if (!save('solved', { ...getSolved(), ...inherited })) return false;
+  const schema = getSchema();
+  if (schema >= SCHEMA) return true;
+  if (schema < 2) {
+    const wrongIds = Object.keys(load('wrong', {}));
+    if (wrongIds.length) {
+      const inherited = Object.fromEntries(wrongIds.map(id => [id, 1]));
+      if (!save('solved', { ...getSolved(), ...inherited })) return false;
+    }
+    if (!save('schema', 2)) return false;
   }
-  return save('schema', SCHEMA);
+  if (schema < 3) {
+    const prevKnown = getKnownWords();
+    const flags = load('flag', {});
+    const srs = load('srs', {});
+    const nextKnown = { ...prevKnown };
+    let addedFromMastered = 0;
+    let conflictFlagMastered = 0;
+    for (const [id, entry] of Object.entries(srs)) {
+      if (entry && entry.box >= 4) {
+        if (prevKnown[id]) continue;
+        if (flags[id]) {
+          conflictFlagMastered++;
+          continue;
+        }
+        nextKnown[id] = 1;
+        addedFromMastered++;
+      }
+    }
+    if (addedFromMastered > 0 && !save('known', nextKnown)) return false;
+    // 旧データ（srs / flag）はロールバック耐性のため消さず、参照だけ終了する。
+    save('ui.vocabMigration', {
+      prevKnown: Object.keys(prevKnown).length,
+      nextKnown: Object.keys(nextKnown).length,
+      addedFromMastered,
+      conflictFlagMastered,
+    });
+    if (!save('schema', 3)) return false;
+  }
+  return true;
 }
 
 function snapshot() {
@@ -145,25 +166,21 @@ export function setSettings(patch) {
 }
 
 // 直前のカードに関係する項目だけを更新。他の設問や別タブの更新を巻き戻さない。
-export function applyCard(id, date, rating, nextEntry) {
+export function applyCard(id, date, rating) {
   const changes = [];
   function change(key, field, value) {
     const data = load(key, {});
     const old = data[field];
     if (old !== value) changes.push({ key, field, old, value });
   }
-  if (rating === 'exclude') {
-    change('flag', id, undefined);
+  if (rating === 'know') {
     change('known', id, 1);
   } else {
-    change('srs', id, nextEntry);
-    const day = load('log', {})[date] ?? {};
-    change('log', date, { ...day, vocab: (day.vocab ?? 0) + 1 });
-    if (rating === 'unknown') {
-      change('known', id, undefined);
-      change('flag', id, 1);
-    }
+    change('known', id, undefined);
   }
+  change('vseen', id, date);
+  const day = load('log', {})[date] ?? {};
+  change('log', date, { ...day, vocab: (day.vocab ?? 0) + 1 });
 
   function write({ key, field }, value) {
     return update(key, {}, data => {

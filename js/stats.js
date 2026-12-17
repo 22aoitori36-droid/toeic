@@ -134,6 +134,11 @@ function showReviewPreview(el, data, heading, entries, onStart) {
   window.scrollTo(0, 0);
 }
 
+const rowIcon = (path, tone) => `<span class="row-icon-box tone-${tone}" aria-hidden="true"><svg class="word-icon" viewBox="0 0 24 24"><path d="${path}"/></svg></span>`;
+const ICON_SEARCH = 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16-4.3-4.3';
+const ICON_FLAG = 'M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0';
+const ICON_REVIEW = 'M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5';
+
 export function renderStats(el, data) {
   document.body.classList.remove('inquiz');
   const log = load('log', {});
@@ -202,11 +207,11 @@ export function renderStats(el, data) {
 
     <h2 class="sec">問題の復習</h2>
     <div class="list-card review-list">
-    <button class="cta" id="findQuestions"><b>問題を探す</b><span>キーワード・問題ID</span><i>→</i></button>
-    <button class="cta" id="flagList" ${flaggedCount ? '' : 'disabled'}><b>要注意の問題一覧</b><span>${flaggedCount} 問</span><i>→</i></button>
+    <button class="cta has-icon" id="findQuestions">${rowIcon(ICON_SEARCH, 'navy')}<b>問題を探す</b><span>キーワード・問題ID</span><i>›</i></button>
+    <button class="cta has-icon" id="flagList" ${flaggedCount ? '' : 'disabled'}>${rowIcon(ICON_FLAG, 'yellow')}<b>要注意の問題一覧</b><span>${flaggedCount} 問</span><i>›</i></button>
       <h3>間違えた問題の復習</h3>
     ${reviewParts.length
-      ? reviewParts.map(([id, name, n, audio]) => `<button class="cta" id="${id}" ${!audio || speechSupported ? '' : 'disabled'}><b>${name}</b><span>${n} 問</span><i>→</i></button>`).join('')
+      ? reviewParts.map(([id, name, n, audio]) => `<button class="cta has-icon" id="${id}" ${!audio || speechSupported ? '' : 'disabled'}>${rowIcon(ICON_REVIEW, 'red')}<b>${name}</b><span>${n} 問</span><i>›</i></button>`).join('')
       : '<p class="hint" style="padding:10px 14px">復習待ちの問題はありません。</p>'}
     </div>
     <p class="hint practice-note">復習で正解すると、間違いリストから消えます。要注意のチェックは解説で外せます。</p>
@@ -228,7 +233,6 @@ export function renderStats(el, data) {
       <button class="btn" id="checkUpdate" type="button">アプリの新しい版を確認</button>
       <p class="hint" id="updateStatus" role="status"></p>
       <button class="btn install-guide-restore" id="restoreInstallGuide" type="button">ホーム画面への追加案内を再表示</button>
-      <div id="feedbackLink"></div>
       <div class="reset-setting"><button class="btn danger" id="resetLearning">学習記録をリセット</button></div>
       <input type="file" id="bkFile" accept="application/json,.json" hidden>
     </div></details>
@@ -238,9 +242,24 @@ export function renderStats(el, data) {
       <p class="hint" id="bkStatus" role="status"></p>
       <button class="btn" id="bkExport">バックアップを書き出す</button>
       <button class="btn" id="bkImport">バックアップを読み込む</button>
-    </div></details>`;
+    </div></details>
+    <footer class="trademark-note">
+      <nav class="footer-links" aria-label="アプリ情報・お問い合わせ">
+        <div class="footer-row">
+          <a href="privacy.html">プライバシーポリシー</a>
+          <a href="terms.html">利用規約</a>
+          <a href="https://www.instagram.com/qloop_english/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://x.com/qloop_english" target="_blank" rel="noopener noreferrer">X</a>
+        </div>
+        <div class="footer-feedback-row" id="footerFeedback"></div>
+      </nav>
+      <div class="footer-legal">
+        <p>TOEIC®はETSの登録商標です。本サービスはETSの承認・推奨を受けたものではありません（非公式アプリです）。</p>
+        <p lang="en">TOEIC is a registered trademark of ETS. This product is not endorsed or approved by ETS.</p>
+      </div>
+    </footer>`;
 
-  el.querySelector('#feedbackLink').append(formLink('feedback'));
+  el.querySelector('#footerFeedback').append(formLink('feedback'));
   const settings = el.querySelector('#statsSettings');
   const openGoal = el.querySelector('#openExamSettings');
   if (openGoal) {

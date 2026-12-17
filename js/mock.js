@@ -1,6 +1,7 @@
-import { load, update } from './storage.js';
+import { load, save, update } from './storage.js';
 import { answerReason, answerTime, questionTools, esc } from './quiz.js';
 import { playSegments, sequenceSegments, dialogueSegments, speechSupported, stopSpeech, unlockAudio } from './speech.js';
+import { formLink } from './forms.js';
 
 const HISTORY = 'mock.history';
 const PROGRESS = 'mock.progress';
@@ -51,7 +52,13 @@ export async function renderMock(el) {
   if (!active(node)) return;
   const history = load(HISTORY, []).filter(h => h && Number.isFinite(h.date));
   const progress = load(PROGRESS, {});
-  el.innerHTML = entries.map((entry, index) => {
+  const shortLabel = (entry, index) => entry.short || entry.title.match(/^第\d+回/)?.[0] || `第${index + 1}回`;
+  const savedChoice = load('ui.mock', '');
+  const inProgressIndex = entries.findIndex(e => progress[e.id]);
+  const savedIndex = entries.findIndex(e => e.id === savedChoice);
+  let selectedIndex = inProgressIndex >= 0 ? inProgressIndex : savedIndex >= 0 ? savedIndex : 0;
+
+  function cardHTML(entry, index) {
     const saved = progress[entry.id];
     return `<div class="qcard mock-intro">
       <div class="qmeta"><span class="tag subj">Part 1〜7</span><span class="tag">${entry.questions}問・${entry.minutes}分</span></div>
@@ -64,15 +71,50 @@ export async function renderMock(el) {
       <button class="btn primary" data-open="${index}">${saved ? '続きから再開' : '受験前の確認へ'}</button>
       ${saved ? `<button class="btn sm" data-new="${index}">最初からやり直す</button>` : ''}
     </div>`;
-  }).join('') + '<h2 class="sec">受験履歴</h2>' + (history.length ? history.map((h, index) =>
-    `<button class="cta" data-history="${index}"><b>${esc(h.title)}　${Number(h.correct)} / ${Number(h.total)}</b>
-      <span>${esc(stamp(h.date))}　所要時間 ${clock(h.elapsed)}</span><i>›</i></button>`).join('')
-    : '<p class="hint">上の模試の「受験前の確認へ」から始められます。終了後はここで結果を見返せます。</p>');
-  el.querySelectorAll('[data-open]').forEach(b => b.onclick = () => {
-    const entry = entries[b.dataset.open];
-    open(entry, progress[entry.id]);
+  }
+
+  el.innerHTML = `
+    <div class="mock-seg" role="tablist" aria-label="模試の回を選択">
+      ${entries.map((entry, index) => `<button type="button" class="segbtn mock-segbtn" role="tab" data-mock-idx="${index}" aria-selected="${index === selectedIndex}">${esc(shortLabel(entry, index))}${progress[entry.id] ? '<span class="mock-progress-dot" aria-label="途中保存あり">途中</span>' : ''}</button>`).join('')}
+    </div>
+    <div id="mockPanel" role="tabpanel"></div>
+    <h2 class="sec">受験履歴</h2>
+    ${history.length ? history.map((h, index) =>
+      `<button class="cta" data-history="${index}"><b>${esc(h.title)}　${Number(h.correct)} / ${Number(h.total)}</b>
+        <span>${esc(stamp(h.date))}　所要時間 ${clock(h.elapsed)}</span><i>›</i></button>`).join('')
+      : '<p class="hint">上の模試の「受験前の確認へ」から始められます。終了後はここで結果を見返せます。</p>'}`;
+
+  const tabs = [...el.querySelectorAll('.mock-segbtn')];
+  const panel = find('#mockPanel');
+
+  function selectMock(index, focusTab = false) {
+    selectedIndex = Math.max(0, Math.min(entries.length - 1, index));
+    const entry = entries[selectedIndex];
+    save('ui.mock', entry.id);
+    tabs.forEach((btn, i) => {
+      const current = i === selectedIndex;
+      btn.setAttribute('aria-selected', String(current));
+      btn.tabIndex = current ? 0 : -1;
+    });
+    const activeTab = tabs[selectedIndex];
+    activeTab?.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+    if (focusTab) activeTab?.focus({ preventScroll: true });
+    panel.innerHTML = cardHTML(entry, selectedIndex);
+    panel.querySelector('[data-open]').onclick = () => open(entry, progress[entry.id]);
+    panel.querySelector('[data-new]')?.addEventListener('click', () => open(entry, null, true));
+  }
+
+  tabs.forEach((btn, index) => {
+    btn.onclick = () => selectMock(index);
+    btn.onkeydown = e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); selectMock((index + 1) % tabs.length, true); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); selectMock((index - 1 + tabs.length) % tabs.length, true); }
+      else if (e.key === 'Home') { e.preventDefault(); selectMock(0, true); }
+      else if (e.key === 'End') { e.preventDefault(); selectMock(tabs.length - 1, true); }
+    };
   });
-  el.querySelectorAll('[data-new]').forEach(b => b.onclick = () => open(entries[b.dataset.new], null, true));
+  selectMock(selectedIndex);
+
   el.querySelectorAll('[data-history]').forEach(b => b.onclick = () => {
     const result = history[b.dataset.history];
     const entry = entries.find(e => e.id === result.exam);
@@ -461,7 +503,9 @@ function showScore(el, items, result, home) {
       <ul class="reslist session-list">${items.map(({ part, n, q }, i) => `
         <li><button data-review="${i}"><span class="${correct(i) ? 'o' : 'x'}">${correct(i) ? '○' : '×'}</span>
         <span class="t"><small>第${i + 1}問　Part ${part}　${result.answers[i] == null ? '未解答' : ''}</small>
-        ${esc(part === 6 ? '空所 ' + n : q.prompt ?? names[part])}</span>›</button></li>`).join('')}</ul>`;
+        ${esc(part === 6 ? '空所 ' + n : q.prompt ?? names[part])}</span>›</button></li>`).join('')}</ul>
+      <div class="feedback-inline" id="mockResultFeedback"></div>`;
+    find('#mockResultFeedback').append(formLink('feedback'));
     find('#mockHome').onclick = home;
     const rows = el.querySelectorAll('[data-review]');
     rows.forEach((row, i) => row.onclick = () => detail(i));

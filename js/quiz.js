@@ -39,8 +39,15 @@ export function questionTools(el, kind, id, prompt, count = 1) {
   }
   if (tools.childElementCount && !el.querySelector('.question-tools')) el.querySelector('.choices').after(tools);
   const explanation = el.querySelector('.expl');
-  if (explanation) explanation.append(formLink('report', id, kind === 'ls' ? 2 : kind.slice(1),
-    prompt || el.querySelector('.qtext')?.textContent || ''));
+  if (explanation) {
+    const links = document.createElement('div');
+    links.className = 'expl-links';
+    links.append(
+      formLink('report', id, kind === 'ls' ? 2 : kind.slice(1), prompt || el.querySelector('.qtext')?.textContent || ''),
+      formLink('feedback'),
+    );
+    explanation.append(links);
+  }
 }
 
 // 教材の最初の一文を理由として先に示し、残りの説明・訳はその後で読めるようにする。
@@ -532,7 +539,9 @@ export function showResults(el, results, opts, leave, timer, skipped = 0) {
           <span class="t"><small>第${j + 1}問　${esc(tag)}</small>${esc(text)}</span><span aria-hidden="true">›</span>
         </button></li>`;
       }).join('')}</ul>` : ''}
+      <div class="feedback-inline" id="quizResultFeedback"></div>
       <div class="actionbar"><div class="in"><button class="btn primary wide" id="qBack">${homeLabel}</button></div></div>`;
+    el.querySelector('#quizResultFeedback').append(formLink('feedback'));
     el.querySelector('#qHome').onclick = el.querySelector('#qBack').onclick = leave;
     const rows = el.querySelectorAll('[data-result]');
     rows.forEach((button, j) => button.onclick = () => detail(j));
