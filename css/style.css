@@ -313,26 +313,47 @@ mark.fill{background:var(--ok-soft);color:var(--ink);border-radius:4px;padding:0
 /* ホーム画面への追加案内 */
 .install-guide {
   margin-block: 0 16px;
-  padding: 16px 18px 12px;
+  padding: 12px 16px 10px;
   border: 2px solid var(--accent);
-  border-radius: 20px;
+  border-radius: 16px;
   background: var(--surface);
   box-shadow: var(--shadow);
-  font-size: 15px;
+  font-size: 14px;
+  line-height: 1.6;
 }
-.install-guide h2 {
-  margin-block-end: 8px;
+.install-guide summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+  padding-block: 2px;
   color: var(--accent);
-  font-family: var(--f-body);
-  font-size: 18px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
 }
-.install-guide p + div p { margin-block-start: 8px; }
-.install-guide ol { margin: 12px 0; padding-inline-start: 1.4em; }
+.install-guide[open] summary {
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.install-guide p + div p { margin-block-start: 6px; }
+.install-guide ol { margin: 8px 0 6px; padding-inline-start: 1.4em; }
 .install-guide li + li { margin-block-start: 4px; }
-.install-guide-note { display: block; color: var(--ink-soft); font-size: 14px; }
+.install-guide-note { display: block; color: var(--ink-soft); font-size: 12.5px; margin-top: 2px; }
 .install-guide-icon { width: 1.15em; height: 1.15em; color: var(--accent); vertical-align: -0.18em; }
-.install-guide-actions { text-align: center; }
-.install-guide-actions a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-soft); }
+.install-guide-actions { text-align: center; margin-top: 4px; }
+.install-guide-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 12px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .install-guide-restore { display: none; }
 [data-install-guide-dismissed] .install-guide-restore { display: inline-block; }
 body.inquiz .install-guide { display: none; }
@@ -753,8 +774,7 @@ details:not([open]) > summary .open-label, details[open] > summary .closed-label
 .practice-settings .sec { margin-top: 10px; }
 .practice-settings .word-range { margin-block: 12px; }
 .stats-group { margin-block: 16px; border-top: 1px solid var(--line); }
-.stats-group summary, .install-guide summary { cursor: pointer; min-height: 44px; padding-block: 12px; font-weight: 700; }
-.install-guide:not([open]) { border: 0; background: transparent; padding: 0; box-shadow: none; color: var(--ink-soft); font-size: 14px; }
+.stats-group summary { cursor: pointer; min-height: 44px; padding-block: 12px; font-weight: 700; }
 .form-link {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   justify-self: start;

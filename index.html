@@ -44,17 +44,7 @@
       <button type="button" class="btn sm" id="dismissUpdate" aria-label="更新のお知らせを閉じる">閉じる</button>
     </div>
   </div>
-  <main id="studyContent" tabindex="-1">
-    <p id="loadStatus" class="load-status" role="status">読み込み中…</p>
-    <button id="reloadApp" class="btn" type="button" hidden>再読み込み</button>
-    <section id="view-vocab" class="view"></section>
-    <section id="view-part5" class="view"></section>
-    <section id="view-listening" class="view"></section>
-    <section id="view-mock" class="view"></section>
-    <section id="view-stats" class="view"></section>
-    <p class="vocab-intro">TOEIC®対策の単語と Part 1〜7 の問題を、登録なしで無料で練習できます。</p>
-  </main>
-  <details class="install-guide" id="installGuide" hidden aria-labelledby="installGuideTitle">
+  <details class="install-guide" id="installGuide" open hidden aria-labelledby="installGuideTitle">
     <summary id="installGuideTitle">ホーム画面への追加方法</summary>
     <p>はじめに<strong>ホーム画面に追加</strong>してください。アイコンからすぐに TOEIC 学習を始められます。</p>
     <div id="installGuideApple" hidden>
@@ -75,6 +65,16 @@
     </ol>
     <div class="install-guide-actions"><a id="dismissInstallGuide" href="#studyContent">追加せずにこのまま使う</a></div>
   </details>
+  <main id="studyContent" tabindex="-1">
+    <p id="loadStatus" class="load-status" role="status">読み込み中…</p>
+    <button id="reloadApp" class="btn" type="button" hidden>再読み込み</button>
+    <section id="view-vocab" class="view"></section>
+    <section id="view-part5" class="view"></section>
+    <section id="view-listening" class="view"></section>
+    <section id="view-mock" class="view"></section>
+    <section id="view-stats" class="view"></section>
+    <p class="vocab-intro">TOEIC®対策の単語と Part 1〜7 の問題を、登録なしで無料で練習できます。</p>
+  </main>
   <div class="offline-info"><p class="hint" id="offlineStatus" role="status">オフライン用の教材を確認します。</p>
     <button class="btn sm" id="retryOffline" hidden>オフライン保存を再試行</button></div>
 </div>
