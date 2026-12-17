@@ -48,7 +48,7 @@ function applyTheme() {
   });
   document.querySelectorAll('meta[name="theme-color"]').forEach(meta => {
     const dark = t === 'auto' ? meta.media.includes('dark') : t === 'dark';
-    meta.content = dark ? '#0B1929' : '#F5F8FA';
+    meta.content = dark ? '#0E1A26' : '#FFFFFF';
   });
 }
 
@@ -179,6 +179,7 @@ function init() {
     observedBar = bar;
     if (bar) resize.observe(bar);
   }).observe(main, { childList: true, subtree: true });
+  document.addEventListener('touchstart', () => {}, { passive: true });
   document.getElementById('themeBtn').addEventListener('click', cycleTheme);
   const footerFb = document.getElementById('footerFeedback');
   if (footerFb) footerFb.append(formLink('feedback'));

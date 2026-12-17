@@ -317,9 +317,19 @@ export function renderVocab(el, data) {
   }
 
   function finish() {
+    const days = streak(load('log', {}), dateStr());
     el.innerHTML = `
       ${undoButton()}
-      <div class="score"><div class="big">${total}<small> 語</small></div><p class="hint">おつかれさまでした。今日の学習が終わりました。</p></div>
+      <div class="done-panel" role="status" aria-label="今日の分終わり！ ${total}語完了${days ? `、連続${days}日` : ''}">
+        <div class="done-ring" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <circle class="done-ring-circle" cx="60" cy="60" r="52"/>
+            <path class="done-ring-check" d="M38 62l15 15 30-32"/>
+          </svg>
+        </div>
+        <h2 class="done-title">今日の分終わり！</h2>
+        ${days ? `<div class="streak-stamp">連続 ${days} 日</div>` : ''}
+      </div>
       <div class="actionbar"><div class="in"><button class="btn primary wide" id="vDone">戻る</button></div></div>`;
     el.querySelector('#vUndo').onclick = undo;
     el.querySelector('#vDone').onclick = leave;

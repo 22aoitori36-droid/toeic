@@ -16,7 +16,7 @@
 
 ```
 index.html / manifest.webmanifest / sw.js
-css/style.css            共通CSS（方眼ノート風、ダークモード対応）
+css/style.css            共通CSS（赤×紺、白無地、LINE Seed JP、ダークモード対応）
 js/app.js                タブ切替、data/*.json の読み込み
 js/storage.js            localStorage の読み書き（load / save / getSettings）
 js/srs.js                間隔反復（箱0〜5）

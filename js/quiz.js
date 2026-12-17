@@ -477,6 +477,7 @@ export function runQuiz(el, opts) {
 }
 
 export const partialNotice = '<p class="hint">他の設問の正解・解説・全文訳は、この資料を全問解答すると表示します。</p>';
+export const singlePartialNotice = '<p class="hint">他の設問の正解・解説は、通常演習でこの資料を全問解答すると表示します。</p>';
 
 export function findEvidenceParagraph(root, q) {
   const phrase = typeof q?.evidence === 'string' ? q.evidence.trim() : '';
@@ -545,7 +546,7 @@ export function showResults(el, results, opts, leave, timer, skipped = 0) {
   function detail(index) {
     stopSpeech();
     const { q, id, set, n, chosen, ok } = results[index];
-    const { filled, showFull } = results[index];
+    const { filled, showFull, allAnswered = showFull } = results[index];
     el.innerHTML = `
       <div class="qbar">
         <button class="btn sm" id="qResults">結果一覧</button>
@@ -563,7 +564,7 @@ export function showResults(el, results, opts, leave, timer, skipped = 0) {
         <div class="verdict ${ok ? 'ok' : 'ng'}"><b>${ok ? '正解' : '不正解'}</b>
           <div>あなたの解答　${LETTERS[chosen]}<br>正解　${LETTERS[q.answer]}</div></div>
         ${answerReason(q.explanation_ja)}<div class="expl">${opts.kind === 'p7' && set ? `<p><button type="button" class="btn sm evidence-btn" data-qidx="${n - 1}">本文の根拠へ</button></p>` : ''}${answerReason(q.explanation_ja, true)}
-          ${set && !showFull ? partialNotice : ''}${extra?.(q, set, n, showFull) ?? ''}</div>
+          ${set && !allAnswered ? (showFull ? singlePartialNotice : partialNotice) : ''}${extra?.(q, set, n, showFull) ?? ''}</div>
       </div></div>
       <div class="actionbar"><div class="in two">
         <button class="btn" id="qPrev" ${index ? '' : 'disabled'}>前の問題</button>

@@ -110,10 +110,16 @@ export async function renderMock(el) {
       alert('保存時と問題データが異なるため開けません。');
       return home();
     }
-    document.body.classList.add('inquiz');
     window.scrollTo(0, 0);
-    if (saved?.date) return showScore(el, items, saved, home);
-    if (saved) return takeExam(el, items, saved, home);
+    if (saved?.date) {
+      document.body.classList.add('inquiz');
+      return showScore(el, items, saved, home);
+    }
+    if (saved) {
+      document.body.classList.add('inquiz');
+      return takeExam(el, items, saved, home);
+    }
+    el.addEventListener('view-leave', stopSpeech, { once: true });
     el.innerHTML = `<div class="qcard mock-intro">
       <h2>${esc(entry.title)}</h2>
       <b>${entry.minutes}分 ／ 全${items.length}問</b>
@@ -153,6 +159,7 @@ export async function renderMock(el) {
     find('#mockStart').onclick = () => {
       if (restart && !confirm('中断した回答を消して最初から始めますか？')) return;
       stopSpeech();
+      document.body.classList.add('inquiz');
       takeExam(el, items, {
         attempt: crypto.randomUUID(), exam: exam.id, title: entry.title, version: exam.version,
         index: 0, left: exam.minutes * 60000, duration: exam.minutes * 60000,
@@ -439,11 +446,12 @@ function showScore(el, items, result, home) {
   function list(index) {
     stopSpeech();
     el.innerHTML = `${button('mockHome', '模試一覧に戻る', 'wide')}
-      <div class="score session-score"><b>${esc(result.title)}</b>
-        <div class="big">${result.correct}<small> / ${items.length}</small></div>
-        <span>${result.left === 0 ? '時間切れ ・ ' : ''}所要時間 ${clock(result.elapsed)}</span>
-        <p>参考スコア帯　${band}点</p>
-        <small class="hint">正答率から機械的に換算した目安（10〜990点の比例換算値の前後約50点）です。公式スコアではなく、本番の点数を保証するものではありません。</small></div>
+      <div class="score session-score done-panel mock-score-panel">
+        <b class="mock-score-title">${esc(result.title)}</b>
+        <span class="mock-score-label">参考スコア帯</span>
+        <div class="big mock-band">${band}<small>点</small></div>
+        <div class="mock-score-meta">正答 ${result.correct} / ${items.length}　·　${result.left === 0 ? '時間切れ · ' : ''}所要時間 ${clock(result.elapsed)}</div>
+        <small class="mock-score-note">正答率から機械的に換算した目安（10〜990点の比例換算値の前後約50点）です。公式スコアではなく、本番の点数を保証するものではありません。</small></div>
       <div class="mock-sections"><b>リスニング　${section(counts.slice(1, 5))}</b>
         <b>リーディング　${section(counts.slice(5))}</b></div>
       <ul class="rows">${counts.slice(1).map(({ ok, total }, k) =>
