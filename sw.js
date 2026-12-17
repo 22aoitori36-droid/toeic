@@ -1,12 +1,13 @@
 // アプリ本体(js/css/html)を変更して公開したら、VERSION を上げること。
 // data/*.json だけ変えた場合は上げなくてよい（開くたびに裏で更新される）。
-const VERSION = 'v61';
+const VERSION = 'v62';
 const SHELL = `toeic-shell-${VERSION}`;
 const DATA = 'toeic-data';
 const IMG = 'toeic-img';
 const FILES = [
   './', 'index.html', 'privacy.html', 'terms.html', 'manifest.webmanifest',
   'css/style.css',
+  'fonts/LINESeedJP-Bold.woff2', 'fonts/LINESeedJP-ExtraBold.woff2',
   'js/forms.js', 'js/app.js', 'js/pwa.js', 'js/plan.js', 'js/mock.js', 'js/storage.js', 'js/speech.js', 'js/srs.js', 'js/quiz.js',
   'js/segview.js', 'js/setquiz.js', 'js/part6.js', 'js/part7.js', 'js/part34.js', 'js/part1.js', 'js/vocablist.js', 'js/trhtml.js', 'js/reading.js', 'js/listeningtab.js',
   'js/vocab.js', 'js/vocabaudio.js', 'js/part5.js', 'js/listening.js', 'js/stats.js',

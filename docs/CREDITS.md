@@ -62,6 +62,7 @@ ph098 は「Allentown Project 042」。原典の説明に英語版からの初�
 
 ## フォント、ライブラリ、ロゴ
 
-- [style.css](../css/style.css) の `--f-body` は `system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif`。端末フォントを使用する。
-- ブラウザで動くアプリ本体は素のHTML・CSS・JavaScriptで構成する。外部フォントや外部ライブラリの読み込みはない。根拠は [index.html](../index.html)、[style.css](../css/style.css)、[js/](../js/)。
-- [Q Loopのマーク](../icons/q-loop.svg) とアイコンは、紺とティールでQの輪を描くという制作依頼に基づく自作。ブランド導入コミットは `63e71b8`。
+- 表示フォントには **LINE Seed JP**（© LY Corporation、[SIL Open Font License 1.1](../fonts/OFL.txt)）を使用している。外部CDNは使用せず、アプリおよび問題データで使用する文字セット（2,815文字）にサブセット化した WOFF2（Bold / ExtraBold の2ウェイト）を [fonts/](../fonts/) にローカル同梱し、`sw.js` でオフラインキャッシュする。
+- [style.css](../css/style.css) の `--f-body` は `"LINE Seed JP",system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif`。
+- ブラウザで動くアプリ本体は素のHTML・CSS・JavaScriptで構成する。外部CDNや外部ライブラリの読み込みはない。根拠は [index.html](../index.html)、[style.css](../css/style.css)、[js/](../js/)。
+- [Q Loopのマーク](../icons/q-loop.svg) とアイコンは自作（紺 `#1D4E89` と白でQの輪を描くデザイン）。ブランド導入コミットは `63e71b8`。
