@@ -4536,5 +4536,346 @@
         ]
       }
     ]
+  },
+  {
+    "id": "s758",
+    "format": "single",
+    "passages": [
+      {
+        "docType": "レビュー",
+        "title": "コワーキングスペースの口コミ",
+        "text": "Reviews for Northgate Coworking Space\n\n★★★★☆  Posted by Amir S., November 9\nI have been a member of Northgate Coworking Space for six months, and I mostly recommend it. The location is excellent, just a two-minute walk from Central Station, and the high-speed Internet has never failed me. The private phone booths are also a welcome feature because I often join video calls with clients overseas. My one complaint is that the kitchen area gets crowded around noon, when many members take their lunch break at the same time. Also, the monthly fee rose by $20 in September without much notice.\n\nResponse from the Manager, November 11\nThank you for your honest feedback, Amir. We are sorry about the fee increase, which was needed to cover higher electricity costs. We will now give all members at least 30 days' notice of any future price changes. To ease the crowding, we will open the third-floor lounge as an additional lunch space starting December 1. We hope to see you there.\nKaren Wu, Community Manager",
+        "translation_ja": "ノースゲート・コワーキングスペースの口コミ\n\n★★★★☆  投稿者：Amir S.、11月9日\n私はノースゲート・コワーキングスペースの会員になって6か月になり、おおむねおすすめできます。立地は抜群で、中央駅から歩いてわずか2分、高速インターネットも一度も途切れたことがありません。海外の顧客とのビデオ通話に参加することが多いので、個室の電話ブースもありがたい設備です。唯一の不満は、多くの会員が同じ時間に昼休みをとる正午ごろ、キッチンエリアが混み合うことです。また、月額料金が9月に、ほとんど予告なく20ドル上がりました。\n\n支配人からの返信、11月11日\n率直なご意見をありがとうございます、Amir様。料金の値上げについてはお詫びいたします。電気代の上昇を賄うために必要でした。今後は、料金の変更について、すべての会員様に少なくとも30日前にお知らせいたします。混雑を和らげるため、12月1日から3階のラウンジを追加の昼食スペースとして開放します。そちらでお会いできることを願っております。\nKaren Wu、コミュニティマネージャー"
+      }
+    ],
+    "questions": [
+      {
+        "question": "What does Amir like about the coworking space?",
+        "choices": [
+          "Its low monthly fee",
+          "Its convenient location",
+          "Its large kitchen",
+          "Its flexible opening hours"
+        ],
+        "answer": 1,
+        "evidence": "just a two-minute walk from Central Station",
+        "explanation_ja": "駅から歩いて2分という立地の良さを挙げている。",
+        "choices_ja": [
+          "月額料金が安いこと",
+          "立地が便利なこと",
+          "キッチンが広いこと",
+          "営業時間が柔軟なこと"
+        ]
+      },
+      {
+        "question": "What is suggested about Amir?",
+        "choices": [
+          "He sometimes works with international clients.",
+          "He plans to cancel his membership.",
+          "He works at the coworking space every day.",
+          "He recently moved to the area."
+        ],
+        "answer": 0,
+        "evidence": "video calls with clients overseas",
+        "explanation_ja": "海外の顧客とのビデオ通話が多いと書いている。",
+        "choices_ja": [
+          "海外の顧客と仕事をすることがある。",
+          "会員を解約するつもりだ。",
+          "毎日コワーキングスペースで働いている。",
+          "最近この地域に引っ越してきた。"
+        ]
+      },
+      {
+        "question": "According to the manager, why did the fee increase?",
+        "choices": [
+          "Rent for the building rose.",
+          "The space was renovated.",
+          "More members joined.",
+          "Utility costs went up."
+        ],
+        "answer": 3,
+        "evidence": "higher electricity costs",
+        "explanation_ja": "支配人は、電気代の上昇を賄うためだったと説明している。",
+        "choices_ja": [
+          "建物の家賃が上がったから。",
+          "スペースが改装されたから。",
+          "会員が増えたから。",
+          "光熱費が上がったから。"
+        ]
+      },
+      {
+        "question": "What will happen on December 1?",
+        "choices": [
+          "A new membership plan will begin.",
+          "The Internet service will be upgraded.",
+          "A lounge will be opened for lunch.",
+          "The phone booths will be removed."
+        ],
+        "answer": 2,
+        "evidence": "third-floor lounge as an additional lunch space",
+        "explanation_ja": "12月1日から3階のラウンジを昼食スペースとして開放すると返信している。",
+        "choices_ja": [
+          "新しい会員プランが始まる。",
+          "インターネット回線が増強される。",
+          "ラウンジが昼食用に開放される。",
+          "電話ブースが撤去される。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s759",
+    "format": "single",
+    "passages": [
+      {
+        "docType": "スケジュール表",
+        "title": "ホスピタリティ会議の当日プログラム",
+        "text": "Harbor City Hospitality Summit\nFriday, May 16 — Program\nRegistration opens at 8:00 a.m. in the Grand Lobby.\n\n9:00–9:45  Opening Keynote: The Future of Boutique Hotels (Ballroom A) — Elena Marchetti\n10:00–11:00  Workshop: Reducing Food Waste in Kitchens (Room 204) — Chef Daniel Ortiz\n10:00–11:00  Panel: Hiring and Keeping Seasonal Staff (Room 210) — moderated by Priya Nair\n11:15–12:00  Demonstration: Booking Software for Small Inns (Room 204) — Tom Hargrove\n12:00–1:30  Lunch (Garden Terrace). Lunch is included with full registration only; day-pass holders may purchase a ticket at the registration desk for $18.\n1:30–2:30  Roundtable: Marketing to Business Travelers (Ballroom B) — open to all attendees\n2:45–3:30  Closing Remarks and Prize Drawing (Ballroom A)\n\nNote: Room 204 and Room 210 hold only 40 people each. Please arrive early. Session slides will be e-mailed to all attendees by May 23.",
+        "translation_ja": "ハーバーシティ・ホスピタリティ・サミット\n5月16日（金）— プログラム\n受付は午前8時にグランドロビーで始まります。\n\n9:00–9:45  開会基調講演：ブティックホテルの未来（A宴会場）— Elena Marchetti\n10:00–11:00  ワークショップ：厨房での食品ロス削減（204号室）— Daniel Ortiz シェフ\n10:00–11:00  パネル討論：季節スタッフの採用と定着（210号室）— 司会 Priya Nair\n11:15–12:00  実演：小規模旅館向け予約ソフト（204号室）— Tom Hargrove\n12:00–1:30  昼食（ガーデンテラス）。昼食は全日程登録の方のみ含まれます。1日券の方は、受付で18ドルの券をお求めいただけます。\n1:30–2:30  円卓討論：出張客向けのマーケティング（B宴会場）— 全参加者対象\n2:45–3:30  閉会の挨拶と抽選会（A宴会場）\n\n注：204号室と210号室の定員は各40名です。お早めにお越しください。セッションの資料は、5月23日までに全参加者へメールで送られます。"
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is indicated about lunch?",
+        "choices": [
+          "It is available only to speakers.",
+          "It is served in Ballroom A.",
+          "Some attendees must pay extra for it.",
+          "It begins before the keynote."
+        ],
+        "answer": 2,
+        "evidence": "day-pass holders may purchase a ticket",
+        "explanation_ja": "1日券の参加者は、18ドルで昼食券を別に購入する必要がある。",
+        "choices_ja": [
+          "講演者だけが利用できる。",
+          "A宴会場で出される。",
+          "追加料金が必要な参加者がいる。",
+          "基調講演の前に始まる。"
+        ]
+      },
+      {
+        "question": "Which session takes place in the same room as the workshop on food waste?",
+        "choices": [
+          "The keynote speech",
+          "The hiring panel",
+          "The roundtable discussion",
+          "The software demonstration"
+        ],
+        "answer": 3,
+        "explanation_ja": "食品ロスのワークショップは204号室で、予約ソフトの実演も同じ204号室。",
+        "choices_ja": [
+          "基調講演",
+          "採用のパネル討論",
+          "円卓討論",
+          "ソフトの実演"
+        ]
+      },
+      {
+        "question": "What are attendees advised to do?",
+        "choices": [
+          "Arrive early for some sessions",
+          "Bring a printed program",
+          "Register again at the lobby",
+          "Submit questions in advance"
+        ],
+        "answer": 0,
+        "evidence": "Please arrive early",
+        "explanation_ja": "小さい部屋は定員が少ないため、早く来るよう勧めている。",
+        "choices_ja": [
+          "一部のセッションに早めに来る。",
+          "印刷したプログラムを持参する。",
+          "ロビーで再登録する。",
+          "質問を事前に提出する。"
+        ]
+      },
+      {
+        "question": "What will be sent to attendees after the event?",
+        "choices": [
+          "A ticket for the prize drawing",
+          "Presentation slides",
+          "A recording of the keynote",
+          "A list of participants"
+        ],
+        "answer": 1,
+        "evidence": "Session slides will be e-mailed to all attendees by May 23",
+        "explanation_ja": "セッションの資料は5月23日までにメールで送られる。",
+        "choices_ja": [
+          "抽選会の券",
+          "発表資料",
+          "基調講演の録画",
+          "参加者名簿"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s760",
+    "format": "single",
+    "passages": [
+      {
+        "docType": "チャット",
+        "title": "カフェのシフト交代のやりとり",
+        "text": "Olivia Grant (2:10 p.m.): Hi Sam, are you free to cover my shift on Saturday? I have a dentist appointment I can't move.\nSam Patel (2:12 p.m.): Saturday morning or afternoon?\nOlivia Grant (2:13 p.m.): The opening shift, 7 a.m. to 1 p.m.\nSam Patel (2:15 p.m.): I'd love to help, but I'm scheduled to close on Friday night, and getting here by 7 is a stretch.\nOlivia Grant (2:16 p.m.): Understood. What if I take your Friday closing shift in exchange? Then you'd have the whole evening free.\nSam Patel (2:18 p.m.): That works for me. Does Ms. Brooks need to approve the swap?\nOlivia Grant (2:19 p.m.): Yes, any swap has to be entered in the scheduling app by tomorrow noon. I'll do it now.\nSam Patel (2:21 p.m.): Great. By the way, the technician for the new coffee machine is coming Saturday morning, so I'll need to let him in.\nOlivia Grant (2:22 p.m.): Right. I'll leave the key box code in the app notes.",
+        "translation_ja": "Olivia Grant（午後2時10分）: こんにちは Sam、土曜日の私のシフトを代わってもらえる? 動かせない歯医者の予約があるの。\nSam Patel（午後2時12分）: 土曜の午前? 午後?\nOlivia Grant（午後2時13分）: 午前7時から午後1時までのオープンのシフトよ。\nSam Patel（午後2時15分）: 助けたいんだけど、金曜の夜は閉店作業の予定で、7時にここに来るのはきついな。\nOlivia Grant（午後2時16分）: 分かった。代わりに私があなたの金曜の閉店シフトを引き受けるのはどう? そうすれば、あなたは夜まるごと空くわ。\nSam Patel（午後2時18分）: それならいいよ。交代には Brooks さんの承認が必要?\nOlivia Grant（午後2時19分）: ええ、交代はどれも明日の正午までにスケジュールアプリに入力しなきゃいけないの。今やっておくわ。\nSam Patel（午後2時21分）: 助かる。ところで、新しいコーヒーマシンの技術者が土曜の午前に来るから、僕が中に入れないと。\nOlivia Grant（午後2時22分）: そうね。アプリのメモに鍵ボックスの暗証番号を残しておくわ。"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why does Olivia ask Sam for help?",
+        "choices": [
+          "She is feeling sick.",
+          "She wants to leave early on Friday.",
+          "She needs to attend a training session.",
+          "She has an appointment she cannot change."
+        ],
+        "answer": 3,
+        "evidence": "dentist appointment I can't move",
+        "explanation_ja": "動かせない歯医者の予約があるため、土曜のシフトを頼んでいる。",
+        "choices_ja": [
+          "体調が悪いから。",
+          "金曜に早く帰りたいから。",
+          "研修に出る必要があるから。",
+          "変更できない予約があるから。"
+        ]
+      },
+      {
+        "question": "At 2:15 P.M., what does Sam mean when he writes, \"getting here by 7 is a stretch\"?",
+        "choices": [
+          "He lives far from the café.",
+          "He expects to be late.",
+          "It would be difficult for him to get there that early.",
+          "He is not paid enough for the shift."
+        ],
+        "answer": 2,
+        "explanation_ja": "金曜の夜に閉店作業をしたあと、朝7時に来るのは大変だという意味。",
+        "choices_ja": [
+          "カフェから遠くに住んでいる。",
+          "遅れる見込みだ。",
+          "そんなに早く来るのは難しい。",
+          "そのシフトの給料が足りない。"
+        ]
+      },
+      {
+        "question": "What does Olivia offer to do?",
+        "choices": [
+          "Pay Sam extra",
+          "Take over Sam's Friday evening shift",
+          "Ask Ms. Brooks to cancel the shift",
+          "Work on Saturday afternoon"
+        ],
+        "answer": 1,
+        "evidence": "What if I take your Friday closing shift",
+        "explanation_ja": "代わりにSamの金曜の閉店シフトを引き受けると申し出ている。",
+        "choices_ja": [
+          "Samに追加で支払う。",
+          "Samの金曜夜のシフトを引き受ける。",
+          "Brooksさんにシフトの取り消しを頼む。",
+          "土曜の午後に働く。"
+        ]
+      },
+      {
+        "question": "What must be done by tomorrow noon?",
+        "choices": [
+          "The swap must be recorded in the app.",
+          "The coffee machine must be tested.",
+          "A key must be returned.",
+          "A schedule must be printed."
+        ],
+        "answer": 0,
+        "evidence": "entered in the scheduling app by tomorrow noon",
+        "explanation_ja": "交代は明日の正午までにアプリに入力しなければならない。",
+        "choices_ja": [
+          "交代をアプリに記録する。",
+          "コーヒーマシンを試験する。",
+          "鍵を返却する。",
+          "スケジュールを印刷する。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s761",
+    "format": "single",
+    "passages": [
+      {
+        "docType": "請求書・フォーム",
+        "title": "印刷会社の請求書",
+        "text": "Printwell Solutions\nInvoice No. 4471\nDate: June 12\nBill to: Larkspur Bakery, 25 Mill Lane, Dunmore\nCustomer contact: Ms. Rita Fonseca\n\nDescription / Quantity / Unit price / Amount\nMenu cards (laminated) / 150 / $1.20 / $180.00\nWindow posters (A2 size) / 4 / $22.50 / $90.00\nBusiness cards / 500 / $0.08 / $40.00\nDelivery / 1 / $15.00 / $15.00\n\nSubtotal: $325.00\nLoyalty discount (10% on printing): -$31.00\nTotal due: $294.00\n\nPayment is due within 14 days of the invoice date. Payments made by bank transfer must include the invoice number. A 2% late fee will be applied to overdue balances.\nNote: Your four posters will be delivered on June 14. Because the posters are made to order, they cannot be returned. Menu cards and business cards may be returned within 7 days if they are unused.",
+        "translation_ja": "プリントウェル・ソリューションズ\n請求書番号 4471\n日付：6月12日\n請求先：ラークスパー・ベーカリー、ミル通り25番地、ダンモア\nお客様担当：Rita Fonseca 様\n\n品名 / 数量 / 単価 / 金額\nメニューカード（ラミネート加工）/ 150 / 1.20ドル / 180.00ドル\n窓用ポスター（A2サイズ）/ 4 / 22.50ドル / 90.00ドル\n名刺 / 500 / 0.08ドル / 40.00ドル\n配送 / 1 / 15.00ドル / 15.00ドル\n\n小計：325.00ドル\nご愛顧割引（印刷分の10％）：-31.00ドル\nご請求額：294.00ドル\n\nお支払いは請求書の日付から14日以内にお願いします。銀行振込の場合は、請求書番号を記載してください。期限を過ぎた残高には2％の遅延料金が加算されます。\n注：ポスター4枚は6月14日にお届けします。ポスターは受注生産のため、返品できません。メニューカードと名刺は、未使用であれば7日以内に返品できます。"
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is indicated about Larkspur Bakery?",
+        "choices": [
+          "It received a discount on printing.",
+          "It is a first-time customer.",
+          "It paid in advance.",
+          "It ordered delivery to two addresses."
+        ],
+        "answer": 0,
+        "evidence": "Loyalty discount",
+        "explanation_ja": "印刷分に10％のご愛顧割引が適用されている。",
+        "choices_ja": [
+          "印刷代の割引を受けた。",
+          "初めての顧客である。",
+          "前払いした。",
+          "2か所への配送を注文した。"
+        ]
+      },
+      {
+        "question": "What is NOT included in the order?",
+        "choices": [
+          "Menu cards",
+          "Banners",
+          "Business cards",
+          "Window posters"
+        ],
+        "answer": 1,
+        "explanation_ja": "注文はメニューカード、窓用ポスター、名刺、配送。バナーは含まれない。",
+        "choices_ja": [
+          "メニューカード",
+          "バナー",
+          "名刺",
+          "窓用ポスター"
+        ]
+      },
+      {
+        "question": "By what date should the bakery pay?",
+        "choices": [
+          "June 14",
+          "June 19",
+          "June 26",
+          "July 12"
+        ],
+        "answer": 2,
+        "evidence": "within 14 days of the invoice date",
+        "explanation_ja": "請求書の日付6月12日から14日以内なので、6月26日。",
+        "choices_ja": [
+          "6月14日",
+          "6月19日",
+          "6月26日",
+          "7月12日"
+        ]
+      },
+      {
+        "question": "What is stated about the posters?",
+        "choices": [
+          "They will be delivered on June 12.",
+          "They were printed in two colors.",
+          "They are priced at $15 each.",
+          "They cannot be returned."
+        ],
+        "answer": 3,
+        "evidence": "they cannot be returned",
+        "explanation_ja": "ポスターは受注生産のため返品できない。",
+        "choices_ja": [
+          "6月12日に届けられる。",
+          "2色で印刷された。",
+          "1枚15ドルである。",
+          "返品できない。"
+        ]
+      }
+    ]
   }
 ]
