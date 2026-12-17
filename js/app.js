@@ -1,6 +1,5 @@
 import { initUpdates } from './pwa.js';
 import { getSettings, setSettings, getInstallGuide, setInstallGuideDismissed } from './storage.js';
-import { formLink } from './forms.js';
 import { renderVocab } from './vocab.js';
 import { renderReading } from './reading.js';
 import { renderListeningTab } from './listeningtab.js';
@@ -48,7 +47,7 @@ function applyTheme() {
   });
   document.querySelectorAll('meta[name="theme-color"]').forEach(meta => {
     const dark = t === 'auto' ? meta.media.includes('dark') : t === 'dark';
-    meta.content = dark ? '#0E1A26' : '#FFFFFF';
+    meta.content = dark ? '#141210' : '#FAF7F0';
   });
 }
 
@@ -181,8 +180,6 @@ function init() {
   }).observe(main, { childList: true, subtree: true });
   document.addEventListener('touchstart', () => {}, { passive: true });
   document.getElementById('themeBtn').addEventListener('click', cycleTheme);
-  const footerFb = document.getElementById('footerFeedback');
-  if (footerFb) footerFb.append(formLink('feedback'));
   const resolveHash = () => {
     const view = location.hash.slice(1);
     return (Object.hasOwn(TITLES, view) || Object.hasOwn(READING_HASH, view) || Object.hasOwn(LISTENING_HASH, view)) ? view : 'vocab';

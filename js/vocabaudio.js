@@ -1,20 +1,22 @@
 // 単語の聞き流し：「英語 → 間 → 日本語」を読み上げで続けて再生する。
 // 学習記録（間隔反復・日別ログ）には書き込まない。設定だけを toeic.settings に保存する。
-import { load, getKnownWords, getSettings, setSettings } from './storage.js';
+import { getKnownWords, getSettings, setSettings } from './storage.js';
 import { playSegments, stopSpeech, speechSupported, scaledRate, normalizeSpeed, speedControl, bindSpeedControl, unlockAudio } from './speech.js';
 import { BLOCK, rangeLabel, priorityOptions, priorityLabel } from './vocablist.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 const TARGETS = [
-  ['all', 'すべて'], ['flag', 'チェック'], ['learning', '学習中'], ['done', '定着'], ['new', '未学習'], ['known', '出題から外した単語'],
+  ['all', 'すべて'], ['unsure', 'あやしい単語'], ['known', '覚えた単語'],
 ];
+const LEGACY_TARGET_MAP = { flag: 'unsure', new: 'unsure', learning: 'unsure', done: 'known', known: 'known' };
 const GAPS = [1, 2, 3];
 const DEFAULTS = { target: 'all', priority: 0, range: -1, order: 'seq', gap: 2, speed: 1, example: false };
 
 function readPrefs(words) {
   const saved = getSettings().vocabListen;
   const p = { ...DEFAULTS, ...(saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {}) };
+  if (Object.hasOwn(LEGACY_TARGET_MAP, p.target)) p.target = LEGACY_TARGET_MAP[p.target];
   if (!TARGETS.some(([k]) => k === p.target)) p.target = DEFAULTS.target;
   if (![0, 1, 2, 3].includes(p.priority)) p.priority = 0;
   if (!(Number.isInteger(p.range) && (p.range === -1 || (p.range >= 0 && p.range < words.length && p.range % BLOCK === 0)))) p.range = -1;
@@ -65,17 +67,13 @@ export function renderVocabListen(el, words, onBack, initialOrder) {
   let wakeLock = null;
 
   function pick() {
-    const srs = load('srs', {});
-    const flags = load('flag', {});
     const known = getKnownWords();
-    const level = id => (!srs[id] ? 'new' : srs[id].box >= 4 ? 'done' : 'learning');
     const selected = words.filter((w, i) =>
       (prefs.range === -1 || (i >= prefs.range && i < prefs.range + BLOCK)) &&
       (!prefs.priority || (w.priority ?? 2) === prefs.priority) &&
       (prefs.target === 'all' ? true
-        : prefs.target === 'flag' ? flags[w.id]
-          : prefs.target === 'known' ? known[w.id]
-            : level(w.id) === prefs.target));
+        : prefs.target === 'known' ? !!known[w.id]
+          : !known[w.id]));
     return prefs.order === 'shuffle' ? shuffled(selected) : selected;
   }
 
