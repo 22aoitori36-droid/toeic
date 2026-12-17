@@ -47,7 +47,7 @@ function applyTheme() {
   });
   document.querySelectorAll('meta[name="theme-color"]').forEach(meta => {
     const dark = t === 'auto' ? meta.media.includes('dark') : t === 'dark';
-    meta.content = dark ? '#141210' : '#FAF7F0';
+    meta.content = dark ? '#0E1622' : '#FAF7F0';
   });
 }
 
