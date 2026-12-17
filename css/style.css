@@ -1086,6 +1086,9 @@ h1, h2, h3, strong, b, .btn, .cta, .tab[aria-current="page"], .segbtn {
   color: var(--ink-soft);
   white-space: nowrap;
 }
+@supports (font-size: 1cqi) {
+  .stat .lbl { font-size: clamp(10px, 10cqi, 12px); }
+}
 
 /* 一般リスト・設定パネルも枠を外し罫線のみ */
 .rows, .reslist {

@@ -1,0 +1,109 @@
+<div id="ql-ideas">
+<style>
+#ql-ideas .stage{min-height:710px;padding:12px 0}
+#ql-ideas .phone{--bg:light-dark(#fffdf6,#25221f);--fg:light-dark(#21292b,#f3ede6);--dim:light-dark(#606860,#c0bcb7);--line:light-dark(#dad7cb,#494541);--accent:light-dark(#a33d25,#ffac93);--fill:#9a3621;box-sizing:border-box;max-width:375px;min-height:680px;margin:auto;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:20px;overflow:hidden;font:14px/1.5 "Hiragino Sans","Yu Gothic UI",sans-serif}
+#ql-ideas .phone button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+#ql-ideas .mast,#ql-ideas .row,#ql-ideas .setting,#ql-ideas .line{display:flex;gap:9px;align-items:center}
+#ql-ideas .mast{padding:16px 0;margin:0 20px;font:700 15px Arial;letter-spacing:-.4px}
+#ql-ideas .mast b{background:#102a43;color:#2ec4b6;font:900 17px Arial;border-radius:6px;width:23px;height:23px;display:grid;place-items:center}
+#ql-ideas .content{flex:1;padding:0 20px}
+#ql-ideas .phone h2{margin:0;font-size:26px;line-height:1.35;font-weight:750}
+#ql-ideas .phone small{color:var(--dim);font:12px/1.6 sans-serif}
+#ql-ideas .line,#ql-ideas .setting{justify-content:space-between}
+#ql-ideas .phone .go{display:flex;justify-content:space-between;align-items:center;color:white;background:var(--fill);font-weight:700;width:100%;padding:15px;border-radius:3px;margin:0 0 22px}
+#ql-ideas .phone .row{width:100%;min-height:52px;border-bottom:1px solid var(--line);font-weight:600;text-align:left}
+#ql-ideas .row small{margin-left:auto}
+#ql-ideas .phone svg{width:18px;height:18px;stroke-width:1.8}
+#ql-ideas .row svg:first-child{color:var(--accent)}
+#ql-ideas .row svg:last-child{width:15px;color:var(--dim)}
+#ql-ideas .setting{font-size:13px;margin-top:16px;flex-wrap:wrap}
+#ql-ideas .step{display:flex;align-items:center;gap:4px}
+#ql-ideas .step button{font-size:21px;color:var(--accent);width:38px;height:44px}
+#ql-ideas .phone nav{display:flex;justify-content:space-around;padding:10px 4px 14px;border-top:1px solid var(--line)}
+#ql-ideas .phone nav button{display:grid;justify-items:center;gap:4px;color:var(--dim);font-size:11px;min-width:50px}
+#ql-ideas .phone nav button[aria-pressed=true]{color:var(--accent);font-weight:700}
+#ql-ideas .phone .note{margin:16px 20px;color:var(--dim);font-size:11px}
+#ql-ideas .phone .back{color:var(--accent);min-height:44px;margin-bottom:12px}
+#ql-ideas .hero{padding:20px 0}
+#ql-ideas .big{font:54px/1 Georgia;letter-spacing:-2px;color:var(--accent)}
+#ql-ideas .big span{font:600 15px sans-serif;letter-spacing:0}
+#ql-ideas .paper .mast{border-bottom:3px double var(--fg)}
+#ql-ideas .paper h2,#ql-ideas .paper .row{font-family:"Yu Mincho","Hiragino Mincho ProN",serif}
+#ql-ideas .paper h2{font-size:30px}
+#ql-ideas .paper .row{font-size:16px}
+#ql-ideas .paper .hero{display:flex;justify-content:space-between;align-items:end}
+#ql-ideas .phone.clean{--bg:light-dark(#f3f5f7,#15191d);--surface:light-dark(white,#212930);--accent:light-dark(#076a61,#6ae3cb);--fill:#08665c;--line:light-dark(#dfe4e9,#343f48)}
+#ql-ideas .clean .stats{display:flex;gap:26px;margin-top:12px}
+#ql-ideas .stats b{display:block;font-size:26px}
+#ql-ideas .clean .rows,#ql-ideas .clean .setting{background:var(--surface);border-radius:14px;padding:2px 12px;margin-top:10px}
+#ql-ideas .clean .row:last-child{border:0}
+#ql-ideas .clean .go{border-radius:14px}
+#ql-ideas .clean .hero{padding-top:6px}
+#ql-ideas .phone.night{--bg:#102a43;--fg:#f4fafb;--dim:#bfd1df;--line:#355069;--accent:#6de3d2;--fill:#6de3d2}
+#ql-ideas .night .go{border-radius:28px;color:#102a43}
+#ql-ideas .night .hero{text-align:center;padding:4px 0 12px}
+#ql-ideas .night .ring{display:grid;place-content:center;width:134px;height:134px;border-radius:50%;margin:0 auto 8px;background:radial-gradient(circle,#102a43 62%,transparent 63%),conic-gradient(#6de3d2 0 var(--portion),#517ba3 0);font:600 42px/1 Arial;letter-spacing:-1px}
+#ql-ideas .ring small{letter-spacing:0;margin-bottom:4px}
+#ql-ideas .phone .sub{font-size:13px;color:var(--dim);margin:12px 0 18px}
+@media(max-width:385px){#ql-ideas .stage{min-height:745px}#ql-ideas .phone{min-height:715px}#ql-ideas .content{padding:0 14px}}
+</style>
+<div class="viz-carousel viz-dotted-background" aria-label="単語ホームのデザイン候補" data-previous-label="前の案" data-next-label="次の案">
+ <section class="stage" data-variant="参考書"><div class="phone paper" aria-label="参考書"></div></section>
+ <section class="stage" data-variant="シンプルな手帳" hidden><div class="phone clean" aria-label="シンプルな手帳"></div></section>
+ <section class="stage" data-variant="夜の学習" hidden><div class="phone night" aria-label="夜の学習"></div></section>
+</div>
+<script>
+(()=>{
+ const root=document.getElementById('ql-ideas');
+ const icon=name=>'<i aria-hidden="true" data-lucide="'+name+'"></i>';
+ const tabs=['単語','リーディング','リスニング','記録'];
+ const names=['学習済み','解答済み','解いた問題','演習済み'];
+ const samples=[['tenure','在職期間'],['incumbent','現職の'],['overhaul','徹底的に見直す'],['career path','キャリアの道筋']];
+ root.querySelectorAll('.phone').forEach((phone,index)=>{
+  let page='単語',limit=10,show=false,tab=0;
+  const state={label:names[0]};
+  const row=(label,count,symbol)=>'<button class="row" data-page="'+label+'">'+icon(symbol)+label+'<small>'+count+'</small>'+icon('chevron-right')+'</button>';
+  function render(){
+   const sum=limit+8;
+   const hero=[
+    '<div><h2>単語</h2><small>復習 8 語　新規 '+limit+' 語</small></div><div class="big">'+sum+'<span> 語</span></div>',
+    '<h2>今日の単語</h2><div class="stats"><div><small>復習</small><b>8</b></div><div><small>新規</small><b>'+limit+'</b></div><div><small>定着</small><b>326</b></div></div>',
+    '<div class="ring" style="--portion:'+(800/sum)+'%"><small>今日の単語</small>'+sum+'</div><small>復習 8 語　・　新規 '+limit+' 語</small>'
+   ];
+   let content='';
+   const back='<button class="back" data-page="'+tabs[tab]+'">← '+tabs[tab]+'に戻る</button>';
+   if(page==='単語'){
+    content='<div class="hero">'+hero[index]+'</div><button class="go" data-page="学習">今日の学習を始める '+icon('arrow-right')+'</button>'+
+      '<div class="line"><b>単語帳</b><small>'+(index===1?'':'定着 326 / 5,000 語')+'</small></div><div class="rows">'+row('単語一覧','5,000 語','book-open')+row('覚えた','124 語','check')+row('チェック','16 語','flag')+'</div>'+
+      '<div class="setting">1日の新しい単語数<div class="step"><button data-delta="-1" aria-label="1語減らす">−</button><b>'+limit+' 語</b><button data-delta="1" aria-label="1語増やす">＋</button></div></div>';
+   }else if(page==='リーディング'||page==='リスニング'){
+    content='<h2>'+page+'</h2><p class="sub">'+(tab===1?'Part 5　短文穴埋め':'Part 2　応答問題')+'</p>'+row('新規',(tab===1?'228':'128')+' 問','circle')+row(state.label,'64 問','circle-check')+row('要注意','8 問','flag')+'<p class="sub">これまでに正解した問題は「新規」と表示されることがあります。</p>';
+   }else if(page==='記録'){
+    content='<h2>記録</h2><p class="sub">今日の学習</p><div class="big">18<span> 語</span></div><p class="sub">連続学習 6 日　正答率 80%</p><b>設定</b><div class="row">読み上げ速度 <small>0.9 倍</small></div><div class="row">単語の自動発音 <small>オン</small></div>';
+   }else if(['単語一覧','覚えた','チェック'].includes(page)){
+    const list=page==='チェック'?samples.slice(0,2):page==='覚えた'?samples.slice(2):samples;
+    content=back+'<h2>'+page+'</h2>'+list.map(([w,m])=>'<div class="row">'+w+'<small>'+m+'</small></div>').join('');
+   }else{
+    const prompt=tab===0?'tenure':tab===1?'Please ___ the form by Friday.':'When does the meeting start?';
+    const answer=['在職期間、任期','submit','At ten.'][tab];
+    content=back+'<h2>'+page+'</h2><div style="font:600 25px Georgia;margin:32px 0">'+prompt+'</div>'+(show?'<p>'+answer+'</p>':'<button class="go" data-show>答えを見る</button>');
+   }
+   phone.innerHTML='<div class="mast"><b>Q</b>Q Loop English</div><div class="content">'+content+'</div><div class="note">TOEIC®はETSの登録商標です。本サービスはETSの承認・推奨を受けたものではありません（非公式アプリです）。</div><nav>'+tabs.map((t,i)=>'<button data-page="'+t+'" aria-pressed="'+(i===tab)+'">'+icon(['layers','book-open','headphones','chart-column'][i])+t+'</button>').join('')+'</nav>';
+   globalThis.lucide?.createIcons({attrs:{width:18,height:18}});
+  }
+  phone.addEventListener('click',event=>{
+   const b=event.target.closest('button');if(!b)return;
+   if(b.dataset.delta)limit=Math.min(100,Math.max(1,limit+Number(b.dataset.delta)));
+   else if(b.hasAttribute('data-show'))show=true;
+   else {page=b.dataset.page;show=false;if(tabs.includes(page))tab=tabs.indexOf(page);}
+   render();
+  });
+  render();
+  if(globalThis.Tweak){
+   const tweak=new Tweak({container:phone,onChange:render});
+   tweak.addSelect(state,'label',{label:'解答した問題の呼び名',options:names});
+  }
+ });
+})();
+</script>
+</div>
