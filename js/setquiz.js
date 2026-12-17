@@ -1,7 +1,7 @@
 import { recordResult, recordHistory, getSolved, getSettings, saveLastChoice } from './storage.js';
 import { dateStr } from './srs.js';
 import { stopSpeech } from './speech.js';
-import { choiceBadgeHtml, answerReason, answerTime, questionTools, passageLayout, bindQuizExit, createPracticeTimer, esc, shuffle, showResults, partialNotice, singlePartialNotice, addQuestionFlag, addPracticeGroups } from './quiz.js';
+import { choiceBadgeHtml, choiceJaHtml, answerReason, answerTime, questionTools, passageLayout, bindQuizExit, createPracticeTimer, esc, shuffle, showResults, partialNotice, singlePartialNotice, addQuestionFlag, addPracticeGroups } from './quiz.js';
 import { setSplitMode, scrollSourceToEvidence } from './bilingual.js';
 
 const LETTERS = 'ABCD';
@@ -316,7 +316,7 @@ export function runSetQuiz(el, opts) {
           <div class="qcard">${question(q, set, n)}</div>
           <ul class="choices">${q.choices.map((choice, k) => `
             <li class="choice ${k === q.answer ? 'is-correct' : k === chosen ? 'is-wrong' : 'is-dim'}">
-              <span class="key">${LETTERS[k]}</span><span class="ctext">${esc(choice)}</span>${choiceBadgeHtml(k, q.answer, chosen)}
+              <span class="key">${LETTERS[k]}</span><span class="ctext">${esc(choice)}${choiceJaHtml(q, k)}</span>${choiceBadgeHtml(k, q.answer, chosen)}
             </li>`).join('')}</ul>
           <div id="qFb"><div class="fb">
             <div class="verdict ${ok ? 'ok' : 'ng'}"><span class="mark">${ok ? '○' : '×'}</span>

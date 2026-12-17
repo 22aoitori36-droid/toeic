@@ -69,6 +69,9 @@ export function choiceBadgeHtml(idx, answer, chosen) {
   return '';
 }
 
+export const choiceJaHtml = (q, idx) =>
+  q?.choices_ja?.[idx] ? `<small class="choice-ja">${esc(q.choices_ja[idx])}</small>` : '';
+
 export function addQuestionFlag(el, id) {
   const button = document.createElement('button');
   button.className = 'btn sm question-flag';
@@ -528,7 +531,7 @@ export function runQuiz(el, opts) {
             <div class="qcard">${qHtml}</div>
             <ul class="choices">${q.choices.map((choice, idx) => `
               <li class="choice ${idx === q.answer ? 'is-correct' : idx === k ? 'is-wrong' : 'is-dim'}">
-                <span class="key">${LETTERS[idx]}</span><span class="ctext">${esc(choice)}</span>${choiceBadgeHtml(idx, q.answer, k)}
+                <span class="key">${LETTERS[idx]}</span><span class="ctext">${esc(choice)}${choiceJaHtml(q, idx)}</span>${choiceBadgeHtml(idx, q.answer, k)}
               </li>`).join('')}</ul>
             <div id="qFb"><div class="fb">
               <div class="verdict ${ok ? 'ok' : 'ng'}"><span class="mark">${ok ? '○' : '×'}</span>
@@ -560,7 +563,10 @@ export function runQuiz(el, opts) {
     el.querySelectorAll('.choice').forEach((b, idx) => {
       b.disabled = true;
       b.removeAttribute('aria-pressed');
-      if (hidden) b.querySelector('.ctext').textContent = q.choices[idx];
+      const ctext = b.querySelector('.ctext');
+      if (hidden) ctext.textContent = q.choices[idx];
+      const ja = choiceJaHtml(q, idx);
+      if (ja) ctext.insertAdjacentHTML('beforeend', ja);
       if (idx === q.answer) b.classList.add('is-correct');
       else if (idx === k) b.classList.add('is-wrong');
       else b.classList.add('is-dim');
@@ -690,7 +696,7 @@ export function showResults(el, results, opts, leave, timer, skipped = 0) {
             <div class="qcard">${qHtml}</div>
             <ul class="choices">${q.choices.map((choice, k) => `
               <li class="choice ${k === q.answer ? 'is-correct' : k === chosen ? 'is-wrong' : 'is-dim'}">
-                <span class="key">${LETTERS[k]}</span><span class="ctext">${esc(choice)}</span>${choiceBadgeHtml(k, q.answer, chosen)}
+                <span class="key">${LETTERS[k]}</span><span class="ctext">${esc(choice)}${choiceJaHtml(q, k)}</span>${choiceBadgeHtml(k, q.answer, chosen)}
               </li>`).join('')}</ul>
             <div id="qFb"><div class="fb">
               <div class="verdict ${ok ? 'ok' : 'ng'}"><span class="mark">${ok ? '○' : '×'}</span>
@@ -734,7 +740,7 @@ export function showResults(el, results, opts, leave, timer, skipped = 0) {
       <div class="qcard">${question(q, set, n)}</div>
       <ul class="choices">${q.choices.map((choice, k) => `
         <li class="choice ${k === q.answer ? 'is-correct' : k === chosen ? 'is-wrong' : 'is-dim'}">
-          <span class="key">${LETTERS[k]}</span><span class="ctext">${esc(choice)}</span>${choiceBadgeHtml(k, q.answer, chosen)}
+          <span class="key">${LETTERS[k]}</span><span class="ctext">${esc(choice)}${choiceJaHtml(q, k)}</span>${choiceBadgeHtml(k, q.answer, chosen)}
         </li>`).join('')}</ul>
       <div id="qFb"><div class="fb">
         <div class="verdict ${ok ? 'ok' : 'ng'}"><b>${ok ? '正解' : '不正解'}</b>

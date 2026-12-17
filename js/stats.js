@@ -1,7 +1,7 @@
 import { formLink } from './forms.js';
 import { load, getSettings, setSettings, exportBackup, parseBackup, restoreBackup, resetLearning, getQuestionFlags, getLastChoices, getHistory } from './storage.js';
 import { dateStr, addDays } from './srs.js';
-import { runQuiz, esc, shuffle, choiceBadgeHtml, answerReason, questionTools, addQuestionFlag, passageLayout, bindPart7Evidence } from './quiz.js';
+import { runQuiz, esc, shuffle, choiceBadgeHtml, choiceJaHtml, answerReason, questionTools, addQuestionFlag, passageLayout, bindPart7Evidence } from './quiz.js';
 import { runSetQuiz, setQuestions } from './setquiz.js';
 import { p5Options } from './part5.js';
 import { p6Options } from './part6.js';
@@ -280,7 +280,7 @@ function showHistoryDetail(el, data, list, index, state) {
           <div class="qcard">${qHtml}</div>
           <ul class="choices">${q.choices.map((choice, k) => `
             <li class="choice ${k === q.answer ? 'is-correct' : k === chosen ? 'is-wrong' : 'is-dim'}">
-              <span class="key">${HIST_LETTERS[k]}</span><span class="ctext">${esc(choice)}</span>${choiceBadgeHtml(k, q.answer, chosen)}
+              <span class="key">${HIST_LETTERS[k]}</span><span class="ctext">${esc(choice)}${choiceJaHtml(q, k)}</span>${choiceBadgeHtml(k, q.answer, chosen)}
             </li>`).join('')}</ul>
           <div id="qFb"><div class="fb">
             <div class="verdict ${ok ? 'ok' : 'ng'}"><span class="mark">${ok ? '○' : '×'}</span>
@@ -320,7 +320,7 @@ function showHistoryDetail(el, data, list, index, state) {
     <div class="qcard">${options.question(q, set, n)}</div>
     <ul class="choices">${q.choices.map((choice, k) => `
       <li class="choice ${k === q.answer ? 'is-correct' : k === chosen ? 'is-wrong' : 'is-dim'}">
-        <span class="key">${HIST_LETTERS[k]}</span><span class="ctext">${esc(choice)}</span>${choiceBadgeHtml(k, q.answer, chosen)}
+        <span class="key">${HIST_LETTERS[k]}</span><span class="ctext">${esc(choice)}${choiceJaHtml(q, k)}</span>${choiceBadgeHtml(k, q.answer, chosen)}
       </li>`).join('')}</ul>
     <div id="qFb"><div class="fb">
       <div class="verdict ${ok ? 'ok' : 'ng'}"><b>${ok ? '正解' : '不正解'}</b>
