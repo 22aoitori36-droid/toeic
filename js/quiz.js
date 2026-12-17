@@ -184,7 +184,7 @@ export function createPracticeTimer(kind, practice) {
 
 // 固定／全文の選択は、演習や見返しの間だけ保持する。
 export function passageLayout(kind) {
-  let fixed = kind !== 'p7';
+  let fixed = true;
   return el => {
     if (kind !== 'p6' && kind !== 'p7') return;
     const body = el.querySelector('.stimbody');
