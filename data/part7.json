@@ -4536,5 +4536,1018 @@
         ]
       }
     ]
+  },
+  {
+    "id": "s758",
+    "format": "single",
+    "passages": [
+      {
+        "docType": "レビュー",
+        "title": "コワーキングスペースの口コミ",
+        "text": "Reviews for Northgate Coworking Space\n\n★★★★☆  Posted by Amir S., November 9\nI have been a member of Northgate Coworking Space for six months, and I mostly recommend it. The location is excellent, just a two-minute walk from Central Station, and the high-speed Internet has never failed me. The private phone booths are also a welcome feature because I often join video calls with clients overseas. My one complaint is that the kitchen area gets crowded around noon, when many members take their lunch break at the same time. Also, the monthly fee rose by $20 in September without much notice.\n\nResponse from the Manager, November 11\nThank you for your honest feedback, Amir. We are sorry about the fee increase, which was needed to cover higher electricity costs. We will now give all members at least 30 days' notice of any future price changes. To ease the crowding, we will open the third-floor lounge as an additional lunch space starting December 1. We hope to see you there.\nKaren Wu, Community Manager",
+        "translation_ja": "ノースゲート・コワーキングスペースの口コミ\n\n★★★★☆  投稿者：Amir S.、11月9日\n私はノースゲート・コワーキングスペースの会員になって6か月になり、おおむねおすすめできます。立地は抜群で、中央駅から歩いてわずか2分、高速インターネットも一度も途切れたことがありません。海外の顧客とのビデオ通話に参加することが多いので、個室の電話ブースもありがたい設備です。唯一の不満は、多くの会員が同じ時間に昼休みをとる正午ごろ、キッチンエリアが混み合うことです。また、月額料金が9月に、ほとんど予告なく20ドル上がりました。\n\n支配人からの返信、11月11日\n率直なご意見をありがとうございます、Amir様。料金の値上げについてはお詫びいたします。電気代の上昇を賄うために必要でした。今後は、料金の変更について、すべての会員様に少なくとも30日前にお知らせいたします。混雑を和らげるため、12月1日から3階のラウンジを追加の昼食スペースとして開放します。そちらでお会いできることを願っております。\nKaren Wu、コミュニティマネージャー"
+      }
+    ],
+    "questions": [
+      {
+        "question": "What does Amir like about the coworking space?",
+        "choices": [
+          "Its low monthly fee",
+          "Its convenient location",
+          "Its large kitchen",
+          "Its flexible opening hours"
+        ],
+        "answer": 1,
+        "evidence": "just a two-minute walk from Central Station",
+        "explanation_ja": "駅から歩いて2分という立地の良さを挙げている。",
+        "choices_ja": [
+          "月額料金が安いこと",
+          "立地が便利なこと",
+          "キッチンが広いこと",
+          "営業時間が柔軟なこと"
+        ]
+      },
+      {
+        "question": "What is suggested about Amir?",
+        "choices": [
+          "He sometimes works with international clients.",
+          "He plans to cancel his membership.",
+          "He works at the coworking space every day.",
+          "He recently moved to the area."
+        ],
+        "answer": 0,
+        "evidence": "video calls with clients overseas",
+        "explanation_ja": "海外の顧客とのビデオ通話が多いと書いている。",
+        "choices_ja": [
+          "海外の顧客と仕事をすることがある。",
+          "会員を解約するつもりだ。",
+          "毎日コワーキングスペースで働いている。",
+          "最近この地域に引っ越してきた。"
+        ]
+      },
+      {
+        "question": "According to the manager, why did the fee increase?",
+        "choices": [
+          "Rent for the building rose.",
+          "The space was renovated.",
+          "More members joined.",
+          "Utility costs went up."
+        ],
+        "answer": 3,
+        "evidence": "higher electricity costs",
+        "explanation_ja": "支配人は、電気代の上昇を賄うためだったと説明している。",
+        "choices_ja": [
+          "建物の家賃が上がったから。",
+          "スペースが改装されたから。",
+          "会員が増えたから。",
+          "光熱費が上がったから。"
+        ]
+      },
+      {
+        "question": "What will happen on December 1?",
+        "choices": [
+          "A new membership plan will begin.",
+          "The Internet service will be upgraded.",
+          "A lounge will be opened for lunch.",
+          "The phone booths will be removed."
+        ],
+        "answer": 2,
+        "evidence": "third-floor lounge as an additional lunch space",
+        "explanation_ja": "12月1日から3階のラウンジを昼食スペースとして開放すると返信している。",
+        "choices_ja": [
+          "新しい会員プランが始まる。",
+          "インターネット回線が増強される。",
+          "ラウンジが昼食用に開放される。",
+          "電話ブースが撤去される。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s759",
+    "format": "single",
+    "passages": [
+      {
+        "docType": "スケジュール表",
+        "title": "ホスピタリティ会議の当日プログラム",
+        "text": "Harbor City Hospitality Summit\nFriday, May 16 — Program\nRegistration opens at 8:00 a.m. in the Grand Lobby.\n\n9:00–9:45  Opening Keynote: The Future of Boutique Hotels (Ballroom A) — Elena Marchetti\n10:00–11:00  Workshop: Reducing Food Waste in Kitchens (Room 204) — Chef Daniel Ortiz\n10:00–11:00  Panel: Hiring and Keeping Seasonal Staff (Room 210) — moderated by Priya Nair\n11:15–12:00  Demonstration: Booking Software for Small Inns (Room 204) — Tom Hargrove\n12:00–1:30  Lunch (Garden Terrace). Lunch is included with full registration only; day-pass holders may purchase a ticket at the registration desk for $18.\n1:30–2:30  Roundtable: Marketing to Business Travelers (Ballroom B) — open to all attendees\n2:45–3:30  Closing Remarks and Prize Drawing (Ballroom A)\n\nNote: Room 204 and Room 210 hold only 40 people each. Please arrive early. Session slides will be e-mailed to all attendees by May 23.",
+        "translation_ja": "ハーバーシティ・ホスピタリティ・サミット\n5月16日（金）— プログラム\n受付は午前8時にグランドロビーで始まります。\n\n9:00–9:45  開会基調講演：ブティックホテルの未来（A宴会場）— Elena Marchetti\n10:00–11:00  ワークショップ：厨房での食品ロス削減（204号室）— Daniel Ortiz シェフ\n10:00–11:00  パネル討論：季節スタッフの採用と定着（210号室）— 司会 Priya Nair\n11:15–12:00  実演：小規模旅館向け予約ソフト（204号室）— Tom Hargrove\n12:00–1:30  昼食（ガーデンテラス）。昼食は全日程登録の方のみ含まれます。1日券の方は、受付で18ドルの券をお求めいただけます。\n1:30–2:30  円卓討論：出張客向けのマーケティング（B宴会場）— 全参加者対象\n2:45–3:30  閉会の挨拶と抽選会（A宴会場）\n\n注：204号室と210号室の定員は各40名です。お早めにお越しください。セッションの資料は、5月23日までに全参加者へメールで送られます。"
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is indicated about lunch?",
+        "choices": [
+          "It is available only to speakers.",
+          "It is served in Ballroom A.",
+          "Some attendees must pay extra for it.",
+          "It begins before the keynote."
+        ],
+        "answer": 2,
+        "evidence": "day-pass holders may purchase a ticket",
+        "explanation_ja": "1日券の参加者は、18ドルで昼食券を別に購入する必要がある。",
+        "choices_ja": [
+          "講演者だけが利用できる。",
+          "A宴会場で出される。",
+          "追加料金が必要な参加者がいる。",
+          "基調講演の前に始まる。"
+        ]
+      },
+      {
+        "question": "Which session takes place in the same room as the workshop on food waste?",
+        "choices": [
+          "The keynote speech",
+          "The hiring panel",
+          "The roundtable discussion",
+          "The software demonstration"
+        ],
+        "answer": 3,
+        "explanation_ja": "食品ロスのワークショップは204号室で、予約ソフトの実演も同じ204号室。",
+        "choices_ja": [
+          "基調講演",
+          "採用のパネル討論",
+          "円卓討論",
+          "ソフトの実演"
+        ]
+      },
+      {
+        "question": "What are attendees advised to do?",
+        "choices": [
+          "Arrive early for some sessions",
+          "Bring a printed program",
+          "Register again at the lobby",
+          "Submit questions in advance"
+        ],
+        "answer": 0,
+        "evidence": "Please arrive early",
+        "explanation_ja": "小さい部屋は定員が少ないため、早く来るよう勧めている。",
+        "choices_ja": [
+          "一部のセッションに早めに来る。",
+          "印刷したプログラムを持参する。",
+          "ロビーで再登録する。",
+          "質問を事前に提出する。"
+        ]
+      },
+      {
+        "question": "What will be sent to attendees after the event?",
+        "choices": [
+          "A ticket for the prize drawing",
+          "Presentation slides",
+          "A recording of the keynote",
+          "A list of participants"
+        ],
+        "answer": 1,
+        "evidence": "Session slides will be e-mailed to all attendees by May 23",
+        "explanation_ja": "セッションの資料は5月23日までにメールで送られる。",
+        "choices_ja": [
+          "抽選会の券",
+          "発表資料",
+          "基調講演の録画",
+          "参加者名簿"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s760",
+    "format": "single",
+    "passages": [
+      {
+        "docType": "チャット",
+        "title": "カフェのシフト交代のやりとり",
+        "text": "Olivia Grant (2:10 p.m.): Hi Sam, are you free to cover my shift on Saturday? I have a dentist appointment I can't move.\nSam Patel (2:12 p.m.): Saturday morning or afternoon?\nOlivia Grant (2:13 p.m.): The opening shift, 7 a.m. to 1 p.m.\nSam Patel (2:15 p.m.): I'd love to help, but I'm scheduled to close on Friday night, and getting here by 7 is a stretch.\nOlivia Grant (2:16 p.m.): Understood. What if I take your Friday closing shift in exchange? Then you'd have the whole evening free.\nSam Patel (2:18 p.m.): That works for me. Does Ms. Brooks need to approve the swap?\nOlivia Grant (2:19 p.m.): Yes, any swap has to be entered in the scheduling app by tomorrow noon. I'll do it now.\nSam Patel (2:21 p.m.): Great. By the way, the technician for the new coffee machine is coming Saturday morning, so I'll need to let him in.\nOlivia Grant (2:22 p.m.): Right. I'll leave the key box code in the app notes.",
+        "translation_ja": "Olivia Grant（午後2時10分）: こんにちは Sam、土曜日の私のシフトを代わってもらえる? 動かせない歯医者の予約があるの。\nSam Patel（午後2時12分）: 土曜の午前? 午後?\nOlivia Grant（午後2時13分）: 午前7時から午後1時までのオープンのシフトよ。\nSam Patel（午後2時15分）: 助けたいんだけど、金曜の夜は閉店作業の予定で、7時にここに来るのはきついな。\nOlivia Grant（午後2時16分）: 分かった。代わりに私があなたの金曜の閉店シフトを引き受けるのはどう? そうすれば、あなたは夜まるごと空くわ。\nSam Patel（午後2時18分）: それならいいよ。交代には Brooks さんの承認が必要?\nOlivia Grant（午後2時19分）: ええ、交代はどれも明日の正午までにスケジュールアプリに入力しなきゃいけないの。今やっておくわ。\nSam Patel（午後2時21分）: 助かる。ところで、新しいコーヒーマシンの技術者が土曜の午前に来るから、僕が中に入れないと。\nOlivia Grant（午後2時22分）: そうね。アプリのメモに鍵ボックスの暗証番号を残しておくわ。"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why does Olivia ask Sam for help?",
+        "choices": [
+          "She is feeling sick.",
+          "She wants to leave early on Friday.",
+          "She needs to attend a training session.",
+          "She has an appointment she cannot change."
+        ],
+        "answer": 3,
+        "evidence": "dentist appointment I can't move",
+        "explanation_ja": "動かせない歯医者の予約があるため、土曜のシフトを頼んでいる。",
+        "choices_ja": [
+          "体調が悪いから。",
+          "金曜に早く帰りたいから。",
+          "研修に出る必要があるから。",
+          "変更できない予約があるから。"
+        ]
+      },
+      {
+        "question": "At 2:15 P.M., what does Sam mean when he writes, \"getting here by 7 is a stretch\"?",
+        "choices": [
+          "He lives far from the café.",
+          "He expects to be late.",
+          "It would be difficult for him to get there that early.",
+          "He is not paid enough for the shift."
+        ],
+        "answer": 2,
+        "explanation_ja": "金曜の夜に閉店作業をしたあと、朝7時に来るのは大変だという意味。",
+        "choices_ja": [
+          "カフェから遠くに住んでいる。",
+          "遅れる見込みだ。",
+          "そんなに早く来るのは難しい。",
+          "そのシフトの給料が足りない。"
+        ]
+      },
+      {
+        "question": "What does Olivia offer to do?",
+        "choices": [
+          "Pay Sam extra",
+          "Take over Sam's Friday evening shift",
+          "Ask Ms. Brooks to cancel the shift",
+          "Work on Saturday afternoon"
+        ],
+        "answer": 1,
+        "evidence": "What if I take your Friday closing shift",
+        "explanation_ja": "代わりにSamの金曜の閉店シフトを引き受けると申し出ている。",
+        "choices_ja": [
+          "Samに追加で支払う。",
+          "Samの金曜夜のシフトを引き受ける。",
+          "Brooksさんにシフトの取り消しを頼む。",
+          "土曜の午後に働く。"
+        ]
+      },
+      {
+        "question": "What must be done by tomorrow noon?",
+        "choices": [
+          "The swap must be recorded in the app.",
+          "The coffee machine must be tested.",
+          "A key must be returned.",
+          "A schedule must be printed."
+        ],
+        "answer": 0,
+        "evidence": "entered in the scheduling app by tomorrow noon",
+        "explanation_ja": "交代は明日の正午までにアプリに入力しなければならない。",
+        "choices_ja": [
+          "交代をアプリに記録する。",
+          "コーヒーマシンを試験する。",
+          "鍵を返却する。",
+          "スケジュールを印刷する。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s761",
+    "format": "single",
+    "passages": [
+      {
+        "docType": "請求書・フォーム",
+        "title": "印刷会社の請求書",
+        "text": "Printwell Solutions\nInvoice No. 4471\nDate: June 12\nBill to: Larkspur Bakery, 25 Mill Lane, Dunmore\nCustomer contact: Ms. Rita Fonseca\n\nDescription / Quantity / Unit price / Amount\nMenu cards (laminated) / 150 / $1.20 / $180.00\nWindow posters (A2 size) / 4 / $22.50 / $90.00\nBusiness cards / 500 / $0.08 / $40.00\nDelivery / 1 / $15.00 / $15.00\n\nSubtotal: $325.00\nLoyalty discount (10% on printing): -$31.00\nTotal due: $294.00\n\nPayment is due within 14 days of the invoice date. Payments made by bank transfer must include the invoice number. A 2% late fee will be applied to overdue balances.\nNote: Your four posters will be delivered on June 14. Because the posters are made to order, they cannot be returned. Menu cards and business cards may be returned within 7 days if they are unused.",
+        "translation_ja": "プリントウェル・ソリューションズ\n請求書番号 4471\n日付：6月12日\n請求先：ラークスパー・ベーカリー、ミル通り25番地、ダンモア\nお客様担当：Rita Fonseca 様\n\n品名 / 数量 / 単価 / 金額\nメニューカード（ラミネート加工）/ 150 / 1.20ドル / 180.00ドル\n窓用ポスター（A2サイズ）/ 4 / 22.50ドル / 90.00ドル\n名刺 / 500 / 0.08ドル / 40.00ドル\n配送 / 1 / 15.00ドル / 15.00ドル\n\n小計：325.00ドル\nご愛顧割引（印刷分の10％）：-31.00ドル\nご請求額：294.00ドル\n\nお支払いは請求書の日付から14日以内にお願いします。銀行振込の場合は、請求書番号を記載してください。期限を過ぎた残高には2％の遅延料金が加算されます。\n注：ポスター4枚は6月14日にお届けします。ポスターは受注生産のため、返品できません。メニューカードと名刺は、未使用であれば7日以内に返品できます。"
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is indicated about Larkspur Bakery?",
+        "choices": [
+          "It received a discount on printing.",
+          "It is a first-time customer.",
+          "It paid in advance.",
+          "It ordered delivery to two addresses."
+        ],
+        "answer": 0,
+        "evidence": "Loyalty discount",
+        "explanation_ja": "印刷分に10％のご愛顧割引が適用されている。",
+        "choices_ja": [
+          "印刷代の割引を受けた。",
+          "初めての顧客である。",
+          "前払いした。",
+          "2か所への配送を注文した。"
+        ]
+      },
+      {
+        "question": "What is NOT included in the order?",
+        "choices": [
+          "Menu cards",
+          "Banners",
+          "Business cards",
+          "Window posters"
+        ],
+        "answer": 1,
+        "explanation_ja": "注文はメニューカード、窓用ポスター、名刺、配送。バナーは含まれない。",
+        "choices_ja": [
+          "メニューカード",
+          "バナー",
+          "名刺",
+          "窓用ポスター"
+        ]
+      },
+      {
+        "question": "By what date should the bakery pay?",
+        "choices": [
+          "June 14",
+          "June 19",
+          "June 26",
+          "July 12"
+        ],
+        "answer": 2,
+        "evidence": "within 14 days of the invoice date",
+        "explanation_ja": "請求書の日付6月12日から14日以内なので、6月26日。",
+        "choices_ja": [
+          "6月14日",
+          "6月19日",
+          "6月26日",
+          "7月12日"
+        ]
+      },
+      {
+        "question": "What is stated about the posters?",
+        "choices": [
+          "They will be delivered on June 12.",
+          "They were printed in two colors.",
+          "They are priced at $15 each.",
+          "They cannot be returned."
+        ],
+        "answer": 3,
+        "evidence": "they cannot be returned",
+        "explanation_ja": "ポスターは受注生産のため返品できない。",
+        "choices_ja": [
+          "6月12日に届けられる。",
+          "2色で印刷された。",
+          "1枚15ドルである。",
+          "返品できない。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s762",
+    "format": "double",
+    "passages": [
+      {
+        "docType": "求人広告",
+        "title": "アウトドア用品店の求人広告",
+        "text": "Pinecrest Outdoor Supply — Now Hiring: Assistant Store Manager\n\nPinecrest Outdoor Supply, a regional retailer of camping and hiking gear, is looking for an Assistant Store Manager for our Lakeview location. The successful candidate will supervise a team of eight sales associates, manage weekly schedules, and help prepare monthly inventory reports.\n\nRequirements:\n- At least three years of retail experience, including one year in a supervisory role\n- Strong communication skills\n- Availability to work weekends\n- A valid driver's license (occasional trips to our warehouse)\n\nBenefits include paid vacation, a 25 percent employee discount, and tuition support for part-time study.\n\nTo apply, send your résumé and a cover letter to Greg Hanley at hiring@pinecrestoutdoor.example by April 30. Interviews will be held in the week of May 5.",
+        "translation_ja": "パインクレスト・アウトドア用品 — 募集中：副店長\n\nキャンプ・ハイキング用品を扱う地域の小売業者パインクレスト・アウトドア用品では、レイクビュー店の副店長を募集しています。採用された方は、販売スタッフ8名のチームを監督し、毎週のシフトを管理し、月次の在庫報告書の作成を手伝います。\n\n応募要件：\n- 小売業での経験が3年以上で、そのうち1年は監督的な役割であること\n- 高いコミュニケーション能力\n- 週末に勤務できること\n- 有効な運転免許（倉庫へ時々出向くため）\n\n待遇には、有給休暇、従業員割引25％、定時制で学ぶための学費補助が含まれます。\n\n応募する方は、履歴書とカバーレターを、4月30日までに hiring@pinecrestoutdoor.example の Greg Hanley 宛てにお送りください。面接は5月5日の週に行います。"
+      },
+      {
+        "docType": "メール",
+        "title": "副店長への応募メール",
+        "text": "To: Greg Hanley <hiring@pinecrestoutdoor.example>\nFrom: Maya Lopez <m.lopez@mailbox.example>\nDate: April 22\nSubject: Assistant Store Manager application\n\nDear Mr. Hanley,\n\nI am writing to apply for the Assistant Store Manager position at your Lakeview store. I have worked for four years at Summit Sports, first as a sales associate and, for the past two years, as a team leader responsible for six employees. I am comfortable working weekends, though I will be traveling abroad from May 5 to May 9 and would not be available for an interview that week. I would be happy to meet either before or after those dates.\n\nMy résumé is attached. I do not currently have a driver's license, but I am taking lessons and expect to pass the test in June. Please let me know if this would be a problem.\n\nSincerely,\nMaya Lopez",
+        "translation_ja": "宛先: Greg Hanley <hiring@pinecrestoutdoor.example>\n差出人: Maya Lopez <m.lopez@mailbox.example>\n日付: 4月22日\n件名: 副店長への応募\n\nHanley 様\n\nレイクビュー店の副店長職に応募したく、ご連絡いたします。私はサミット・スポーツに4年間勤務し、最初は販売スタッフとして、この2年間は従業員6名を担当するチームリーダーとして働いてきました。週末の勤務は問題ありませんが、5月5日から9日まで海外へ出かけるため、その週は面接を受けられません。その日程の前でも後でも、喜んでお会いします。\n\n履歴書を添付します。現在、運転免許は持っておりませんが、教習を受けており、6月に試験に合格する予定です。これが問題になるかどうか、お知らせください。\n\n敬具\nMaya Lopez"
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is one responsibility of the assistant store manager?",
+        "choices": [
+          "Training new employees at a warehouse",
+          "Interviewing job candidates",
+          "Creating employee schedules",
+          "Designing store displays"
+        ],
+        "answer": 2,
+        "evidence": "manage weekly schedules",
+        "explanation_ja": "求人広告に、毎週のシフトを管理するとある。",
+        "choices_ja": [
+          "倉庫で新入社員を研修する。",
+          "求職者を面接する。",
+          "従業員のシフトを作成する。",
+          "店の陳列を設計する。"
+        ]
+      },
+      {
+        "question": "What concern does Ms. Lopez raise?",
+        "choices": [
+          "She does not yet have a driver's license.",
+          "She has no experience as a team leader.",
+          "She cannot work on weekends.",
+          "She will miss the application deadline."
+        ],
+        "answer": 0,
+        "evidence": "I do not currently have a driver's license",
+        "explanation_ja": "メールの最後に、まだ運転免許を持っていないと書いている。",
+        "choices_ja": [
+          "まだ運転免許を持っていない。",
+          "チームリーダーの経験がない。",
+          "週末に働けない。",
+          "応募の締め切りに間に合わない。"
+        ]
+      },
+      {
+        "question": "Which requirement in the advertisement does Ms. Lopez meet?",
+        "choices": [
+          "A valid driver's license",
+          "A degree in business",
+          "Two years of warehouse work",
+          "Retail supervisory experience"
+        ],
+        "answer": 3,
+        "explanation_ja": "小売業で4年、うち2年はチームリーダーなので、経験と監督経験の要件を満たす。",
+        "choices_ja": [
+          "有効な運転免許",
+          "経営学の学位",
+          "2年間の倉庫勤務",
+          "小売業での監督経験"
+        ]
+      },
+      {
+        "question": "When will Ms. Lopez most likely be unable to attend an interview?",
+        "choices": [
+          "On April 30",
+          "During the week of May 5",
+          "After June 1",
+          "On weekends"
+        ],
+        "answer": 1,
+        "explanation_ja": "面接は5月5日の週だが、彼女は5月5日〜9日は海外にいる。",
+        "choices_ja": [
+          "4月30日",
+          "5月5日の週",
+          "6月1日以降",
+          "週末"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s763",
+    "format": "double",
+    "passages": [
+      {
+        "docType": "お知らせ",
+        "title": "集合住宅の断水のお知らせ",
+        "text": "Willow Court Apartments\nNotice to Residents\n\nDate: July 1\n\nTo complete the replacement of old water pipes, the water supply to Building C will be shut off on Wednesday, July 9, from 9 a.m. to 1 p.m. Residents of Buildings A and B will not be affected.\n\nWe recommend that residents of Building C store enough water for drinking and cooking before the shutoff. The laundry room in Building A (normally $2 per load) will be available to Building C residents free of charge during these hours. Please bring your unit key card for entry.\n\nIf you have questions, contact Dale Kim at the management office, extension 12.",
+        "translation_ja": "ウィロー・コート・アパートメンツ\n入居者の皆様へのお知らせ\n\n日付：7月1日\n\n古い水道管の交換を完了するため、7月9日水曜日の午前9時から午後1時まで、C棟への給水を停止します。A棟とB棟の入居者の方は影響を受けません。\n\nC棟の入居者の方は、断水の前に、飲用と調理に十分な水をためておくことをおすすめします。A棟の洗濯室（通常は1回2ドル）は、この時間帯、C棟の入居者の方は無料でご利用いただけます。入室には、お部屋のキーカードをお持ちください。\n\nご質問は、管理事務所の Dale Kim（内線12）までご連絡ください。"
+      },
+      {
+        "docType": "メール",
+        "title": "断水時間の変更の依頼",
+        "text": "To: Dale Kim\nFrom: Hannah Ortiz\nDate: July 2\nSubject: Water shutoff on July 9\n\nDear Mr. Kim,\n\nI live in unit C-204 and read your notice with interest. Since I work from home and have an online client meeting scheduled for 10 a.m. that day, I would like to ask whether the work could start in the afternoon instead. If that is not possible, I will arrange to work from a café that morning.\n\nThank you for your understanding.\n\nHannah Ortiz",
+        "translation_ja": "宛先: Dale Kim\n差出人: Hannah Ortiz\n日付: 7月2日\n件名: 7月9日の断水について\n\nKim 様\n\nC-204号室に住んでおり、お知らせを拝見しました。私は在宅勤務で、その日の午前10時にオンラインの顧客との打ち合わせが予定されているため、作業を代わりに午後から始めていただけないかお尋ねしたく存じます。それが難しい場合は、その朝はカフェで仕事ができるよう手配します。\n\nご理解に感謝いたします。\n\nHannah Ortiz"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why was the notice written?",
+        "choices": [
+          "To announce a rent increase",
+          "To inform residents of a temporary water shutoff",
+          "To ask for volunteers for a building cleanup",
+          "To introduce a new property manager"
+        ],
+        "answer": 1,
+        "evidence": "water supply to Building C will be shut off",
+        "explanation_ja": "冒頭で、7月9日にC棟への給水を止めると知らせている。",
+        "choices_ja": [
+          "家賃の値上げを知らせるため。",
+          "一時的な断水を入居者に知らせるため。",
+          "建物の清掃のボランティアを募るため。",
+          "新しい管理人を紹介するため。"
+        ]
+      },
+      {
+        "question": "What will Building C residents be able to do on July 9?",
+        "choices": [
+          "Receive a discount on rent",
+          "Pick up a key card at the office",
+          "Use a Building B parking space",
+          "Do laundry without paying"
+        ],
+        "answer": 3,
+        "evidence": "free of charge",
+        "explanation_ja": "A棟の洗濯室を、断水の時間帯は無料で使える。",
+        "choices_ja": [
+          "家賃の割引を受ける。",
+          "事務所でキーカードを受け取る。",
+          "B棟の駐車スペースを使う。",
+          "無料で洗濯をする。"
+        ]
+      },
+      {
+        "question": "What does Ms. Ortiz ask Mr. Kim?",
+        "choices": [
+          "Whether she can move to another unit",
+          "Whether the notice can be sent by e-mail",
+          "Whether the work could be done later in the day",
+          "Whether the laundry fee can be reduced"
+        ],
+        "answer": 2,
+        "evidence": "whether the work could start in the afternoon",
+        "explanation_ja": "午前10時の打ち合わせがあるため、作業を午後からにできないか尋ねている。",
+        "choices_ja": [
+          "別の部屋に移れるか。",
+          "お知らせをメールで送れるか。",
+          "作業を日中の遅い時間にできるか。",
+          "洗濯料金を下げられるか。"
+        ]
+      },
+      {
+        "question": "In which building does Ms. Ortiz most likely live?",
+        "choices": [
+          "Building C",
+          "Building A",
+          "Building B",
+          "Building D"
+        ],
+        "answer": 0,
+        "explanation_ja": "彼女の部屋はC-204号室で、断水の対象のC棟とわかる。",
+        "choices_ja": [
+          "C棟",
+          "A棟",
+          "B棟",
+          "D棟"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s764",
+    "format": "triple",
+    "passages": [
+      {
+        "docType": "広告",
+        "title": "カヤックツアーの広告",
+        "text": "Blue Heron Kayak Tours\nExplore the quiet bays of Lake Marren with our guided kayak tours!\n\nHalf-Day Tour (3 hours): $45 per person\nFull-Day Tour (6 hours, lunch included): $80 per person\nSunset Tour (2 hours, Friday and Saturday only): $55 per person\n\nAll tours depart from the Marren Boathouse. Life jackets and paddles are provided. Groups of 8 or more receive a 15 percent discount if booked at least two weeks in advance. Reservations: bookings@blueheron.example. Cancellations are free up to 48 hours before departure.",
+        "translation_ja": "ブルーヘロン・カヤックツアー\nガイド付きのカヤックツアーで、マーレン湖の静かな入り江を探検しましょう！\n\n半日ツアー（3時間）：1人45ドル\n1日ツアー（6時間、昼食付き）：1人80ドル\nサンセットツアー（2時間、金曜と土曜のみ）：1人55ドル\n\nすべてのツアーはマーレン・ボートハウスから出発します。ライフジャケットとパドルは用意されています。8名以上のグループは、少なくとも2週間前までに予約すれば15％割引になります。予約：bookings@blueheron.example。キャンセルは出発の48時間前まで無料です。"
+      },
+      {
+        "docType": "メール",
+        "title": "グループ予約の問い合わせ",
+        "text": "From: Kenji Watanabe <k.watanabe@tanakatrading.example>\nTo: bookings@blueheron.example\nDate: June 3\nSubject: Group booking\n\nHello,\n\nI am organizing an outing for my company's sales team on Saturday, June 28. There will be ten of us, and we would like a tour of about half a day that finishes before 2 p.m., because we have a dinner reservation in town. Two of our members have never paddled a kayak before. Would that be a problem?\n\nBest regards,\nKenji Watanabe",
+        "translation_ja": "差出人: Kenji Watanabe <k.watanabe@tanakatrading.example>\n宛先: bookings@blueheron.example\n日付: 6月3日\n件名: グループ予約\n\nこんにちは\n\n6月28日土曜日に、会社の営業チームのレクリエーションを企画しています。10名で、町で夕食の予約があるため、午後2時前に終わる半日ほどのツアーを希望します。メンバーのうち2人は、カヤックをこいだことがありません。それは問題でしょうか。\n\nよろしくお願いします\nKenji Watanabe"
+      },
+      {
+        "docType": "メール",
+        "title": "予約担当者からの返信",
+        "text": "From: Lila Moreno <bookings@blueheron.example>\nTo: Kenji Watanabe <k.watanabe@tanakatrading.example>\nDate: June 4\nSubject: RE: Group booking\n\nDear Mr. Watanabe,\n\nThank you for your interest in Blue Heron Kayak Tours. Our half-day tour leaves at 9:00 a.m. and 1:00 p.m. on Saturdays, and the morning tour will be finished by noon. Because your group has ten people and you are booking more than two weeks ahead, our group discount applies, which brings the price to $38.25 per person.\n\nFirst-time paddlers are always welcome. Our guides give a 20-minute lesson before every tour.\n\nTo confirm your booking, please reply by June 10 with the names of all participants.\n\nLila Moreno\nReservations Coordinator",
+        "translation_ja": "差出人: Lila Moreno <bookings@blueheron.example>\n宛先: Kenji Watanabe <k.watanabe@tanakatrading.example>\n日付: 6月4日\n件名: RE: グループ予約\n\nWatanabe 様\n\nブルーヘロン・カヤックツアーにご関心をお寄せいただき、ありがとうございます。半日ツアーは土曜日の午前9時と午後1時に出発し、午前のツアーは正午までに終わります。お客様のグループは10名で、2週間以上前にご予約いただくため、団体割引が適用され、1人38.25ドルになります。\n\n初めてこぐ方も大歓迎です。どのツアーでも、ガイドが事前に20分の講習を行います。\n\nご予約を確定するため、6月10日までに、参加者全員のお名前をご返信ください。\n\nLila Moreno\n予約担当"
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is included in the price of the full-day tour?",
+        "choices": [
+          "Lunch",
+          "A souvenir photograph",
+          "Hotel pickup",
+          "A second tour"
+        ],
+        "answer": 0,
+        "evidence": "lunch included",
+        "explanation_ja": "広告に、1日ツアーは昼食付きとある。",
+        "choices_ja": [
+          "昼食",
+          "記念写真",
+          "ホテルへの送迎",
+          "2回目のツアー"
+        ]
+      },
+      {
+        "question": "Why did Mr. Watanabe write to Blue Heron Kayak Tours?",
+        "choices": [
+          "To cancel a reservation",
+          "To complain about a price",
+          "To inquire about a tour for his colleagues",
+          "To apply for a job as a guide"
+        ],
+        "answer": 2,
+        "evidence": "organizing an outing for my company's sales team",
+        "explanation_ja": "会社の営業チームのレクリエーションとして、ツアーについて問い合わせている。",
+        "choices_ja": [
+          "予約を取り消すため。",
+          "料金に苦情を言うため。",
+          "同僚のためのツアーについて問い合わせるため。",
+          "ガイドの職に応募するため。"
+        ]
+      },
+      {
+        "question": "How much will each person in Mr. Watanabe's group most likely pay?",
+        "choices": [
+          "$45.00",
+          "$38.25",
+          "$55.00",
+          "$80.00"
+        ],
+        "answer": 1,
+        "evidence": "$38.25 per person",
+        "explanation_ja": "半日ツアーの45ドルに団体割引（15％）が適用されて38.25ドル。",
+        "choices_ja": [
+          "45.00ドル",
+          "38.25ドル",
+          "55.00ドル",
+          "80.00ドル"
+        ]
+      },
+      {
+        "question": "What time will Mr. Watanabe's group most likely begin the tour?",
+        "choices": [
+          "At 1:00 P.M.",
+          "At 3:00 P.M.",
+          "At 6:00 P.M.",
+          "At 9:00 A.M."
+        ],
+        "answer": 3,
+        "explanation_ja": "午後2時前に終わる半日ツアーを希望しており、午前9時発なら正午までに終わる。",
+        "choices_ja": [
+          "午後1時",
+          "午後3時",
+          "午後6時",
+          "午前9時"
+        ]
+      },
+      {
+        "question": "What is Mr. Watanabe asked to do by June 10?",
+        "choices": [
+          "Send the names of the participants",
+          "Pay the full amount",
+          "Choose a different date",
+          "Bring his own paddles"
+        ],
+        "answer": 0,
+        "evidence": "please reply by June 10",
+        "explanation_ja": "予約確定のため、6月10日までに参加者全員の名前を返信するよう求められている。",
+        "choices_ja": [
+          "参加者の名前を送る。",
+          "全額を支払う。",
+          "別の日を選ぶ。",
+          "自分のパドルを持参する。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s765",
+    "format": "single",
+    "passages": [
+      {
+        "docType": "手紙",
+        "title": "博物館ボランティアへの感謝の手紙",
+        "text": "Riverbend Community Museum\n410 Harbor Street, Ashby\n\nMarch 18\n\nMs. Tanya Brooks\n22 Cedar Lane\nAshby\n\nDear Ms. Brooks,\n\nOn behalf of the staff and board of Riverbend Community Museum, I would like to thank you for volunteering as a guide during our winter exhibition, \"Rivers of the Region.\" Over the past three months, you led 42 tours and welcomed more than 600 visitors. Several visitors mentioned your clear explanations in their feedback forms, and a local schoolteacher asked whether you could be assigned to her class's visit again.\n\nI am also writing to tell you about some upcoming changes. Beginning in May, the museum will extend its hours until 8 p.m. on Thursdays, and we hope to add a second weekly tour in Spanish. Because you speak the language fluently, I wonder if you would consider leading it. Training materials will be provided, and volunteers who lead more than ten tours per season receive a free annual membership.\n\nIf you are interested, please reply by April 5. I look forward to working with you again.\n\nSincerely,\nWalter Hughes\nVolunteer Coordinator",
+        "translation_ja": "リバーベンド地域博物館\nハーバー通り410番地、アッシュビー\n\n3月18日\n\nTanya Brooks 様\nシーダー小路22番地\nアッシュビー\n\nBrooks 様\n\nリバーベンド地域博物館の職員と理事会を代表して、冬の展覧会「地域の川」でガイドのボランティアをしていただいたことに感謝申し上げます。この3か月間に、あなたは42回のツアーを案内し、600名を超える来館者を迎えてくださいました。何人もの来館者が、感想用紙であなたの分かりやすい説明に触れており、地元の学校の先生は、あなたをもう一度クラスの見学に割り当ててもらえないかと尋ねられました。\n\n今後の変更についてもお知らせしたく、ご連絡しています。5月から、当館は木曜日の開館時間を午後8時まで延長し、週1回のスペイン語のツアーを追加したいと考えています。あなたはその言葉を流ちょうに話されるので、その案内をご検討いただけないでしょうか。研修用の資料はお渡しします。1シーズンに10回を超えるツアーを案内したボランティアには、年間会員資格が無料で与えられます。\n\nご興味がおありでしたら、4月5日までにご返信ください。またご一緒できることを楽しみにしています。\n\n敬具\nWalter Hughes\nボランティア調整担当"
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the purpose of the letter?",
+        "choices": [
+          "To advertise a new exhibition",
+          "To request a donation",
+          "To thank a volunteer and suggest a new activity",
+          "To announce a change in admission fees"
+        ],
+        "answer": 2,
+        "explanation_ja": "ボランティアへの感謝と、スペイン語ツアーの案内役の打診が主な内容。",
+        "choices_ja": [
+          "新しい展覧会を宣伝するため。",
+          "寄付を依頼するため。",
+          "ボランティアに感謝し、新しい活動を提案するため。",
+          "入館料の変更を知らせるため。"
+        ]
+      },
+      {
+        "question": "What did visitors say about Ms. Brooks?",
+        "choices": [
+          "Her explanations were clear.",
+          "Her tours were too long.",
+          "Her class was too large.",
+          "Her Spanish needs improvement."
+        ],
+        "answer": 0,
+        "evidence": "clear explanations",
+        "explanation_ja": "来館者が感想用紙で、分かりやすい説明に触れていたとある。",
+        "choices_ja": [
+          "説明が分かりやすかった。",
+          "ツアーが長すぎた。",
+          "クラスの人数が多すぎた。",
+          "スペイン語を上達させる必要がある。"
+        ]
+      },
+      {
+        "question": "What will change at the museum in May?",
+        "choices": [
+          "Admission will be free.",
+          "The exhibition will close.",
+          "Tours will be given only in Spanish.",
+          "It will be open later on Thursdays."
+        ],
+        "answer": 3,
+        "evidence": "extend its hours until 8 p.m. on Thursdays",
+        "explanation_ja": "5月から木曜日は午後8時まで開館時間が延長される。",
+        "choices_ja": [
+          "入館が無料になる。",
+          "展覧会が終わる。",
+          "ツアーはスペイン語のみになる。",
+          "木曜日はより遅くまで開館する。"
+        ]
+      },
+      {
+        "question": "What is Ms. Brooks asked to do by April 5?",
+        "choices": [
+          "Complete a training course",
+          "Say whether she wants to lead the tour",
+          "Submit feedback forms",
+          "Renew her membership"
+        ],
+        "answer": 1,
+        "evidence": "please reply by April 5",
+        "explanation_ja": "スペイン語ツアーを案内する気があるか、4月5日までに返信するよう求めている。",
+        "choices_ja": [
+          "研修を修了する。",
+          "ツアーを案内したいかどうか返事をする。",
+          "感想用紙を提出する。",
+          "会員資格を更新する。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s766",
+    "format": "single",
+    "passages": [
+      {
+        "docType": "案内",
+        "title": "ホテルの空港シャトルの案内",
+        "text": "Seaview Hotel — Airport Shuttle Service\n\nSeaview Hotel offers a complimentary shuttle service between Dunmore Airport and the hotel for all registered guests.\n\nSchedule\n- Airport to hotel: departs every hour on the hour from 7 a.m. to 9 p.m., Door 4 (Arrivals Level)\n- Hotel to airport: departs every hour at half past from 5:30 a.m. to 7:30 p.m.\n\nHow to reserve\nReservations are not required for airport pickup, but guests traveling to the airport are asked to reserve a seat at the front desk at least 12 hours before departure. Seats are limited to 14 per trip and are given on a first-come, first-served basis.\n\nPlease note\n- Guests who check out early may leave their luggage at the front desk until the shuttle departs.\n- Large items such as bicycles or surfboards cannot be carried on the shuttle. Taxi service can be arranged at an additional cost.\n- No shuttle service is offered on January 1.",
+        "translation_ja": "シービュー・ホテル — 空港シャトルサービス\n\nシービュー・ホテルは、ダンモア空港とホテルの間で、宿泊登録をされたすべてのお客様に無料のシャトルサービスを提供しています。\n\n運行時間\n- 空港からホテル：午前7時から午後9時まで毎正時に出発、4番出口（到着階）\n- ホテルから空港：午前5時30分から午後7時30分まで毎時30分に出発\n\n予約方法\n空港での送迎に予約は不要ですが、空港へ向かうお客様は、出発の少なくとも12時間前までにフロントで席をご予約ください。座席は1便につき14席までで、先着順です。\n\nご注意\n- 早めにチェックアウトされるお客様は、シャトルが出発するまで荷物をフロントにお預けいただけます。\n- 自転車やサーフボードなどの大きな物は、シャトルに積むことができません。タクシーは、追加料金でお手配できます。\n- 1月1日はシャトルサービスを行っておりません。"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Who can use the shuttle service?",
+        "choices": [
+          "Anyone traveling through the airport",
+          "Registered hotel guests",
+          "Employees of the hotel",
+          "Members of a travel club"
+        ],
+        "answer": 1,
+        "evidence": "registered guests",
+        "explanation_ja": "宿泊登録をしたすべての客が無料で利用できる。",
+        "choices_ja": [
+          "空港を利用する誰でも",
+          "宿泊登録をした客",
+          "ホテルの従業員",
+          "旅行クラブの会員"
+        ]
+      },
+      {
+        "question": "What must guests do to ride the shuttle to the airport?",
+        "choices": [
+          "Pay a fee at the airport",
+          "Call a taxi company",
+          "Show a boarding pass",
+          "Reserve a seat in advance"
+        ],
+        "answer": 3,
+        "evidence": "reserve a seat at the front desk",
+        "explanation_ja": "空港行きは、出発の12時間前までにフロントで席を予約する。",
+        "choices_ja": [
+          "空港で料金を払う。",
+          "タクシー会社に電話する。",
+          "搭乗券を見せる。",
+          "事前に席を予約する。"
+        ]
+      },
+      {
+        "question": "What is indicated about surfboards?",
+        "choices": [
+          "They cannot be carried on the shuttle.",
+          "They are delivered to the airport separately.",
+          "They are stored free of charge.",
+          "They can be carried for an extra fee."
+        ],
+        "answer": 0,
+        "evidence": "cannot be carried on the shuttle",
+        "explanation_ja": "自転車やサーフボードのような大きな物は、シャトルに積めない。",
+        "choices_ja": [
+          "シャトルに積めない。",
+          "別便で空港へ届けられる。",
+          "無料で預かってもらえる。",
+          "追加料金で積める。"
+        ]
+      },
+      {
+        "question": "What time does the last shuttle leave the hotel for the airport?",
+        "choices": [
+          "5:30 P.M.",
+          "6:30 P.M.",
+          "7:30 P.M.",
+          "9:00 P.M."
+        ],
+        "answer": 2,
+        "evidence": "7:30 p.m.",
+        "explanation_ja": "ホテルから空港へは午前5時30分から午後7時30分まで毎時30分発。",
+        "choices_ja": [
+          "午後5時30分",
+          "午後6時30分",
+          "午後7時30分",
+          "午後9時"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s767",
+    "format": "double",
+    "passages": [
+      {
+        "docType": "お知らせ",
+        "title": "駐車場の再舗装のお知らせ",
+        "text": "NOTICE TO ALL EMPLOYEES — Parking Lot Repaving\n\nFrom Monday, August 11, to Friday, August 15, the main parking lot (Lot A) will be repaved. During this period, employees may park in Lot B behind the loading dock or in the visitor spaces on Elm Street.\n\nBecause Lot B has fewer spaces, employees are encouraged to carpool or use public transportation. Groups of three or more employees who carpool together can reserve a spot in Lot B by e-mailing Jenna Cole in General Affairs by August 6.\n\nLot A will reopen on Monday, August 18. Visitor parking in front of the main entrance will not be affected.",
+        "translation_ja": "全従業員へのお知らせ — 駐車場の再舗装\n\n8月11日月曜日から8月15日金曜日まで、メイン駐車場（A駐車場）を再舗装します。この期間中、従業員は、荷積み場裏のB駐車場か、エルム通りの来客用スペースに駐車できます。\n\nB駐車場は台数が少ないため、従業員の皆さんには、相乗りか公共交通機関の利用をおすすめします。一緒に相乗りする3名以上のグループは、8月6日までに総務部の Jenna Cole にメールをすると、B駐車場の1台分を予約できます。\n\nA駐車場は8月18日月曜日に再開します。正面入口前の来客用駐車場は影響を受けません。"
+      },
+      {
+        "docType": "メール",
+        "title": "相乗りの駐車場予約",
+        "text": "To: Jenna Cole\nFrom: Marcus Bell\nDate: August 4\nSubject: Carpool reservation for Lot B\n\nDear Ms. Cole,\n\nI saw the notice about the repaving of Lot A. Two of my colleagues from the sales department, Ana Torres and Joe Kim, live near me in Fairview, and the three of us are planning to share a car during the repaving. I would like to reserve one spot in Lot B for the week of August 11. Please let me know if you need our employee ID numbers to complete the reservation.\n\nThank you,\nMarcus Bell\nSales Department",
+        "translation_ja": "宛先: Jenna Cole\n差出人: Marcus Bell\n日付: 8月4日\n件名: B駐車場の相乗り予約\n\nCole 様\n\nA駐車場の再舗装のお知らせを見ました。営業部の同僚2人、Ana Torres と Joe Kim が私の近所のフェアビューに住んでおり、再舗装の間、私たち3人で車に相乗りするつもりです。8月11日の週のB駐車場を1台分予約したいと思います。予約を完了するのに社員番号が必要でしたら、お知らせください。\n\nよろしくお願いします\nMarcus Bell\n営業部"
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the purpose of the notice?",
+        "choices": [
+          "To announce a new carpool service",
+          "To ask employees to avoid Elm Street",
+          "To introduce a new parking attendant",
+          "To explain parking options during construction work"
+        ],
+        "answer": 3,
+        "explanation_ja": "A駐車場の再舗装中に使える駐車場所を知らせている。",
+        "choices_ja": [
+          "新しい相乗りサービスを知らせるため。",
+          "従業員にエルム通りを避けるよう頼むため。",
+          "新しい駐車場係を紹介するため。",
+          "工事中の駐車の選択肢を説明するため。"
+        ]
+      },
+      {
+        "question": "Where can employees park while Lot A is being repaved?",
+        "choices": [
+          "In front of the main entrance",
+          "In Lot B or on Elm Street",
+          "Only in Lot B",
+          "At the Fairview station"
+        ],
+        "answer": 1,
+        "evidence": "may park in Lot B",
+        "explanation_ja": "再舗装中は、B駐車場かエルム通りの来客用スペースに駐車できる。",
+        "choices_ja": [
+          "正面入口の前",
+          "B駐車場かエルム通り",
+          "B駐車場のみ",
+          "フェアビュー駅"
+        ]
+      },
+      {
+        "question": "What does Mr. Bell ask Ms. Cole to do?",
+        "choices": [
+          "Extend the repaving schedule",
+          "Send him a map of Lot B",
+          "Reserve a parking space for his group",
+          "Change the date of the project"
+        ],
+        "answer": 2,
+        "evidence": "reserve one spot in Lot B",
+        "explanation_ja": "相乗りの3名分として、B駐車場の1台分の予約を頼んでいる。",
+        "choices_ja": [
+          "再舗装の日程を延ばす。",
+          "B駐車場の地図を送る。",
+          "彼のグループのために駐車スペースを予約する。",
+          "工事の日付を変更する。"
+        ]
+      },
+      {
+        "question": "What is suggested about Mr. Bell's group?",
+        "choices": [
+          "It meets the requirement for a reserved spot.",
+          "It works in the General Affairs office.",
+          "It will park on Elm Street.",
+          "It missed the reservation deadline."
+        ],
+        "answer": 0,
+        "explanation_ja": "3名のグループで、期限の8月6日より前の8月4日に連絡しているため、予約の条件を満たす。",
+        "choices_ja": [
+          "予約の条件を満たしている。",
+          "総務部で働いている。",
+          "エルム通りに駐車する。",
+          "予約の期限に間に合わなかった。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s768",
+    "format": "triple",
+    "passages": [
+      {
+        "docType": "記事",
+        "title": "ベーカリーが2号店を開店へ",
+        "text": "Greenway Bakery to Open Second Location\n\nGreenway Bakery, a popular neighborhood bakery known for its sourdough bread and fruit pastries, announced on Monday that it will open a second location at 15 Station Road. Owner Priya Shah said the new shop, scheduled to open on September 20, will include a small café with seating for thirty.\n\n\"Our customers have been asking for more seating for years,\" said Ms. Shah. The Station Road shop will also serve as the company's new baking facility, which will allow the original shop on Maple Avenue to focus on retail sales. The bakery plans to hire ten new employees before the opening.",
+        "translation_ja": "グリーンウェイ・ベーカリー、2号店を開店へ\n\nサワードウのパンとフルーツ入りのパイで知られる人気の近所のパン店、グリーンウェイ・ベーカリーは月曜日、ステーション通り15番地に2号店を開くと発表した。オーナーの Priya Shah 氏は、9月20日に開店予定の新店舗に、30席の小さなカフェを設けると述べた。\n\n「お客様から、何年も前からもっと座席がほしいと言われていました」と Shah 氏は語った。ステーション通りの店は、会社の新しい製造施設も兼ねる予定で、メープル大通りの本店は小売りに専念できるようになる。同店は、開店までに10人の新しい従業員を雇う計画だ。"
+      },
+      {
+        "docType": "求人広告",
+        "title": "ベーカリーの求人",
+        "text": "Greenway Bakery is hiring!\n\nPositions:\n- Baker (early morning shift, 4 a.m.–12 p.m.)\n- Barista (flexible hours)\n- Cashier (weekends)\n\nBaker candidates should have at least one year of experience in a commercial kitchen. Training is provided for Barista and Cashier positions.\n\nStarting wages: Baker $19/hour, Barista $16/hour, Cashier $15/hour\n\nApply by August 15 at greenwaybakery.example/jobs or in person at the Maple Avenue shop. Interviews will be held August 18–22.",
+        "translation_ja": "グリーンウェイ・ベーカリーは従業員を募集しています！\n\n職種：\n- パン職人（早朝シフト、午前4時～正午）\n- バリスタ（勤務時間は柔軟）\n- レジ係（週末）\n\nパン職人の応募者は、業務用の厨房での経験が1年以上あることが望まれます。バリスタとレジ係には研修があります。\n\n初任給：パン職人は時給19ドル、バリスタは時給16ドル、レジ係は時給15ドル\n\n8月15日までに、greenwaybakery.example/jobs で、またはメープル大通りの店舗で直接ご応募ください。面接は8月18日〜22日に行います。"
+      },
+      {
+        "docType": "メール",
+        "title": "パン職人への応募メール",
+        "text": "To: Priya Shah <hiring@greenwaybakery.example>\nFrom: Diego Ramirez <d.ramirez@mailbox.example>\nDate: August 8\nSubject: Baker position\n\nDear Ms. Shah,\n\nI would like to apply for the baker position advertised on your Web site. I have worked for two years in the kitchen of the Harbor Grand Hotel, where I prepare breads and pastries for about two hundred guests each morning. My résumé is attached.\n\nI am unable to leave my current job before 3 p.m. on weekdays. Would it be possible to schedule my interview after 3 p.m.?\n\nThank you for your consideration.\n\nDiego Ramirez",
+        "translation_ja": "宛先: Priya Shah <hiring@greenwaybakery.example>\n差出人: Diego Ramirez <d.ramirez@mailbox.example>\n日付: 8月8日\n件名: パン職人の職\n\nShah 様\n\n貴店のウェブサイトで募集されているパン職人の職に応募したく存じます。私はハーバー・グランドホテルの厨房で2年間働き、毎朝約200名のお客様のためにパンとパイを作っています。履歴書を添付します。\n\n私は平日は午後3時前に現在の仕事を離れることができません。面接を午後3時以降に設定していただくことは可能でしょうか。\n\nご検討のほど、よろしくお願いいたします。\n\nDiego Ramirez"
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is indicated about the new shop?",
+        "choices": [
+          "It will have a seating area.",
+          "It will sell only bread.",
+          "It will open on Maple Avenue.",
+          "It will replace the original shop."
+        ],
+        "answer": 0,
+        "evidence": "small café with seating for thirty",
+        "explanation_ja": "記事に、30席の小さなカフェを設けるとある。",
+        "choices_ja": [
+          "座席のあるスペースがある。",
+          "パンだけを売る。",
+          "メープル大通りに開店する。",
+          "本店に代わる。"
+        ]
+      },
+      {
+        "question": "According to the article, how will the Station Road shop be used?",
+        "choices": [
+          "As a training center",
+          "As a baking facility",
+          "As a storage warehouse",
+          "As an office"
+        ],
+        "answer": 1,
+        "evidence": "new baking facility",
+        "explanation_ja": "ステーション通りの店は、会社の新しい製造施設も兼ねる。",
+        "choices_ja": [
+          "研修センターとして",
+          "製造施設として",
+          "保管用の倉庫として",
+          "事務所として"
+        ]
+      },
+      {
+        "question": "How many employees does Greenway Bakery plan to hire before the opening?",
+        "choices": [
+          "Three",
+          "Five",
+          "Ten",
+          "Thirty"
+        ],
+        "answer": 2,
+        "evidence": "hire ten new employees",
+        "explanation_ja": "記事に、開店までに10人を雇う計画とある。",
+        "choices_ja": [
+          "3人",
+          "5人",
+          "10人",
+          "30人"
+        ]
+      },
+      {
+        "question": "What is most likely true about Mr. Ramirez?",
+        "choices": [
+          "He has worked at Greenway Bakery before.",
+          "He wants to work weekends only.",
+          "He prefers the barista position.",
+          "He has the experience required for the job."
+        ],
+        "answer": 3,
+        "explanation_ja": "ホテルの厨房で2年間働いており、業務用厨房で1年以上という要件を満たす。",
+        "choices_ja": [
+          "以前グリーンウェイ・ベーカリーで働いたことがある。",
+          "週末だけ働きたい。",
+          "バリスタの職を希望している。",
+          "その職に求められる経験がある。"
+        ]
+      },
+      {
+        "question": "What does Mr. Ramirez ask about?",
+        "choices": [
+          "Whether he can start before September",
+          "Whether the wage can be raised",
+          "Whether he can work from home",
+          "Whether he can have an interview later in the day"
+        ],
+        "answer": 3,
+        "evidence": "schedule my interview after 3 p.m.",
+        "explanation_ja": "午後3時以降に面接を設定できるか尋ねている。",
+        "choices_ja": [
+          "9月より前に働き始められるか。",
+          "賃金を上げられるか。",
+          "在宅で働けるか。",
+          "面接を日中の遅い時間にできるか。"
+        ]
+      }
+    ]
   }
 ]
