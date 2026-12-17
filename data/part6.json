@@ -4541,5 +4541,313 @@
         ]
       }
     ]
+  },
+  {
+    "id": "s660",
+    "docType": "レビュー",
+    "title": "ホテルの宿泊レビュー",
+    "passage": "Review of Harborview Inn (5 out of 5 stars)\n[1] My family stayed at Harborview Inn for three nights during our vacation in Seattle. The room was spotless, and the staff [2] us with a map of local attractions on arrival. Breakfast, which is included in the room rate, offers a [3] selection of fresh fruit, eggs, and pastries. The only drawback is that the street outside can be noisy in the evening, [4] the windows block most of the sound. I would gladly stay here again.",
+    "translation_ja": "ハーバービュー・インのレビュー（5つ星中5つ）\nこの小さなホテルは、ウォーターフロントと中央駅から歩いてすぐです。私たち家族は、シアトルでの休暇中にハーバービュー・インに3泊しました。部屋は塵一つなく、スタッフは到着時に地元の見どころの地図を提供してくれました。宿泊料金に含まれる朝食は、新鮮な果物、卵、パンなど幅広い品ぞろえです。唯一の欠点は、夕方に外の通りがうるさくなることですが、窓がほとんどの音を遮ってくれます。喜んでまた宿泊したいと思います。",
+    "questions": [
+      {
+        "kind": "文挿入",
+        "choices": [
+          "This small hotel is a short walk from the waterfront and the main train station.",
+          "I have worked as a hotel manager for more than twenty years.",
+          "The Seattle Aquarium will be closed for repairs this month.",
+          "Please enclose a check for the full amount with your order."
+        ],
+        "answer": 0,
+        "explanation_ja": "レビューの冒頭で、ホテルの立地を紹介するのが自然。他はレビューの流れに合わない。",
+        "choices_ja": [
+          "この小さなホテルは、ウォーターフロントと中央駅から歩いてすぐです。",
+          "私は20年以上ホテルの支配人として働いてきました。",
+          "シアトル水族館は今月、修理のため閉館します。",
+          "ご注文時に全額分の小切手を同封してください。"
+        ]
+      },
+      {
+        "kind": "語彙",
+        "choices": [
+          "gave",
+          "allowed",
+          "provided",
+          "showed"
+        ],
+        "answer": 2,
+        "explanation_ja": "provide A with B「AにBを提供する」。gave や showed は with を取らない。",
+        "choices_ja": [
+          "与えた（with は不可）",
+          "許可した",
+          "提供した",
+          "見せた（with は不可）"
+        ]
+      },
+      {
+        "kind": "語彙",
+        "choices": [
+          "silent",
+          "rough",
+          "fragile",
+          "wide"
+        ],
+        "answer": 3,
+        "explanation_ja": "朝食の品ぞろえが「幅広い」の意味で wide selection。",
+        "choices_ja": [
+          "静かな",
+          "粗い",
+          "壊れやすい",
+          "幅広い"
+        ]
+      },
+      {
+        "kind": "文法",
+        "choices": [
+          "despite",
+          "although",
+          "in spite",
+          "because of"
+        ],
+        "answer": 1,
+        "explanation_ja": "節（the windows block ...）を続けられる接続詞は although。他は名詞句が続く形。",
+        "choices_ja": [
+          "～にもかかわらず（名詞が続く）",
+          "～だけれども",
+          "不完全な形",
+          "～のせいで（名詞が続く）"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s661",
+    "docType": "案内",
+    "title": "新入社員オリエンテーションの案内",
+    "passage": "Welcome to Dalton Logistics: New Employee Orientation\nOrientation for new employees will be held in Conference Room B on Monday, August 4, from 9 A.M. to 3 P.M. [1] Lunch will be provided, so please let us know about any food allergies. The morning session will [2] company policies and safety procedures. In the afternoon, you will meet your department managers and [3] a tour of the warehouse. Please arrive at least fifteen minutes early to pick up your security badge. If you are unable to attend, notify Mr. Boyd in Human Resources as [4] as possible.",
+    "translation_ja": "ダルトン・ロジスティクスへようこそ：新入社員オリエンテーション\n新入社員向けのオリエンテーションは、8月4日月曜日の午前9時から午後3時まで、会議室Bで開催されます。出席は、今月入社したすべての社員に必須です。昼食を用意しますので、食物アレルギーがある場合はお知らせください。午前の部では、会社の方針と安全手順を扱います。午後は、部署の責任者に会い、倉庫の見学をします。保安バッジを受け取るため、少なくとも15分前までにお越しください。出席できない場合は、できるだけ早く人事部のボイドさんにご連絡ください。",
+    "questions": [
+      {
+        "kind": "文挿入",
+        "choices": [
+          "The warehouse will be expanded by the end of next year.",
+          "Employees may take vacation days after six months of service.",
+          "Our company was founded in 1998 by two former truck drivers.",
+          "Attendance is required for all employees who joined the company this month."
+        ],
+        "answer": 3,
+        "explanation_ja": "オリエンテーションの日程に続き、出席が必須であることを述べるのが自然。",
+        "choices_ja": [
+          "倉庫は来年末までに拡張されます。",
+          "従業員は勤続6か月後から休暇を取れます。",
+          "当社は1998年に元トラック運転手2人によって創業されました。",
+          "出席は、今月入社したすべての社員に必須です。"
+        ]
+      },
+      {
+        "kind": "語彙",
+        "choices": [
+          "borrow",
+          "cover",
+          "wait",
+          "invite"
+        ],
+        "answer": 1,
+        "explanation_ja": "午前の部が方針などを「扱う」の意味で cover。",
+        "choices_ja": [
+          "借りる",
+          "扱う",
+          "待つ",
+          "招待する"
+        ]
+      },
+      {
+        "kind": "文法",
+        "choices": [
+          "take",
+          "taking",
+          "taken",
+          "takes"
+        ],
+        "answer": 0,
+        "explanation_ja": "will meet と並ぶ動詞で、助動詞 will の後なので原形 take。",
+        "choices_ja": [
+          "受ける（原形）",
+          "受けること",
+          "受けた／受けられた",
+          "受ける（三単現）"
+        ]
+      },
+      {
+        "kind": "文法",
+        "choices": [
+          "more",
+          "that",
+          "as",
+          "than"
+        ],
+        "answer": 2,
+        "explanation_ja": "as soon as possible「できるだけ早く」。",
+        "choices_ja": [
+          "もっと",
+          "その／それ",
+          "～と同じくらい",
+          "～よりも"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s662",
+    "docType": "広告",
+    "title": "ケータリング会社の広告",
+    "passage": "Golden Spoon Catering\nPlanning a company lunch or a family celebration? Golden Spoon Catering will take care of every detail, [1] you can focus on your guests. Our menus are prepared by award-winning chefs using locally grown ingredients. [2] We can also accommodate guests with special dietary needs, including vegetarian and gluten-free diets. Orders of more than fifty people receive a [3] ten percent discount. For a free quote, please call 555-0172 or visit our Web site. Be sure to place your order at least one week [4] your event.",
+    "translation_ja": "ゴールデン・スプーン・ケータリング\n会社の昼食会やご家族のお祝いをご計画ですか。ゴールデン・スプーン・ケータリングがあらゆる細部をお引き受けしますので、お客様はゲストの皆様に集中できます。当店のメニューは、地元産の食材を使い、受賞歴のあるシェフが調理します。すべての料理は、イベント当日にできたてで作られます。菜食やグルテンフリーなど、特別な食事制限のあるゲストにも対応いたします。50名を超えるご注文には、特別に10パーセントの割引があります。無料のお見積りは、555-0172までお電話いただくか、当店のウェブサイトをご覧ください。ご注文は、イベントの少なくとも1週間前にお済ませください。",
+    "questions": [
+      {
+        "kind": "文法",
+        "choices": [
+          "even if",
+          "so that",
+          "whether",
+          "as if"
+        ],
+        "answer": 1,
+        "explanation_ja": "「～できるように」と目的を表す so that。",
+        "choices_ja": [
+          "たとえ～でも",
+          "～できるように",
+          "～かどうか",
+          "まるで～のように"
+        ]
+      },
+      {
+        "kind": "文挿入",
+        "choices": [
+          "Every dish is made fresh on the day of your event.",
+          "Our office will be closed for a company trip on Friday.",
+          "Chef Morales wrote his first cookbook in 2010.",
+          "Free parking is available behind the library."
+        ],
+        "answer": 0,
+        "explanation_ja": "メニューの紹介に続き、調理の特徴を述べるのが自然。",
+        "choices_ja": [
+          "すべての料理は、イベント当日にできたてで作られます。",
+          "当社の事務所は金曜日、社員旅行のため休業します。",
+          "モラレス料理長は2010年に初めての料理本を書きました。",
+          "図書館の裏に無料駐車場があります。"
+        ]
+      },
+      {
+        "kind": "語彙",
+        "choices": [
+          "distant",
+          "narrow",
+          "special",
+          "hollow"
+        ],
+        "answer": 2,
+        "explanation_ja": "大口注文への「特別な」割引を表す special。",
+        "choices_ja": [
+          "遠い",
+          "狭い",
+          "特別な",
+          "中空の"
+        ]
+      },
+      {
+        "kind": "文法",
+        "choices": [
+          "during",
+          "while",
+          "since",
+          "before"
+        ],
+        "answer": 3,
+        "explanation_ja": "「イベントの1週間前に」は before + 名詞。",
+        "choices_ja": [
+          "～の間に",
+          "～する間に（節が続く）",
+          "～以来",
+          "～の前に"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s663",
+    "docType": "手紙",
+    "title": "歯科医院の移転のお知らせ",
+    "passage": "Maple Dental Clinic\n88 Orchard Road, Denver\nDear Patient,\nWe are pleased to announce that Maple Dental Clinic will move to a larger office at 120 Bridge Street on March 1. [1] The new building has a convenient parking garage and is only two blocks from the current location. Because the move will take place over the weekend, there will be no [2] to your appointments. Please note that [3] the address is changing, the clinic's telephone number and e-mail address will remain the same. Patients who would like to [4] their records to another dentist may do so by submitting a written request. We thank you for your continued trust.\nSincerely,\nDr. Paul Reyes",
+    "translation_ja": "メープル歯科\nデンバー、オーチャード通り88番地\n患者の皆様へ\nメープル歯科は、3月1日にブリッジ通り120番地の、より広い医院へ移転いたしますことをお知らせいたします。この移転により、より多くの患者様を診察でき、夜間の診療時間も延長できるようになります。新しい建物には便利な駐車場があり、現在の場所からわずか2ブロックの距離です。移転は週末に行われるため、ご予約に支障が出ることはありません。住所は変わりますが、医院の電話番号とメールアドレスは変わりません。記録を別の歯科医に移したい患者様は、書面でご請求いただければ可能です。これからもご信頼いただけますよう、お願い申し上げます。\n敬具\nポール・レイエス 医師",
+    "questions": [
+      {
+        "kind": "文挿入",
+        "choices": [
+          "Our clinic has been open every weekday since 2005.",
+          "All patients must bring a photo ID to their first visit.",
+          "The move will allow us to see more patients and offer extended evening hours.",
+          "Dr. Reyes will attend a medical conference in Chicago in April."
+        ],
+        "answer": 2,
+        "explanation_ja": "移転の知らせに続き、移転の目的・利点を述べるのが自然。",
+        "choices_ja": [
+          "当院は2005年から平日毎日診療しています。",
+          "初回の来院時には、すべての患者様が写真付き身分証をお持ちください。",
+          "この移転により、より多くの患者様を診察でき、夜間の診療時間も延長できるようになります。",
+          "レイエス医師は4月にシカゴで開かれる医学会に出席します。"
+        ]
+      },
+      {
+        "kind": "文法",
+        "choices": [
+          "interrupt",
+          "interrupts",
+          "interrupted",
+          "interruption"
+        ],
+        "answer": 3,
+        "explanation_ja": "no の後に置く名詞 interruption「中断・支障」。",
+        "choices_ja": [
+          "中断する（動詞）",
+          "中断する（三単現）",
+          "中断された",
+          "中断・支障（名詞）"
+        ]
+      },
+      {
+        "kind": "文法",
+        "choices": [
+          "unless",
+          "although",
+          "because",
+          "therefore"
+        ],
+        "answer": 1,
+        "explanation_ja": "「住所は変わるが、電話番号は変わらない」と譲歩を表す although。",
+        "choices_ja": [
+          "～でない限り",
+          "～だけれども",
+          "～なので",
+          "したがって（副詞）"
+        ]
+      },
+      {
+        "kind": "語彙",
+        "choices": [
+          "transfer",
+          "reserve",
+          "adopt",
+          "argue"
+        ],
+        "answer": 0,
+        "explanation_ja": "記録を別の歯科医に「移す」の意味で transfer。",
+        "choices_ja": [
+          "移す",
+          "予約する",
+          "採用する",
+          "議論する"
+        ]
+      }
+    ]
   }
 ]
