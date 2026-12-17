@@ -5295,5 +5295,985 @@
    "いいえ、生放送ではありませんでした。",
    "10分ほどお時間をいただけるなら、本当に助かります。"
   ]
+ },
+ {
+  "id": "l251",
+  "type": "response",
+  "script": "Where should I put these boxes of brochures?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Next to the reception desk, please.",
+   "About two hundred copies.",
+   "They were printed yesterday."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "置き場所を尋ねているので、場所で答える。数量や過去の出来事は答えになっていない。",
+  "script_ja": "このパンフレットの箱はどこに置けばいいですか。",
+  "choices_ja": [
+   "受付の横にお願いします。",
+   "約200部です。",
+   "昨日印刷されました。"
+  ]
+ },
+ {
+  "id": "l252",
+  "type": "response",
+  "script": "Where can I find the staff handbook?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Yes, I've been on the staff for years.",
+   "It's posted on the company intranet.",
+   "Around three o'clock."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "場所を尋ねる疑問文。Yes では答えず、時刻も不適切。staff の反復にも注意。",
+  "script_ja": "従業員ハンドブックはどこにありますか。",
+  "choices_ja": [
+   "はい、私は何年もスタッフです。",
+   "社内イントラネットに載っています。",
+   "3時ごろです。"
+  ]
+ },
+ {
+  "id": "l253",
+  "type": "response",
+  "script": "Where is the conference being held this year?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Next Thursday morning.",
+   "About two hundred people.",
+   "At a hotel near the airport."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "Where には場所で答える。時期や人数は When / How many への答え。",
+  "script_ja": "今年の会議はどこで開かれますか。",
+  "choices_ja": [
+   "来週木曜日の朝です。",
+   "約200人です。",
+   "空港近くのホテルです。"
+  ]
+ },
+ {
+  "id": "l254",
+  "type": "response",
+  "script": "Where did you buy that backpack?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "My sister gave it to me for my birthday.",
+   "I'll pack it tomorrow.",
+   "Around forty dollars."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "買っていない、と間接的に答える応答。backpack と pack の音のひっかけ、値段は How much への答え。",
+  "script_ja": "そのリュックはどこで買いましたか。",
+  "choices_ja": [
+   "誕生日に姉がくれたんです。",
+   "明日、荷造りします。",
+   "40ドルくらいです。"
+  ]
+ },
+ {
+  "id": "l255",
+  "type": "response",
+  "script": "Which printer is out of paper?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "I prefer the paper cups.",
+   "The one by the supply closet.",
+   "Yes, I printed it twice."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "Which には特定の1つを示して答える。paper の反復と Yes の応答に注意。",
+  "script_ja": "どのプリンターが紙切れですか。",
+  "choices_ja": [
+   "私は紙コップのほうが好きです。",
+   "備品庫のそばのものです。",
+   "はい、2回印刷しました。"
+  ]
+ },
+ {
+  "id": "l256",
+  "type": "response",
+  "script": "Which airline are you flying with to Seoul?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "We landed on time.",
+   "About eleven hours.",
+   "Whichever has the cheapest morning flight."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "航空会社を決めていない、という応答。着陸や所要時間は質問に合わない。",
+  "script_ja": "ソウルへはどの航空会社で行きますか。",
+  "choices_ja": [
+   "私たちは定刻に着陸しました。",
+   "約11時間です。",
+   "朝の便でいちばん安いところです。"
+  ]
+ },
+ {
+  "id": "l257",
+  "type": "response",
+  "script": "Which proposal did the committee approve?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "The one from the design team.",
+   "In the committee room.",
+   "Yes, it's approved by Friday."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "どの提案かを答える。場所や Yes は不適切。committee の反復に注意。",
+  "script_ja": "委員会はどの提案を承認しましたか。",
+  "choices_ja": [
+   "デザインチームのものです。",
+   "委員会室でです。",
+   "はい、金曜日までに承認されます。"
+  ]
+ },
+ {
+  "id": "l258",
+  "type": "response",
+  "script": "Who's in charge of the new hire orientation?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "For about two hours.",
+   "I think Ms. Takahashi is.",
+   "Yes, he's a new hire."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "Who には人名で答える。時間の長さや Yes は不適切。",
+  "script_ja": "新入社員のオリエンテーションの担当は誰ですか。",
+  "choices_ja": [
+   "約2時間です。",
+   "高橋さんだと思います。",
+   "はい、彼は新入社員です。"
+  ]
+ },
+ {
+  "id": "l259",
+  "type": "response",
+  "script": "Who left the shipment on the loading dock?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "At the dock on Pier Street.",
+   "Please load them carefully.",
+   "It must have been the afternoon driver."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "誰かを尋ねる質問に、推測で人を答える。dock / load の反復に注意。",
+  "script_ja": "誰が荷積み場に荷物を置いていったのですか。",
+  "choices_ja": [
+   "ピア通りの埠頭でです。",
+   "丁寧に積んでください。",
+   "午後の運転手だったはずです。"
+  ]
+ },
+ {
+  "id": "l260",
+  "type": "response",
+  "script": "Who will be presenting the quarterly results?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "The finance director, as usual.",
+   "At a quarter after nine.",
+   "Yes, they're resulting in more sales."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "Who には役職で答える。quarterly と quarter、results と resulting の音のひっかけ。",
+  "script_ja": "四半期の結果は誰が発表しますか。",
+  "choices_ja": [
+   "いつもどおり財務部長です。",
+   "9時15分にです。",
+   "はい、それで売り上げが増えています。"
+  ]
+ },
+ {
+  "id": "l261",
+  "type": "response",
+  "script": "When does the new software update begin?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Just the update on the screen.",
+   "It's scheduled for midnight tonight.",
+   "At the new office."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "When には時刻で答える。update / new の反復に注意。",
+  "script_ja": "新しいソフトの更新はいつ始まりますか。",
+  "choices_ja": [
+   "画面上の更新だけです。",
+   "今夜の午前0時に予定されています。",
+   "新しいオフィスでです。"
+  ]
+ },
+ {
+  "id": "l262",
+  "type": "response",
+  "script": "When do you need the budget figures?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Around fifty thousand dollars.",
+   "Yes, the budget is figured.",
+   "By the end of the day, if possible."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "期限を答える。金額は How much への答え。",
+  "script_ja": "予算の数字はいつ必要ですか。",
+  "choices_ja": [
+   "5万ドルくらいです。",
+   "はい、予算は計算されています。",
+   "できれば今日の終わりまでに。"
+  ]
+ },
+ {
+  "id": "l263",
+  "type": "response",
+  "script": "Why was the training session postponed?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "The instructor came down with the flu.",
+   "It was about customer service.",
+   "On the third floor."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "理由を答える。内容や場所は Why への答えではない。",
+  "script_ja": "研修はなぜ延期になったのですか。",
+  "choices_ja": [
+   "講師がインフルエンザにかかったのです。",
+   "接客についてでした。",
+   "3階でです。"
+  ]
+ },
+ {
+  "id": "l264",
+  "type": "response",
+  "script": "Why don't we take a break before the next presentation?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Because it's being presented by Ken.",
+   "Good idea—I could use some coffee.",
+   "No, I'll take the train."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "Why don't we ～? は提案。賛成して理由を添える応答が自然。break と take の反復に注意。",
+  "script_ja": "次の発表の前に休憩しませんか。",
+  "choices_ja": [
+   "ケンが発表するからです。",
+   "いい考えですね。コーヒーが飲みたいです。",
+   "いいえ、電車に乗ります。"
+  ]
+ },
+ {
+  "id": "l265",
+  "type": "response",
+  "script": "Why is the east entrance blocked off?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "It's the entrance on Main Street.",
+   "Yes, the east wind is strong.",
+   "Some workers are repairing the sidewalk."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "理由を答える。入口の場所の説明や Yes は不適切。entrance / east の反復に注意。",
+  "script_ja": "なぜ東口がふさがれているのですか。",
+  "choices_ja": [
+   "メイン通りの入口です。",
+   "はい、東の風が強いです。",
+   "作業員が歩道を修理しています。"
+  ]
+ },
+ {
+  "id": "l266",
+  "type": "response",
+  "script": "What time does the museum close on Sundays?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "At five, I believe.",
+   "Two tickets, please.",
+   "The museum is on Maple Street."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "What time には時刻で答える。museum の反復と、場所の答えに注意。",
+  "script_ja": "博物館は日曜日は何時に閉まりますか。",
+  "choices_ja": [
+   "5時だと思います。",
+   "チケットを2枚ください。",
+   "博物館はメープル通りにあります。"
+  ]
+ },
+ {
+  "id": "l267",
+  "type": "response",
+  "script": "What's the deadline for submitting expense reports?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "About three hundred dollars.",
+   "The fifteenth of every month.",
+   "Yes, I'll submit them."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "期限を尋ねているので日付で答える。金額や Yes は不適切。",
+  "script_ja": "経費報告書の提出期限はいつですか。",
+  "choices_ja": [
+   "約300ドルです。",
+   "毎月15日です。",
+   "はい、提出します。"
+  ]
+ },
+ {
+  "id": "l268",
+  "type": "response",
+  "script": "What did you think of the candidate's résumé?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "It was resumed after lunch.",
+   "I think the candidate is waiting outside.",
+   "Impressive, but she lacks management experience."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "意見を尋ねる質問。résumé と resumed の音のひっかけに注意。",
+  "script_ja": "その候補者の履歴書はどう思いましたか。",
+  "choices_ja": [
+   "昼食後に再開されました。",
+   "その候補者は外で待っていると思います。",
+   "印象的ですが、管理職の経験が足りません。"
+  ]
+ },
+ {
+  "id": "l269",
+  "type": "response",
+  "script": "How can I get to the convention center from here?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Take the number 12 bus.",
+   "About twenty dollars.",
+   "I can get it for you."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "How can I get to ～? は行き方を尋ねる。get の反復に注意。",
+  "script_ja": "ここからコンベンションセンターへはどう行けばいいですか。",
+  "choices_ja": [
+   "12番のバスに乗ってください。",
+   "20ドルくらいです。",
+   "私が取ってきてあげましょう。"
+  ]
+ },
+ {
+  "id": "l270",
+  "type": "response",
+  "script": "How do you like your new apartment?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Yes, I'll move next month.",
+   "It's smaller, but the location is perfect.",
+   "Fifteen minutes by train."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "感想を尋ねる How do you like ～? に感想で答える。",
+  "script_ja": "新しいアパートはどうですか。",
+  "choices_ja": [
+   "はい、来月引っ越します。",
+   "狭いですが、立地は完璧です。",
+   "電車で15分です。"
+  ]
+ },
+ {
+  "id": "l271",
+  "type": "response",
+  "script": "How soon can the repairs be finished?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "It was repaired last year.",
+   "About three thousand dollars.",
+   "By Wednesday, if the parts arrive."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "完了時期を答える。過去の話や金額は不適切。",
+  "script_ja": "修理はどれくらいで終わりますか。",
+  "choices_ja": [
+   "昨年修理されました。",
+   "約3000ドルです。",
+   "部品が届けば水曜日までに。"
+  ]
+ },
+ {
+  "id": "l272",
+  "type": "response",
+  "script": "How many rooms should we reserve for the visiting team?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Six should be enough.",
+   "In the visitors' room.",
+   "Next Monday."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "How many には数で答える。場所や日付は不適切。",
+  "script_ja": "視察チームのために部屋をいくつ予約すべきですか。",
+  "choices_ja": [
+   "6部屋で足りるはずです。",
+   "来客室でです。",
+   "来週の月曜日です。"
+  ]
+ },
+ {
+  "id": "l273",
+  "type": "response",
+  "script": "How much is a one-way ticket to Boston?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "It leaves at nine.",
+   "Thirty-two dollars on weekdays.",
+   "About four hours."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "How much には金額で答える。出発時刻や所要時間は不適切。",
+  "script_ja": "ボストンまでの片道切符はいくらですか。",
+  "choices_ja": [
+   "9時に出発します。",
+   "平日は32ドルです。",
+   "約4時間です。"
+  ]
+ },
+ {
+  "id": "l274",
+  "type": "response",
+  "script": "How long will the renovation take?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "It's long enough.",
+   "Yes, the lobby is closed.",
+   "Probably a month and a half."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "期間を答える。long の反復や Yes は不適切。",
+  "script_ja": "改装にはどのくらいかかりますか。",
+  "choices_ja": [
+   "十分な長さです。",
+   "はい、ロビーは閉鎖されています。",
+   "おそらく1か月半です。"
+  ]
+ },
+ {
+  "id": "l275",
+  "type": "response",
+  "script": "How often do you back up your files?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Automatically, every night.",
+   "About fifty gigabytes.",
+   "Yes, in the back office."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "How often には頻度で答える。容量や Yes は不適切。back の反復に注意。",
+  "script_ja": "ファイルはどれくらいの頻度でバックアップしますか。",
+  "choices_ja": [
+   "自動で、毎晩です。",
+   "約50ギガバイトです。",
+   "はい、事務室の奥でです。"
+  ]
+ },
+ {
+  "id": "l276",
+  "type": "response",
+  "script": "Did you get a chance to review the contract?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Yes, the contractor was late.",
+   "Not yet, but I'll look at it tonight.",
+   "The review will be published online."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "まだだが今夜やる、という応答。contract と contractor、review の反復に注意。",
+  "script_ja": "契約書を見直す機会はありましたか。",
+  "choices_ja": [
+   "はい、請負業者が遅れました。",
+   "まだですが、今夜見てみます。",
+   "その批評はオンラインで公開されます。"
+  ]
+ },
+ {
+  "id": "l277",
+  "type": "response",
+  "script": "Do you have an extra charger I could borrow?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "I charged it to my account.",
+   "No, I haven't been to the bank.",
+   "Sure, there's one in my desk drawer."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "貸してほしいという依頼に応じる応答。charger と charged の音のひっかけ。",
+  "script_ja": "予備の充電器を貸してもらえますか。",
+  "choices_ja": [
+   "それは私の口座に請求しました。",
+   "いいえ、銀行には行っていません。",
+   "ええ、私の机の引き出しに1つあります。"
+  ]
+ },
+ {
+  "id": "l278",
+  "type": "response",
+  "script": "Is the client meeting still on for tomorrow?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Yes, but it's been moved to the afternoon.",
+   "I met him in the lobby.",
+   "It's a long meeting."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "予定の確認に Yes と補足を続ける。meeting と met、反復に注意。",
+  "script_ja": "明日のお客様との打ち合わせは予定どおりですか。",
+  "choices_ja": [
+   "はい、ただし午後に変更になりました。",
+   "ロビーで彼に会いました。",
+   "長い会議です。"
+  ]
+ },
+ {
+  "id": "l279",
+  "type": "response",
+  "script": "Are you attending the safety seminar this afternoon?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Some safety goggles are over there.",
+   "I would, but I have a client call.",
+   "I've been to the seminar room."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "出席できない理由を述べる間接的な応答。safety / seminar の反復に注意。",
+  "script_ja": "今日の午後の安全セミナーに出ますか。",
+  "choices_ja": [
+   "保護メガネがあちらにあります。",
+   "出たいのですが、顧客との電話があります。",
+   "セミナー室には行ったことがあります。"
+  ]
+ },
+ {
+  "id": "l280",
+  "type": "response",
+  "script": "Has the shipment from the supplier arrived yet?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Yes, the supplier is in Ohio.",
+   "I'll ship it in a box.",
+   "It's due this afternoon."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "まだ届いていないことを予定で答える。shipment / ship の反復に注意。",
+  "script_ja": "仕入先からの荷物はもう届きましたか。",
+  "choices_ja": [
+   "はい、仕入先はオハイオにあります。",
+   "箱に入れて発送します。",
+   "今日の午後の予定です。"
+  ]
+ },
+ {
+  "id": "l281",
+  "type": "response",
+  "script": "Can you give me a hand with the banner?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Sure, where do you want it hung?",
+   "I'll hand it in tomorrow.",
+   "The band starts at eight."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "依頼に応じる応答。hand の別の意味や、banner と band の音のひっかけに注意。",
+  "script_ja": "横断幕を手伝ってもらえますか。",
+  "choices_ja": [
+   "いいですよ、どこに掛けたいですか。",
+   "明日提出します。",
+   "バンドは8時に始まります。"
+  ]
+ },
+ {
+  "id": "l282",
+  "type": "response",
+  "script": "Could you send me the revised schedule?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "It was revised twice.",
+   "I'll e-mail it as soon as it's finished.",
+   "A one-way ticket, please."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "依頼に応じる応答。revised の反復と、無関係な発話に注意。",
+  "script_ja": "修正したスケジュールを送っていただけますか。",
+  "choices_ja": [
+   "2回修正されました。",
+   "完成したらすぐにメールします。",
+   "片道切符をお願いします。"
+  ]
+ },
+ {
+  "id": "l283",
+  "type": "response",
+  "script": "Would you like some help carrying those boxes?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "They're in the storage room.",
+   "I'd like the red box.",
+   "Thanks, they're heavier than they look."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "申し出に感謝して受ける応答。boxes の反復に注意。",
+  "script_ja": "その箱を運ぶのを手伝いましょうか。",
+  "choices_ja": [
+   "保管室にあります。",
+   "私は赤い箱がほしいです。",
+   "ありがとう、見た目より重いんです。"
+  ]
+ },
+ {
+  "id": "l284",
+  "type": "response",
+  "script": "Shall we start the meeting without Mr. Lee?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Let's wait five more minutes.",
+   "Mr. Lee is the new manager.",
+   "It's the second meeting this week."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "提案に対し、待とうと別案を出す応答。meeting の反復に注意。",
+  "script_ja": "リーさん抜きで会議を始めましょうか。",
+  "choices_ja": [
+   "あと5分待ちましょう。",
+   "リーさんは新しい部長です。",
+   "今週2回目の会議です。"
+  ]
+ },
+ {
+  "id": "l285",
+  "type": "response",
+  "script": "Why don't we order lunch from the Italian place?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Because it's Italian.",
+   "I had pasta yesterday—how about sandwiches?",
+   "At noon every day."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "提案に対して別案を出す応答。Why don't we を Why の疑問と取ると誤答になる。",
+  "script_ja": "昼食はあのイタリア料理店から注文しませんか。",
+  "choices_ja": [
+   "イタリア料理だからです。",
+   "昨日パスタを食べたので、サンドイッチはどうですか。",
+   "毎日正午にです。"
+  ]
+ },
+ {
+  "id": "l286",
+  "type": "response",
+  "script": "Should I turn off the projector?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "The project was finished.",
+   "Yes, it's very bright.",
+   "Please leave it on; we're not done."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "許可を求める質問に、まだ使うと答える。projector と project の音のひっかけ。",
+  "script_ja": "プロジェクターを消しましょうか。",
+  "choices_ja": [
+   "そのプロジェクトは終わりました。",
+   "はい、とても明るいです。",
+   "つけたままにしてください。まだ終わっていません。"
+  ]
+ },
+ {
+  "id": "l287",
+  "type": "response",
+  "script": "You're coming to the retirement party, aren't you?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "I wouldn't miss it.",
+   "The party was held at a restaurant.",
+   "I'm getting a new tire."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "付加疑問文。「見逃さない」と強い参加の意思を示す。retirement と tire の音のひっかけ。",
+  "script_ja": "退職祝いのパーティーには来ますよね。",
+  "choices_ja": [
+   "ぜひ行きます。",
+   "パーティーはレストランで開かれました。",
+   "新しいタイヤに替えるところです。"
+  ]
+ },
+ {
+  "id": "l288",
+  "type": "response",
+  "script": "The printer on the second floor is jammed again.",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Second floor, please.",
+   "I'll call the repair service right away.",
+   "Print it on both sides."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "問題の報告に対して、対応を申し出る応答。floor / print の反復に注意。",
+  "script_ja": "2階のプリンターがまた詰まっています。",
+  "choices_ja": [
+   "2階でお願いします。",
+   "すぐに修理業者に電話します。",
+   "両面で印刷してください。"
+  ]
+ },
+ {
+  "id": "l289",
+  "type": "response",
+  "script": "I'm having trouble logging in to the company portal.",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Yes, I'll log the hours.",
+   "The company was founded in 1990.",
+   "Have you tried resetting your password?"
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "困りごとに対して解決策を尋ねる応答。log / company の反復に注意。",
+  "script_ja": "会社のポータルにログインできません。",
+  "choices_ja": [
+   "はい、時間を記録します。",
+   "その会社は1990年に設立されました。",
+   "パスワードを再設定してみましたか。"
+  ]
+ },
+ {
+  "id": "l290",
+  "type": "response",
+  "script": "I think the café needs a bigger menu.",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Customers do seem to want more choices.",
+   "A large coffee, please.",
+   "Yes, it's on the corner."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "意見に同意する応答。bigger と large、café の関連語によるひっかけ。",
+  "script_ja": "そのカフェはもっと品数の多いメニューが必要だと思います。",
+  "choices_ja": [
+   "お客さんはもっと選択肢を求めているようですね。",
+   "大きいコーヒーをください。",
+   "はい、角にあります。"
+  ]
+ },
+ {
+  "id": "l291",
+  "type": "response",
+  "script": "The new intern starts on Monday.",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "It's an internal matter.",
+   "I'll prepare a desk for her.",
+   "Starting at forty dollars."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "情報に対して準備を申し出る応答。intern と internal、starts と Starting のひっかけ。",
+  "script_ja": "新しいインターンが月曜日に始まります。",
+  "choices_ja": [
+   "それは内部の問題です。",
+   "彼女のために机を用意しておきます。",
+   "40ドルからです。"
+  ]
+ },
+ {
+  "id": "l292",
+  "type": "response",
+  "script": "We're running low on printer toner.",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Low prices every day.",
+   "Yes, the tone was loud.",
+   "I ordered more this morning."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "問題の指摘に、対応済みと答える。toner と tone の音のひっかけ。",
+  "script_ja": "プリンターのトナーが少なくなっています。",
+  "choices_ja": [
+   "毎日が低価格です。",
+   "はい、その音は大きかったです。",
+   "今朝、追加を注文しました。"
+  ]
+ },
+ {
+  "id": "l293",
+  "type": "response",
+  "script": "Would you prefer to meet in the morning or in the afternoon?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Mornings work better for me.",
+   "Yes, I prefer meeting people.",
+   "At the conference center."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "A or B の選択疑問文には Yes / No で答えず、どちらかを選ぶ。",
+  "script_ja": "会うのは午前と午後のどちらがいいですか。",
+  "choices_ja": [
+   "私は午前のほうが都合がいいです。",
+   "はい、人に会うのが好きです。",
+   "会議場でです。"
+  ]
+ },
+ {
+  "id": "l294",
+  "type": "response",
+  "script": "Should we take the train or drive to the client's office?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "The client was pleased.",
+   "Parking there is limited, so let's take the train.",
+   "About two hours ago."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "選択疑問文に理由を添えて一方を選ぶ。",
+  "script_ja": "お客様のオフィスへは電車で行きますか、それとも車で行きますか。",
+  "choices_ja": [
+   "お客様は満足されていました。",
+   "そこは駐車場が少ないので、電車で行きましょう。",
+   "約2時間前です。"
+  ]
+ },
+ {
+  "id": "l295",
+  "type": "response",
+  "script": "Do you want the aisle seat or the window seat?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "The seats are very comfortable.",
+   "The flight leaves at six.",
+   "I'd rather have the window."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "A or B の質問にどちらかを選んで答える。",
+  "script_ja": "通路側と窓側のどちらの席がいいですか。",
+  "choices_ja": [
+   "その席はとても快適です。",
+   "フライトは6時に出発します。",
+   "窓側のほうがいいです。"
+  ]
+ },
+ {
+  "id": "l296",
+  "type": "response",
+  "script": "Haven't you finished the sales report yet?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Almost—I'm just adding the charts.",
+   "The report is on sale.",
+   "On the fifth floor, I think."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "否定疑問文。「もうすぐ」と進捗を答える。sales と sale の反復に注意。",
+  "script_ja": "営業報告書はまだ終わっていないのですか。",
+  "choices_ja": [
+   "ほぼ終わりました。あとはグラフを加えるだけです。",
+   "その報告書は特売です。",
+   "5階だと思います。"
+  ]
+ },
+ {
+  "id": "l297",
+  "type": "response",
+  "script": "Isn't the bank open on Saturdays?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Yes, I'll bank on it.",
+   "Only until noon.",
+   "It's next to the post office."
+  ],
+  "readChoices": true,
+  "answer": 1,
+  "explanation_ja": "否定疑問文に、開いているが正午までと答える。bank の別の意味によるひっかけ。",
+  "script_ja": "銀行は土曜日は開いていませんか。",
+  "choices_ja": [
+   "はい、それを当てにします。",
+   "正午までだけです。",
+   "郵便局の隣です。"
+  ]
+ },
+ {
+  "id": "l298",
+  "type": "response",
+  "script": "Whose turn is it to bring snacks to the meeting?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "At the snack bar.",
+   "About ten people.",
+   "I believe it's Daniel's."
+  ],
+  "readChoices": true,
+  "answer": 2,
+  "explanation_ja": "Whose には「誰の」で答える。場所や人数は不適切。",
+  "script_ja": "会議に軽食を持ってくるのは誰の番ですか。",
+  "choices_ja": [
+   "スナックバーでです。",
+   "約10人です。",
+   "ダニエルの番だと思います。"
+  ]
+ },
+ {
+  "id": "l299",
+  "type": "response",
+  "script": "Who should I contact about my parking permit?",
+  "question": "最も適切な応答を選びましょう。",
+  "choices": [
+   "Try the security office on the first floor.",
+   "I parked it in the garage.",
+   "Parking is free after six."
+  ],
+  "readChoices": true,
+  "answer": 0,
+  "explanation_ja": "Who には人や部署で答える。parking の反復に注意。",
+  "script_ja": "駐車許可証については誰に連絡すればいいですか。",
+  "choices_ja": [
+   "1階の警備室に聞いてみてください。",
+   "ガレージに停めました。",
+   "6時以降は駐車無料です。"
+  ]
  }
 ]
