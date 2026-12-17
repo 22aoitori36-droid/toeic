@@ -71,7 +71,7 @@ export const p1Options = {
     <p class="qtext">写真を見て、最も適切な文を選びましょう。</p>`,
   reviewExtra: q => {
     const words = (q.words ?? []).map(w => `<li><b>${esc(w.en)}</b> ${esc(w.ja)}</li>`).join('');
-    return `${choicesTr(q)}${words ? `<div class="point"><div class="pt">語彙</div><ul class="vlist">${words}</ul></div>` : ''}`;
+    return words ? `<div class="point"><div class="pt">語彙</div><ul class="vlist">${words}</ul></div>` : '';
   },
   genre: 'Part 1',
   summaryText: q => q.choices[q.answer],

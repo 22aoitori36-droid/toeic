@@ -44,7 +44,8 @@ function makeOptions(part) {
       set.lines.map(l => `<p class="en" style="font-weight:400;margin:4px 0"><b>${esc(set.speakers[l.s]?.name ?? '')}</b>　${esc(l.text)}</p>`).join('')}${
       set.translation_ja ? `<div class="pt" style="margin-top:12px">全文の訳</div>${lines(set.translation_ja)}` : ''}</div>`),
     reviewSource: set => `${playRow()}${bilingualPart34Html(set)}`,
-    reviewExtra: q => choicesTr(q, { question: q.question_ja }),
+    reviewExtra: q => q.question_ja
+      ? `<div class="point"><div class="pt">設問の訳</div><p class="tr qja">${esc(q.question_ja)}</p></div>` : '',
     genre: () => `Part ${part}`,
     summaryText: (set, q) => q.question,
   };

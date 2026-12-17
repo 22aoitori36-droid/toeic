@@ -156,6 +156,7 @@ p{margin:0}
 .choice:active{transform:scale(.98)}
 .choice .key{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-body);font-weight:700;font-size:13px;background:var(--surface-2);color:var(--ink-soft)}
 .choice .ctext{min-width:0;font-size:17px;overflow-wrap:anywhere}
+.choice .ctext .choice-ja,.choice .ctext small{display:block;font-size:13px;line-height:1.5;color:var(--ink-soft);font-weight:700;margin-top:2px}
 .choice.is-correct{border-color:var(--ok);background:var(--ok-soft)}
 .choice.is-correct .key{background:var(--ok);color:var(--surface)}
 .choice.is-wrong{border-color:var(--ng);background:var(--ng-soft)}

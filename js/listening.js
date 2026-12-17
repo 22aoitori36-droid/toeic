@@ -150,7 +150,8 @@ export const lsOptions = {
   reviewSource: q => `${playRow()}${bilingualPart2Html(q, speechSupported)}`,
   reviewQuestion: q => `<div class="qmeta"><span class="tag subj">${TYPE_NAME[q.type]}</span>${audioMap[q.id] ? '<span class="tag">固定音声</span>' : ''}</div>
     <p class="qtext">${esc(q.question)}</p>`,
-  reviewExtra: q => choicesTr(q, { question: q.type === 'talk' ? q.question_ja : '' }),
+  reviewExtra: q => q.type === 'talk' && q.question_ja
+    ? `<div class="point"><div class="pt">設問の訳</div><p class="tr qja">${esc(q.question_ja)}</p></div>` : '',
   afterAnswer: (root, q) => {
     const box = root.querySelector('.p2-script');
     if (!box) return;

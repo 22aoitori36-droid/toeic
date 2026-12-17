@@ -1,16 +1,22 @@
 [
- {
-  "id": "p001",
-  "genre": "品詞",
-  "sentence": "The new policy will be ------- implemented next month.",
-  "choices": [
-   "gradual",
-   "gradually",
-   "graduate",
-   "gradualness"
-  ],
-  "answer": 1,
-  "explanation_ja": "be動詞と過去分詞 implemented の間で動詞を修飾するので副詞 gradually。",
-  "translation_ja": "新しい方針は、来月から段階的に実施されます。"
- }
+  {
+    "id": "p001",
+    "genre": "品詞",
+    "sentence": "The new policy will be ------- implemented next month.",
+    "choices": [
+      "gradual",
+      "gradually",
+      "graduate",
+      "gradualness"
+    ],
+    "answer": 1,
+    "explanation_ja": "be動詞と過去分詞 implemented の間で動詞を修飾するので副詞 gradually。",
+    "translation_ja": "新しい方針は、来月から段階的に実施されます。",
+    "choices_ja": [
+      "段階的な（形容詞）",
+      "段階的に（副詞）",
+      "卒業する／卒業生（動詞・名詞）",
+      "段階的であること（名詞）"
+    ]
+  }
 ]
