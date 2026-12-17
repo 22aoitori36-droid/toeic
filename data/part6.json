@@ -4233,5 +4233,313 @@
         ]
       }
     ]
+  },
+  {
+    "id": "s656",
+    "docType": "広告",
+    "title": "自転車修理店の広告",
+    "passage": "Spoke & Chain Cycle Repair\nIs your bicycle [1] a tune-up before the riding season? Our certified mechanics can inspect brakes, gears, and tires in less than an hour. [2] We also sell a wide range of helmets, lights, and locks at [3] prices. Bring this advertisement to our shop on Fulton Avenue before May 31 and receive fifteen percent off any repair. Appointments are not required, [4] we recommend calling ahead on weekends.",
+    "translation_ja": "スポーク＆チェーン自転車修理店\nお客様の自転車は、乗る季節の前の整備が必要ではありませんか。当店の有資格の整備士が、ブレーキ、ギア、タイヤを1時間足らずで点検いたします。ほとんどの修理は当日中に終わりますので、すぐに再び走り出せます。ヘルメット、ライト、錠も手頃な価格で幅広く取りそろえております。5月31日までにこの広告をフルトン通りの当店にお持ちいただくと、どの修理も15パーセント引きになります。予約は不要ですが、週末は事前のお電話をおすすめします。",
+    "questions": [
+      {
+        "kind": "文法",
+        "choices": [
+          "in need of",
+          "in need",
+          "needing of",
+          "needed of"
+        ],
+        "answer": 0,
+        "explanation_ja": "「～を必要としている」は in need of ～。",
+        "choices_ja": [
+          "～を必要としている",
+          "必要な状態で（of がなく後に続かない）",
+          "誤った形",
+          "誤った形"
+        ]
+      },
+      {
+        "kind": "文挿入",
+        "choices": [
+          "Our new store in Boston will open its doors next year.",
+          "Bicycle helmets are required by law in this state.",
+          "The mechanics also teach a weekly cooking class.",
+          "Most repairs are finished the same day, so you can be back on the road quickly."
+        ],
+        "answer": 3,
+        "explanation_ja": "整備の紹介に続き、修理の所要日数を述べるのが自然。他は修理店の広告の流れに合わない。",
+        "choices_ja": [
+          "ボストンの新店舗は来年開店します。",
+          "この州では自転車用ヘルメットが法律で義務づけられています。",
+          "整備士は毎週料理教室も開いています。",
+          "ほとんどの修理は当日中に終わりますので、すぐに再び走り出せます。"
+        ]
+      },
+      {
+        "kind": "語彙",
+        "choices": [
+          "expensive",
+          "reasonable",
+          "uncertain",
+          "limited"
+        ],
+        "answer": 1,
+        "explanation_ja": "手頃な価格を表す reasonable prices。",
+        "choices_ja": [
+          "高価な",
+          "手頃な",
+          "不確かな",
+          "限られた"
+        ]
+      },
+      {
+        "kind": "文法",
+        "choices": [
+          "so",
+          "because",
+          "but",
+          "unless"
+        ],
+        "answer": 2,
+        "explanation_ja": "「予約不要だが、電話をおすすめする」と逆接になるので but。",
+        "choices_ja": [
+          "だから",
+          "なぜなら",
+          "しかし",
+          "～でない限り"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s657",
+    "docType": "記事",
+    "title": "市議会が自転車レーンを承認",
+    "passage": "City Council Approves New Bike Lanes\nThe Ashford City Council voted 7 to 2 on Tuesday to add protected bike lanes along Main Street. Construction is [1] to begin in September and take about three months. [2] Supporters say the lanes will make the downtown area safer for cyclists and reduce traffic. Some business owners, however, have [3] concern that fewer parking spaces will hurt sales. In response, the council promised to build a new parking lot behind the library. The project will be paid for [4] a state transportation grant.",
+    "translation_ja": "市議会、新しい自転車レーンを承認\nアッシュフォード市議会は火曜日、メイン通り沿いに保護された自転車レーンを追加することを賛成7、反対2で可決した。工事は9月に始まり、約3か月かかる見込みである。この計画は、2年前に地元住民のグループによって最初に提案された。賛成派は、このレーンによって中心街が自転車利用者にとってより安全になり、交通量も減ると述べている。しかし、一部の商店主は、駐車スペースが減ると売り上げに響くという懸念を示している。これを受けて、市議会は図書館の裏に新しい駐車場を建設すると約束した。この事業は、州の交通補助金で賄われる。",
+    "questions": [
+      {
+        "kind": "文法",
+        "choices": [
+          "expecting",
+          "expect",
+          "expected",
+          "expects"
+        ],
+        "answer": 2,
+        "explanation_ja": "is の後で「～する見込みである」となる受け身 is expected to ～。",
+        "choices_ja": [
+          "期待している（現在分詞）",
+          "期待する（原形）",
+          "期待されている（過去分詞）",
+          "期待する（三単現）"
+        ]
+      },
+      {
+        "kind": "文挿入",
+        "choices": [
+          "The mayor will travel to Washington to meet with officials next week.",
+          "The plan was first proposed by a group of local residents two years ago.",
+          "Main Street is the longest road in the state.",
+          "Several new restaurants have opened in the suburbs."
+        ],
+        "answer": 1,
+        "explanation_ja": "可決と工事予定の説明に続き、計画の経緯を述べるのが自然。他は自転車レーンの話題から外れる。",
+        "choices_ja": [
+          "市長は来週、当局者に会うためワシントンへ行きます。",
+          "この計画は、2年前に地元住民のグループによって最初に提案された。",
+          "メイン通りは州で最も長い道路です。",
+          "郊外では新しいレストランがいくつか開店しました。"
+        ]
+      },
+      {
+        "kind": "語彙",
+        "choices": [
+          "voiced",
+          "recovered",
+          "arranged",
+          "borrowed"
+        ],
+        "answer": 0,
+        "explanation_ja": "have voiced concern で「懸念を表明した」。",
+        "choices_ja": [
+          "口にした／表明した",
+          "回復した",
+          "手配した",
+          "借りた"
+        ]
+      },
+      {
+        "kind": "文法",
+        "choices": [
+          "to",
+          "at",
+          "into",
+          "with"
+        ],
+        "answer": 3,
+        "explanation_ja": "補助金で賄われる、という手段を表す with。",
+        "choices_ja": [
+          "～へ",
+          "～で（地点）",
+          "～の中へ",
+          "～で／～を使って"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s658",
+    "docType": "社内文書",
+    "title": "リサイクル開始のお知らせ",
+    "passage": "MEMO\nTo: All Employees\nFrom: Facilities Department\nDate: October 14\nSubject: New recycling program\nStarting next Monday, blue recycling bins will be placed on every floor near the copy rooms. [1] bins will accept paper, cans, and plastic bottles only. [2] Food waste and cardboard boxes should still be [3] in the kitchen area. We hope this change will help the company reduce its waste by at least thirty percent this year. If you have questions, please [4] Ms. Tanaka in the Facilities Department at extension 214.",
+    "translation_ja": "社内連絡\n宛先：全従業員\n差出人：施設管理部\n日付：10月14日\n件名：新しいリサイクルの取り組み\n来週の月曜日から、各階のコピー室の近くに青いリサイクル箱を設置します。これらの箱で受け付けるのは、紙、缶、ペットボトルのみです。箱に入れる前に、缶とボトルはすべてすすいでください。生ごみと段ボール箱は、これまでどおり給湯室で廃棄してください。この変更により、今年、会社のごみを少なくとも30パーセント減らせることを期待しています。ご質問があれば、内線214の施設管理部のタナカさんまでご連絡ください。",
+    "questions": [
+      {
+        "kind": "文法",
+        "choices": [
+          "It",
+          "That",
+          "Each",
+          "These"
+        ],
+        "answer": 3,
+        "explanation_ja": "複数名詞 bins を前の文の箱と結びつける指示語は These。",
+        "choices_ja": [
+          "それは",
+          "あの（単数）",
+          "それぞれの（単数）",
+          "これらの"
+        ]
+      },
+      {
+        "kind": "文挿入",
+        "choices": [
+          "Please rinse all cans and bottles before putting them in a bin.",
+          "The copy rooms will be moved to the second floor next year.",
+          "Employees may bring bins from home for their own use.",
+          "The cafeteria will offer a discount on lunch this Friday."
+        ],
+        "answer": 0,
+        "explanation_ja": "回収できるものの説明に続き、出し方の注意を述べるのが自然。",
+        "choices_ja": [
+          "箱に入れる前に、缶とボトルはすべてすすいでください。",
+          "コピー室は来年2階に移ります。",
+          "従業員は自宅から自分用の箱を持ち込んでもかまいません。",
+          "カフェテリアは今週金曜日にランチを割引します。"
+        ]
+      },
+      {
+        "kind": "語彙",
+        "choices": [
+          "borrowed",
+          "hired",
+          "discarded",
+          "translated"
+        ],
+        "answer": 2,
+        "explanation_ja": "生ごみなどを「廃棄する」の意味で discarded。",
+        "choices_ja": [
+          "借りられた",
+          "雇われた",
+          "捨てられた",
+          "翻訳された"
+        ]
+      },
+      {
+        "kind": "語彙",
+        "choices": [
+          "attend",
+          "contact",
+          "decide",
+          "remain"
+        ],
+        "answer": 1,
+        "explanation_ja": "人に「連絡する」は contact。",
+        "choices_ja": [
+          "出席する",
+          "連絡する",
+          "決める",
+          "とどまる"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s659",
+    "docType": "案内",
+    "title": "図書館の学習室の予約案内",
+    "passage": "Study Room Reservations at Central Library\nCentral Library offers six private study rooms for use by library members. Each room [1] a whiteboard, a large table, and free Wi-Fi. [2] Reservations can be made at the information desk or through the library's Web site up to seven days [3] advance. Each member may book a room for a maximum of two hours per day. If you cannot use a room you have reserved, please cancel at least one hour before your time slot so that others [4] use it.",
+    "translation_ja": "中央図書館の学習室の予約\n中央図書館では、会員が使える個室の学習室を6室ご用意しています。各部屋にはホワイトボード、大きなテーブル、無料のWi-Fiが備わっています。これらの部屋は学生に人気があるため、会員の皆様には早めの予約をおすすめします。予約は、最大7日前までに受付カウンターまたは図書館のウェブサイトで行えます。会員1人につき、1日に最大2時間まで部屋を予約できます。予約した部屋を使えなくなった場合は、他の方が使えるよう、利用時間帯の1時間前までにキャンセルしてください。",
+    "questions": [
+      {
+        "kind": "文法",
+        "choices": [
+          "equip",
+          "is equipped with",
+          "equipping",
+          "equipped"
+        ],
+        "answer": 1,
+        "explanation_ja": "「～を備えている」は受け身の be equipped with。",
+        "choices_ja": [
+          "備える（原形）",
+          "備えている",
+          "備えること",
+          "備えた（単独では不可）"
+        ]
+      },
+      {
+        "kind": "文挿入",
+        "choices": [
+          "The library's collection includes more than two hundred thousand books.",
+          "Library cards can be renewed online for a fee of five dollars.",
+          "The rooms are popular with students, so we encourage members to book early.",
+          "The library closes at noon on public holidays."
+        ],
+        "answer": 2,
+        "explanation_ja": "学習室の説明に続き、予約の話題へつなぐのが自然。",
+        "choices_ja": [
+          "図書館の蔵書は20万冊を超えます。",
+          "図書館カードは5ドルでオンライン更新できます。",
+          "これらの部屋は学生に人気があるため、会員の皆様には早めの予約をおすすめします。",
+          "図書館は祝日には正午に閉まります。"
+        ]
+      },
+      {
+        "kind": "文法",
+        "choices": [
+          "on",
+          "at",
+          "by",
+          "in"
+        ],
+        "answer": 3,
+        "explanation_ja": "「事前に」は in advance。",
+        "choices_ja": [
+          "～の上に",
+          "～で",
+          "～までに",
+          "～に（in advance）"
+        ]
+      },
+      {
+        "kind": "文法",
+        "choices": [
+          "can",
+          "to",
+          "using",
+          "used"
+        ],
+        "answer": 0,
+        "explanation_ja": "so that の後に続く節の助動詞 can。",
+        "choices_ja": [
+          "～できる",
+          "～に／～するために",
+          "使うこと",
+          "使われた"
+        ]
+      }
+    ]
   }
 ]
