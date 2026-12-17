@@ -15,18 +15,27 @@ if (synth) {
   synth.addEventListener?.('voiceschanged', loadVoices);
 }
 
+const sortLocalFirst = list => [...list].sort((a, b) => Number(!!b.localService) - Number(!!a.localService));
+
 export function englishVoices() {
   loadVoices();
-  return navigator.onLine ? voices : voices.filter(v => v.localService);
+  const list = navigator.onLine ? voices : voices.filter(v => v.localService);
+  return sortLocalFirst(list);
 }
 
 export function japaneseVoices() {
   loadVoices();
-  return navigator.onLine ? jaVoices : jaVoices.filter(v => v.localService);
+  const list = navigator.onLine ? jaVoices : jaVoices.filter(v => v.localService);
+  return sortLocalFirst(list);
+}
+
+function preferLocalPool(available) {
+  const local = available.filter(v => v.localService);
+  return local.length ? local : available;
 }
 
 function pickVoice(lang) {
-  // 日本語は日本語の声だけを使う（保存済みの声 → Microsoft Nanami Online → 端末の既定の順）。
+  // 端末内の音声（localService）を優先し、利用できない場合のみオンライン音声にフォールバックする。
   if (lang.startsWith('ja')) {
     const available = japaneseVoices();
     const savedJa = getSettings().jaVoice;
@@ -34,10 +43,10 @@ function pickVoice(lang) {
       const preferred = available.find(v => v.voiceURI === savedJa);
       if (preferred) return preferred;
     }
-    return available.find(v => /nanami.*online/i.test(v.name))
-      || available.find(v => /nanami/i.test(v.name))
-      || available.find(v => v.lang.replace('_', '-') === lang)
-      || available[0]
+    const pool = preferLocalPool(available);
+    return pool.find(v => /nanami/i.test(v.name))
+      || pool.find(v => v.lang.replace('_', '-') === lang)
+      || pool[0]
       || null;
   }
   const available = englishVoices();
@@ -46,7 +55,8 @@ function pickVoice(lang) {
     const preferred = available.find(v => v.voiceURI === savedUri);
     if (preferred) return preferred;
   }
-  return available.find(v => v.lang.replace('_', '-') === lang) || available[0] || null;
+  const pool = preferLocalPool(available);
+  return pool.find(v => v.lang.replace('_', '-') === lang) || pool[0] || null;
 }
 
 export const speechSupported = !!synth;
@@ -248,18 +258,20 @@ const MALE = /alex|daniel|david|mark|fred|aaron|guy\b|george|james|tom\b|oliver|
 // speakers: [{ name, gender:'female'|'male' }] → 各話者の { voice, pitch }
 // 端末に合う声があればそれを使い、なければ声の高さを変えて区別する
 export function assignVoices(speakers) {
+  const available = englishVoices();
   if (speakers.length === 1) {
     const savedUri = getSettings().part2Voice;
-    const preferred = savedUri && englishVoices().find(v => v.voiceURI === savedUri);
+    const preferred = savedUri && available.find(v => v.voiceURI === savedUri);
     if (preferred) return [{ voice: preferred, pitch: 1 }];
   }
+  const base = preferLocalPool(available);
   const used = new Set();
   return speakers.map((sp, i) => {
     const re = sp.gender === 'female' ? FEMALE : MALE;
-    const pool = voices.filter(v => re.test(v.name));
+    const pool = base.filter(v => re.test(v.name));
     const fresh = pool.find(v => !used.has(v)) || pool[0];
     let voice = fresh;
-    if (!voice) voice = voices.find(v => !used.has(v) && !(sp.gender === 'female' ? MALE : FEMALE).test(v.name)) || voices[i % Math.max(1, voices.length)] || null;
+    if (!voice) voice = base.find(v => !used.has(v) && !(sp.gender === 'female' ? MALE : FEMALE).test(v.name)) || base[i % Math.max(1, base.length)] || null;
     if (voice) used.add(voice);
     return { voice, pitch: sp.gender === 'female' ? 1.15 : 0.85 };
   });

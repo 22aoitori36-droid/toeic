@@ -452,7 +452,10 @@ export function renderStats(el, data) {
       <button class="btn" id="checkUpdate" type="button">アプリの新しい版を確認</button>
       <p class="hint" id="updateStatus" role="status"></p>
       <button class="btn install-guide-restore" id="restoreInstallGuide" type="button">ホーム画面への追加案内を再表示</button>
-      <div class="reset-setting"><button class="btn danger" id="resetLearning">学習記録をリセット</button></div>
+      <div class="reset-setting">
+        <button class="btn danger" id="resetLearning">学習記録をリセット</button>
+        <p class="hint">単語・問題の学習履歴、復習リスト、模試の記録が消えます。テーマ・読み上げ速度・試験日などの設定と表示状態は残ります。</p>
+      </div>
       <input type="file" id="bkFile" accept="application/json,.json" hidden>
     </div></details>
     <details class="stats-group"><summary>記録・バックアップ</summary><div class="panel">
@@ -569,7 +572,7 @@ export function renderStats(el, data) {
 
   el.querySelector('#resetLearning').onclick = () => {
     if (!confirm('先にバックアップを書き出すことをおすすめします。リセットの確認に進みますか？')) return;
-    if (!confirm('学習記録をすべて消します。よろしいですか？')) return;
+    if (!confirm('学習記録（単語・問題の履歴、復習リスト、模試の記録）をすべて消します。テーマ・読み上げ速度・試験日などの設定と表示状態は残ります。よろしいですか？')) return;
     if (resetLearning()) location.reload();
     else alert('学習記録をリセットできませんでした。');
   };
