@@ -1,5 +1,5 @@
 # 引き継ぎメモ
 
-- 完了: iOS Safari / Android Chrome / SNS のアイコン・OGPキャッシュ対策として、`index.html`・`privacy.html`・`terms.html`・`manifest.webmanifest` のアイコン・マニフェスト・OGP参照URLに `?v=b1` を付与し、`sw.js` を `v73` へ更新（`sw.js` の `cache.match(req, { ignoreSearch: true })` によりオフライン動作も維持）。
-- 変更ファイル: `index.html`, `manifest.webmanifest`, `privacy.html`, `terms.html`, `sw.js`, `docs/HANDOFF.md`。
-- 未確認（実機）: マージ・公開後の iPhone Safari / Android Chrome で「ホーム画面に追加」時の新B1アイコン即時表示。
+- 完了: 全B1アイコンPNG（16/32/180/192/512/maskable 512）をJPEG由来からベクターSVG直接書き出しの高精細版へ差し替え、キャッシュ対策クエリを `?v=b2`、`sw.js` を `v74` へ更新。
+- 変更ファイル: `icons/favicon-16.png`, `icons/favicon-32.png`, `icons/apple-touch-icon.png`, `icons/icon-192.png`, `icons/icon-512.png`, `icons/icon-512-maskable.png`, `index.html`, `manifest.webmanifest`, `privacy.html`, `terms.html`, `sw.js`, `docs/HANDOFF.md`。
+- 未確認（実機）: 公開後の iPhone Safari / Android Chrome での新B1高精細ホーム画面アイコン表示。
