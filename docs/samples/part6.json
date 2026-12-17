@@ -1,55 +1,79 @@
 [
- {
-  "id": "s601",
-  "docType": "メール",
-  "title": "家具の配送日の連絡",
-  "passage": "To: Linda Parks\nFrom: Tom Reyes\nSubject: Delivery of your order\nDear Ms. Parks,\nThank you for ordering the oak bookshelf from Harbor Furniture, and we hope you enjoy it for many years. Your shelf is [1] for delivery on Friday, June 6. [2] Please let us know whether you will be home between 9 A.M. and noon. If no one is available, we can leave the shelf with a neighbor, [3] you give us written permission. The delivery team will [4] the shelf in the room of your choice at no extra charge, so there is no need to prepare any tools.\nSincerely,\nTom Reyes\nHarbor Furniture",
-  "translation_ja": "宛先: リンダ・パークス\n差出人: トム・レイエス\n件名: ご注文品の配送について\nパークス様\nハーバー家具でオーク材の本棚をご注文いただきありがとうございます。お客様の棚は6月6日金曜日の配送を予定しております。配送担当者が到着の約30分前にお電話いたします。午前9時から正午の間にご在宅かどうかお知らせください。どなたもご不在の場合は、書面で許可をいただければ、隣人の方に棚をお預けすることができます。配送チームは、追加料金なしでお客様ご希望の部屋で棚を組み立てます。\n敬具\nトム・レイエス\nハーバー家具",
-  "questions": [
-   {
-    "kind": "文法",
-    "choices": [
-     "schedule",
-     "scheduled",
-     "scheduling",
-     "schedules"
-    ],
-    "answer": 1,
-    "explanation_ja": "is の後で受け身「予定されている」となる過去分詞 scheduled が入る。"
-   },
-   {
-    "kind": "文挿入",
-    "choices": [
-     "The bookshelf was damaged during last month's move.",
-     "We are sorry that you cancelled your order yesterday.",
-     "I visited your store in Chicago last week.",
-     "Our driver will call you about thirty minutes before arriving."
-    ],
-    "answer": 3,
-    "explanation_ja": "配送の話の続きで、次の在宅確認の依頼につながるのは運転手の事前連絡。他は話題が外れるか、内容が矛盾する。"
-   },
-   {
-    "kind": "文法",
-    "choices": [
-     "whereas",
-     "despite",
-     "as long as",
-     "unless"
-    ],
-    "answer": 2,
-    "explanation_ja": "「書面の許可をもらえれば隣人に預けられる」という条件を表す as long as が適切。despite は節を続けられない。"
-   },
-   {
-    "kind": "語彙",
-    "choices": [
-     "gather",
-     "assemble",
-     "argue",
-     "borrow"
-    ],
-    "answer": 1,
-    "explanation_ja": "棚を部屋で「組み立てる」の意味で assemble が自然。"
-   }
-  ]
- }
+  {
+    "id": "s601",
+    "docType": "メール",
+    "title": "家具の配送日の連絡",
+    "passage": "To: Linda Parks\nFrom: Tom Reyes\nSubject: Delivery of your order\nDear Ms. Parks,\nThank you for ordering the oak bookshelf from Harbor Furniture, and we hope you enjoy it for many years. Your shelf is [1] for delivery on Friday, June 6. [2] Please let us know whether you will be home between 9 A.M. and noon. If no one is available, we can leave the shelf with a neighbor, [3] you give us written permission. The delivery team will [4] the shelf in the room of your choice at no extra charge, so there is no need to prepare any tools.\nSincerely,\nTom Reyes\nHarbor Furniture",
+    "translation_ja": "宛先: リンダ・パークス\n差出人: トム・レイエス\n件名: ご注文品の配送について\nパークス様\nハーバー家具でオーク材の本棚をご注文いただきありがとうございます。お客様の棚は6月6日金曜日の配送を予定しております。配送担当者が到着の約30分前にお電話いたします。午前9時から正午の間にご在宅かどうかお知らせください。どなたもご不在の場合は、書面で許可をいただければ、隣人の方に棚をお預けすることができます。配送チームは、追加料金なしでお客様ご希望の部屋で棚を組み立てます。\n敬具\nトム・レイエス\nハーバー家具",
+    "questions": [
+      {
+        "kind": "文法",
+        "choices": [
+          "schedule",
+          "scheduled",
+          "scheduling",
+          "schedules"
+        ],
+        "answer": 1,
+        "explanation_ja": "is の後で受け身「予定されている」となる過去分詞 scheduled が入る。",
+        "choices_ja": [
+          "予定する（原形）",
+          "予定された（過去・過去分詞）",
+          "予定すること（動名詞・現在分詞）",
+          "予定する（三単現・複数）"
+        ]
+      },
+      {
+        "kind": "文挿入",
+        "choices": [
+          "The bookshelf was damaged during last month's move.",
+          "We are sorry that you cancelled your order yesterday.",
+          "I visited your store in Chicago last week.",
+          "Our driver will call you about thirty minutes before arriving."
+        ],
+        "answer": 3,
+        "explanation_ja": "配送の話の続きで、次の在宅確認の依頼につながるのは運転手の事前連絡。他は話題が外れるか、内容が矛盾する。",
+        "choices_ja": [
+          "その本棚は先月の引っ越しの際に損傷しました。",
+          "昨日ご注文をキャンセルされたとのことで残念です。",
+          "先週、シカゴの貴店を訪れました。",
+          "到着の約30分前に運転手からお電話いたします。"
+        ]
+      },
+      {
+        "kind": "文法",
+        "choices": [
+          "whereas",
+          "despite",
+          "as long as",
+          "unless"
+        ],
+        "answer": 2,
+        "explanation_ja": "「書面の許可をもらえれば隣人に預けられる」という条件を表す as long as が適切。despite は節を続けられない。",
+        "choices_ja": [
+          "～である一方で",
+          "～にもかかわらず",
+          "～する限り",
+          "～しない限り"
+        ]
+      },
+      {
+        "kind": "語彙",
+        "choices": [
+          "gather",
+          "assemble",
+          "argue",
+          "borrow"
+        ],
+        "answer": 1,
+        "explanation_ja": "棚を部屋で「組み立てる」の意味で assemble が自然。",
+        "choices_ja": [
+          "集める／集まる",
+          "組み立てる／集まる",
+          "議論する／主張する",
+          "借りる"
+        ]
+      }
+    ]
+  }
 ]

@@ -1,49 +1,70 @@
 [
- {
-  "id": "s701",
-  "format": "single",
-  "passages": [
-   {
-    "docType": "メール",
-    "title": "安全研修の日程変更",
-    "text": "From: Daniel Okoro <d.okoro@brightwellfoods.example>\nTo: All Warehouse Staff\nSubject: Change to Safety Training Schedule\nDate: March 4\n\nDear team,\n\nI am writing to let you know that the annual safety training originally planned for Thursday, March 12, has been moved to Tuesday, March 17. The change is necessary because the instructor from Harlan Safety Consulting has a conflict with another client that week.\n\nThe session will start at 8:30 a.m. in the second-floor conference room and will last about three hours. Because the training is mandatory, shifts that morning will be covered by temporary staff from Delmar Staffing. Anyone who cannot attend on the 17th must contact me by Friday, March 6, so that we can arrange a make-up session on March 24.\n\nPlease remember to bring your employee ID card, as it will be scanned at the door. Light refreshments will be provided afterward.\n\nThank you for your flexibility.\n\nDaniel Okoro\nOperations Supervisor, Brightwell Foods",
-    "translation_ja": "差出人: Daniel Okoro <d.okoro@brightwellfoods.example>\n宛先: 倉庫スタッフ各位\n件名: 安全研修の日程変更について\n日付: 3月4日\n\n皆さん\n\n当初3月12日（木）に予定されていた年次安全研修が、3月17日（火）に変更になりましたのでお知らせします。Harlan Safety Consulting の講師が、同じ週に他の顧客との予定が重なったため、変更が必要となりました。\n\n研修は午前8時30分に2階の会議室で始まり、約3時間かかります。研修は必須のため、当日午前中のシフトは Delmar Staffing の臨時スタッフが代わりに担当します。17日に出席できない方は、3月6日（金）までに私に連絡してください。3月24日に補講を手配します。\n\n入口で読み取りますので、社員証を必ずお持ちください。終了後に軽食をご用意しています。\n\nご協力のほどよろしくお願いいたします。\n\nDaniel Okoro\nオペレーション・スーパーバイザー、Brightwell Foods"
-   }
-  ],
-  "questions": [
-   {
-    "question": "Why was the e-mail sent?",
-    "choices": [
-     "To ask for volunteers to teach a class",
-     "To announce a rescheduled training session",
-     "To introduce a new consulting firm",
-     "To cancel a mandatory program"
+  {
+    "id": "s701",
+    "format": "single",
+    "passages": [
+      {
+        "docType": "メール",
+        "title": "安全研修の日程変更",
+        "text": "From: Daniel Okoro <d.okoro@brightwellfoods.example>\nTo: All Warehouse Staff\nSubject: Change to Safety Training Schedule\nDate: March 4\n\nDear team,\n\nI am writing to let you know that the annual safety training originally planned for Thursday, March 12, has been moved to Tuesday, March 17. The change is necessary because the instructor from Harlan Safety Consulting has a conflict with another client that week.\n\nThe session will start at 8:30 a.m. in the second-floor conference room and will last about three hours. Because the training is mandatory, shifts that morning will be covered by temporary staff from Delmar Staffing. Anyone who cannot attend on the 17th must contact me by Friday, March 6, so that we can arrange a make-up session on March 24.\n\nPlease remember to bring your employee ID card, as it will be scanned at the door. Light refreshments will be provided afterward.\n\nThank you for your flexibility.\n\nDaniel Okoro\nOperations Supervisor, Brightwell Foods",
+        "translation_ja": "差出人: Daniel Okoro <d.okoro@brightwellfoods.example>\n宛先: 倉庫スタッフ各位\n件名: 安全研修の日程変更について\n日付: 3月4日\n\n皆さん\n\n当初3月12日（木）に予定されていた年次安全研修が、3月17日（火）に変更になりましたのでお知らせします。Harlan Safety Consulting の講師が、同じ週に他の顧客との予定が重なったため、変更が必要となりました。\n\n研修は午前8時30分に2階の会議室で始まり、約3時間かかります。研修は必須のため、当日午前中のシフトは Delmar Staffing の臨時スタッフが代わりに担当します。17日に出席できない方は、3月6日（金）までに私に連絡してください。3月24日に補講を手配します。\n\n入口で読み取りますので、社員証を必ずお持ちください。終了後に軽食をご用意しています。\n\nご協力のほどよろしくお願いいたします。\n\nDaniel Okoro\nオペレーション・スーパーバイザー、Brightwell Foods"
+      }
     ],
-    "answer": 1,
-    "explanation_ja": "冒頭で、研修が3月12日から3月17日に変更されたと伝えている。"
-   },
-   {
-    "question": "What are employees who cannot attend on March 17 asked to do?",
-    "choices": [
-     "Sign up for a session on March 12",
-     "Visit the second-floor office on March 24",
-     "Notify Mr. Okoro by March 6",
-     "Ask Delmar Staffing for a substitute"
-    ],
-    "answer": 2,
-    "explanation_ja": "3月6日までに Okoro 氏に連絡するよう求められている（第2段落最終文）。"
-   },
-   {
-    "question": "What is suggested about the warehouse?",
-    "choices": [
-     "Its staff must pay for the make-up session.",
-     "Its morning work will be handled partly by temporary workers on March 17.",
-     "Its employees will be trained by Mr. Okoro.",
-     "It will be closed for the entire day of the training."
-    ],
-    "answer": 1,
-    "explanation_ja": "研修当日の朝の勤務は Delmar Staffing の臨時スタッフが担当すると書かれている。"
-   }
-  ]
- }
+    "questions": [
+      {
+        "question": "Why was the e-mail sent?",
+        "choices": [
+          "To ask for volunteers to teach a class",
+          "To announce a rescheduled training session",
+          "To introduce a new consulting firm",
+          "To cancel a mandatory program"
+        ],
+        "answer": 1,
+        "evidence": "originally planned for Thursday, March 12, has been moved to Tuesday, March 17",
+        "explanation_ja": "冒頭で、研修が3月12日から3月17日に変更されたと伝えている。",
+        "choices_ja": [
+          "クラスを教えるボランティアを募るため",
+          "日程変更された研修について知らせるため",
+          "新しいコンサルティング会社を紹介するため",
+          "必須プログラムを中止するため"
+        ]
+      },
+      {
+        "question": "What are employees who cannot attend on March 17 asked to do?",
+        "choices": [
+          "Sign up for a session on March 12",
+          "Visit the second-floor office on March 24",
+          "Notify Mr. Okoro by March 6",
+          "Ask Delmar Staffing for a substitute"
+        ],
+        "answer": 2,
+        "evidence": "contact me by Friday, March 6",
+        "explanation_ja": "3月6日までに Okoro 氏に連絡するよう求められている（第2段落最終文）。",
+        "choices_ja": [
+          "3月12日の研修に申し込む",
+          "3月24日に2階のオフィスを訪ねる",
+          "3月6日までにオコロ氏に連絡する",
+          "デルマー・スタッフィングに代理を依頼する"
+        ]
+      },
+      {
+        "question": "What is suggested about the warehouse?",
+        "choices": [
+          "Its staff must pay for the make-up session.",
+          "Its morning work will be handled partly by temporary workers on March 17.",
+          "Its employees will be trained by Mr. Okoro.",
+          "It will be closed for the entire day of the training."
+        ],
+        "answer": 1,
+        "evidence": "temporary staff from Delmar Staffing",
+        "explanation_ja": "研修当日の朝の勤務は Delmar Staffing の臨時スタッフが担当すると書かれている。",
+        "choices_ja": [
+          "スタッフは補講の費用を支払わなければならない。",
+          "3月17日の午前の業務は一部、派遣社員によって対応される。",
+          "従業員はオコロ氏から研修を受ける。",
+          "研修当日は終日閉鎖される。"
+        ]
+      }
+    ]
+  }
 ]
