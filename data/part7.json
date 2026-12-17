@@ -4877,5 +4877,301 @@
         ]
       }
     ]
+  },
+  {
+    "id": "s762",
+    "format": "double",
+    "passages": [
+      {
+        "docType": "求人広告",
+        "title": "アウトドア用品店の求人広告",
+        "text": "Pinecrest Outdoor Supply — Now Hiring: Assistant Store Manager\n\nPinecrest Outdoor Supply, a regional retailer of camping and hiking gear, is looking for an Assistant Store Manager for our Lakeview location. The successful candidate will supervise a team of eight sales associates, manage weekly schedules, and help prepare monthly inventory reports.\n\nRequirements:\n- At least three years of retail experience, including one year in a supervisory role\n- Strong communication skills\n- Availability to work weekends\n- A valid driver's license (occasional trips to our warehouse)\n\nBenefits include paid vacation, a 25 percent employee discount, and tuition support for part-time study.\n\nTo apply, send your résumé and a cover letter to Greg Hanley at hiring@pinecrestoutdoor.example by April 30. Interviews will be held in the week of May 5.",
+        "translation_ja": "パインクレスト・アウトドア用品 — 募集中：副店長\n\nキャンプ・ハイキング用品を扱う地域の小売業者パインクレスト・アウトドア用品では、レイクビュー店の副店長を募集しています。採用された方は、販売スタッフ8名のチームを監督し、毎週のシフトを管理し、月次の在庫報告書の作成を手伝います。\n\n応募要件：\n- 小売業での経験が3年以上で、そのうち1年は監督的な役割であること\n- 高いコミュニケーション能力\n- 週末に勤務できること\n- 有効な運転免許（倉庫へ時々出向くため）\n\n待遇には、有給休暇、従業員割引25％、定時制で学ぶための学費補助が含まれます。\n\n応募する方は、履歴書とカバーレターを、4月30日までに hiring@pinecrestoutdoor.example の Greg Hanley 宛てにお送りください。面接は5月5日の週に行います。"
+      },
+      {
+        "docType": "メール",
+        "title": "副店長への応募メール",
+        "text": "To: Greg Hanley <hiring@pinecrestoutdoor.example>\nFrom: Maya Lopez <m.lopez@mailbox.example>\nDate: April 22\nSubject: Assistant Store Manager application\n\nDear Mr. Hanley,\n\nI am writing to apply for the Assistant Store Manager position at your Lakeview store. I have worked for four years at Summit Sports, first as a sales associate and, for the past two years, as a team leader responsible for six employees. I am comfortable working weekends, though I will be traveling abroad from May 5 to May 9 and would not be available for an interview that week. I would be happy to meet either before or after those dates.\n\nMy résumé is attached. I do not currently have a driver's license, but I am taking lessons and expect to pass the test in June. Please let me know if this would be a problem.\n\nSincerely,\nMaya Lopez",
+        "translation_ja": "宛先: Greg Hanley <hiring@pinecrestoutdoor.example>\n差出人: Maya Lopez <m.lopez@mailbox.example>\n日付: 4月22日\n件名: 副店長への応募\n\nHanley 様\n\nレイクビュー店の副店長職に応募したく、ご連絡いたします。私はサミット・スポーツに4年間勤務し、最初は販売スタッフとして、この2年間は従業員6名を担当するチームリーダーとして働いてきました。週末の勤務は問題ありませんが、5月5日から9日まで海外へ出かけるため、その週は面接を受けられません。その日程の前でも後でも、喜んでお会いします。\n\n履歴書を添付します。現在、運転免許は持っておりませんが、教習を受けており、6月に試験に合格する予定です。これが問題になるかどうか、お知らせください。\n\n敬具\nMaya Lopez"
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is one responsibility of the assistant store manager?",
+        "choices": [
+          "Training new employees at a warehouse",
+          "Interviewing job candidates",
+          "Creating employee schedules",
+          "Designing store displays"
+        ],
+        "answer": 2,
+        "evidence": "manage weekly schedules",
+        "explanation_ja": "求人広告に、毎週のシフトを管理するとある。",
+        "choices_ja": [
+          "倉庫で新入社員を研修する。",
+          "求職者を面接する。",
+          "従業員のシフトを作成する。",
+          "店の陳列を設計する。"
+        ]
+      },
+      {
+        "question": "What concern does Ms. Lopez raise?",
+        "choices": [
+          "She does not yet have a driver's license.",
+          "She has no experience as a team leader.",
+          "She cannot work on weekends.",
+          "She will miss the application deadline."
+        ],
+        "answer": 0,
+        "evidence": "I do not currently have a driver's license",
+        "explanation_ja": "メールの最後に、まだ運転免許を持っていないと書いている。",
+        "choices_ja": [
+          "まだ運転免許を持っていない。",
+          "チームリーダーの経験がない。",
+          "週末に働けない。",
+          "応募の締め切りに間に合わない。"
+        ]
+      },
+      {
+        "question": "Which requirement in the advertisement does Ms. Lopez meet?",
+        "choices": [
+          "A valid driver's license",
+          "A degree in business",
+          "Two years of warehouse work",
+          "Retail supervisory experience"
+        ],
+        "answer": 3,
+        "explanation_ja": "小売業で4年、うち2年はチームリーダーなので、経験と監督経験の要件を満たす。",
+        "choices_ja": [
+          "有効な運転免許",
+          "経営学の学位",
+          "2年間の倉庫勤務",
+          "小売業での監督経験"
+        ]
+      },
+      {
+        "question": "When will Ms. Lopez most likely be unable to attend an interview?",
+        "choices": [
+          "On April 30",
+          "During the week of May 5",
+          "After June 1",
+          "On weekends"
+        ],
+        "answer": 1,
+        "explanation_ja": "面接は5月5日の週だが、彼女は5月5日〜9日は海外にいる。",
+        "choices_ja": [
+          "4月30日",
+          "5月5日の週",
+          "6月1日以降",
+          "週末"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s763",
+    "format": "double",
+    "passages": [
+      {
+        "docType": "お知らせ",
+        "title": "集合住宅の断水のお知らせ",
+        "text": "Willow Court Apartments\nNotice to Residents\n\nDate: July 1\n\nTo complete the replacement of old water pipes, the water supply to Building C will be shut off on Wednesday, July 9, from 9 a.m. to 1 p.m. Residents of Buildings A and B will not be affected.\n\nWe recommend that residents of Building C store enough water for drinking and cooking before the shutoff. The laundry room in Building A (normally $2 per load) will be available to Building C residents free of charge during these hours. Please bring your unit key card for entry.\n\nIf you have questions, contact Dale Kim at the management office, extension 12.",
+        "translation_ja": "ウィロー・コート・アパートメンツ\n入居者の皆様へのお知らせ\n\n日付：7月1日\n\n古い水道管の交換を完了するため、7月9日水曜日の午前9時から午後1時まで、C棟への給水を停止します。A棟とB棟の入居者の方は影響を受けません。\n\nC棟の入居者の方は、断水の前に、飲用と調理に十分な水をためておくことをおすすめします。A棟の洗濯室（通常は1回2ドル）は、この時間帯、C棟の入居者の方は無料でご利用いただけます。入室には、お部屋のキーカードをお持ちください。\n\nご質問は、管理事務所の Dale Kim（内線12）までご連絡ください。"
+      },
+      {
+        "docType": "メール",
+        "title": "断水時間の変更の依頼",
+        "text": "To: Dale Kim\nFrom: Hannah Ortiz\nDate: July 2\nSubject: Water shutoff on July 9\n\nDear Mr. Kim,\n\nI live in unit C-204 and read your notice with interest. Since I work from home and have an online client meeting scheduled for 10 a.m. that day, I would like to ask whether the work could start in the afternoon instead. If that is not possible, I will arrange to work from a café that morning.\n\nThank you for your understanding.\n\nHannah Ortiz",
+        "translation_ja": "宛先: Dale Kim\n差出人: Hannah Ortiz\n日付: 7月2日\n件名: 7月9日の断水について\n\nKim 様\n\nC-204号室に住んでおり、お知らせを拝見しました。私は在宅勤務で、その日の午前10時にオンラインの顧客との打ち合わせが予定されているため、作業を代わりに午後から始めていただけないかお尋ねしたく存じます。それが難しい場合は、その朝はカフェで仕事ができるよう手配します。\n\nご理解に感謝いたします。\n\nHannah Ortiz"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why was the notice written?",
+        "choices": [
+          "To announce a rent increase",
+          "To inform residents of a temporary water shutoff",
+          "To ask for volunteers for a building cleanup",
+          "To introduce a new property manager"
+        ],
+        "answer": 1,
+        "evidence": "water supply to Building C will be shut off",
+        "explanation_ja": "冒頭で、7月9日にC棟への給水を止めると知らせている。",
+        "choices_ja": [
+          "家賃の値上げを知らせるため。",
+          "一時的な断水を入居者に知らせるため。",
+          "建物の清掃のボランティアを募るため。",
+          "新しい管理人を紹介するため。"
+        ]
+      },
+      {
+        "question": "What will Building C residents be able to do on July 9?",
+        "choices": [
+          "Receive a discount on rent",
+          "Pick up a key card at the office",
+          "Use a Building B parking space",
+          "Do laundry without paying"
+        ],
+        "answer": 3,
+        "evidence": "free of charge",
+        "explanation_ja": "A棟の洗濯室を、断水の時間帯は無料で使える。",
+        "choices_ja": [
+          "家賃の割引を受ける。",
+          "事務所でキーカードを受け取る。",
+          "B棟の駐車スペースを使う。",
+          "無料で洗濯をする。"
+        ]
+      },
+      {
+        "question": "What does Ms. Ortiz ask Mr. Kim?",
+        "choices": [
+          "Whether she can move to another unit",
+          "Whether the notice can be sent by e-mail",
+          "Whether the work could be done later in the day",
+          "Whether the laundry fee can be reduced"
+        ],
+        "answer": 2,
+        "evidence": "whether the work could start in the afternoon",
+        "explanation_ja": "午前10時の打ち合わせがあるため、作業を午後からにできないか尋ねている。",
+        "choices_ja": [
+          "別の部屋に移れるか。",
+          "お知らせをメールで送れるか。",
+          "作業を日中の遅い時間にできるか。",
+          "洗濯料金を下げられるか。"
+        ]
+      },
+      {
+        "question": "In which building does Ms. Ortiz most likely live?",
+        "choices": [
+          "Building C",
+          "Building A",
+          "Building B",
+          "Building D"
+        ],
+        "answer": 0,
+        "explanation_ja": "彼女の部屋はC-204号室で、断水の対象のC棟とわかる。",
+        "choices_ja": [
+          "C棟",
+          "A棟",
+          "B棟",
+          "D棟"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s764",
+    "format": "triple",
+    "passages": [
+      {
+        "docType": "広告",
+        "title": "カヤックツアーの広告",
+        "text": "Blue Heron Kayak Tours\nExplore the quiet bays of Lake Marren with our guided kayak tours!\n\nHalf-Day Tour (3 hours): $45 per person\nFull-Day Tour (6 hours, lunch included): $80 per person\nSunset Tour (2 hours, Friday and Saturday only): $55 per person\n\nAll tours depart from the Marren Boathouse. Life jackets and paddles are provided. Groups of 8 or more receive a 15 percent discount if booked at least two weeks in advance. Reservations: bookings@blueheron.example. Cancellations are free up to 48 hours before departure.",
+        "translation_ja": "ブルーヘロン・カヤックツアー\nガイド付きのカヤックツアーで、マーレン湖の静かな入り江を探検しましょう！\n\n半日ツアー（3時間）：1人45ドル\n1日ツアー（6時間、昼食付き）：1人80ドル\nサンセットツアー（2時間、金曜と土曜のみ）：1人55ドル\n\nすべてのツアーはマーレン・ボートハウスから出発します。ライフジャケットとパドルは用意されています。8名以上のグループは、少なくとも2週間前までに予約すれば15％割引になります。予約：bookings@blueheron.example。キャンセルは出発の48時間前まで無料です。"
+      },
+      {
+        "docType": "メール",
+        "title": "グループ予約の問い合わせ",
+        "text": "From: Kenji Watanabe <k.watanabe@tanakatrading.example>\nTo: bookings@blueheron.example\nDate: June 3\nSubject: Group booking\n\nHello,\n\nI am organizing an outing for my company's sales team on Saturday, June 28. There will be ten of us, and we would like a tour of about half a day that finishes before 2 p.m., because we have a dinner reservation in town. Two of our members have never paddled a kayak before. Would that be a problem?\n\nBest regards,\nKenji Watanabe",
+        "translation_ja": "差出人: Kenji Watanabe <k.watanabe@tanakatrading.example>\n宛先: bookings@blueheron.example\n日付: 6月3日\n件名: グループ予約\n\nこんにちは\n\n6月28日土曜日に、会社の営業チームのレクリエーションを企画しています。10名で、町で夕食の予約があるため、午後2時前に終わる半日ほどのツアーを希望します。メンバーのうち2人は、カヤックをこいだことがありません。それは問題でしょうか。\n\nよろしくお願いします\nKenji Watanabe"
+      },
+      {
+        "docType": "メール",
+        "title": "予約担当者からの返信",
+        "text": "From: Lila Moreno <bookings@blueheron.example>\nTo: Kenji Watanabe <k.watanabe@tanakatrading.example>\nDate: June 4\nSubject: RE: Group booking\n\nDear Mr. Watanabe,\n\nThank you for your interest in Blue Heron Kayak Tours. Our half-day tour leaves at 9:00 a.m. and 1:00 p.m. on Saturdays, and the morning tour will be finished by noon. Because your group has ten people and you are booking more than two weeks ahead, our group discount applies, which brings the price to $38.25 per person.\n\nFirst-time paddlers are always welcome. Our guides give a 20-minute lesson before every tour.\n\nTo confirm your booking, please reply by June 10 with the names of all participants.\n\nLila Moreno\nReservations Coordinator",
+        "translation_ja": "差出人: Lila Moreno <bookings@blueheron.example>\n宛先: Kenji Watanabe <k.watanabe@tanakatrading.example>\n日付: 6月4日\n件名: RE: グループ予約\n\nWatanabe 様\n\nブルーヘロン・カヤックツアーにご関心をお寄せいただき、ありがとうございます。半日ツアーは土曜日の午前9時と午後1時に出発し、午前のツアーは正午までに終わります。お客様のグループは10名で、2週間以上前にご予約いただくため、団体割引が適用され、1人38.25ドルになります。\n\n初めてこぐ方も大歓迎です。どのツアーでも、ガイドが事前に20分の講習を行います。\n\nご予約を確定するため、6月10日までに、参加者全員のお名前をご返信ください。\n\nLila Moreno\n予約担当"
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is included in the price of the full-day tour?",
+        "choices": [
+          "Lunch",
+          "A souvenir photograph",
+          "Hotel pickup",
+          "A second tour"
+        ],
+        "answer": 0,
+        "evidence": "lunch included",
+        "explanation_ja": "広告に、1日ツアーは昼食付きとある。",
+        "choices_ja": [
+          "昼食",
+          "記念写真",
+          "ホテルへの送迎",
+          "2回目のツアー"
+        ]
+      },
+      {
+        "question": "Why did Mr. Watanabe write to Blue Heron Kayak Tours?",
+        "choices": [
+          "To cancel a reservation",
+          "To complain about a price",
+          "To inquire about a tour for his colleagues",
+          "To apply for a job as a guide"
+        ],
+        "answer": 2,
+        "evidence": "organizing an outing for my company's sales team",
+        "explanation_ja": "会社の営業チームのレクリエーションとして、ツアーについて問い合わせている。",
+        "choices_ja": [
+          "予約を取り消すため。",
+          "料金に苦情を言うため。",
+          "同僚のためのツアーについて問い合わせるため。",
+          "ガイドの職に応募するため。"
+        ]
+      },
+      {
+        "question": "How much will each person in Mr. Watanabe's group most likely pay?",
+        "choices": [
+          "$45.00",
+          "$38.25",
+          "$55.00",
+          "$80.00"
+        ],
+        "answer": 1,
+        "evidence": "$38.25 per person",
+        "explanation_ja": "半日ツアーの45ドルに団体割引（15％）が適用されて38.25ドル。",
+        "choices_ja": [
+          "45.00ドル",
+          "38.25ドル",
+          "55.00ドル",
+          "80.00ドル"
+        ]
+      },
+      {
+        "question": "What time will Mr. Watanabe's group most likely begin the tour?",
+        "choices": [
+          "At 1:00 P.M.",
+          "At 3:00 P.M.",
+          "At 6:00 P.M.",
+          "At 9:00 A.M."
+        ],
+        "answer": 3,
+        "explanation_ja": "午後2時前に終わる半日ツアーを希望しており、午前9時発なら正午までに終わる。",
+        "choices_ja": [
+          "午後1時",
+          "午後3時",
+          "午後6時",
+          "午前9時"
+        ]
+      },
+      {
+        "question": "What is Mr. Watanabe asked to do by June 10?",
+        "choices": [
+          "Send the names of the participants",
+          "Pay the full amount",
+          "Choose a different date",
+          "Bring his own paddles"
+        ],
+        "answer": 0,
+        "evidence": "please reply by June 10",
+        "explanation_ja": "予約確定のため、6月10日までに参加者全員の名前を返信するよう求められている。",
+        "choices_ja": [
+          "参加者の名前を送る。",
+          "全額を支払う。",
+          "別の日を選ぶ。",
+          "自分のパドルを持参する。"
+        ]
+      }
+    ]
   }
 ]
